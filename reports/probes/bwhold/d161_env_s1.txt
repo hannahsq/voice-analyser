@@ -1,0 +1,18 @@
+Probe 'bwhold' (D-050): d161_env_s1
+items 60; beta median +0.06, |beta| < 0.2: 60
+slopes: point [95 % group bootstrap]; shuffle null median [2.5, 97.5 %]; ideal. Changes: log2 (x 1200 = cents)
+  length_bwhold/all/F1       +0.993 [+0.949, +1.008]  null -0.001 [-0.169, +0.184]  n 60/10  ideal 1
+  length_bwhold/all/F2       +0.986 [+0.979, +0.993]  null +0.002 [-0.179, +0.188]  n 60/10  ideal 1
+  length_bwhold/all/F3       +0.995 [+0.987, +1.002]  null +0.000 [-0.172, +0.193]  n 60/10  ideal 1
+  length_bwhold/all/F4       +0.991 [+0.984, +0.997]  null -0.001 [-0.171, +0.199]  n 60/10  ideal 1
+  length_bwhold/all/B1       +0.200 [+0.083, +0.322]  null -0.001 [-0.082, +0.085]  n 60/10  ideal 0
+  length_bwhold/all/B2       -0.129 [-0.301, +0.027]  null +0.001 [-0.104, +0.107]  n 60/10  ideal 0
+  length_bwhold/all/B3       -0.460 [-0.660, -0.369]  null -0.002 [-0.143, +0.129]  n 60/10  ideal 0
+  length_bwhold/all/B4       -0.565 [-0.711, -0.485]  null -0.001 [-0.140, +0.144]  n 60/10  ideal 0
+  length_bwhold/all/VTL      +0.962 [+0.920, +0.982]  null +0.002 [-0.163, +0.165]  n 60/10  ideal 1
+  length_bwhold/all/f0       +0.001 [-0.000, +0.002]  null -0.000 [-0.001, +0.001]  n 60/10  ideal 0
+  length_bwhold/sigma_growth/F1 sigma log2 change: ref:+0.00 alpha=0.85,hold_bw=True:-0.15 alpha=0.92,hold_bw=True:-0.12 alpha=1.09,hold_bw=True:+0.16 alpha=1.18,hold_bw=True:+0.31
+  length_bwhold/sigma_growth/F2 sigma log2 change: ref:+0.00 alpha=0.85,hold_bw=True:-0.04 alpha=0.92,hold_bw=True:-0.01 alpha=1.09,hold_bw=True:+0.19 alpha=1.18,hold_bw=True:+0.40
+  length_bwhold/sigma_growth/F3 sigma log2 change: ref:+0.00 alpha=0.85,hold_bw=True:+0.11 alpha=0.92,hold_bw=True:+0.05 alpha=1.09,hold_bw=True:+0.13 alpha=1.18,hold_bw=True:+0.39
+  length_bwhold/sigma_growth/F4 sigma log2 change: ref:+0.00 alpha=0.85,hold_bw=True:+0.16 alpha=0.92,hold_bw=True:+0.07 alpha=1.09,hold_bw=True:+0.11 alpha=1.18,hold_bw=True:+0.34
+  length_bwhold/sigma_growth/VTL sigma log2 change: ref:+0.00 alpha=0.85,hold_bw=True:+0.13 alpha=0.92,hold_bw=True:+0.08 alpha=1.09,hold_bw=True:-0.03 alpha=1.18,hold_bw=True:-0.04

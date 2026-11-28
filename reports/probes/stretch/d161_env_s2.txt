@@ -1,0 +1,18 @@
+Probe 'stretch' (D-050): d161_env_s2
+items 60; beta median +0.06, |beta| < 0.2: 60
+slopes: point [95 % group bootstrap]; shuffle null median [2.5, 97.5 %]; ideal. Changes: log2 (x 1200 = cents)
+  stretch/all/F1             -0.006 [-0.016, -0.001]  null +0.000 [-0.004, +0.004]  n 60/10  ideal 0
+  stretch/all/F2             +0.001 [-0.002, +0.006]  null -0.000 [-0.002, +0.002]  n 60/10  ideal 0
+  stretch/all/F3             -0.001 [-0.002, +0.002]  null -0.000 [-0.001, +0.001]  n 60/10  ideal 0
+  stretch/all/F4             +0.001 [-0.001, +0.002]  null -0.000 [-0.001, +0.001]  n 60/10  ideal 0
+  stretch/all/B1             +0.034 [+0.015, +0.067]  null +0.000 [-0.016, +0.016]  n 60/10  ideal 0
+  stretch/all/B2             -0.080 [-0.111, -0.054]  null -0.001 [-0.026, +0.023]  n 60/10  ideal 0
+  stretch/all/B3             -0.018 [-0.039, +0.020]  null -0.000 [-0.020, +0.020]  n 60/10  ideal 0
+  stretch/all/B4             -0.006 [-0.031, +0.024]  null -0.000 [-0.021, +0.021]  n 60/10  ideal 0
+  stretch/all/VTL            -0.000 [-0.001, +0.003]  null +0.000 [-0.001, +0.001]  n 60/10  ideal 0
+  stretch/all/f0             +0.000 [-0.004, +0.003]  null +0.000 [-0.002, +0.002]  n 60/10  ideal 0
+  stretch/sigma_growth/F1    sigma log2 change: ref:+0.00 stretch=0.8:+0.05 stretch=0.9:+0.01 stretch=1.1:-0.02 stretch=1.25:-0.01
+  stretch/sigma_growth/F2    sigma log2 change: ref:+0.00 stretch=0.8:+0.10 stretch=0.9:+0.05 stretch=1.1:+0.00 stretch=1.25:+0.02
+  stretch/sigma_growth/F3    sigma log2 change: ref:+0.00 stretch=0.8:+0.05 stretch=0.9:+0.03 stretch=1.1:+0.03 stretch=1.25:+0.07
+  stretch/sigma_growth/F4    sigma log2 change: ref:+0.00 stretch=0.8:+0.05 stretch=0.9:+0.05 stretch=1.1:+0.07 stretch=1.25:+0.14
+  stretch/sigma_growth/VTL   sigma log2 change: ref:+0.00 stretch=0.8:+0.02 stretch=0.9:+0.01 stretch=1.1:+0.03 stretch=1.25:+0.07

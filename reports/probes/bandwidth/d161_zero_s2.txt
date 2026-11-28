@@ -1,0 +1,18 @@
+Probe 'bandwidth' (D-050): d161_zero_s2
+items 60; beta median +0.06, |beta| < 0.2: 60
+slopes: point [95 % group bootstrap]; shuffle null median [2.5, 97.5 %]; ideal. Changes: log2 (x 1200 = cents)
+  bw/all/F1                  -0.001 [-0.006, +0.004]  null +0.000 [-0.001, +0.001]  n 60/10  ideal 0
+  bw/all/F2                  +0.001 [+0.000, +0.003]  null -0.000 [-0.000, +0.000]  n 60/10  ideal 0
+  bw/all/F3                  +0.001 [-0.001, +0.001]  null -0.000 [-0.000, +0.000]  n 60/10  ideal 0
+  bw/all/F4                  +0.001 [-0.000, +0.003]  null -0.000 [-0.000, +0.000]  n 60/10  ideal 0
+  bw/all/B1                  +0.508 [+0.472, +0.535]  null -0.011 [-0.088, +0.080]  n 60/10  ideal 1
+  bw/all/B2                  +0.604 [+0.552, +0.630]  null -0.013 [-0.105, +0.095]  n 60/10  ideal 1
+  bw/all/B3                  +0.670 [+0.571, +0.761]  null -0.011 [-0.115, +0.106]  n 60/10  ideal 1
+  bw/all/B4                  +0.619 [+0.578, +0.671]  null -0.008 [-0.107, +0.097]  n 60/10  ideal 1
+  bw/all/VTL                 +0.013 [+0.011, +0.018]  null +0.000 [-0.002, +0.002]  n 60/10  ideal 0
+  bw/all/f0                  -0.000 [-0.001, +0.000]  null -0.000 [-0.000, +0.000]  n 60/10  ideal 0
+  bw/sigma_growth/F1         sigma log2 change: ref:+0.00 bw=0.7:-0.17 bw=0.85:-0.08 bw=1.2:+0.11 bw=1.45:+0.24 bw=2.0:+0.50
+  bw/sigma_growth/F2         sigma log2 change: ref:+0.00 bw=0.7:-0.04 bw=0.85:-0.03 bw=1.2:+0.08 bw=1.45:+0.19 bw=2.0:+0.43
+  bw/sigma_growth/F3         sigma log2 change: ref:+0.00 bw=0.7:-0.02 bw=0.85:-0.03 bw=1.2:+0.07 bw=1.45:+0.21 bw=2.0:+0.53
+  bw/sigma_growth/F4         sigma log2 change: ref:+0.00 bw=0.7:-0.18 bw=0.85:-0.12 bw=1.2:+0.21 bw=1.45:+0.46 bw=2.0:+0.98
+  bw/sigma_growth/VTL        sigma log2 change: ref:+0.00 bw=0.7:+0.00 bw=0.85:-0.00 bw=1.2:+0.01 bw=1.45:+0.04 bw=2.0:+0.13

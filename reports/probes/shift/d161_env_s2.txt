@@ -1,0 +1,63 @@
+Probe 'shift' (D-050): d161_env_s2
+items 60; beta median +0.06, |beta| < 0.2: 60
+slopes: point [95 % group bootstrap]; shuffle null median [2.5, 97.5 %]; ideal. Changes: log2 (x 1200 = cents)
+  shiftF1/all/F1             +0.960 [+0.919, +0.993]  null -0.003 [-0.160, +0.181]  n 60/10  ideal 1
+  shiftF1/all/F2             -0.002 [-0.002, +0.000]  null +0.000 [-0.001, +0.001]  n 60/10  ideal 0
+  shiftF1/all/F3             -0.000 [-0.003, +0.001]  null +0.000 [-0.001, +0.001]  n 60/10  ideal 0
+  shiftF1/all/F4             -0.001 [-0.003, +0.003]  null +0.000 [-0.001, +0.001]  n 60/10  ideal 0
+  shiftF1/all/B1             -0.262 [-0.412, -0.073]  null +0.004 [-0.098, +0.098]  n 60/10  ideal 0
+  shiftF1/all/B2             -0.023 [-0.109, +0.011]  null +0.000 [-0.023, +0.022]  n 60/10  ideal 0
+  shiftF1/all/B3             -0.093 [-0.134, -0.058]  null -0.000 [-0.020, +0.020]  n 60/10  ideal 0
+  shiftF1/all/B4             -0.038 [-0.095, -0.010]  null -0.000 [-0.016, +0.015]  n 60/10  ideal 0
+  shiftF1/all/VTL            -0.076 [-0.089, -0.068]  null +0.000 [-0.013, +0.013]  n 60/10  ideal 0
+  shiftF1/all/f0             +0.001 [+0.000, +0.001]  null +0.000 [-0.002, +0.002]  n 60/10  ideal 0
+  shiftF1/sigma_growth/F1    sigma log2 change: ref:+0.00 shift=[0, 0.9]:+0.18 shift=[0, 0.95]:+0.07 shift=[0, 1.05]:-0.09 shift=[0, 1.1]:-0.10
+  shiftF1/sigma_growth/F2    sigma log2 change: ref:+0.00 shift=[0, 0.9]:+0.03 shift=[0, 0.95]:+0.01 shift=[0, 1.05]:-0.02 shift=[0, 1.1]:-0.04
+  shiftF1/sigma_growth/F3    sigma log2 change: ref:+0.00 shift=[0, 0.9]:+0.01 shift=[0, 0.95]:+0.00 shift=[0, 1.05]:-0.01 shift=[0, 1.1]:-0.02
+  shiftF1/sigma_growth/F4    sigma log2 change: ref:+0.00 shift=[0, 0.9]:+0.00 shift=[0, 0.95]:+0.00 shift=[0, 1.05]:-0.01 shift=[0, 1.1]:-0.02
+  shiftF1/sigma_growth/VTL   sigma log2 change: ref:+0.00 shift=[0, 0.9]:+0.02 shift=[0, 0.95]:+0.01 shift=[0, 1.05]:-0.01 shift=[0, 1.1]:-0.01
+  shiftF2/all/F1             -0.005 [-0.009, +0.002]  null +0.000 [-0.003, +0.004]  n 60/10  ideal 0
+  shiftF2/all/F2             +0.973 [+0.954, +0.991]  null -0.008 [-0.169, +0.176]  n 60/10  ideal 1
+  shiftF2/all/F3             -0.002 [-0.003, +0.000]  null -0.000 [-0.002, +0.002]  n 60/10  ideal 0
+  shiftF2/all/F4             +0.000 [-0.004, +0.004]  null -0.000 [-0.002, +0.002]  n 60/10  ideal 0
+  shiftF2/all/B1             +0.024 [-0.016, +0.075]  null -0.000 [-0.023, +0.021]  n 60/10  ideal 0
+  shiftF2/all/B2             +0.145 [-0.092, +0.393]  null +0.006 [-0.153, +0.153]  n 60/10  ideal 0
+  shiftF2/all/B3             -0.083 [-0.146, +0.022]  null +0.000 [-0.026, +0.027]  n 60/10  ideal 0
+  shiftF2/all/B4             +0.041 [-0.033, +0.103]  null -0.001 [-0.027, +0.025]  n 60/10  ideal 0
+  shiftF2/all/VTL            -0.071 [-0.075, -0.063]  null -0.000 [-0.012, +0.012]  n 60/10  ideal 0
+  shiftF2/all/f0             -0.000 [-0.002, +0.002]  null -0.000 [-0.002, +0.002]  n 60/10  ideal 0
+  shiftF2/sigma_growth/F1    sigma log2 change: ref:+0.00 shift=[1, 0.9]:+0.00 shift=[1, 0.95]:+0.00 shift=[1, 1.05]:-0.01 shift=[1, 1.1]:-0.00
+  shiftF2/sigma_growth/F2    sigma log2 change: ref:+0.00 shift=[1, 0.9]:+0.16 shift=[1, 0.95]:+0.04 shift=[1, 1.05]:-0.00 shift=[1, 1.1]:+0.02
+  shiftF2/sigma_growth/F3    sigma log2 change: ref:+0.00 shift=[1, 0.9]:+0.06 shift=[1, 0.95]:+0.03 shift=[1, 1.05]:+0.00 shift=[1, 1.1]:+0.02
+  shiftF2/sigma_growth/F4    sigma log2 change: ref:+0.00 shift=[1, 0.9]:+0.04 shift=[1, 0.95]:+0.01 shift=[1, 1.05]:-0.01 shift=[1, 1.1]:-0.01
+  shiftF2/sigma_growth/VTL   sigma log2 change: ref:+0.00 shift=[1, 0.9]:+0.02 shift=[1, 0.95]:+0.01 shift=[1, 1.05]:-0.00 shift=[1, 1.1]:-0.00
+  shiftF3/all/F1             +0.005 [-0.014, +0.030]  null +0.000 [-0.008, +0.009]  n 60/10  ideal 0
+  shiftF3/all/F2             +0.012 [-0.011, +0.031]  null -0.000 [-0.009, +0.008]  n 60/10  ideal 0
+  shiftF3/all/F3             +0.975 [+0.955, +0.991]  null -0.010 [-0.178, +0.176]  n 60/10  ideal 1
+  shiftF3/all/F4             +0.006 [-0.002, +0.017]  null +0.000 [-0.004, +0.004]  n 60/10  ideal 0
+  shiftF3/all/B1             +0.033 [-0.008, +0.081]  null -0.000 [-0.023, +0.022]  n 60/10  ideal 0
+  shiftF3/all/B2             -0.021 [-0.101, +0.063]  null -0.002 [-0.043, +0.044]  n 60/10  ideal 0
+  shiftF3/all/B3             +0.364 [+0.179, +0.704]  null +0.008 [-0.183, +0.196]  n 60/10  ideal 0
+  shiftF3/all/B4             +0.144 [+0.023, +0.254]  null +0.001 [-0.043, +0.045]  n 60/10  ideal 0
+  shiftF3/all/VTL            -0.123 [-0.138, -0.109]  null -0.000 [-0.023, +0.022]  n 60/10  ideal 0
+  shiftF3/all/f0             -0.005 [-0.007, -0.000]  null -0.000 [-0.002, +0.002]  n 60/10  ideal 0
+  shiftF3/sigma_growth/F1    sigma log2 change: ref:+0.00 shift=[2, 0.9]:-0.00 shift=[2, 0.95]:-0.01 shift=[2, 1.05]:+0.01 shift=[2, 1.1]:+0.01
+  shiftF3/sigma_growth/F2    sigma log2 change: ref:+0.00 shift=[2, 0.9]:-0.01 shift=[2, 0.95]:-0.02 shift=[2, 1.05]:+0.01 shift=[2, 1.1]:+0.02
+  shiftF3/sigma_growth/F3    sigma log2 change: ref:+0.00 shift=[2, 0.9]:+0.33 shift=[2, 0.95]:+0.11 shift=[2, 1.05]:-0.03 shift=[2, 1.1]:+0.05
+  shiftF3/sigma_growth/F4    sigma log2 change: ref:+0.00 shift=[2, 0.9]:+0.17 shift=[2, 0.95]:+0.05 shift=[2, 1.05]:-0.01 shift=[2, 1.1]:+0.09
+  shiftF3/sigma_growth/VTL   sigma log2 change: ref:+0.00 shift=[2, 0.9]:+0.03 shift=[2, 0.95]:-0.00 shift=[2, 1.05]:+0.02 shift=[2, 1.1]:+0.04
+  shiftF4/all/F1             -0.033 [-0.049, -0.000]  null +0.000 [-0.008, +0.008]  n 60/10  ideal 0
+  shiftF4/all/F2             +0.001 [-0.011, +0.013]  null -0.000 [-0.004, +0.004]  n 60/10  ideal 0
+  shiftF4/all/F3             +0.025 [+0.018, +0.032]  null -0.000 [-0.004, +0.004]  n 60/10  ideal 0
+  shiftF4/all/F4             +0.938 [+0.908, +0.959]  null -0.002 [-0.167, +0.173]  n 60/10  ideal 1
+  shiftF4/all/B1             -0.031 [-0.204, +0.057]  null -0.001 [-0.038, +0.035]  n 60/10  ideal 0
+  shiftF4/all/B2             +0.087 [-0.078, +0.180]  null -0.001 [-0.045, +0.040]  n 60/10  ideal 0
+  shiftF4/all/B3             +0.139 [+0.062, +0.221]  null +0.000 [-0.047, +0.046]  n 60/10  ideal 0
+  shiftF4/all/B4             +0.487 [+0.277, +0.594]  null +0.001 [-0.155, +0.160]  n 60/10  ideal 0
+  shiftF4/all/VTL            -0.308 [-0.353, -0.274]  null +0.001 [-0.044, +0.041]  n 60/10  ideal 0
+  shiftF4/all/f0             +0.003 [-0.001, +0.008]  null -0.000 [-0.002, +0.002]  n 60/10  ideal 0
+  shiftF4/sigma_growth/F1    sigma log2 change: ref:+0.00 shift=[3, 0.9]:-0.03 shift=[3, 0.95]:+0.00 shift=[3, 1.05]:-0.02 shift=[3, 1.1]:-0.02
+  shiftF4/sigma_growth/F2    sigma log2 change: ref:+0.00 shift=[3, 0.9]:-0.04 shift=[3, 0.95]:+0.01 shift=[3, 1.05]:-0.02 shift=[3, 1.1]:-0.00
+  shiftF4/sigma_growth/F3    sigma log2 change: ref:+0.00 shift=[3, 0.9]:+0.09 shift=[3, 0.95]:+0.01 shift=[3, 1.05]:+0.03 shift=[3, 1.1]:+0.13
+  shiftF4/sigma_growth/F4    sigma log2 change: ref:+0.00 shift=[3, 0.9]:+0.87 shift=[3, 0.95]:+0.24 shift=[3, 1.05]:+0.27 shift=[3, 1.1]:+0.85
+  shiftF4/sigma_growth/VTL   sigma log2 change: ref:+0.00 shift=[3, 0.9]:+0.13 shift=[3, 0.95]:+0.03 shift=[3, 1.05]:+0.00 shift=[3, 1.1]:+0.10

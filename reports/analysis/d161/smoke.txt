@@ -1,0 +1,11 @@
+D-161 smoke checks
+  step 16000, source_env pred: max |output difference| against 5b 0.00e+00 -> OK
+  step 16000, source_env zero: max |output difference| against 5b 0.00e+00 -> OK
+  smoke log (per log interval): step, fed share, zero share, synthetic share, source loss, total loss
+     16050  0.684  0.306  0.694  1.4848  4.6755
+     16100  0.670  0.305  0.695  0.2689  4.5644
+     16150  0.651  0.302  0.698  0.2167  4.5708
+     16200  0.655  0.289  0.711  0.2102  4.5384
+  truth ramp: OK; zero channel during the warm-up only: OK
+  source loss's share of the total (weight 0.1): 1.2% (reported)
+Result: PASSES

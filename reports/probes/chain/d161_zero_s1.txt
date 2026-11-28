@@ -1,0 +1,63 @@
+Probe 'chain' (D-050): d161_zero_s1
+items 60; beta median +0.06, |beta| < 0.2: 60
+slopes: point [95 % group bootstrap]; shuffle null median [2.5, 97.5 %]; ideal. Changes: log2 (x 1200 = cents)
+  gain/change/F1             -0.0004 [-0.0014, +0.0046]  ideal 0
+  gain/change/F2             +0.0009 [-0.0000, +0.0039]  ideal 0
+  gain/change/F3             -0.0001 [-0.0007, +0.0011]  ideal 0
+  gain/change/F4             +0.0014 [+0.0005, +0.0054]  ideal 0
+  gain/change/B1             +0.0438 [+0.0244, +0.0688]  ideal 0
+  gain/change/B2             +0.0409 [+0.0212, +0.0498]  ideal 0
+  gain/change/B3             +0.0136 [-0.0032, +0.0221]  ideal 0
+  gain/change/B4             +0.0237 [-0.0141, +0.0417]  ideal 0
+  gain/change/VTL            +0.0009 [-0.0009, +0.0019]  ideal 0
+  gain/change/f0             -0.0003 [-0.0007, +0.0001]  ideal 0
+  gain/sigma_growth/F1       sigma log2 change: ref:+0.00 chain=['gain', 0.1]:+0.03 chain=['gain', 0.5]:+0.01 chain=['gain', 2.0]:-0.00
+  gain/sigma_growth/F2       sigma log2 change: ref:+0.00 chain=['gain', 0.1]:-0.01 chain=['gain', 0.5]:-0.01 chain=['gain', 2.0]:+0.01
+  gain/sigma_growth/F3       sigma log2 change: ref:+0.00 chain=['gain', 0.1]:+0.04 chain=['gain', 0.5]:+0.00 chain=['gain', 2.0]:-0.01
+  gain/sigma_growth/F4       sigma log2 change: ref:+0.00 chain=['gain', 0.1]:+0.01 chain=['gain', 0.5]:-0.00 chain=['gain', 2.0]:-0.01
+  gain/sigma_growth/VTL      sigma log2 change: ref:+0.00 chain=['gain', 0.1]:-0.01 chain=['gain', 0.5]:-0.00 chain=['gain', 2.0]:-0.00
+  dc/change/F1               -0.0004 [-0.0006, -0.0001]  ideal 0
+  dc/change/F2               +0.0002 [-0.0003, +0.0005]  ideal 0
+  dc/change/F3               +0.0002 [-0.0001, +0.0007]  ideal 0
+  dc/change/F4               +0.0001 [-0.0002, +0.0002]  ideal 0
+  dc/change/B1               +0.0047 [-0.0058, +0.0102]  ideal 0
+  dc/change/B2               -0.0031 [-0.0098, +0.0014]  ideal 0
+  dc/change/B3               +0.0002 [-0.0013, +0.0053]  ideal 0
+  dc/change/B4               +0.0039 [+0.0011, +0.0088]  ideal 0
+  dc/change/VTL              +0.0003 [-0.0000, +0.0006]  ideal 0
+  dc/change/f0               -0.0000 [-0.0001, +0.0001]  ideal 0
+  dc/sigma_growth/F1         sigma log2 change: ref:+0.00 chain=['dc', 0.05]:-0.01
+  dc/sigma_growth/F2         sigma log2 change: ref:+0.00 chain=['dc', 0.05]:+0.00
+  dc/sigma_growth/F3         sigma log2 change: ref:+0.00 chain=['dc', 0.05]:+0.00
+  dc/sigma_growth/F4         sigma log2 change: ref:+0.00 chain=['dc', 0.05]:+0.01
+  dc/sigma_growth/VTL        sigma log2 change: ref:+0.00 chain=['dc', 0.05]:+0.01
+  clip/change/F1             +0.0002 [-0.0004, +0.0014]  ideal 0
+  clip/change/F2             -0.0005 [-0.0017, +0.0007]  ideal 0
+  clip/change/F3             -0.0006 [-0.0024, +0.0000]  ideal 0
+  clip/change/F4             -0.0004 [-0.0019, +0.0020]  ideal 0
+  clip/change/B1             +0.0013 [-0.0061, +0.0181]  ideal 0
+  clip/change/B2             +0.0085 [-0.0073, +0.0265]  ideal 0
+  clip/change/B3             +0.0316 [+0.0113, +0.0455]  ideal 0
+  clip/change/B4             +0.0310 [+0.0090, +0.0488]  ideal 0
+  clip/change/VTL            +0.0013 [+0.0007, +0.0034]  ideal 0
+  clip/change/f0             +0.0001 [-0.0000, +0.0002]  ideal 0
+  clip/sigma_growth/F1       sigma log2 change: ref:+0.00 chain=['clip', 0.5]:+0.06
+  clip/sigma_growth/F2       sigma log2 change: ref:+0.00 chain=['clip', 0.5]:+0.14
+  clip/sigma_growth/F3       sigma log2 change: ref:+0.00 chain=['clip', 0.5]:+0.13
+  clip/sigma_growth/F4       sigma log2 change: ref:+0.00 chain=['clip', 0.5]:+0.08
+  clip/sigma_growth/VTL      sigma log2 change: ref:+0.00 chain=['clip', 0.5]:+0.06
+  resample/change/F1         +0.0000 [+0.0000, +0.0000]  ideal 0
+  resample/change/F2         +0.0000 [-0.0000, +0.0000]  ideal 0
+  resample/change/F3         +0.0000 [-0.0000, +0.0000]  ideal 0
+  resample/change/F4         -0.0001 [-0.0001, +0.0000]  ideal 0
+  resample/change/B1         -0.0006 [-0.0009, +0.0002]  ideal 0
+  resample/change/B2         +0.0002 [-0.0000, +0.0014]  ideal 0
+  resample/change/B3         +0.0012 [+0.0004, +0.0016]  ideal 0
+  resample/change/B4         -0.0003 [-0.0008, +0.0005]  ideal 0
+  resample/change/VTL        +0.0001 [+0.0000, +0.0003]  ideal 0
+  resample/change/f0         -0.0000 [-0.0000, +0.0000]  ideal 0
+  resample/sigma_growth/F1   sigma log2 change: ref:+0.00 chain=['resample', 44100]:+0.00
+  resample/sigma_growth/F2   sigma log2 change: ref:+0.00 chain=['resample', 44100]:-0.00
+  resample/sigma_growth/F3   sigma log2 change: ref:+0.00 chain=['resample', 44100]:-0.00
+  resample/sigma_growth/F4   sigma log2 change: ref:+0.00 chain=['resample', 44100]:+0.00
+  resample/sigma_growth/VTL  sigma log2 change: ref:+0.00 chain=['resample', 44100]:-0.00

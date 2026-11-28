@@ -1,0 +1,11 @@
+Time reversal across a speaker change (D-050, probe 5): d161_zero_s2
+median |forward - reversed| (cents) by distance from the join (frames); cross-speaker, same-speaker, difference
+  F1  0-10: 38/41/-3  10-25: 41/38/+3  25-50: 57/42/+15  50-100: 42/44/-3  100-200: 49/46/+2  200-end: 43/45/-2
+  F2  0-10: 13/20/-7  10-25: 19/22/-3  25-50: 23/20/+3  50-100: 19/19/-0  100-200: 21/21/-0  200-end: 20/20/-1
+  F3  0-10: 11/9/+2  10-25: 10/8/+2  25-50: 13/8/+5  50-100: 10/9/+1  100-200: 10/9/+1  200-end: 10/9/+1
+  VTL 0-10: 11/13/-2  10-25: 15/10/+5  25-50: 15/11/+4  50-100: 15/10/+4  100-200: 15/10/+5  200-end: 15/11/+4
+direction arm (amendment 3): probe 1's reference resynthesis, |error| against exact labels (cents, median over items)
+  F1  forward 30  reversed 40  reversed - forward +10.3 [+8.3, +13.7]  |forward - reversed| 26  (60 items)
+  F2  forward 12  reversed 13  reversed - forward +1.3 [+0.5, +1.9]  |forward - reversed| 9  (60 items)
+  F3  forward 8  reversed 7  reversed - forward +0.1 [+0.0, +0.5]  |forward - reversed| 4  (60 items)
+  F4  forward 9  reversed 9  reversed - forward +0.2 [+0.0, +0.4]  |forward - reversed| 4  (60 items)

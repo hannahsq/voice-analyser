@@ -1,0 +1,14 @@
+D-065 arm bw: against 5b, seeds paired
+  d161_zero_s1 vs d040_5b_s1_b20k: (P) arm C w_label 0.335 -> 0.350 (0.24 0.36 0.44 0.36); probe 7 slope 0.574 -> 0.632 (0.55 0.65 0.72 0.61)
+    synthetic F1-F4 +0.0 -0.1 -1.3 -1.6 SE, RPA +0.03 | dev Hillenbrand F1/F2/F3 +3.5/-0.8/-4.0  RPA -0.1  cp women F1 |error| -2.1 (signed bias +4.3 -> +8.6 Hz) | length (z1): [-0.012, +0.028], w/m 0.874, probe excess +3.1 c/oct
+    criteria P/1/2/3 ['no', 'yes', 'yes', 'yes']
+  d161_zero_s2 vs d040_5b_s2_b20k: (P) arm C w_label 0.317 -> 0.332 (0.23 0.37 0.40 0.32); probe 7 slope 0.571 -> 0.601 (0.51 0.60 0.67 0.62)
+    synthetic F1-F4 -0.2 +0.4 +0.1 -0.2 SE, RPA +0.03 | dev Hillenbrand F1/F2/F3 +2.3/-0.8/+1.6  RPA +0.0  cp women F1 |error| -0.8 (signed bias +4.1 -> +8.2 Hz) | length (z2): [-0.027, +0.025], w/m 0.867, probe excess +0.5 c/oct
+    criteria P/1/2/3 ['no', 'yes', 'no', 'yes']
+
+Seed means: (P) w_label +0.015, probe7 slope +0.044 | synthetic F1-F4 -0.1 +0.2 -0.6 -0.9 SE, RPA +0.03 | dev Hillenbrand F1/F2/F3 +2.9/-0.8/-1.2  RPA -0.1  cp women F1 |error| -1.5 | length (zero-5b): [-0.013, +0.020], w/m 0.871, probe excess +1.8 c/oct
+(P) primary: NO; (1) no formant cost: yes; (2) length not worse: yes; (3) f0 guard: yes
+  reported: d161_zero_s1 eval_extra:train_v2w (last eval): F1_mae_hz 26.2, F2_mae_hz 44.73, F3_mae_hz 64.47, F4_mae_hz 97.18
+  reported: d161_zero_s2 eval_extra:train_v2w (last eval): F1_mae_hz 27.66, F2_mae_hz 47.45, F3_mae_hz 65.41, F4_mae_hz 95.81
+
+DECISION: arm bw does not join; 5b's recipe stays (NOT ROBUST TO THE SEED: the seeds disagree on a criterion)

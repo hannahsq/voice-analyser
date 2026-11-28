@@ -1,0 +1,222 @@
+
+[d040_5b_s1_b20k] synthetic per-clip median |error| (c): tube, not from f0 10  cascade, not from f0 50  length from f0 21; coverage frames 0.80 / 0.98
+[d040_5b_s1_b20k] probe: median |slope| f0 <= 250 Hz 9.5 c/oct; shuffle null median 9.0 (95 % 12.6); excess +0.5; P(null >= obs) 0.404; vowel spread 21 c; bias by length 13: +10  15.5: +9  18: -11
+
+[d040_5b_s2_b20k] synthetic per-clip median |error| (c): tube, not from f0 12  cascade, not from f0 47  length from f0 24; coverage frames 0.79 / 0.99
+[d040_5b_s2_b20k] probe: median |slope| f0 <= 250 Hz 9.1 c/oct; shuffle null median 8.4 (95 % 11.4); excess +0.7; P(null >= obs) 0.356; vowel spread 18 c; bias by length 13: +15  15.5: +17  18: -10
+
+[d161_env_s1] synthetic per-clip median |error| (c): tube, not from f0 12  cascade, not from f0 50  length from f0 21; coverage frames 0.81 / 0.98
+[d161_env_s1] probe: median |slope| f0 <= 250 Hz 9.6 c/oct; shuffle null median 8.2 (95 % 12.0); excess +1.4; P(null >= obs) 0.282; vowel spread 25 c; bias by length 13: +14  15.5: -7  18: -13
+
+[d161_env_s2] synthetic per-clip median |error| (c): tube, not from f0 12  cascade, not from f0 41  length from f0 22; coverage frames 0.80 / 0.98
+[d161_env_s2] probe: median |slope| f0 <= 250 Hz 8.5 c/oct; shuffle null median 7.3 (95 % 9.9); excess +1.2; P(null >= obs) 0.229; vowel spread 18 c; bias by length 13: +22  15.5: +28  18: -4
+
+[d161_zero_s1] synthetic per-clip median |error| (c): tube, not from f0 11  cascade, not from f0 47  length from f0 22; coverage frames 0.82 / 0.98
+[d161_zero_s1] probe: median |slope| f0 <= 250 Hz 12.6 c/oct; shuffle null median 9.5 (95 % 13.7); excess +3.1; P(null >= obs) 0.096; vowel spread 27 c; bias by length 13: +13  15.5: -9  18: -8
+
+[d161_zero_s2] synthetic per-clip median |error| (c): tube, not from f0 13  cascade, not from f0 44  length from f0 22; coverage frames 0.80 / 0.99
+[d161_zero_s2] probe: median |slope| f0 <= 250 Hz 8.3 c/oct; shuffle null median 7.8 (95 % 11.5); excess +0.5; P(null >= obs) 0.380; vowel spread 20 c; bias by length 13: +34  15.5: +25  18: -9
+
+Hillenbrand dev (m 27, w 29, b 16, g 11 speakers, 996 files): point [95 % speaker bootstrap]
+  reliability
+    d040_5b_s1_b20k                 0.228 [   0.168,    0.273]
+    d040_5b_s2_b20k                 0.261 [   0.204,    0.302]
+    d161_env_s1                     0.238 [   0.176,    0.282]
+    d161_env_s2                     0.248 [   0.193,    0.286]
+    d161_zero_s1                    0.236 [   0.175,    0.281]
+    d161_zero_s2                    0.260 [   0.205,    0.300]
+    A                               0.153 [   0.104,    0.197]
+  rel men
+    d040_5b_s1_b20k                 0.254 [   0.158,    0.329]
+    d040_5b_s2_b20k                 0.328 [   0.234,    0.398]
+    d161_env_s1                     0.282 [   0.180,    0.354]
+    d161_env_s2                     0.283 [   0.200,    0.339]
+    d161_zero_s1                    0.275 [   0.174,    0.349]
+    d161_zero_s2                    0.288 [   0.204,    0.346]
+    A                               0.170 [   0.089,    0.250]
+  rel women
+    d040_5b_s1_b20k                 0.201 [   0.130,    0.264]
+    d040_5b_s2_b20k                 0.194 [   0.136,    0.246]
+    d161_env_s1                     0.194 [   0.126,    0.254]
+    d161_env_s2                     0.212 [   0.145,    0.271]
+    d161_zero_s1                    0.197 [   0.129,    0.257]
+    d161_zero_s2                    0.233 [   0.158,    0.299]
+    A                               0.135 [   0.088,    0.175]
+  w/m
+    d040_5b_s1_b20k                 0.869 [   0.843,    0.900]
+    d040_5b_s2_b20k                 0.860 [   0.844,    0.893]
+    d161_env_s1                     0.870 [   0.849,    0.896]
+    d161_env_s2                     0.864 [   0.844,    0.899]
+    d161_zero_s1                    0.874 [   0.847,    0.897]
+    d161_zero_s2                    0.867 [   0.843,    0.892]
+    A                               0.863 [   0.848,    0.891]
+  within SD c
+    d040_5b_s1_b20k               119.030 [ 113.325,  124.934]
+    d040_5b_s2_b20k               110.776 [ 105.319,  115.889]
+    d161_env_s1                   109.848 [ 104.966,  114.789]
+    d161_env_s2                   108.292 [ 102.683,  113.340]
+    d161_zero_s1                  109.268 [ 104.514,  114.443]
+    d161_zero_s2                  105.866 [ 100.286,  110.915]
+    A                             155.816 [ 149.649,  161.461]
+  men cm
+    d040_5b_s1_b20k                17.015 [  16.514,   17.347]
+    d040_5b_s2_b20k                17.316 [  16.824,   17.524]
+    d161_env_s1                    16.964 [  16.547,   17.256]
+    d161_env_s2                    17.111 [  16.604,   17.395]
+    d161_zero_s1                   16.921 [  16.545,   17.290]
+    d161_zero_s2                   17.151 [  16.752,   17.389]
+    A                              17.837 [  17.431,   18.062]
+  women cm
+    d040_5b_s1_b20k                14.782 [  14.542,   15.078]
+    d040_5b_s2_b20k                14.900 [  14.638,   15.138]
+    d161_env_s1                    14.754 [  14.544,   15.009]
+    d161_env_s2                    14.790 [  14.449,   15.016]
+    d161_zero_s1                   14.796 [  14.564,   15.004]
+    d161_zero_s2                   14.869 [  14.465,   15.018]
+    A                              15.390 [  15.248,   15.657]
+  children cm
+    d040_5b_s1_b20k                13.869 [  13.721,   14.218]
+    d040_5b_s2_b20k                13.986 [  13.642,   14.232]
+    d161_env_s1                    14.036 [  13.681,   14.337]
+    d161_env_s2                    14.021 [  13.702,   14.288]
+    d161_zero_s1                   14.077 [  13.716,   14.347]
+    d161_zero_s2                   14.080 [  13.685,   14.265]
+    A                              14.679 [  14.421,   15.035]
+  r(len, f0) in sex
+    d040_5b_s1_b20k                -0.399 [  -0.629,   -0.122]
+    d040_5b_s2_b20k                -0.417 [  -0.667,   -0.119]
+    d161_env_s1                    -0.424 [  -0.653,   -0.148]
+    d161_env_s2                    -0.501 [  -0.701,   -0.244]
+    d161_zero_s1                   -0.424 [  -0.658,   -0.146]
+    d161_zero_s2                   -0.500 [  -0.702,   -0.242]
+    A                              -0.347 [  -0.574,   -0.086]
+
+Paired differences (speaker bootstrap)
+  d040_5b_s1_b20k - A                          reliability    +0.075 [  +0.036,   +0.112]
+  d040_5b_s1_b20k - A                          w/m            +0.006 [  -0.024,   +0.022]
+  d040_5b_s1_b20k - A                          within SD c   -36.786 [ -41.686,  -31.677]
+  d040_5b_s1_b20k - d040_5b_s2_b20k            reliability    -0.034 [  -0.060,   -0.004]
+  d040_5b_s1_b20k - d040_5b_s2_b20k            w/m            +0.008 [  -0.012,   +0.021]
+  d040_5b_s1_b20k - d040_5b_s2_b20k            within SD c    +8.253 [  +5.482,  +11.266]
+  d040_5b_s1_b20k - d161_env_s1                reliability    -0.010 [  -0.029,   +0.009]
+  d040_5b_s1_b20k - d161_env_s1                w/m            -0.001 [  -0.015,   +0.010]
+  d040_5b_s1_b20k - d161_env_s1                within SD c    +9.181 [  +6.323,  +11.999]
+  d040_5b_s1_b20k - d161_env_s2                reliability    -0.020 [  -0.053,   +0.014]
+  d040_5b_s1_b20k - d161_env_s2                w/m            +0.004 [  -0.017,   +0.015]
+  d040_5b_s1_b20k - d161_env_s2                within SD c   +10.738 [  +6.978,  +14.399]
+  d040_5b_s1_b20k - d161_zero_s1               reliability    -0.008 [  -0.028,   +0.012]
+  d040_5b_s1_b20k - d161_zero_s1               w/m            -0.006 [  -0.017,   +0.008]
+  d040_5b_s1_b20k - d161_zero_s1               within SD c    +9.762 [  +6.929,  +12.614]
+  d040_5b_s1_b20k - d161_zero_s2               reliability    -0.033 [  -0.064,   -0.000]
+  d040_5b_s1_b20k - d161_zero_s2               w/m            +0.002 [  -0.016,   +0.017]
+  d040_5b_s1_b20k - d161_zero_s2               within SD c   +13.163 [  +9.586,  +16.654]
+  d040_5b_s2_b20k - A                          reliability    +0.109 [  +0.063,   +0.150]
+  d040_5b_s2_b20k - A                          w/m            -0.002 [  -0.027,   +0.017]
+  d040_5b_s2_b20k - A                          within SD c   -45.040 [ -48.764,  -41.294]
+  d040_5b_s2_b20k - d040_5b_s1_b20k            reliability    +0.034 [  +0.004,   +0.060]
+  d040_5b_s2_b20k - d040_5b_s1_b20k            w/m            -0.008 [  -0.021,   +0.012]
+  d040_5b_s2_b20k - d040_5b_s1_b20k            within SD c    -8.253 [ -11.266,   -5.482]
+  d040_5b_s2_b20k - d161_env_s1                reliability    +0.023 [  -0.006,   +0.049]
+  d040_5b_s2_b20k - d161_env_s1                w/m            -0.009 [  -0.021,   +0.009]
+  d040_5b_s2_b20k - d161_env_s1                within SD c    +0.928 [  -2.160,   +3.732]
+  d040_5b_s2_b20k - d161_env_s2                reliability    +0.014 [  -0.011,   +0.039]
+  d040_5b_s2_b20k - d161_env_s2                w/m            -0.004 [  -0.017,   +0.008]
+  d040_5b_s2_b20k - d161_env_s2                within SD c    +2.485 [  -0.864,   +5.229]
+  d040_5b_s2_b20k - d161_zero_s1               reliability    +0.025 [  -0.005,   +0.051]
+  d040_5b_s2_b20k - d161_zero_s1               w/m            -0.014 [  -0.025,   +0.007]
+  d040_5b_s2_b20k - d161_zero_s1               within SD c    +1.509 [  -1.523,   +4.110]
+  d040_5b_s2_b20k - d161_zero_s2               reliability    +0.001 [  -0.025,   +0.027]
+  d040_5b_s2_b20k - d161_zero_s2               w/m            -0.006 [  -0.015,   +0.010]
+  d040_5b_s2_b20k - d161_zero_s2               within SD c    +4.910 [  +1.914,   +7.497]
+  d161_env_s1 - A                              reliability    +0.085 [  +0.048,   +0.119]
+  d161_env_s1 - A                              w/m            +0.007 [  -0.020,   +0.024]
+  d161_env_s1 - A                              within SD c   -45.968 [ -50.139,  -41.490]
+  d161_env_s1 - d040_5b_s1_b20k                reliability    +0.010 [  -0.009,   +0.029]
+  d161_env_s1 - d040_5b_s1_b20k                w/m            +0.001 [  -0.010,   +0.015]
+  d161_env_s1 - d040_5b_s1_b20k                within SD c    -9.181 [ -11.999,   -6.323]
+  d161_env_s1 - d040_5b_s2_b20k                reliability    -0.023 [  -0.049,   +0.006]
+  d161_env_s1 - d040_5b_s2_b20k                w/m            +0.009 [  -0.009,   +0.021]
+  d161_env_s1 - d040_5b_s2_b20k                within SD c    -0.928 [  -3.732,   +2.160]
+  d161_env_s1 - d161_env_s2                    reliability    -0.010 [  -0.041,   +0.023]
+  d161_env_s1 - d161_env_s2                    w/m            +0.005 [  -0.015,   +0.015]
+  d161_env_s1 - d161_env_s2                    within SD c    +1.557 [  -1.350,   +4.578]
+  d161_env_s1 - d161_zero_s1                   reliability    +0.002 [  -0.006,   +0.010]
+  d161_env_s1 - d161_zero_s1                   w/m            -0.005 [  -0.008,   +0.004]
+  d161_env_s1 - d161_zero_s1                   within SD c    +0.581 [  -0.229,   +1.524]
+  d161_env_s1 - d161_zero_s2                   reliability    -0.023 [  -0.054,   +0.010]
+  d161_env_s1 - d161_zero_s2                   w/m            +0.003 [  -0.013,   +0.018]
+  d161_env_s1 - d161_zero_s2                   within SD c    +3.982 [  +1.114,   +6.907]
+  d161_env_s2 - A                              reliability    +0.095 [  +0.047,   +0.135]
+  d161_env_s2 - A                              w/m            +0.001 [  -0.024,   +0.026]
+  d161_env_s2 - A                              within SD c   -47.525 [ -51.739,  -42.886]
+  d161_env_s2 - d040_5b_s1_b20k                reliability    +0.020 [  -0.014,   +0.053]
+  d161_env_s2 - d040_5b_s1_b20k                w/m            -0.004 [  -0.015,   +0.017]
+  d161_env_s2 - d040_5b_s1_b20k                within SD c   -10.738 [ -14.399,   -6.978]
+  d161_env_s2 - d040_5b_s2_b20k                reliability    -0.014 [  -0.039,   +0.011]
+  d161_env_s2 - d040_5b_s2_b20k                w/m            +0.004 [  -0.008,   +0.017]
+  d161_env_s2 - d040_5b_s2_b20k                within SD c    -2.485 [  -5.229,   +0.864]
+  d161_env_s2 - d161_env_s1                    reliability    +0.010 [  -0.023,   +0.041]
+  d161_env_s2 - d161_env_s1                    w/m            -0.005 [  -0.015,   +0.015]
+  d161_env_s2 - d161_env_s1                    within SD c    -1.557 [  -4.578,   +1.350]
+  d161_env_s2 - d161_zero_s1                   reliability    +0.012 [  -0.023,   +0.042]
+  d161_env_s2 - d161_zero_s1                   w/m            -0.010 [  -0.019,   +0.013]
+  d161_env_s2 - d161_zero_s1                   within SD c    -0.976 [  -4.246,   +2.301]
+  d161_env_s2 - d161_zero_s2                   reliability    -0.013 [  -0.022,   -0.003]
+  d161_env_s2 - d161_zero_s2                   w/m            -0.003 [  -0.005,   +0.008]
+  d161_env_s2 - d161_zero_s2                   within SD c    +2.425 [  +1.606,   +3.272]
+  d161_zero_s1 - A                             reliability    +0.083 [  +0.046,   +0.115]
+  d161_zero_s1 - A                             w/m            +0.012 [  -0.019,   +0.026]
+  d161_zero_s1 - A                             within SD c   -46.549 [ -50.683,  -42.124]
+  d161_zero_s1 - d040_5b_s1_b20k               reliability    +0.008 [  -0.012,   +0.028]
+  d161_zero_s1 - d040_5b_s1_b20k               w/m            +0.006 [  -0.008,   +0.017]
+  d161_zero_s1 - d040_5b_s1_b20k               within SD c    -9.762 [ -12.614,   -6.929]
+  d161_zero_s1 - d040_5b_s2_b20k               reliability    -0.025 [  -0.051,   +0.005]
+  d161_zero_s1 - d040_5b_s2_b20k               w/m            +0.014 [  -0.007,   +0.025]
+  d161_zero_s1 - d040_5b_s2_b20k               within SD c    -1.509 [  -4.110,   +1.523]
+  d161_zero_s1 - d161_env_s1                   reliability    -0.002 [  -0.010,   +0.006]
+  d161_zero_s1 - d161_env_s1                   w/m            +0.005 [  -0.004,   +0.008]
+  d161_zero_s1 - d161_env_s1                   within SD c    -0.581 [  -1.524,   +0.229]
+  d161_zero_s1 - d161_env_s2                   reliability    -0.012 [  -0.042,   +0.023]
+  d161_zero_s1 - d161_env_s2                   w/m            +0.010 [  -0.013,   +0.019]
+  d161_zero_s1 - d161_env_s2                   within SD c    +0.976 [  -2.301,   +4.246]
+  d161_zero_s1 - d161_zero_s2                  reliability    -0.024 [  -0.055,   +0.009]
+  d161_zero_s1 - d161_zero_s2                  w/m            +0.007 [  -0.010,   +0.022]
+  d161_zero_s1 - d161_zero_s2                  within SD c    +3.401 [  +0.520,   +6.467]
+  d161_zero_s2 - A                             reliability    +0.108 [  +0.058,   +0.149]
+  d161_zero_s2 - A                             w/m            +0.004 [  -0.026,   +0.024]
+  d161_zero_s2 - A                             within SD c   -49.950 [ -54.151,  -45.508]
+  d161_zero_s2 - d040_5b_s1_b20k               reliability    +0.033 [  +0.000,   +0.064]
+  d161_zero_s2 - d040_5b_s1_b20k               w/m            -0.002 [  -0.017,   +0.016]
+  d161_zero_s2 - d040_5b_s1_b20k               within SD c   -13.163 [ -16.654,   -9.586]
+  d161_zero_s2 - d040_5b_s2_b20k               reliability    -0.001 [  -0.027,   +0.025]
+  d161_zero_s2 - d040_5b_s2_b20k               w/m            +0.006 [  -0.010,   +0.015]
+  d161_zero_s2 - d040_5b_s2_b20k               within SD c    -4.910 [  -7.497,   -1.914]
+  d161_zero_s2 - d161_env_s1                   reliability    +0.023 [  -0.010,   +0.054]
+  d161_zero_s2 - d161_env_s1                   w/m            -0.003 [  -0.018,   +0.013]
+  d161_zero_s2 - d161_env_s1                   within SD c    -3.982 [  -6.907,   -1.114]
+  d161_zero_s2 - d161_env_s2                   reliability    +0.013 [  +0.003,   +0.022]
+  d161_zero_s2 - d161_env_s2                   w/m            +0.003 [  -0.008,   +0.005]
+  d161_zero_s2 - d161_env_s2                   within SD c    -2.425 [  -3.272,   -1.606]
+  d161_zero_s2 - d161_zero_s1                  reliability    +0.024 [  -0.009,   +0.055]
+  d161_zero_s2 - d161_zero_s1                  w/m            -0.007 [  -0.022,   +0.010]
+  d161_zero_s2 - d161_zero_s1                  within SD c    -3.401 [  -6.467,   -0.520]
+
+Seed mean env (d161_env_s1 + d161_env_s2): reliability - A +0.090 [+0.049, +0.125]; w/m 0.867; probe excess +1.3 c/oct
+
+Seed mean zero (d161_zero_s1 + d161_zero_s2): reliability - A +0.096 [+0.055, +0.131]; w/m 0.871; probe excess +1.8 c/oct
+
+Seed mean 5b (d040_5b_s1_b20k + d040_5b_s2_b20k): reliability - A +0.092 [+0.051, +0.129]; w/m 0.865; probe excess +0.6 c/oct
+
+Paired seed means env-5b: reliability -0.002 [-0.018, +0.014]; w/m 0.867; probe excess +1.3 c/oct
+
+Paired seed means zero-5b: reliability +0.004 [-0.013, +0.020]; w/m 0.871; probe excess +1.8 c/oct
+
+Paired seed means env-zero: reliability -0.005 [-0.012, +0.001]; w/m 0.867; probe excess +1.3 c/oct
+
+Paired seed means s1: reliability +0.010 [-0.009, +0.029]; w/m 0.870; probe excess +1.4 c/oct
+
+Paired seed means s2: reliability -0.014 [-0.039, +0.011]; w/m 0.864; probe excess +1.2 c/oct
+
+Paired seed means z1: reliability +0.008 [-0.012, +0.028]; w/m 0.874; probe excess +3.1 c/oct
+
+Paired seed means z2: reliability -0.001 [-0.027, +0.025]; w/m 0.867; probe excess +0.5 c/oct

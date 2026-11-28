@@ -1,0 +1,33 @@
+Probe 'articulation' (D-050): d161_env_s1
+items 60; beta median +nan, |beta| < 0.2: 0
+slopes: point [95 % group bootstrap]; shuffle null median [2.5, 97.5 %]; ideal. Changes: log2 (x 1200 = cents)
+  larynx/all/F1              +0.223 [-0.196, +0.632]  null -0.003 [-0.247, +0.252]  n 60/60  ideal 1
+  larynx/all/F2              +0.986 [+0.847, +1.116]  null -0.017 [-0.188, +0.175]  n 60/60  ideal 1
+  larynx/all/F3              +1.035 [+0.996, +1.085]  null -0.023 [-0.200, +0.190]  n 60/60  ideal 1
+  larynx/all/F4              +0.991 [+0.980, +1.002]  null -0.032 [-0.178, +0.185]  n 60/60  ideal 1
+  larynx/all/B1              -1.229 [-1.806, -0.620]  null +0.007 [-0.407, +0.425]  n 60/60  ideal 1
+  larynx/all/B2              +0.139 [-1.151, +1.172]  null +0.014 [-0.526, +0.629]  n 60/60  ideal 1
+  larynx/all/B3              +1.000 [+0.808, +1.284]  null -0.010 [-0.221, +0.228]  n 60/60  ideal 1
+  larynx/all/B4              +0.475 [+0.296, +0.628]  null -0.008 [-0.112, +0.109]  n 60/60  ideal 1
+  larynx/all/VTL             +1.074 [+0.978, +1.193]  null -0.005 [-0.195, +0.197]  n 60/60  ideal 0
+  larynx/all/f0              -0.001 [-0.002, +0.001]  null -0.000 [-0.001, +0.001]  n 59/59  ideal 0
+  larynx/sigma_growth/F1     sigma log2 change: ref:+0.00 pg=-0.4:-0.00 pg=-0.2:-0.00 pg=0.2:-0.01 pg=0.4:+0.00
+  larynx/sigma_growth/F2     sigma log2 change: ref:+0.00 pg=-0.4:+0.00 pg=-0.2:+0.01 pg=0.2:-0.01 pg=0.4:-0.00
+  larynx/sigma_growth/F3     sigma log2 change: ref:+0.00 pg=-0.4:+0.10 pg=-0.2:+0.06 pg=0.2:-0.05 pg=0.4:-0.12
+  larynx/sigma_growth/F4     sigma log2 change: ref:+0.00 pg=-0.4:+0.05 pg=-0.2:+0.02 pg=0.2:-0.09 pg=0.4:-0.09
+  larynx/sigma_growth/VTL    sigma log2 change: ref:+0.00 pg=-0.4:+0.04 pg=-0.2:+0.01 pg=0.2:-0.00 pg=0.4:+0.02
+  lips/all/F1                +1.042 [+0.934, +1.065]  null -0.030 [-0.226, +0.211]  n 60/60  ideal 1
+  lips/all/F2                +0.978 [+0.956, +1.033]  null -0.032 [-0.234, +0.240]  n 60/60  ideal 1
+  lips/all/F3                +1.056 [+0.983, +1.140]  null -0.028 [-0.265, +0.237]  n 60/60  ideal 1
+  lips/all/F4                +0.995 [+0.926, +1.103]  null -0.042 [-0.228, +0.177]  n 60/60  ideal 1
+  lips/all/B1                +0.815 [+0.599, +1.226]  null -0.021 [-0.225, +0.214]  n 60/60  ideal 1
+  lips/all/B2                +0.236 [+0.026, +0.501]  null -0.006 [-0.191, +0.169]  n 60/60  ideal 1
+  lips/all/B3                +0.738 [+0.603, +0.933]  null -0.001 [-0.181, +0.169]  n 60/60  ideal 1
+  lips/all/B4                +0.660 [+0.407, +1.135]  null -0.021 [-0.246, +0.224]  n 60/60  ideal 1
+  lips/all/VTL               +0.878 [+0.825, +0.898]  null -0.016 [-0.179, +0.199]  n 60/60  ideal 0
+  lips/all/f0                -0.001 [-0.004, +0.001]  null -0.000 [-0.001, +0.001]  n 59/59  ideal 0
+  lips/sigma_growth/F1       sigma log2 change: ref:+0.00 pm=-0.25:-0.03 pm=0.4:+0.03 pm=0.8:+0.08
+  lips/sigma_growth/F2       sigma log2 change: ref:+0.00 pm=-0.25:-0.01 pm=0.4:+0.00 pm=0.8:+0.01
+  lips/sigma_growth/F3       sigma log2 change: ref:+0.00 pm=-0.25:+0.00 pm=0.4:-0.01 pm=0.8:-0.05
+  lips/sigma_growth/F4       sigma log2 change: ref:+0.00 pm=-0.25:-0.02 pm=0.4:+0.09 pm=0.8:+0.15
+  lips/sigma_growth/VTL      sigma log2 change: ref:+0.00 pm=-0.25:+0.00 pm=0.4:+0.00 pm=0.8:+0.01

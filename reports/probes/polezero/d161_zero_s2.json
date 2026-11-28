@@ -1,0 +1,272 @@
+{
+ "nasal/change/F1": {
+  "point": 0.0018478516786588628,
+  "low": 0.00043789034396102267,
+  "high": 0.004022253066619186,
+  "ideal": 0.0
+ },
+ "nasal/change/F2": {
+  "point": -0.00012081216372461512,
+  "low": -0.0007029970778802408,
+  "high": 0.00047700725822963363,
+  "ideal": 0.0
+ },
+ "nasal/change/F3": {
+  "point": 2.948857523499271e-06,
+  "low": -0.00024312123951020226,
+  "high": 0.00043121222163922113,
+  "ideal": 0.0
+ },
+ "nasal/change/F4": {
+  "point": -0.00027017859314337755,
+  "low": -0.0006028040661600897,
+  "high": 1.2072917038530306e-05,
+  "ideal": 0.0
+ },
+ "nasal/change/B1": {
+  "point": -0.014391183853149414,
+  "low": -0.03354930877685547,
+  "high": 0.035513877868652344,
+  "ideal": 0.0
+ },
+ "nasal/change/B2": {
+  "point": 0.008339166641235352,
+  "low": -0.0018243789672851562,
+  "high": 0.022008657455444336,
+  "ideal": 0.0
+ },
+ "nasal/change/B3": {
+  "point": 0.008789539337158203,
+  "low": -0.007204681634902954,
+  "high": 0.02170085906982422,
+  "ideal": 0.0
+ },
+ "nasal/change/B4": {
+  "point": 0.010501861572265625,
+  "low": 0.0011534690856933594,
+  "high": 0.015472412109375,
+  "ideal": 0.0
+ },
+ "nasal/change/VTL": {
+  "point": 0.0002315044403076172,
+  "low": -0.0008149147033691406,
+  "high": 0.0008614063262939453,
+  "ideal": 0.0
+ },
+ "nasal/change/f0": {
+  "point": 0.00032835115411700144,
+  "low": 0.0002486599890709762,
+  "high": 0.0007269075248439449,
+  "ideal": 0.0
+ },
+ "nasal/sigma_growth/F1": {
+  "per_condition_median": [
+   0.0,
+   0.35764582059775507
+  ],
+  "conditions": [
+   {
+    "arm": "ref"
+   },
+   {
+    "arm": "nasal",
+    "extras": "nasal"
+   }
+  ]
+ },
+ "nasal/sigma_growth/F2": {
+  "per_condition_median": [
+   0.0,
+   0.15021444620196425
+  ],
+  "conditions": [
+   {
+    "arm": "ref"
+   },
+   {
+    "arm": "nasal",
+    "extras": "nasal"
+   }
+  ]
+ },
+ "nasal/sigma_growth/F3": {
+  "per_condition_median": [
+   0.0,
+   0.08522693921740676
+  ],
+  "conditions": [
+   {
+    "arm": "ref"
+   },
+   {
+    "arm": "nasal",
+    "extras": "nasal"
+   }
+  ]
+ },
+ "nasal/sigma_growth/F4": {
+  "per_condition_median": [
+   0.0,
+   0.0807060501239199
+  ],
+  "conditions": [
+   {
+    "arm": "ref"
+   },
+   {
+    "arm": "nasal",
+    "extras": "nasal"
+   }
+  ]
+ },
+ "nasal/sigma_growth/VTL": {
+  "per_condition_median": [
+   0.0,
+   0.038410613374979266
+  ],
+  "conditions": [
+   {
+    "arm": "ref"
+   },
+   {
+    "arm": "nasal",
+    "extras": "nasal"
+   }
+  ]
+ },
+ "subglottal/change/F1": {
+  "point": 0.0012151276816627643,
+  "low": 0.00024039910796602726,
+  "high": 0.001768580482417903,
+  "ideal": 0.0
+ },
+ "subglottal/change/F2": {
+  "point": -0.0015602995021595234,
+  "low": -0.003285877044478802,
+  "high": -0.000678679390825998,
+  "ideal": 0.0
+ },
+ "subglottal/change/F3": {
+  "point": 0.0009977406745314,
+  "low": -0.0012372517213972145,
+  "high": 0.003298804557533508,
+  "ideal": 0.0
+ },
+ "subglottal/change/F4": {
+  "point": 0.0008010065077135309,
+  "low": 0.00039153567270311385,
+  "high": 0.001080397152072976,
+  "ideal": 0.0
+ },
+ "subglottal/change/B1": {
+  "point": -0.08573246002197266,
+  "low": -0.10382646918296813,
+  "high": -0.06966257095336914,
+  "ideal": 0.0
+ },
+ "subglottal/change/B2": {
+  "point": -0.031697750091552734,
+  "low": -0.04514598846435547,
+  "high": 0.005215644836425781,
+  "ideal": 0.0
+ },
+ "subglottal/change/B3": {
+  "point": 0.12409019470214844,
+  "low": 0.10708502531051636,
+  "high": 0.15364742279052734,
+  "ideal": 0.0
+ },
+ "subglottal/change/B4": {
+  "point": -0.03702259063720703,
+  "low": -0.045252192020416256,
+  "high": -0.029799461364746094,
+  "ideal": 0.0
+ },
+ "subglottal/change/VTL": {
+  "point": -7.748603820800781e-06,
+  "low": -0.0017659664154052734,
+  "high": 0.0008816719055175781,
+  "ideal": 0.0
+ },
+ "subglottal/change/f0": {
+  "point": -1.4870033845593156e-05,
+  "low": -0.00020502430874759227,
+  "high": 2.2587054063549772e-05,
+  "ideal": 0.0
+ },
+ "subglottal/sigma_growth/F1": {
+  "per_condition_median": [
+   0.0,
+   0.04544040909679861
+  ],
+  "conditions": [
+   {
+    "arm": "ref"
+   },
+   {
+    "arm": "subglottal",
+    "extras": "subglottal"
+   }
+  ]
+ },
+ "subglottal/sigma_growth/F2": {
+  "per_condition_median": [
+   0.0,
+   0.07053410023915815
+  ],
+  "conditions": [
+   {
+    "arm": "ref"
+   },
+   {
+    "arm": "subglottal",
+    "extras": "subglottal"
+   }
+  ]
+ },
+ "subglottal/sigma_growth/F3": {
+  "per_condition_median": [
+   0.0,
+   0.14927154023447428
+  ],
+  "conditions": [
+   {
+    "arm": "ref"
+   },
+   {
+    "arm": "subglottal",
+    "extras": "subglottal"
+   }
+  ]
+ },
+ "subglottal/sigma_growth/F4": {
+  "per_condition_median": [
+   0.0,
+   0.06332155514454749
+  ],
+  "conditions": [
+   {
+    "arm": "ref"
+   },
+   {
+    "arm": "subglottal",
+    "extras": "subglottal"
+   }
+  ]
+ },
+ "subglottal/sigma_growth/VTL": {
+  "per_condition_median": [
+   0.0,
+   0.008142235031692261
+  ],
+  "conditions": [
+   {
+    "arm": "ref"
+   },
+   {
+    "arm": "subglottal",
+    "extras": "subglottal"
+   }
+  ]
+ }
+}

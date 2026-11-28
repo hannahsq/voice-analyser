@@ -1,0 +1,16 @@
+Bandwidth evidence (D-050, probe 12): d161_zero_s1
+arm A: bandwidths held while formants move; model B slope against log2 alpha (ideal 0), the prior's own slope in probe 1's length arm, and reliance = model / prior (0 measures, 1 reads B off F)
+  B1  model +0.238 [+0.111, +0.378]  prior +0.060  reliance +3.97
+  B2  model -0.120 [-0.302, +0.015]  prior -0.723  reliance +0.17
+  B3  model -0.495 [-0.732, -0.384]  prior -1.925  reliance +0.26
+  B4  model -0.593 [-0.719, -0.486]  prior -1.936  reliance +0.31
+arm B: probe 7's bandwidth slopes (ideal 1) by f0 tertile (edges 130 / 223 Hz): low / mid / high
+  B1  +0.58 [+0.49, +0.64]  +0.52 [+0.47, +0.58]  +0.54 [+0.45, +0.60]
+  B2  +0.57 [+0.52, +0.65]  +0.67 [+0.56, +0.68]  +0.66 [+0.66, +0.68]
+  B3  +0.64 [+0.60, +0.73]  +0.74 [+0.62, +0.78]  +0.73 [+0.64, +0.82]
+  B4  +0.59 [+0.46, +0.63]  +0.61 [+0.61, +0.67]  +0.68 [+0.57, +0.72]
+arm C: synthetic cascade clips; model log2 B on label log2 B and prior log2 B (clip bootstrap), and var(model) / var(label)
+  B1  w_label +0.24 [+0.20, +0.27]  w_prior +0.79 [+0.74, +0.85]  var ratio 0.94  (31608 frames)
+  B2  w_label +0.36 [+0.33, +0.40]  w_prior +0.63 [+0.59, +0.67]  var ratio 0.93  (31608 frames)
+  B3  w_label +0.44 [+0.40, +0.48]  w_prior +0.53 [+0.49, +0.57]  var ratio 0.92  (31608 frames)
+  B4  w_label +0.36 [+0.32, +0.39]  w_prior +0.61 [+0.58, +0.65]  var ratio 0.90  (31608 frames)

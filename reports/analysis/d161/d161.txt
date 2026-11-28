@@ -1,0 +1,121 @@
+D-161: a predicted source envelope as a fourth stage-2 channel (arm E) against a matched zero channel (arm Z);
+warm restarts from 5b's step 16000 on train_v2w (4000 constant + 4000 decay steps)
+
+  Manipulation check: median per-frame shape error over H2-H40 below 4 kHz (dB, offset removed), synthetic validation;
+  learned if the arm's head is at most half the constant (training mean) shape's error on both seeds
+    d161_env_s1      synthetic 0.80 dB vs constant 1.80 (ratio 0.44); v2 0.78/1.77; v2w 0.81/1.83; vocalset 5.40/5.94 (clean 4.93/5.54); zeroth 5.37/6.00 (clean 5.19/5.84)
+    d161_zero_s1     synthetic 0.80 dB vs constant 1.80 (ratio 0.44); v2 0.78/1.77; v2w 0.82/1.83; vocalset 5.40/5.94 (clean 4.93/5.54); zeroth 5.38/6.00 (clean 5.19/5.84)
+    d161_env_s2      synthetic 0.76 dB vs constant 1.80 (ratio 0.42); v2 0.74/1.77; v2w 0.77/1.83; vocalset 5.41/5.94 (clean 4.95/5.54); zeroth 5.36/6.00 (clean 5.18/5.84)
+    d161_zero_s2     synthetic 0.76 dB vs constant 1.80 (ratio 0.42); v2 0.74/1.77; v2w 0.77/1.83; vocalset 5.41/5.94 (clean 4.95/5.54); zeroth 5.36/6.00 (clean 5.18/5.84)
+    arm E's ratio: seed 1 0.44, seed 2 0.42 -> LEARNED
+
+  VocalSet (D-153's files): the head's median H1-H2 / slope H2-H10 (dB per octave) by technique
+    d161_env_s1      belt -2.2/-5.7 (n 13); breathy +6.6/-8.3 (n 14); fast_forte +0.9/-6.6 (n 15); fast_piano +4.4/-7.5 (n 15); forte +2.4/-5.5 (n 9); inhaled +4.8/-7.1 (n 4); messa +3.8/-6.7 (n 8); pp +6.9/-7.4 (n 8); slow_forte -0.8/-6.1 (n 17); slow_piano +3.7/-7.1 (n 16); straight +1.6/-6.2 (n 22); trill +2.6/-6.0 (n 8); trillo +3.8/-6.1 (n 8); vibrato -1.4/-5.7 (n 15); vocal_fry +1.6/-8.0 (n 16)
+    d161_zero_s1     belt -2.0/-5.7 (n 13); breathy +6.5/-8.4 (n 14); fast_forte +0.8/-6.6 (n 15); fast_piano +4.4/-7.5 (n 15); forte +2.5/-5.6 (n 9); inhaled +4.8/-7.1 (n 4); messa +3.8/-6.8 (n 8); pp +6.9/-7.5 (n 8); slow_forte -0.8/-6.2 (n 17); slow_piano +3.6/-7.2 (n 16); straight +1.6/-6.3 (n 22); trill +2.8/-6.2 (n 8); trillo +3.8/-6.2 (n 8); vibrato -1.2/-5.7 (n 15); vocal_fry +1.9/-8.0 (n 16)
+    d161_env_s2      belt -0.4/-6.0 (n 13); breathy +5.1/-8.6 (n 14); fast_forte +1.2/-6.5 (n 15); fast_piano +3.2/-7.0 (n 15); forte +2.9/-5.8 (n 9); inhaled +6.0/-7.7 (n 4); messa +3.5/-6.4 (n 8); pp +6.5/-7.3 (n 8); slow_forte +0.0/-6.0 (n 17); slow_piano +1.7/-6.8 (n 16); straight +0.8/-6.2 (n 22); trill +2.4/-6.2 (n 8); trillo +4.3/-6.5 (n 8); vibrato +0.1/-6.0 (n 15); vocal_fry +0.1/-7.3 (n 16)
+    d161_zero_s2     belt -0.2/-5.9 (n 13); breathy +5.3/-8.6 (n 14); fast_forte +1.2/-6.5 (n 15); fast_piano +3.3/-7.0 (n 15); forte +3.0/-5.8 (n 9); inhaled +6.1/-7.6 (n 4); messa +3.6/-6.4 (n 8); pp +6.5/-7.3 (n 8); slow_forte +0.2/-6.0 (n 17); slow_piano +1.8/-6.8 (n 16); straight +0.9/-6.2 (n 22); trill +2.5/-6.2 (n 8); trillo +4.3/-6.4 (n 8); vibrato +0.4/-6.0 (n 15); vocal_fry +0.1/-7.3 (n 16)
+
+  VocalSet (D-153's measure, 188 files): mean failure share; arm E against every other run of the seed;
+  arm E minus arm Z [95 %, paired bootstrap over files]
+    seed 1: arm E 0.161 (29 failing files); others d161_zero_s1 0.161, d040_5b_s1_b20k 0.169, d090_f5_s1 0.208, d090_f57_s1 0.258, d160_s1 0.139; E - Z -0.000 [-0.015, +0.014] -> not lower
+      failing files by vowel, 5b / Z / E: o 15/14/14, u 12/13/14, a 3/3/1
+      arm Z against 5b (a second reading of D-160's data change, 4000 more steps): -0.007 [-0.039, +0.023]; D-160 0.139
+      flag B AUC, d161_env_s1: 0.89 (29 / 149)
+      flag B AUC, d161_zero_s1: 0.88 (30 / 151)
+    seed 2: arm E 0.199 (40 failing files); others d161_zero_s2 0.201, d040_5b_s2_b20k 0.204, d090_f5_s2 0.192, d090_f57_s2 0.199, d160_s2 0.202; E - Z -0.001 [-0.009, +0.006] -> not lower
+      failing files by vowel, 5b / Z / E: o 18/20/20, u 17/18/18, a 2/2/2
+      arm Z against 5b (a second reading of D-160's data change, 4000 more steps): -0.003 [-0.031, +0.025]; D-160 0.202
+      flag B AUC, d161_env_s2: 0.73 (40 / 141)
+      flag B AUC, d161_zero_s2: 0.76 (40 / 140)
+
+  Grids, channel 4 from the head / the truth / zero (arm E; arm Z and 5b with their own):
+    D-155 low f0 (110, 140): failure at B2 250-400 and at B2 90; D-157: failure by Rd (0.6 / 1.0 / 1.8 / 2.7), low f0, B1 360;
+    D-158: failure by anchor and Ra factor, low f0, B1 360
+    d040_5b_s1_b20k  own   D-155 0.81 (0.40); D-157 0.62 / 0.40 / 0.36 / 0.39; D-158 0.6 0.62  0.6 Ra x0.5 0.72  0.6 Ra x3 0.34  1 0.40  1 Ra x0.5 0.61  1 Ra x3 0.38  2 0.39  2 Ra x0.5 0.41  2 Ra x3 nan
+    d161_zero_s1     own   D-155 0.23 (0.14); D-157 0.00 / 0.00 / 0.00 / 0.00; D-158 0.6 0.00  0.6 Ra x0.5 0.41  0.6 Ra x3 0.00  1 0.00  1 Ra x0.5 0.24  1 Ra x3 0.07  2 0.00  2 Ra x0.5 0.00  2 Ra x3 nan
+    d161_env_s1      head  D-155 0.23 (0.11); D-157 0.00 / 0.00 / 0.00 / 0.00; D-158 0.6 0.00  0.6 Ra x0.5 0.36  0.6 Ra x3 0.00  1 0.00  1 Ra x0.5 0.16  1 Ra x3 0.03  2 0.00  2 Ra x0.5 0.00  2 Ra x3 nan
+    d161_env_s1      truth D-155 0.20 (0.10); D-157 0.00 / 0.00 / 0.00 / 0.00; D-158 0.6 0.00  0.6 Ra x0.5 0.16  0.6 Ra x3 0.00  1 0.00  1 Ra x0.5 0.01  1 Ra x3 0.00  2 0.00  2 Ra x0.5 0.00  2 Ra x3 nan
+    d161_env_s1      zero  D-155 0.06 (0.00); D-157 0.00 / 0.00 / 0.00 / 0.02; D-158 0.6 0.00  0.6 Ra x0.5 0.00  0.6 Ra x3 0.00  1 0.00  1 Ra x0.5 0.00  1 Ra x3 0.00  2 0.00  2 Ra x0.5 0.00  2 Ra x3 nan
+    d040_5b_s2_b20k  own   D-155 0.60 (0.30); D-157 0.38 / 0.37 / 0.18 / 0.16; D-158 0.6 0.38  0.6 Ra x0.5 0.45  0.6 Ra x3 0.15  1 0.37  1 Ra x0.5 0.38  1 Ra x3 0.30  2 0.13  2 Ra x0.5 0.23  2 Ra x3 nan
+    d161_zero_s2     own   D-155 0.42 (0.18); D-157 0.22 / 0.14 / 0.00 / 0.12; D-158 0.6 0.22  0.6 Ra x0.5 0.38  0.6 Ra x3 0.06  1 0.14  1 Ra x0.5 0.32  1 Ra x3 0.25  2 0.01  2 Ra x0.5 0.00  2 Ra x3 nan
+    d161_env_s2      head  D-155 0.38 (0.10); D-157 0.16 / 0.12 / 0.00 / 0.11; D-158 0.6 0.16  0.6 Ra x0.5 0.38  0.6 Ra x3 0.00  1 0.12  1 Ra x0.5 0.25  1 Ra x3 0.25  2 0.01  2 Ra x0.5 0.00  2 Ra x3 nan
+    d161_env_s2      truth D-155 0.39 (0.12); D-157 0.17 / 0.10 / 0.00 / 0.11; D-158 0.6 0.17  0.6 Ra x0.5 0.37  0.6 Ra x3 0.00  1 0.10  1 Ra x0.5 0.25  1 Ra x3 0.25  2 0.01  2 Ra x0.5 0.00  2 Ra x3 nan
+    d161_env_s2      zero  D-155 0.23 (0.00); D-157 0.00 / 0.00 / 0.00 / 0.20; D-158 0.6 0.00  0.6 Ra x0.5 0.20  0.6 Ra x3 0.00  1 0.00  1 Ra x0.5 0.05  1 Ra x3 0.13  2 0.00  2 Ra x0.5 0.00  2 Ra x3 nan
+
+  D-156 part B (B2 90): failure / F3 or F4 error (c) by step
+    d040_5b_s1_b20k        B3 120: 0.06/6  B3 250: 0.05/5  B3 400: 0.01/10  B3 600: 0.06/372  B4 150: 0.06/53  B4 300: 0.20/225  B4 500: 0.30/305  B4 800: 0.31/327
+    d161_zero_s1           B3 120: 0.00/5  B3 250: 0.00/7  B3 400: 0.00/18  B3 600: 0.00/49  B4 150: 0.00/44  B4 300: 0.00/165  B4 500: 0.00/266  B4 800: 0.00/332
+    d161_env_s1            B3 120: 0.00/5  B3 250: 0.00/6  B3 400: 0.00/15  B3 600: 0.00/42  B4 150: 0.00/40  B4 300: 0.00/168  B4 500: 0.00/264  B4 800: 0.00/289
+    d161_env_s1@truth      B3 120: 0.00/5  B3 250: 0.00/7  B3 400: 0.00/14  B3 600: 0.00/50  B4 150: 0.00/45  B4 300: 0.00/168  B4 500: 0.00/264  B4 800: 0.00/307
+    d161_env_s1@zero       B3 120: 0.00/5  B3 250: 0.00/9  B3 400: 0.00/16  B3 600: 0.00/343  B4 150: 0.00/105  B4 300: 0.00/225  B4 500: 0.00/315  B4 800: 0.00/499
+    d040_5b_s2_b20k        B3 120: 0.06/5  B3 250: 0.00/6  B3 400: 0.00/14  B3 600: 0.03/368  B4 150: 0.06/47  B4 300: 0.10/261  B4 500: 0.16/308  B4 800: 0.16/325
+    d161_zero_s2           B3 120: 0.00/5  B3 250: 0.00/9  B3 400: 0.00/22  B3 600: 0.00/36  B4 150: 0.00/47  B4 300: 0.04/244  B4 500: 0.07/307  B4 800: 0.08/343
+    d161_env_s2            B3 120: 0.00/7  B3 250: 0.00/12  B3 400: 0.00/25  B3 600: 0.00/47  B4 150: 0.00/46  B4 300: 0.01/261  B4 500: 0.05/309  B4 800: 0.05/347
+    d161_env_s2@truth      B3 120: 0.00/7  B3 250: 0.00/11  B3 400: 0.00/25  B3 600: 0.00/50  B4 150: 0.00/47  B4 300: 0.01/262  B4 500: 0.06/321  B4 800: 0.05/347
+    d161_env_s2@zero       B3 120: 0.00/6  B3 250: 0.00/7  B3 400: 0.00/19  B3 600: 0.00/359  B4 150: 0.00/106  B4 300: 0.00/307  B4 500: 0.00/344  B4 800: 0.00/363
+
+  Absorption, D-155's grid (true source fixed): median |change| of the head's levels (dB) at harmonics within one
+  bandwidth of F1 (B1 150 -> 700, B2 90) and of F2 (B2 90 -> 400, B1 150), and of its H1-H2; by f0
+    d161_env_s1      f0 <= 150: F1 0.43, F2 0.13, H1-H2 1.14; f0 > 150: F1 0.19, F2 0.06, H1-H2 1.02
+    d161_zero_s1     f0 <= 150: F1 0.41, F2 0.15, H1-H2 1.08; f0 > 150: F1 0.19, F2 0.05, H1-H2 0.87
+    d161_env_s2      f0 <= 150: F1 0.31, F2 0.11, H1-H2 1.01; f0 > 150: F1 0.08, F2 0.16, H1-H2 0.80
+    d161_zero_s2     f0 <= 150: F1 0.40, F2 0.17, H1-H2 1.05; f0 > 150: F1 0.08, F2 0.20, H1-H2 0.75
+
+  synthetic validation (512 clips, clean): pair (Fk, Fk+1) unresolvable if spacing < mean bandwidth or < f0;
+  median |error| of the pair's two formants (c) and median spread (c); front vowels (label F2 > 1800): F2 / F3 |error| (c)
+    v2  d040_5b_s1_b20k  F1F2 res 13c/31c, unres 29c/59c; F2F3 res 8c/20c, unres 15c/33c; F3F4 res 7c/17c, unres 16c/33c; front F2 10c F3 8c
+    v2  d161_zero_s1     F1F2 res 13c/31c, unres 29c/59c; F2F3 res 8c/20c, unres 15c/32c; F3F4 res 7c/18c, unres 15c/31c; front F2 9c F3 8c
+    v2  d161_env_s1      F1F2 res 13c/30c, unres 29c/59c; F2F3 res 8c/20c, unres 15c/32c; F3F4 res 7c/18c, unres 15c/31c; front F2 10c F3 8c
+    v2  d040_5b_s2_b20k  F1F2 res 14c/32c, unres 30c/63c; F2F3 res 8c/21c, unres 16c/34c; F3F4 res 7c/18c, unres 16c/34c; front F2 10c F3 8c
+    v2  d161_zero_s2     F1F2 res 14c/31c, unres 30c/61c; F2F3 res 8c/20c, unres 16c/31c; F3F4 res 7c/17c, unres 16c/31c; front F2 10c F3 8c
+    v2  d161_env_s2      F1F2 res 14c/31c, unres 30c/61c; F2F3 res 8c/20c, unres 16c/31c; F3F4 res 7c/17c, unres 16c/31c; front F2 10c F3 8c
+    v2w d040_5b_s1_b20k  F1F2 res 17c/36c, unres 39c/76c; F2F3 res 10c/24c, unres 18c/37c; F3F4 res 8c/20c, unres 18c/40c; front F2 11c F3 9c
+    v2w d161_zero_s1     F1F2 res 16c/36c, unres 37c/76c; F2F3 res 10c/23c, unres 17c/36c; F3F4 res 8c/19c, unres 17c/36c; front F2 11c F3 9c
+    v2w d161_env_s1      F1F2 res 16c/36c, unres 36c/76c; F2F3 res 10c/23c, unres 17c/36c; F3F4 res 8c/19c, unres 17c/36c; front F2 11c F3 9c
+    v2w d040_5b_s2_b20k  F1F2 res 17c/38c, unres 40c/82c; F2F3 res 10c/24c, unres 18c/39c; F3F4 res 8c/21c, unres 18c/39c; front F2 11c F3 9c
+    v2w d161_zero_s2     F1F2 res 17c/38c, unres 38c/80c; F2F3 res 10c/23c, unres 18c/36c; F3F4 res 8c/19c, unres 17c/36c; front F2 11c F3 9c
+    v2w d161_env_s2      F1F2 res 17c/37c, unres 38c/80c; F2F3 res 10c/23c, unres 18c/36c; F3F4 res 8c/19c, unres 17c/36c; front F2 11c F3 9c
+
+  Hillenbrand dev front vowels (iy ih ei eh ae): median |F2| / |F3| error against the hand-checked values (c)
+    d040_5b_s1_b20k  F2 19 c, F3 21 c (n 1594)
+    d161_zero_s1     F2 18 c, F3 20 c (n 1594)
+    d161_env_s1      F2 18 c, F3 20 c (n 1594)
+    d040_5b_s2_b20k  F2 19 c, F3 21 c (n 1594)
+    d161_zero_s2     F2 18 c, F3 20 c (n 1594)
+    d161_env_s2      F2 18 c, F3 20 c (n 1594)
+
+  a private recording: 6 takes 5b fails, 31 it reads; counts by run (fails < 0.5 / new failures >= 0.5):
+    d161_env_s1: reads 2 of 6 failing takes; 0 new failures
+    d161_env_s2: reads 1 of 6 failing takes; 0 new failures
+    d161_zero_s1: reads 2 of 6 failing takes; 0 new failures
+    d161_zero_s2: reads 1 of 6 failing takes; 0 new failures
+
+  guards, arm E against 5b (D-051's, D-065's script; its primary line is D-065's bw criterion, reported only):
+    D-065 arm bw: against 5b, seeds paired
+      d161_env_s1 vs d040_5b_s1_b20k: (P) arm C w_label 0.335 -> 0.351 (0.24 0.37 0.44 0.36); probe 7 slope 0.574 -> 0.626 (0.53 0.64 0.73 0.61)
+        synthetic F1-F4 -0.2 -0.4 -1.8 -1.7 SE, RPA +0.03 | dev Hillenbrand F1/F2/F3 +2.9/-0.7/-2.4  RPA -0.2  cp women F1 |error| -2.4 (signed bias +4.3 -> +7.2 Hz) | length (s1): [-0.009, +0.029], w/m 0.870, probe excess +1.4 c/oct
+        criteria P/1/2/3 ['no', 'yes', 'yes', 'yes']
+      d161_env_s2 vs d040_5b_s2_b20k: (P) arm C w_label 0.317 -> 0.334 (0.23 0.37 0.41 0.32); probe 7 slope 0.571 -> 0.590 (0.49 0.61 0.65 0.61)
+        synthetic F1-F4 -0.5 +0.3 -0.3 -0.1 SE, RPA +0.02 | dev Hillenbrand F1/F2/F3 +1.8/-0.9/+1.4  RPA +0.1  cp women F1 |error| -0.9 (signed bias +4.1 -> +8.5 Hz) | length (s2): [-0.039, +0.011], w/m 0.864, probe excess +1.2 c/oct
+        criteria P/1/2/3 ['no', 'yes', 'no', 'yes']
+    Seed means: (P) w_label +0.016, probe7 slope +0.036 | synthetic F1-F4 -0.4 -0.1 -1.0 -0.9 SE, RPA +0.03 | dev Hillenbrand F1/F2/F3 +2.4/-0.8/-0.5  RPA -0.1  cp women F1 |error| -1.6 | length (env-5b): [-0.018, +0.014], w/m 0.867, probe excess +1.3 c/oct
+    (P) primary: NO; (1) no formant cost: yes; (2) length not worse: yes; (3) f0 guard: yes
+      reported: d161_env_s1 eval_extra:train_v2w (last eval): F1_mae_hz 26.17, F2_mae_hz 44.63, F3_mae_hz 64.13, F4_mae_hz 95.99
+      reported: d161_env_s2 eval_extra:train_v2w (last eval): F1_mae_hz 27.41, F2_mae_hz 47.58, F3_mae_hz 65.05, F4_mae_hz 95.54
+    DECISION: arm bw does not join; 5b's recipe stays (NOT ROBUST TO THE SEED: the seeds disagree on a criterion)
+
+  guards, arm Z against 5b (D-051's, D-065's script; its primary line is D-065's bw criterion, reported only):
+    D-065 arm bw: against 5b, seeds paired
+      d161_zero_s1 vs d040_5b_s1_b20k: (P) arm C w_label 0.335 -> 0.350 (0.24 0.36 0.44 0.36); probe 7 slope 0.574 -> 0.632 (0.55 0.65 0.72 0.61)
+        synthetic F1-F4 +0.0 -0.1 -1.3 -1.6 SE, RPA +0.03 | dev Hillenbrand F1/F2/F3 +3.5/-0.8/-4.0  RPA -0.1  cp women F1 |error| -2.1 (signed bias +4.3 -> +8.6 Hz) | length (z1): [-0.012, +0.028], w/m 0.874, probe excess +3.1 c/oct
+        criteria P/1/2/3 ['no', 'yes', 'yes', 'yes']
+      d161_zero_s2 vs d040_5b_s2_b20k: (P) arm C w_label 0.317 -> 0.332 (0.23 0.37 0.40 0.32); probe 7 slope 0.571 -> 0.601 (0.51 0.60 0.67 0.62)
+        synthetic F1-F4 -0.2 +0.4 +0.1 -0.2 SE, RPA +0.03 | dev Hillenbrand F1/F2/F3 +2.3/-0.8/+1.6  RPA +0.0  cp women F1 |error| -0.8 (signed bias +4.1 -> +8.2 Hz) | length (z2): [-0.027, +0.025], w/m 0.867, probe excess +0.5 c/oct
+        criteria P/1/2/3 ['no', 'yes', 'no', 'yes']
+    Seed means: (P) w_label +0.015, probe7 slope +0.044 | synthetic F1-F4 -0.1 +0.2 -0.6 -0.9 SE, RPA +0.03 | dev Hillenbrand F1/F2/F3 +2.9/-0.8/-1.2  RPA -0.1  cp women F1 |error| -1.5 | length (zero-5b): [-0.013, +0.020], w/m 0.871, probe excess +1.8 c/oct
+    (P) primary: NO; (1) no formant cost: yes; (2) length not worse: yes; (3) f0 guard: yes
+      reported: d161_zero_s1 eval_extra:train_v2w (last eval): F1_mae_hz 26.2, F2_mae_hz 44.73, F3_mae_hz 64.47, F4_mae_hz 97.18
+      reported: d161_zero_s2 eval_extra:train_v2w (last eval): F1_mae_hz 27.66, F2_mae_hz 47.45, F3_mae_hz 65.41, F4_mae_hz 95.81
+    DECISION: arm bw does not join; 5b's recipe stays (NOT ROBUST TO THE SEED: the seeds disagree on a criterion)
+
+Reading (registered): NOT LOWER
