@@ -5755,3 +5755,52 @@ Synthetic and training only; descriptive.
   - the guards on arms E and Z (about 2.3 h per pair, D-160) on the GPU;
   - the CPU scoring, now with three channel-4 modes on the grids, about 2 h.
   - The vtl-mri session is told before the GPU chain starts.
+
+## D-162 (registered 2026-11-29, Hannah: "It makes me wonder if the model needs more understanding about what is plausible and what is not from other information e.g. vowel identity, or VTL. Have we tried any oracle tests where we give the formant heads the true aVTL and see if they learn to rely on that for formant candidate plausibility?", then "Could you score the checkpoints and then register and run the frozen features oracle test?"; seen beforehand: D-161's result; the dropped-F2 rate of 5b's two seeds and of D-161's arm Z (seed 1) on train_v2w's first 512 validation clips, from D-160's and D-161's caches (below); the sampler's length draws; the code paths below; a 20-clip, 20-step smoke run of the script, mechanics only; no D-162 result): would knowing the anatomical tract length stop the formant heads dropping F2? An oracle on frozen features
+
+*Status*: registered (2026-11-29).
+
+- *Question*: the dropped-formant failure (D-147: the read F2 nearer the true F3 than the true F2) is a wrong candidate choice. The read-out decodes around the mode of each formant's distribution, and in D-152's failing frames the model skips F2 and moves every slot down one. A known tract length constrains the whole formant set's spacing, so it could rule out a set shifted by a slot. No oracle has tested this.
+  - D-081 B5, A3 and D-083 gave the instantaneous length to the *aVTL head*.
+  - D-084 gave the *other formants* to each formant head (10-16 % MAE at the frozen ceiling).
+  - D-088 and D-089 gave F5-F7.
+  - None gave the formant heads the length, and none scored dropped formants rather than MAE.
+- *Can it hold?* (checked before registering):
+  - **Room.** On train_v2w validation (512 clips), 5b drops F2 on 8.8 % (seed 1) and 13.5 % (seed 2) of voiced frames with label f0 ≤ 150 Hz and B2 ≥ 250 Hz (4261 frames), against 0.3-0.6 % of all frames. D-161's arm Z drops it on 0.8 % there, so only 5b's trunks leave room. Their failure is also what remains on real voices (VocalSet 0.17-0.20), where no true length exists.
+  - **The label.** `clip_length_cm` is the clip's anatomical length on every clip: the tube scales its area function by it, and the cascade draws its formant targets by it, except the 30 % with uniform formants, where it says nothing. Half the clips draw it from f0 (`p_length_from_f0`), so the input partly carries f0, which the trunk already has. `label_length_cm` is the same value per frame, so no instantaneous length is tested here.
+  - **The path.** The oracle column is concatenated to h at the head's input, standardised, so the head can use it. The shuffled arm is the null for "one more input".
+- *Design* (`scripts/analysis/d162_vtl_oracle.py`):
+  - Trunks: the frozen encoder output h (`Teacher.enc`, before the formant heads) of 5b's two seeds (`d040_5b_s{1,2}_b20k`), deciding. D-161's arm Z (`d161_zero_s{1,2}`) is reported only, since it leaves no room.
+  - Data: train_v2w. Heads train on the first 3000 training clips' sonorant frames with all four label formants. They are scored on all 2000 validation clips (98000-99999), on the same frames.
+  - Heads: fresh read-outs, D-081 B's form (LayerNorm -> 256 -> GELU -> 256 -> GELU -> 4 x the formant axis's bins). They are trained with the model's formant loss (`heatmap_ce`, mean over F1-F4) and decoded as the model decodes (`bins.decode`). AdamW 1e-3, one-cycle, 4000 steps, batch 8192, head seeds 1 and 2.
+  - Variants:
+    - **h**;
+    - **h + aVTL**: the clip's true log2 length;
+    - **h + aVTL shuffled**: another clip's length, permuted among the split's clips with a fixed seed; the null;
+    - **h + aVTL pooled**: the trunk's own aVTL head, the median over the clip's sonorant frames. This is a clip-context estimate, what a deployed model could have without a second recording.
+- *Measures*:
+  - **Primary**: the dropped-F2 share in the hard cell (voiced, label f0 ≤ 150 Hz, B2 ≥ 250 Hz), the mean over head seeds, with each variant's difference from h under a 95 % bootstrap over validation clips (1000 resamples).
+  - Reported: the share on all frames; F1-F4 MAE (Hz); the trunk's own read-out on the same frames; the head-seed spread.
+- *Registered rule*, per deciding trunk:
+  - **room** if h's hard-cell share is at least 0.02;
+  - **aVTL helps** if all of these hold:
+    - h + aVTL's share is at most 0.8 × h's;
+    - its interval against h lies below 0;
+    - the difference exceeds 3 × the largest head-seed spread among the variants;
+    - the shuffled arm's interval against h does not lie below 0.
+  - Reading:
+    - **aVTL HELPS** if it helps on both 5b trunks;
+    - **aVTL DOES NOT HELP** if on neither;
+    - **MIXED** otherwise (reported, Hannah decides);
+    - **NO ROOM** (uninformative) if either trunk lacks room.
+  - Reported with the reading: the share of the gain the pooled estimate keeps, (h - pooled) / (h - aVTL).
+- *What follows*:
+  - HELPS, with the pooled estimate keeping at least half the gain: a clip-context length input to the formant heads becomes a candidate arm, registered separately and trained, not frozen.
+  - HELPS, with the pooled estimate keeping little: the information isn't recoverable within a clip, which points at longer context (D-081 A3: the length's error was still falling at 2 s).
+  - DOES NOT HELP: on synthetic data, the length isn't what the candidate choice lacks.
+- *Caveats*:
+  - Synthetic labels and a frozen trunk. Oracle gains on frozen features haven't survived training before (D-083, D-084's follow-ups).
+  - The length is exact here; any deployed estimate is noisier.
+  - Vowel identity isn't tested: train_v2w's shapes are sampled, not named, and on real voices vowel identity is read mostly from the formants themselves. A vowel prior could also hide a real resonance change in the long-term use.
+  - The hard cell is defined on labels, so it isn't available on real voices.
+- Cost: feature extraction for four trunks and 32 head fits, about 30-60 min (GPU, short kernels; vtl-mri told). Report `reports/analysis/d162/d162.{txt,json}`.
