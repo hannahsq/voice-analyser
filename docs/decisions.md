@@ -5869,5 +5869,11 @@ Synthetic and training only; descriptive.
   - Two seeds a side. The bootstrap covers speakers, not training noise; the seed means stand in for that.
   - Hillenbrand's reference is LPC-based (D-008, D-014), so its MAE favours an LPC-like reading. The closed-phase guard is the check against that.
   - Semi-private PTDB-TUG and MIR-1K have 8 speakers each, so their guards can only catch large regressions.
+- **Amendment 1 (2026-11-29, Claude, after the chain started and before any scoring; nothing of `teacher_v2s1_d16k` or the replica seen beyond the replica's first logged step, and no v3.1 - v2 probe comparison computed)**: the resolution floor's units. The registered floor covered slopes and log2 changes. Reading `reports/probes/thresholds.json` for the tally's code showed two more units, so the floor is stated per unit, and the classification is fixed now:
+  - **slopes** (every measure not listed below, whatever its ideal): 0.02;
+  - **log2 changes** (keys with `/change/`: chain, gain, polezero, timing, valley, voice): 0.004 (about 5 cents);
+  - **cents** (channel's `change_cents`, reversal's `leak`): 5 cents;
+  - **Hz** (channel's `abs_error_change_hz`): 2 Hz (about 5 cents at 700 Hz).
+  - Each measure's output is the key's formant, bandwidth or f0 part (channel: the second field; reversal: the first; the rest: the last).
 - *Code*: `scripts/analysis/d163_accept.py` (per-speaker metrics from the four checkpoints' predictions, seed means, the bootstrap, the guards, the probe tally and the reading); a chain `scripts/analysis/chains/d163.sh` for the replica check, the second seed, its probes and the semi-private scoring.
 - *Cost*: the replica check (4000 steps, about 1.5 h GPU); the second seed (14,000 steps, about 5 h); probes for `teacher_v2s1_d16k` and the valley probe for `teacher_v2_d16k`; dev and semi-private scoring for four checkpoints. About 9-10 h of GPU in all. vtl-mri is told before the chain starts.
