@@ -1,0 +1,34 @@
+D-162: frozen-feature oracle, the anatomical tract length (aVTL) as an extra input to fresh formant heads.
+train_v2w: heads trained on the first 3000 training clips' sonorant frames, scored on the 2000 validation clips.
+Dropped F2: the read F2 nearer the true F3 than the true F2. Hard cell: voiced, label f0 <= 150 Hz, label B2 >= 250 Hz.
+Cells: seed mean (head seeds 1 / 2); differences against h with a 95 % bootstrap over validation clips (seed means).
+
+  trunk 5b_s1 (runs/d040_5b_s1_b20k/ckpt_last.pt): 487262 frames, 16131 in the hard cell; the trunk's own read-out drops F2 on 0.030 of hard frames (0.0023 of all)
+    h                hard 0.021 (0.022 / 0.020); all 0.0021; MAE F1-F4 24.5 24.7 33.8 50.8 Hz
+    h+aVTL           hard 0.021 (0.020 / 0.021); all 0.0020; MAE F1-F4 24.1 24.7 32.3 46.8 Hz; minus h -0.001 [-0.002, +0.001]
+    h+aVTL shuffled  hard 0.021 (0.021 / 0.021); all 0.0021; MAE F1-F4 24.5 24.8 34.0 50.7 Hz; minus h -0.000 [-0.001, +0.000]
+    h+aVTL pooled    hard 0.021 (0.021 / 0.021); all 0.0021; MAE F1-F4 24.4 24.8 33.8 50.4 Hz; minus h +0.000 [-0.001, +0.001]
+    room (h >= 0.02): yes; aVTL helps (<= 0.8 x h, interval below 0, beyond 3 x the seed spread 0.001, shuffled not below h): no; share of the gain kept by the pooled estimate: -0.37
+
+  trunk 5b_s2 (runs/d040_5b_s2_b20k/ckpt_last.pt): 487262 frames, 16131 in the hard cell; the trunk's own read-out drops F2 on 0.048 of hard frames (0.0032 of all)
+    h                hard 0.028 (0.026 / 0.029); all 0.0027; MAE F1-F4 25.2 25.8 35.8 52.2 Hz
+    h+aVTL           hard 0.025 (0.024 / 0.025); all 0.0023; MAE F1-F4 24.8 25.6 33.4 48.4 Hz; minus h -0.003 [-0.007, +0.001]
+    h+aVTL shuffled  hard 0.027 (0.028 / 0.027); all 0.0026; MAE F1-F4 25.3 25.8 35.7 52.0 Hz; minus h -0.000 [-0.003, +0.002]
+    h+aVTL pooled    hard 0.025 (0.024 / 0.026); all 0.0026; MAE F1-F4 25.1 25.8 35.5 51.7 Hz; minus h -0.002 [-0.007, +0.001]
+    room (h >= 0.02): yes; aVTL helps (<= 0.8 x h, interval below 0, beyond 3 x the seed spread 0.003, shuffled not below h): no; share of the gain kept by the pooled estimate: 0.90
+
+  trunk z_s1 (runs/d161_zero_s1/ckpt_last.pt): 487262 frames, 16131 in the hard cell; the trunk's own read-out drops F2 on 0.002 of hard frames (0.0005 of all)
+    h                hard 0.002 (0.002 / 0.002); all 0.0008; MAE F1-F4 20.1 21.8 28.1 40.3 Hz
+    h+aVTL           hard 0.002 (0.002 / 0.003); all 0.0008; MAE F1-F4 20.0 21.7 27.9 40.5 Hz; minus h +0.000 [-0.000, +0.001]
+    h+aVTL shuffled  hard 0.002 (0.003 / 0.002); all 0.0008; MAE F1-F4 20.1 21.7 28.0 40.7 Hz; minus h +0.000 [-0.001, +0.002]
+    h+aVTL pooled    hard 0.002 (0.002 / 0.003); all 0.0008; MAE F1-F4 20.0 21.7 27.9 40.7 Hz; minus h +0.000 [-0.000, +0.001]
+    room (h >= 0.02): NO; aVTL helps (<= 0.8 x h, interval below 0, beyond 3 x the seed spread 0.001, shuffled not below h): no; share of the gain kept by the pooled estimate: n/a
+
+  trunk z_s2 (runs/d161_zero_s2/ckpt_last.pt): 487262 frames, 16131 in the hard cell; the trunk's own read-out drops F2 on 0.001 of hard frames (0.0005 of all)
+    h                hard 0.000 (0.000 / 0.000); all 0.0007; MAE F1-F4 21.0 22.5 29.3 42.1 Hz
+    h+aVTL           hard 0.000 (0.000 / 0.000); all 0.0007; MAE F1-F4 21.1 22.5 29.3 41.9 Hz; minus h +0.000 [-0.000, +0.000]
+    h+aVTL shuffled  hard 0.000 (0.000 / 0.000); all 0.0007; MAE F1-F4 21.3 22.6 29.3 42.1 Hz; minus h -0.000 [-0.000, +0.000]
+    h+aVTL pooled    hard 0.000 (0.000 / 0.000); all 0.0006; MAE F1-F4 21.2 22.5 29.4 42.0 Hz; minus h -0.000 [-0.000, +0.000]
+    room (h >= 0.02): NO; aVTL helps (<= 0.8 x h, interval below 0, beyond 3 x the seed spread 0.000, shuffled not below h): no; share of the gain kept by the pooled estimate: n/a
+
+Reading (registered, trunks 5b_s1, 5b_s2): aVTL DOES NOT HELP

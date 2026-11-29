@@ -5660,6 +5660,10 @@ Synthetic and training only; descriptive.
     - Length reliability's lower bound is -0.009 on seed 1 and **-0.039 on seed 2**, failing criterion 2 on that seed; the seed mean [-0.018, +0.014] passes. Arm Z's seed 2 fails the same way (-0.027), so it comes from the restart, not the channel. Per D-065's note, a failure carried by one seed is reported as such. Arm E against arm Z, seed means: -0.005 [-0.012, +0.001].
     - Noted, deciding nothing: the closed-phase women's signed F1 bias rises from +4.3 to +7.2 Hz and from +4.1 to +8.5 (arm Z +8.6 and +8.2), as in D-160.
   - *Reading*: the head learns synthetic source shapes but not real ones much better than a constant, and the channel built from it changes nothing on real voices (E - Z 0.000 and -0.001). On the grids even the true source adds little. 5b's recipe stays. What the restart itself changed: F3 at B3 600 recovered in both arms.
+  - *Exploratory, after the result (2026-11-29; `scripts/analysis/d161_ckpt_f3.py`, `reports/analysis/d161/ckpt_f3.{txt,json}`; nothing pre-registered, deciding nothing)*: D-156 part B at every saved checkpoint (5b at 16000, D-160 17000-20000, both arms 17000-24000), to see when F3 at B3 600 recovers.
+    - All four D-161 runs hold it from step 22000 to 24000 (24-49 c), during the decay. Before that it comes and goes: seed 1's arms reach 33-35 c at 19000 (constant phase), lose it again at 20000 (321-352 c) and recover at 21000-22000; seed 2's arms stay at 342-360 c until 22000. D-160, which decays over 16000-20000 without the source loss, recovers only once (seed 2 at 19000, 195 c) and ends at 343 and 348 c.
+    - Both D-161 arms carry the source loss, so this still can't separate the longer schedule from the source loss on the trunk. The control that would is a branch with D-161's schedule and no source head.
+    - The grid moves a lot from one checkpoint to the next: the dropped-formant share at B4 300-800 swings between 0.00 and 0.24 within a run. So a single checkpoint's D-156 or D-155 cell is a noisy reading.
 
 - *Why*:
   - D-144: when the source's slope is free, a wide pole can stand in for the slope instead of a formant. D-145: a trunk that keeps the source places a wide F1 only 6-12 % better, so the source has to be used structurally. This is the input-side version (considering.md, *A source-sloped f0 comb*, Added 2026-11-27), here as an envelope beside the existing comb rather than a reshaped comb.
@@ -5758,7 +5762,18 @@ Synthetic and training only; descriptive.
 
 ## D-162 (registered 2026-11-29, Hannah: "It makes me wonder if the model needs more understanding about what is plausible and what is not from other information e.g. vowel identity, or VTL. Have we tried any oracle tests where we give the formant heads the true aVTL and see if they learn to rely on that for formant candidate plausibility?", then "Could you score the checkpoints and then register and run the frozen features oracle test?"; seen beforehand: D-161's result; the dropped-F2 rate of 5b's two seeds and of D-161's arm Z (seed 1) on train_v2w's first 512 validation clips, from D-160's and D-161's caches (below); the sampler's length draws; the code paths below; a 20-clip, 20-step smoke run of the script, mechanics only; no D-162 result): would knowing the anatomical tract length stop the formant heads dropping F2? An oracle on frozen features
 
-*Status*: registered (2026-11-29).
+*Status*: **done (2026-11-29): aVTL DOES NOT HELP** on the registered rule (result below).
+
+- **Result (2026-11-29): aVTL DOES NOT HELP.** Script `scripts/analysis/d162_vtl_oracle.py`; report `reports/analysis/d162/d162.{txt,json}`. 487,262 validation frames, 16,131 in the hard cell.
+  - *Room*: holds on both 5b trunks. Fresh h heads drop F2 on 0.021 (seed 1) and 0.028 (seed 2) of hard-cell frames. The trunks' own read-outs drop it on 0.030 and 0.048 there.
+    - These are below the pre-check's 8.8 % and 13.5 %. The pre-check counted voiced frames on 512 clips; the registered frame set keeps only sonorant frames with four finite label formants, on all 2000 clips.
+    - Seed 1's 0.021 only just clears the 0.02 bound.
+  - *Deciding, 5b seed 1*: h + aVTL 0.021, minus h -0.001 [-0.002, +0.001]. Shuffled -0.000 [-0.001, +0.000]. Pooled +0.000 [-0.001, +0.001].
+  - *Deciding, 5b seed 2*: h + aVTL 0.025, minus h -0.003 [-0.007, +0.001] (0.90 x h on unrounded shares; the interval reaches 0). Shuffled -0.000 [-0.003, +0.002]. Pooled -0.002 [-0.007, +0.001], 0.90 of that small gain.
+  - Neither trunk meets "helps": **DOES NOT HELP**.
+  - *Reported*: the true length does carry formant information. It lowers F3 and F4 MAE on both 5b trunks (F3 33.8 to 32.3 and 35.8 to 33.4 Hz; F4 50.8 to 46.8 and 52.2 to 48.4), and the shuffled length doesn't. It just doesn't fix the candidate choice behind a dropped F2.
+  - D-161's arm Z (reported only) has no room: 0.002 and 0.000 in the hard cell, with nothing changing.
+  - *Reading*: on synthetic data, the length is not what the F2 candidate choice lacks. A length input to the formant heads isn't taken forward. Arm Z's trunks show that most of this failure on train_v2w goes away with training on it, so the remaining real-voice failure (VocalSet 0.16-0.20) has to be looked for elsewhere.
 
 - *Question*: the dropped-formant failure (D-147: the read F2 nearer the true F3 than the true F2) is a wrong candidate choice. The read-out decodes around the mode of each formant's distribution, and in D-152's failing frames the model skips F2 and moves every slot down one. A known tract length constrains the whole formant set's spacing, so it could rule out a set shifted by a slot. No oracle has tested this.
   - D-081 B5, A3 and D-083 gave the instantaneous length to the *aVTL head*.
