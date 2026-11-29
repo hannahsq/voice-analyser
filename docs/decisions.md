@@ -5821,3 +5821,53 @@ Synthetic and training only; descriptive.
   - Vowel identity isn't tested: train_v2w's shapes are sampled, not named, and on real voices vowel identity is read mostly from the formants themselves. A vowel prior could also hide a real resonance change in the long-term use.
   - The hard cell is defined on labels, so it isn't available on real voices.
 - Cost: feature extraction for four trunks and 32 head fits, about 30-60 min (GPU, short kernels; vtl-mri told). Report `reports/analysis/d162/d162.{txt,json}`.
+
+## D-163 (registered 2026-11-29, Hannah: "Could we work on the M3 acceptance stuff next?", then her choices of 2026-11-29: a semi-private confirmation only, the per-output probe tally, the benchmark repo after acceptance on a frozen tag; on the models, "If there were other seeds in the teacher_v2_d16k run that would be ideal since we could check seed mean to seed mean ... What do you think?"; on the tipping grid, "Yes please" to reporting it beside the acceptance rather than as a guard; then "could you please start the run?"; seen beforehand: both models' dev suite reports (`reports/suite/teacher_v2_d16k_dev.md`, `d040_5b_s2_b20k_dev.md`) and every dev analysis of v3.1 since D-040; both models' probe scores as stored, with the v3.1 - v2 comparison per measure not computed; no semi-private result of either model, nothing of teacher_v2s1 after step 6000, and no score of either v2 seed on the tipping grid or D-153's VocalSet files; the final synthetic validation of `teacher_v2_d06k`, `teacher_v2s1_d06k` and `teacher_v2_d16k`, read to set the replica bound): M3's acceptance, teacher v3.1 against teacher v2
+
+*Status*: **registered 2026-11-29.** Chain `scripts/analysis/chains/d163.sh` (the replica check, the second seed, its probes); the scoring follows in its own chain once `scripts/analysis/d163_accept.py` is written, before any of the scoring runs.
+
+- *Question*: plan section 12's M3 criterion: "gold-set metrics improve over v2 beyond bootstrap noise, with no hard-suite regression". D-126 left three things for this entry: the rule, the lockbox and the benchmark repo's timing.
+- *Choices recorded (Hannah, 2026-11-29)*:
+  - **No lockbox is opened at M3.** The acceptance is confirmed once on semi-private. The lockbox's first opening (MOCHA-TIMIT, D-127; Saarbrücken's lockbox half, D-095 amendment 1; the MRI sets, D-125) moves to M4.
+  - **The benchmark repo comes after acceptance.** The evaluation code is scored at a tagged commit (`m3-accept`). Bench v1.0 must reproduce this entry's numbers to the decimal before its release.
+  - **The probe suite counts by a per-output tally** (below).
+- *Models*:
+  - **Teacher v3.1**: the seed mean of `d040_5b_s1_b20k` and `d040_5b_s2_b20k`. The tagged checkpoint (seed 2) is reported beside it.
+  - **Teacher v2**: the seed mean of `teacher_v2_d16k` and a second seed, `teacher_v2s1_d16k`, trained for this entry. `teacher_v2s1` (seed 1, the v2 recipe) stopped at step 6000. It continues on the v2 recipe: a branch from `ckpt_006000.pt` holding the constant rate to 16000 (`decay_hold`), then the 4000-step decay, as `teacher_v2_d16k` had.
+  - **Replica check first**: a decay branch from `teacher_v2/ckpt_016000.pt` with today's code must reproduce `teacher_v2_d16k`'s step-20000 synthetic validation (F1-F4 MAE, f0 RPA, voicing accuracy). The bound per measure is twice the difference between the two existing v2 seeds at the d06k branch (`teacher_v2_d06k` against `teacher_v2s1_d06k`, step 10000), at least 1 % of `teacher_v2_d16k`'s value for the MAEs and 0.1 point for RPA and voicing accuracy. One seed pair gives one draw of the noise, so twice it, with a floor, keeps an exact-code replica from failing on a sub-hertz difference. The bounds: F1 0.30 Hz, F2 5.04, F3 1.04, F4 4.67; RPA and voicing 0.1 point (`teacher_v2_d16k`: 22.10 / 43.30 / 58.71 / 95.74 Hz, 99.47 %, 99.29 %). If any measure falls outside it, the trainer no longer reproduces v2. The second seed is then not trained, and the comparison uses `teacher_v2_d16k` alone, with each primary difference and guard margin also required to exceed v3.1's seed spread on that measure.
+- *Tiers*: the rule is applied on dev, which decides, and then once on semi-private, which confirms (one logged use). Dev's numbers for the two single seeds are already known (above), so dev's pass is close to certain for those. The seed means and semi-private are what this entry tests.
+  - Sets: Hillenbrand (dev 83, semi-private 56 speakers), PTDB-TUG (12 / 8; f0 and the closed-phase F1 reference), MIR-1K (11 / 8), MDB-stem-synth (18 / 12).
+- *Contrasts*: Δ = v3.1's seed mean minus v2's seed mean, per speaker, with a paired bootstrap over speakers (1000 resamples, 95 %).
+- *Primary (improve beyond noise)*: Hillenbrand formant MAE (Hz), all speakers. **Improves** if the Δ interval lies below 0 for at least two of F1-F3, and no formant F1-F4 has its Δ interval above 0.
+- *Guards (no regression beyond noise)*: a guard fails when the Δ interval lies wholly on the worse side **and** the point estimate is worse than its tolerance.
+  - Hillenbrand DR (20 %, 200 Hz) for F1-F3 in each group (men, women, boys, girls): 1 point.
+  - PTDB-TUG f0 RPA, all frames and modal frames: 0.5 point. Voicing F1: 0.5 point.
+  - MIR-1K and MDB-stem-synth RPA: 0.5 point.
+  - PTDB-TUG closed-phase |F1 bias|, women and men: 5 Hz (the bar since D-033).
+- *Hard suite (synthetic; untiered, scored once)*:
+  - **The hard-case suite** (`data/synth/suite_v1`, 14 cases): no case loses more than 1 point of F1-F3 DR, on seed means (M2's rule, extended to every case).
+  - **The probe suite** (D-050, D-126's thresholds in `reports/probes/thresholds.json`):
+    - For each output (F1, F2, F3, F4, the bandwidths B1-B4 pooled, f0), count the measures where v3.1's seed mean is further from the ideal than v2's by more than the threshold ("worse"), and closer by more than it ("better").
+    - **A regression** is an output whose worse count exceeds its better count.
+    - *Resolution floor* (amends D-050's rule for this use): a threshold is raised to at least 0.02 for slopes and 0.004 in log2 (about 5 cents) for changes. Below that, seed spreads are smaller than any difference that matters (D-126: several VTL thresholds below 0.1 cent).
+    - VTL and VTLi are left out (v2 has no length head). Probe 12 (bandwidth evidence) stays descriptive, as in D-126.
+    - Needed first: probe 14 (valley) scored on `teacher_v2_d16k`, and every probe on `teacher_v2s1_d16k`.
+- *Reading*:
+  - **ACCEPTED** if, on dev and on semi-private, the primary improves and no guard fails, and the hard suite shows no regression.
+  - **DOES NOT REPLICATE** if dev passes and semi-private does not: reported, Hannah decides.
+  - **NOT ACCEPTED** if dev fails.
+- *Reported, deciding nothing*:
+  - the tagged checkpoint alone against each v2 seed;
+  - Hillenbrand F1 MAE for women and children (D-122's first question stays open for M4);
+  - v3.1's length head on Hillenbrand: reliability against the formant-derived length (D-035's baseline);
+  - every Hillenbrand formant measure by f0 band and frame position, and the suite's F4;
+  - **the dropped formant, a known defect** (Hannah, 2026-11-29: reported, not a guard). The tipping grid did not exist when M3's hard suite was fixed, was built around 5b's failure (its cells sit where 5b tips), and D-149 and D-153 found it a poor stand-in for real voices. So it decides nothing here, but a regression introduced during M3 belongs in the record whenever it was found.
+    - Measures: the dropped-F2 share (F2 read nearer the true F3 than the true F2) on the tipping grid (D-142's sets, seeds 20-22, and D-155's B2 steps) and on D-153's VocalSet files (D-152's 188 files, f0 <= 150 Hz), for both seed means.
+    - Noise reference: D-147's spread across 5b's decay branches on the grid, and D-153's on VocalSet.
+    - If v3.1's seed mean fails more than v2's by more than that spread on both measures, the acceptance records it as a regression introduced during M3, and Hannah decides whether it blocks acceptance or stands as a known limitation.
+- *Caveats*:
+  - Two seeds a side. The bootstrap covers speakers, not training noise; the seed means stand in for that.
+  - Hillenbrand's reference is LPC-based (D-008, D-014), so its MAE favours an LPC-like reading. The closed-phase guard is the check against that.
+  - Semi-private PTDB-TUG and MIR-1K have 8 speakers each, so their guards can only catch large regressions.
+- *Code*: `scripts/analysis/d163_accept.py` (per-speaker metrics from the four checkpoints' predictions, seed means, the bootstrap, the guards, the probe tally and the reading); a chain `scripts/analysis/chains/d163.sh` for the replica check, the second seed, its probes and the semi-private scoring.
+- *Cost*: the replica check (4000 steps, about 1.5 h GPU); the second seed (14,000 steps, about 5 h); probes for `teacher_v2s1_d16k` and the valley probe for `teacher_v2_d16k`; dev and semi-private scoring for four checkpoints. About 9-10 h of GPU in all. vtl-mri is told before the chain starts.
