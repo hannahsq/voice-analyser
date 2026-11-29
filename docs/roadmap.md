@@ -1,8 +1,61 @@
 # Roadmap
 
-What is planned and in what order. Reasons and results go in `decisions.md`; this file only tracks what is next. "Now" updated 2026-10-30; the order was last checked on 2026-10-26, in a full re-read of the plan, the decisions log and `considering.md` against what D-028 to D-034 found.
+What is planned and in what order. Reasons and results go in `decisions.md`; this file only tracks what is next. "Now" updated 2026-11-29 (the newest state block comes first); the order was last checked on 2026-10-26, in a full re-read of the plan, the decisions log and `considering.md` against what D-028 to D-034 found.
 
 ## Now
+
+**State on 2026-11-29 (D-124 to D-162).** This is the current state; the blocks below stay as the record.
+
+- *Milestones*:
+  - **M3 is not accepted.** Items 7, 8 and 10 are closed (D-126). Still needed:
+    - the acceptance rule, registered (v3.1 against v2, the metrics, the paired bootstrap, and how the probe thresholds count as "no hard-suite regression");
+    - Hannah's lockbox choice: MOCHA-TIMIT (loader registered, D-127, not built), Saarbrücken (allocated, D-095 amendment 1), or a semi-private confirmation only;
+    - also open: the benchmark repo's timing, a probe resolution floor (would amend D-050), and D-005's two licences (PTDB-TUG, MIR-1K) before release.
+  - **M4's rule (D-122 revision 1) is a draft.** Three questions are Hannah's:
+    - whether Hillenbrand MAE counts as a gain for women and children;
+    - whether the in-context length guard replaces the words-alone one or sits beside it;
+    - whether M3 closes before the next M4 arm.
+  - **Teacher v3.1** (`d040_5b_s2_b20k`) is still the model. Nothing since D-127 has joined the recipe.
+- *Done since 2026-11-21*:
+  - **Students** (D-128 to D-131): neither causal arm passes D-128 (Hillenbrand dev F2 +14-16 %, F3 +27-38 %). Their extra error sits at f0 200-300 Hz, as harmonic capture and overconfidence (D-130). Windowing and jitter account for the teacher-student F1 gap (D-131).
+  - **Length and renderers** (D-132 to D-137): the length head doesn't read pitch as length. The training labels agree with KL's physics. CHIMERA's offsets come from its lumped lip end.
+  - **The teacher calls long noise with high-frequency energy sonorant** (D-133); the students don't.
+  - **The dropped formant** (D-138 to D-162): at low f0 with wide bandwidths the model reads F3 as F2 and shifts every slot down.
+    - It was found on a private recording (D-138), then on synthetic grids (D-147, D-155, D-156) and on VocalSet (D-152: a failure share of about 0.17-0.20 at f0 <= 150 Hz). A recording-level flag (B) catches it (D-142, D-152).
+    - Ruled out as fixes, so far:
+      - the recording chain (D-139);
+      - coupled training data and D-098's heads (D-153);
+      - wider bandwidth priors (D-160: large grid gains, VocalSet not lower);
+      - the source envelope as an input (D-161);
+      - the true tract length as a head input (D-162).
+    - F3 at B3 600 Hz is held after D-161's longer restart. Whether that comes from the schedule or the source loss is not split.
+- *Open, by line* (each is registered before it runs):
+  - **Dropped formants**:
+    - what is left on real voices (VocalSet 0.16-0.20) has no candidate cause;
+    - vowel identity as a prior is untested (D-162's caveats);
+    - F4 is lost from B4 300 Hz up;
+    - the F3 control (D-161's schedule, no source head; about 5.5 h GPU);
+    - whether real F2s are that wide, or Praat inflates B2 (D-154, D-155): needs a reference measurement, such as the lip-tube test;
+    - what widens F1 on real voices (D-140): a nose-pinch recording would test the nasal reading;
+    - whether train_v2w becomes the default training set (D-160).
+  - **M4's loss**: D-123's next design (bandwidths free per recording, the nasal gate) is not registered. D-114's lever is not chosen. D-143 stage C needs a bandwidth head reaching 250-500 Hz inside the loss. T2 waits for pairs with exact envelopes (D-101).
+  - **Students**: D-128's next entry (a longer run, more lookahead, or the other mixers) is not registered, so M5's baseline student is undecided.
+  - **Tract length**: D-099 is parked (D-098's base candidate and D-148 wait on its second seed). D-097 (the lip-tube known increment) is a draft. The follow-ups of D-100, D-132, D-134 and D-135 are unregistered.
+  - **Women's F1 bias**: D-093 is deferred to after M3. D-095's slope measure is a draft.
+  - **Source**: D-096 measured H1*-H2*'s repeatability (0.7 / 1.2 dB, men / women, over 20 sentences). D-091 6c's call (an Rd or open-quotient output if it repeats poorly) has not been made.
+  - **Teacher**: D-133's fix for noise read as sonorant (noise-only crops, or normalisation) is not chosen.
+  - **MRI**:
+    - USC's overlap answers are outstanding for the morphological DB, USC-EMO-MRI and the long single-speaker set (D-125);
+    - USC-TIMIT audio needs an `ATTRIBUTION.md` row and a usability check before use (D-124);
+    - the MRI length lockbox opens at M4 (D-125, D-126).
+  - **Smaller**:
+    - D-161's seed-2 length-guard failure in both arms (from the restart);
+    - the closed-phase women's signed F1 bias, up 3-6 Hz in D-160 and D-161 (inside D-122's draft ±10 Hz);
+    - D-141 stage 1, a draft overtaken by D-160;
+    - optional flag variants (D-142, D-151);
+    - D-137's note to CHIMERA's authors.
+  - **Infrastructure**: the faster scoring suite and the loader sweep (Speed and machine notes) are not done.
+- *Waiting for Hannah*: M3's rule and lockbox, D-122's three questions, and the student's next step. The order of the rest follows from those.
 
 **Direction changed 2026-11-10 (D-091)**, after a review of the plan, the F1 register and the log. This block overrides the order below where they differ; the older text stays as the record.
 
