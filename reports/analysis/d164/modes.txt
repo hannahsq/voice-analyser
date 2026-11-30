@@ -1,0 +1,12 @@
+D-164: the valley probe for teacher_v2s1_d16k (valley/teacher_v2s1_d16k), scored five times; pairwise differences
+
+  D-163 part 1, main (2026-11-29)        vs gate, bench clones (2026-12-01 05:11) : scores 277 of 520 differ (max 2.49e-05); raw 8289 values differ (max 0.00465)
+  D-163 part 1, main (2026-11-29)        vs main, run A (2026-12-01)              : scores 277 of 520 differ (max 2.49e-05); raw 8289 values differ (max 0.00465)
+  D-163 part 1, main (2026-11-29)        vs main, run B (2026-12-01)              : scores 277 of 520 differ (max 2.49e-05); raw 8289 values differ (max 0.00465)
+  D-163 part 1, main (2026-11-29)        vs bench clones (2026-12-01)             : scores   0 of 520 differ (max 0); raw 0 values differ (max 0)
+  gate, bench clones (2026-12-01 05:11)  vs main, run A (2026-12-01)              : scores   0 of 520 differ (max 0); raw 0 values differ (max 0)
+  gate, bench clones (2026-12-01 05:11)  vs main, run B (2026-12-01)              : scores   0 of 520 differ (max 0); raw 0 values differ (max 0)
+  gate, bench clones (2026-12-01 05:11)  vs bench clones (2026-12-01)             : scores 277 of 520 differ (max 2.49e-05); raw 8289 values differ (max 0.00465)
+  main, run A (2026-12-01)               vs main, run B (2026-12-01)              : scores   0 of 520 differ (max 0); raw 0 values differ (max 0)
+  main, run A (2026-12-01)               vs bench clones (2026-12-01)             : scores 277 of 520 differ (max 2.49e-05); raw 8289 values differ (max 0.00465)
+  main, run B (2026-12-01)               vs bench clones (2026-12-01)             : scores 277 of 520 differ (max 2.49e-05); raw 8289 values differ (max 0.00465)

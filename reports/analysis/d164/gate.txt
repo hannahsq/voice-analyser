@@ -1,0 +1,94 @@
+D-164 phase 4, the reproduction gate: bench v1.0rc1's re-scoring of D-163 against D-163's reports, to the printed decimal (amendment 1's scope)
+
+  gold_dev.txt vs d163/gold_dev.txt         36 lines: IDENTICAL
+  gold_semi.txt vs d163/gold_semi.txt       36 lines: 1 differ
+    line 11 (max |diff| 0.01)
+      bench:   F2 MAE                               -3.32 [-4.45, -2.27] Hz   (d040_5b_s1_b20k 44.13  d040_5b_s2_b20k 42.64  teacher_v2_d16k 47.17  teacher_v2s1_d16k 46.25)
+      d163:    F2 MAE                               -3.32 [-4.45, -2.26] Hz   (d040_5b_s1_b20k 44.13  d040_5b_s2_b20k 42.64  teacher_v2_d16k 47.17  teacher_v2s1_d16k 46.25)
+  reading.txt vs d163/d163.txt              31 lines: IDENTICAL
+  reported.txt vs d163/reported.txt         41 lines: IDENTICAL
+
+Gate: FAILS: find the cause before release (D-164 phase 4)
+
+Diagnostics (deciding nothing): largest |difference| from D-163's caches
+  gold         d040_5b_s1_b20k__hillenbrand__semi: {'n': 10752, 'nan_mismatch': 0, 'n_differ': 10752, 'max_abs_diff': 0.002481259118667367}
+  gold         d040_5b_s1_b20k__mdb_stem_synth__semi: {'n': 1591103, 'nan_mismatch': 0, 'n_differ': 1591099, 'max_abs_diff': 0.35179369636972524}
+  gold         d040_5b_s1_b20k__mdb_stem_synth__semi: {'n': 1591103, 'nan_mismatch': 0, 'n_differ': 873565, 'max_abs_diff': 3.516674041748047e-06}
+  gold         d040_5b_s1_b20k__mir1k__semi: {'n': 144905, 'nan_mismatch': 0, 'n_differ': 144902, 'max_abs_diff': 2.203150110917221}
+  gold         d040_5b_s1_b20k__mir1k__semi: {'n': 144905, 'nan_mismatch': 0, 'n_differ': 48598, 'max_abs_diff': 4.0531158447265625e-06}
+  gold         d040_5b_s1_b20k__ptdb_tug__dev: {'n': 2058338, 'nan_mismatch': 0, 'n_differ': 200, 'max_abs_diff': 0.00045134619895748074}
+  gold         d040_5b_s1_b20k__ptdb_tug__dev: {'n': 2058338, 'nan_mismatch': 0, 'n_differ': 83, 'max_abs_diff': 2.0265579223632812e-05}
+  gold         d040_5b_s1_b20k__ptdb_tug__semi: {'n': 1370673, 'nan_mismatch': 0, 'n_differ': 1370667, 'max_abs_diff': 1.1256111247710123}
+  gold         d040_5b_s1_b20k__ptdb_tug__semi: {'n': 1370673, 'nan_mismatch': 0, 'n_differ': 916826, 'max_abs_diff': 4.708766937255859e-06}
+  gold         d040_5b_s2_b20k__hillenbrand__semi: {'n': 10752, 'nan_mismatch': 0, 'n_differ': 10752, 'max_abs_diff': 6.816551200282447}
+  gold         d040_5b_s2_b20k__mdb_stem_synth__semi: {'n': 1591103, 'nan_mismatch': 0, 'n_differ': 1591086, 'max_abs_diff': 0.461603327655439}
+  gold         d040_5b_s2_b20k__mdb_stem_synth__semi: {'n': 1591103, 'nan_mismatch': 0, 'n_differ': 783480, 'max_abs_diff': 3.635883331298828e-06}
+  gold         d040_5b_s2_b20k__mir1k__semi: {'n': 144905, 'nan_mismatch': 0, 'n_differ': 144904, 'max_abs_diff': 1.9832683767574792}
+  gold         d040_5b_s2_b20k__mir1k__semi: {'n': 144905, 'nan_mismatch': 0, 'n_differ': 48076, 'max_abs_diff': 3.3974647521972656e-06}
+  gold         d040_5b_s2_b20k__ptdb_tug__semi: {'n': 1370673, 'nan_mismatch': 0, 'n_differ': 1370583, 'max_abs_diff': 0.8549473584102429}
+  gold         d040_5b_s2_b20k__ptdb_tug__semi: {'n': 1370673, 'nan_mismatch': 0, 'n_differ': 890071, 'max_abs_diff': 4.947185516357422e-06}
+  gold         teacher_v2_d16k__hillenbrand__semi: {'n': 10752, 'nan_mismatch': 0, 'n_differ': 10752, 'max_abs_diff': 4.160689797839609}
+  gold         teacher_v2_d16k__mdb_stem_synth__semi: {'n': 1591103, 'nan_mismatch': 0, 'n_differ': 1590486, 'max_abs_diff': 2.856796850798929}
+  gold         teacher_v2_d16k__mdb_stem_synth__semi: {'n': 1591103, 'nan_mismatch': 0, 'n_differ': 855601, 'max_abs_diff': 2.142786979675293e-05}
+  gold         teacher_v2_d16k__mir1k__semi: {'n': 144905, 'nan_mismatch': 0, 'n_differ': 144847, 'max_abs_diff': 0.4673648289143273}
+  gold         teacher_v2_d16k__mir1k__semi: {'n': 144905, 'nan_mismatch': 0, 'n_differ': 45773, 'max_abs_diff': 4.976987838745117e-06}
+  gold         teacher_v2_d16k__ptdb_tug__semi: {'n': 1370673, 'nan_mismatch': 0, 'n_differ': 1370632, 'max_abs_diff': 3.1890590772275687}
+  gold         teacher_v2_d16k__ptdb_tug__semi: {'n': 1370673, 'nan_mismatch': 0, 'n_differ': 909273, 'max_abs_diff': 7.867813110351562e-06}
+  gold         teacher_v2s1_d16k__hillenbrand__semi: {'n': 10752, 'nan_mismatch': 0, 'n_differ': 10752, 'max_abs_diff': 0.013886417205867474}
+  gold         teacher_v2s1_d16k__mdb_stem_synth__semi: {'n': 1591103, 'nan_mismatch': 0, 'n_differ': 1590695, 'max_abs_diff': 0.17852009395608093}
+  gold         teacher_v2s1_d16k__mdb_stem_synth__semi: {'n': 1591103, 'nan_mismatch': 0, 'n_differ': 300806, 'max_abs_diff': 1.1742115020751953e-05}
+  gold         teacher_v2s1_d16k__mir1k__semi: {'n': 144905, 'nan_mismatch': 0, 'n_differ': 144868, 'max_abs_diff': 2.19060289447134}
+  gold         teacher_v2s1_d16k__mir1k__semi: {'n': 144905, 'nan_mismatch': 0, 'n_differ': 45568, 'max_abs_diff': 4.500150680541992e-06}
+  gold         teacher_v2s1_d16k__ptdb_tug__semi: {'n': 1370673, 'nan_mismatch': 0, 'n_differ': 1370617, 'max_abs_diff': 48.13496873987171}
+  gold         teacher_v2s1_d16k__ptdb_tug__semi: {'n': 1370673, 'nan_mismatch': 0, 'n_differ': 909185, 'max_abs_diff': 4.470348358154297e-06}
+  gold         26 of 56 identical
+  suite        4 of 4 identical
+  probes       articulation/d040_5b_s1_b20k: {'n': 280, 'only_bench': 0, 'only_d163': 0, 'n_differ': 22, 'max_abs_diff': 4.503774707843508e-05}
+  probes       articulation/d040_5b_s2_b20k: {'n': 280, 'only_bench': 0, 'only_d163': 0, 'n_differ': 22, 'max_abs_diff': 8.431654867472466e-06}
+  probes       articulation/teacher_v2_d16k: {'n': 244, 'only_bench': 0, 'only_d163': 0, 'n_differ': 137, 'max_abs_diff': 0.001205742004605742}
+  probes       articulation/teacher_v2s1_d16k: {'n': 244, 'only_bench': 0, 'only_d163': 0, 'n_differ': 137, 'max_abs_diff': 0.0020062678175298276}
+  probes       bandwidth/d040_5b_s1_b20k: {'n': 155, 'only_bench': 0, 'only_d163': 0, 'n_differ': 86, 'max_abs_diff': 0.0010000000000000009}
+  probes       bandwidth/teacher_v2s1_d16k: {'n': 134, 'only_bench': 0, 'only_d163': 0, 'n_differ': 74, 'max_abs_diff': 1.755024235094993e-05}
+  probes       bwhold/d040_5b_s1_b20k: {'n': 145, 'only_bench': 0, 'only_d163': 0, 'n_differ': 80, 'max_abs_diff': 1.1453178466735991e-05}
+  probes       bwhold/teacher_v2_d16k: {'n': 126, 'only_bench': 0, 'only_d163': 0, 'n_differ': 70, 'max_abs_diff': 1.4790086641625066e-05}
+  probes       bwhold/teacher_v2s1_d16k: {'n': 126, 'only_bench': 0, 'only_d163': 0, 'n_differ': 70, 'max_abs_diff': 1.7446960410394396e-05}
+  probes       chain/d040_5b_s1_b20k: {'n': 240, 'only_bench': 0, 'only_d163': 0, 'n_differ': 143, 'max_abs_diff': 2.5992589733382643e-05}
+  probes       chain/d040_5b_s2_b20k: {'n': 240, 'only_bench': 0, 'only_d163': 0, 'n_differ': 140, 'max_abs_diff': 7.94863421242284e-06}
+  probes       chain/teacher_v2_d16k: {'n': 208, 'only_bench': 0, 'only_d163': 0, 'n_differ': 131, 'max_abs_diff': 0.00024981024831394194}
+  probes       channel/d040_5b_s1_b20k: {'n': 755, 'only_bench': 0, 'only_d163': 0, 'n_differ': 704, 'max_abs_diff': 0.007129716728235813}
+  probes       channel/teacher_v2_d16k: {'n': 755, 'only_bench': 0, 'only_d163': 0, 'n_differ': 22, 'max_abs_diff': 5.207050363864596e-05}
+  probes       counterfactual/d040_5b_s1_b20k: {'n': 320, 'only_bench': 0, 'only_d163': 0, 'n_differ': 3, 'max_abs_diff': 3.4989968038245944e-07}
+  probes       counterfactual/d040_5b_s2_b20k: {'n': 320, 'only_bench': 0, 'only_d163': 0, 'n_differ': 1, 'max_abs_diff': 9.201085907160206e-08}
+  probes       counterfactual/teacher_v2_d16k: {'n': 279, 'only_bench': 0, 'only_d163': 0, 'n_differ': 1, 'max_abs_diff': 6.724574668761849e-07}
+  probes       counterfactual/teacher_v2s1_d16k: {'n': 279, 'only_bench': 0, 'only_d163': 0, 'n_differ': 167, 'max_abs_diff': 2.86102294921875e-05}
+  probes       gain/teacher_v2s1_d16k: {'n': 240, 'only_bench': 0, 'only_d163': 0, 'n_differ': 155, 'max_abs_diff': 2.574920654296875e-05}
+  probes       polezero/d040_5b_s1_b20k: {'n': 100, 'only_bench': 0, 'only_d163': 0, 'n_differ': 66, 'max_abs_diff': 6.541617697863877e-06}
+  probes       polezero/teacher_v2_d16k: {'n': 88, 'only_bench': 0, 'only_d163': 0, 'n_differ': 61, 'max_abs_diff': 1.1593128136810904e-05}
+  probes       polezero/teacher_v2s1_d16k: {'n': 88, 'only_bench': 0, 'only_d163': 0, 'n_differ': 61, 'max_abs_diff': 1.2602040391773706e-05}
+  probes       reversal/d040_5b_s1_b20k: {'n': 148, 'only_bench': 0, 'only_d163': 0, 'n_differ': 91, 'max_abs_diff': 0.003177580233071353}
+  probes       reversal/d040_5b_s2_b20k: {'n': 148, 'only_bench': 0, 'only_d163': 0, 'n_differ': 42, 'max_abs_diff': 0.0008646494997321952}
+  probes       reversal/teacher_v2_d16k: {'n': 118, 'only_bench': 0, 'only_d163': 0, 'n_differ': 39, 'max_abs_diff': 0.04200413074215703}
+  probes       scale/d040_5b_s1_b20k: {'n': 223, 'only_bench': 0, 'only_d163': 0, 'n_differ': 142, 'max_abs_diff': 0.002508405457834151}
+  probes       scale/teacher_v2_d16k: {'n': 203, 'only_bench': 0, 'only_d163': 0, 'n_differ': 130, 'max_abs_diff': 0.0037611445022069923}
+  probes       shift/d040_5b_s1_b20k: {'n': 660, 'only_bench': 0, 'only_d163': 0, 'n_differ': 321, 'max_abs_diff': 0.0010000000000000009}
+  probes       shift/d040_5b_s2_b20k: {'n': 660, 'only_bench': 0, 'only_d163': 0, 'n_differ': 322, 'max_abs_diff': 0.0010000000000000009}
+  probes       shift/teacher_v2_d16k: {'n': 568, 'only_bench': 0, 'only_d163': 0, 'n_differ': 284, 'max_abs_diff': 0.0010000000000000009}
+  probes       shift/teacher_v2s1_d16k: {'n': 568, 'only_bench': 0, 'only_d163': 0, 'n_differ': 281, 'max_abs_diff': 0.0010000000000000009}
+  probes       stretch/d040_5b_s1_b20k: {'n': 145, 'only_bench': 0, 'only_d163': 0, 'n_differ': 81, 'max_abs_diff': 0.0010000000000000009}
+  probes       stretch/d040_5b_s2_b20k: {'n': 145, 'only_bench': 0, 'only_d163': 0, 'n_differ': 81, 'max_abs_diff': 0.0010000000000000009}
+  probes       stretch/teacher_v2_d16k: {'n': 126, 'only_bench': 0, 'only_d163': 0, 'n_differ': 3, 'max_abs_diff': 5.292474288633164e-06}
+  probes       stretch/teacher_v2s1_d16k: {'n': 126, 'only_bench': 0, 'only_d163': 0, 'n_differ': 71, 'max_abs_diff': 0.0010000000000000009}
+  probes       timing/d040_5b_s1_b20k: {'n': 275, 'only_bench': 0, 'only_d163': 0, 'n_differ': 130, 'max_abs_diff': 1.8807301095692674e-05}
+  probes       timing/d040_5b_s2_b20k: {'n': 275, 'only_bench': 0, 'only_d163': 0, 'n_differ': 130, 'max_abs_diff': 8.500639326409348e-06}
+  probes       timing/teacher_v2_d16k: {'n': 240, 'only_bench': 0, 'only_d163': 0, 'n_differ': 123, 'max_abs_diff': 6.961822509765625e-05}
+  probes       timing/teacher_v2s1_d16k: {'n': 240, 'only_bench': 0, 'only_d163': 0, 'n_differ': 121, 'max_abs_diff': 5.795667430537159e-05}
+  probes       valley/teacher_v2s1_d16k: {'n': 520, 'only_bench': 0, 'only_d163': 0, 'n_differ': 277, 'max_abs_diff': 2.4909463922622582e-05}
+  probes       voice/d040_5b_s1_b20k: {'n': 495, 'only_bench': 0, 'only_d163': 0, 'n_differ': 262, 'max_abs_diff': 2.1550306631441113e-05}
+  probes       voice/d040_5b_s2_b20k: {'n': 495, 'only_bench': 0, 'only_d163': 0, 'n_differ': 251, 'max_abs_diff': 2.2763941460210435e-05}
+  probes       voice/teacher_v2_d16k: {'n': 432, 'only_bench': 0, 'only_d163': 0, 'n_differ': 2, 'max_abs_diff': 9.059906005859375e-06}
+  probes       17 of 60 identical
+  closed_phase d040_5b_s1_b20k: {'n': 48435, 'nan_mismatch': 0, 'n_differ': 48435, 'max_abs_diff': 4.414195430150301}
+  closed_phase d040_5b_s2_b20k: {'n': 48435, 'nan_mismatch': 0, 'n_differ': 48435, 'max_abs_diff': 0.003253039685660042}
+  closed_phase teacher_v2_d16k: {'n': 48435, 'nan_mismatch': 0, 'n_differ': 48435, 'max_abs_diff': 4.002354812001101}
+  closed_phase teacher_v2s1_d16k: {'n': 48435, 'nan_mismatch': 0, 'n_differ': 48435, 'max_abs_diff': 3.6567374113546975}
+  closed_phase 0 of 4 identical
