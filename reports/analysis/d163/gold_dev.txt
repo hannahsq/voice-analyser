@@ -1,0 +1,36 @@
+D-163, dev: teacher v3.1 seed mean (d040_5b_s1_b20k + d040_5b_s2_b20k) minus teacher v2 (teacher_v2_d16k + teacher_v2s1_d16k); paired bootstrap over speakers, 1000 resamples, 95 %.
+
+Hillenbrand (83 speakers): MAE in Hz, DR in points
+  F1 MAE                               -3.59 [-4.76, -2.34] Hz   (d040_5b_s1_b20k 39.06  d040_5b_s2_b20k 38.79  teacher_v2_d16k 42.92  teacher_v2s1_d16k 42.11)
+  F1 DR men                            +1.89 [+0.93, +2.97] pt   (d040_5b_s1_b20k 99.23  d040_5b_s2_b20k 99.77  teacher_v2_d16k 98.07  teacher_v2s1_d16k 97.15)
+  F1 DR women                          +2.33 [+0.90, +3.84] pt   (d040_5b_s1_b20k 96.62  d040_5b_s2_b20k 96.48  teacher_v2_d16k 93.61  teacher_v2s1_d16k 94.83)
+  F1 DR boys                           +4.56 [+2.80, +6.77] pt   (d040_5b_s1_b20k 96.74  d040_5b_s2_b20k 95.96  teacher_v2_d16k 90.10  teacher_v2s1_d16k 93.49)
+  F1 DR girls                          +1.14 [-1.70, +3.22] pt   (d040_5b_s1_b20k 90.53  d040_5b_s2_b20k 90.72  teacher_v2_d16k 88.83  teacher_v2s1_d16k 90.15)
+  F1 MAE women (reported)              -2.45 [-4.98, +0.08] Hz   (d040_5b_s1_b20k 44.41  d040_5b_s2_b20k 44.26  teacher_v2_d16k 47.04  teacher_v2s1_d16k 46.52)
+  F1 MAE children (reported)           -4.74 [-6.46, -2.85] Hz   (d040_5b_s1_b20k 49.82  d040_5b_s2_b20k 51.13  teacher_v2_d16k 56.53  teacher_v2s1_d16k 53.91)
+  F2 MAE                               -4.89 [-7.04, -3.16] Hz   (d040_5b_s1_b20k 44.10  d040_5b_s2_b20k 43.56  teacher_v2_d16k 48.68  teacher_v2s1_d16k 48.77)
+  F2 DR men                            +0.31 [-0.08, +0.73] pt   (d040_5b_s1_b20k 99.00  d040_5b_s2_b20k 99.00  teacher_v2_d16k 98.53  teacher_v2s1_d16k 98.84)
+  F2 DR women                          +1.30 [+0.68, +1.98] pt   (d040_5b_s1_b20k 98.19  d040_5b_s2_b20k 98.41  teacher_v2_d16k 96.89  teacher_v2s1_d16k 97.11)
+  F2 DR boys                           +0.53 [-0.26, +1.53] pt   (d040_5b_s1_b20k 98.68  d040_5b_s2_b20k 98.42  teacher_v2_d16k 98.15  teacher_v2s1_d16k 97.89)
+  F2 DR girls                          -0.57 [-1.75, +0.28] pt   (d040_5b_s1_b20k 95.43  d040_5b_s2_b20k 96.00  teacher_v2_d16k 96.38  teacher_v2s1_d16k 96.19)
+  F3 MAE                              -28.37 [-37.89, -19.97] Hz   (d040_5b_s1_b20k 50.81  d040_5b_s2_b20k 45.15  teacher_v2_d16k 74.86  teacher_v2s1_d16k 77.83)
+  F3 DR men                            +0.90 [+0.16, +1.74] pt   (d040_5b_s1_b20k 98.66  d040_5b_s2_b20k 98.90  teacher_v2_d16k 97.32  teacher_v2s1_d16k 98.43)
+  F3 DR women                          +2.61 [+1.22, +4.14] pt   (d040_5b_s1_b20k 97.84  d040_5b_s2_b20k 98.21  teacher_v2_d16k 95.30  teacher_v2s1_d16k 95.52)
+  F3 DR boys                           +2.62 [+1.40, +3.82] pt   (d040_5b_s1_b20k 98.39  d040_5b_s2_b20k 99.19  teacher_v2_d16k 96.51  teacher_v2s1_d16k 95.83)
+  F3 DR girls                          +3.44 [+0.70, +6.26] pt   (d040_5b_s1_b20k 96.26  d040_5b_s2_b20k 95.67  teacher_v2_d16k 94.69  teacher_v2s1_d16k 90.35)
+  F4 MAE                              -63.92 [-81.45, -46.35] Hz   (d040_5b_s1_b20k 99.48  d040_5b_s2_b20k 97.36  teacher_v2_d16k 176.77  teacher_v2s1_d16k 147.91)
+
+f0 and voicing (points)
+  ptdb_tug RPA all frames              +0.85 [+0.64, +1.06] pt   (d040_5b_s1_b20k 87.64  d040_5b_s2_b20k 87.18  teacher_v2_d16k 87.01  teacher_v2s1_d16k 86.11)
+  ptdb_tug RPA modal                   +0.63 [+0.40, +0.85] pt   (d040_5b_s1_b20k 94.28  d040_5b_s2_b20k 94.12  teacher_v2_d16k 93.89  teacher_v2s1_d16k 93.25)
+  ptdb_tug voicing F1                  +0.85 [+0.38, +1.35] pt   (d040_5b_s1_b20k 85.83  d040_5b_s2_b20k 86.31  teacher_v2_d16k 85.12  teacher_v2s1_d16k 85.32)
+  mir1k RPA all frames                 +0.19 [+0.06, +0.37] pt   (d040_5b_s1_b20k 95.79  d040_5b_s2_b20k 95.59  teacher_v2_d16k 95.57  teacher_v2s1_d16k 95.45)
+  mdb_stem_synth RPA all frames        -0.11 [-0.17, -0.05] pt   (d040_5b_s1_b20k 98.25  d040_5b_s2_b20k 98.32  teacher_v2_d16k 98.40  teacher_v2s1_d16k 98.39)
+
+PTDB-TUG closed phase (every third file), |median F1 bias| in Hz
+  closed-phase |F1 bias| women         -7.22 [-12.68, -3.68] Hz, 6 speakers   (d040_5b_s1_b20k 3.99  d040_5b_s2_b20k 4.79  teacher_v2_d16k 10.03  teacher_v2s1_d16k 13.20)
+  closed-phase |F1 bias| men           -7.41 [-9.65, -2.43] Hz, 6 speakers   (d040_5b_s1_b20k 6.01  d040_5b_s2_b20k 7.80  teacher_v2_d16k 14.83  teacher_v2s1_d16k 13.80)
+
+Primary: improved ['F1 MAE', 'F2 MAE', 'F3 MAE']; worse beyond noise none -> PASS
+Guards failed: none
+dev: PASSES

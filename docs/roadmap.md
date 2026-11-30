@@ -1,8 +1,15 @@
 # Roadmap
 
-What is planned and in what order. Reasons and results go in `decisions.md`; this file only tracks what is next. "Now" updated 2026-11-29 (the newest state block comes first); the order was last checked on 2026-10-26, in a full re-read of the plan, the decisions log and `considering.md` against what D-028 to D-034 found.
+What is planned and in what order. Reasons and results go in `decisions.md`; this file only tracks what is next. "Now" updated 2026-11-30 (the newest state block comes first); the order was last checked on 2026-10-26, in a full re-read of the plan, the decisions log and `considering.md` against what D-028 to D-034 found.
 
 ## Now
+
+**State on 2026-11-30 (D-163).** This is the current state; the blocks below stay as the record.
+
+- **M3 is accepted** (D-163, tag `m3-accept`). Teacher v3.1's seed mean beats v2's, both with two seeds, on Hillenbrand F1-F4 MAE on dev and on the one semi-private confirmation. No guard, suite case or probe output regresses. Teacher v3.1 (`d040_5b_s2_b20k`) is M3's model.
+- *Known limitation*: the dropped formant. It is not a regression under D-163's rule: VocalSet favours v3.1 and the grid's B2 = 90 cells are within spread. But on D-155's B2 steps, v3.1 tips far more than v2 as B2 widens (0.35 to 0.89 against 0.18 to 0.29).
+- *Next for M3's close*: split bench v1.0 from `m3-accept` (it must reproduce D-163's numbers), and D-005's two licences before release. v3.1's length head on Hillenbrand was not produced by D-163's scoring and is left for M4.
+- *M4*: the lockbox's first opening moves here (D-163). D-122's rule is still a draft. Its third question (whether M3 closes before the next M4 arm) is answered: M3 is closed.
 
 **State on 2026-11-29 (D-124 to D-162).** This is the current state; the blocks below stay as the record.
 

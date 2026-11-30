@@ -1,0 +1,51 @@
+D-163, reported items (deciding nothing): v3.1 = d040_5b_s1_b20k + d040_5b_s2_b20k; v2 = teacher_v2_d16k + teacher_v2s1_d16k
+
+Tagged checkpoint (d040_5b_s2_b20k) minus each v2 seed, Hillenbrand formant MAE (Hz), all frames scored
+  dev  vs teacher_v2_d16k    F1  -4.14  F2  -5.11  F3 -29.72  F4 -79.41
+  dev  vs teacher_v2s1_d16k  F1  -3.32  F2  -5.20  F3 -32.68  F4 -50.56
+  semi vs teacher_v2_d16k    F1  -2.91  F2  -4.53  F3 -44.12  F4 -60.60
+  semi vs teacher_v2s1_d16k  F1  -2.24  F2  -3.61  F3 -33.11  F4 -51.94
+
+Hillenbrand formant MAE (Hz) by token f0 band and frame position, seed means (v3.1 | v2)
+  dev  f0 0-150         n   988  F1   20.1 |   23.3  F2   33.8 |   36.3  F3   35.1 |   42.1  F4   82.9 |  131.2
+  dev  f0 150-250       n  2556  F1   44.8 |   48.7  F2   46.0 |   51.0  F3   51.6 |   86.3  F4  101.7 |  170.4
+  dev  f0 250-350       n   440  F1   47.4 |   49.6  F2   54.0 |   63.6  F3   56.0 |   96.2  F4  113.0 |  183.4
+  dev  f0 350-2000      n     0  F1    nan |    nan  F2    nan |    nan  F3    nan |    nan  F4    nan |    nan
+  dev  frame 20%        n   996  F1   39.6 |   43.8  F2   46.6 |   53.7  F3   49.9 |   75.7  F4    nan |    nan
+  dev  frame 50%        n   996  F1   39.1 |   40.2  F2   42.3 |   46.6  F3   47.1 |   76.8  F4    nan |    nan
+  dev  frame 80%        n   996  F1   35.9 |   41.8  F2   40.9 |   41.4  F3   49.3 |   80.2  F4    nan |    nan
+  dev  frame steady     n   996  F1   41.1 |   44.2  F2   45.6 |   53.2  F3   45.6 |   72.7  F4   98.4 |  162.3
+  semi f0 0-150         n   764  F1   21.3 |   24.1  F2   35.7 |   39.2  F3   39.0 |   55.0  F4   87.6 |  138.5
+  semi f0 150-250       n  1524  F1   42.9 |   45.1  F2   44.4 |   48.1  F3   53.1 |  100.8  F4   88.4 |  151.4
+  semi f0 250-350       n   400  F1   47.0 |   50.8  F2   54.4 |   56.0  F3   63.0 |   95.9  F4   91.0 |  124.5
+  semi f0 350-2000      n     0  F1    nan |    nan  F2    nan |    nan  F3    nan |    nan  F4    nan |    nan
+  semi frame 20%        n   672  F1   36.4 |   38.3  F2   44.3 |   49.4  F3   48.3 |   87.9  F4    nan |    nan
+  semi frame 50%        n   672  F1   37.9 |   40.2  F2   43.5 |   46.6  F3   52.4 |   88.0  F4    nan |    nan
+  semi frame 80%        n   672  F1   37.9 |   42.3  F2   41.6 |   41.3  F3   52.1 |   85.8  F4    nan |    nan
+  semi frame steady     n   672  F1   37.2 |   39.2  F2   44.1 |   49.5  F3   49.4 |   86.3  F4   88.6 |  143.7
+
+Hard-case suite (suite_v1), F4 DR change, v3.1 seed mean minus v2's (points) and F4 MAE (Hz, v3.1 | v2)
+  adult_high_f0  DR  +0.2  MAE   32.1 |   36.0
+  breathy        DR  +1.6  MAE   97.5 |  113.7
+  codec          DR  +2.0  MAE  150.1 |  164.7
+  f1_near_h1     DR  +2.3  MAE  128.7 |  150.7
+  f1_near_h2     DR  +1.8  MAE  368.6 |  378.7
+  f2_f3_close    DR  +4.8  MAE  242.5 |  288.9
+  high_f0        DR  +3.0  MAE  155.6 |  174.1
+  low_snr        DR  +2.7  MAE  348.6 |  356.1
+  nasal          DR  +2.7  MAE  126.3 |  154.5
+  phone          DR  +0.7  MAE  279.5 |  286.5
+  reference      DR  +0.8  MAE   82.8 |   88.0
+  tube           DR  +0.5  MAE   32.9 |   39.2
+  whisper        DR  +2.2  MAE   56.6 |   73.7
+  wide_vibrato   DR  +3.1  MAE  105.7 |  125.5
+
+Dropped-F2 share by B2 (D-155's grid: low f0 110 and 140, all B1, both sets, seeds 20-22)
+  d040_5b_s1_b20k    B2 90: 0.40  B2 150: 0.42  B2 250: 0.62  B2 400: 1.00
+  d040_5b_s2_b20k    B2 90: 0.30  B2 150: 0.31  B2 250: 0.41  B2 400: 0.78
+  teacher_v2_d16k    B2 90: 0.27  B2 150: 0.29  B2 250: 0.32  B2 400: 0.45
+  teacher_v2s1_d16k  B2 90: 0.10  B2 150: 0.11  B2 250: 0.09  B2 400: 0.13
+  v3.1 mean          B2 90: 0.35  B2 150: 0.36  B2 250: 0.52  B2 400: 0.89
+  v2 mean            B2 90: 0.18  B2 150: 0.20  B2 250: 0.21  B2 400: 0.29
+
+Not produced here: v3.1's length head against the formant-derived length (not in the scoring caches).

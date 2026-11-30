@@ -469,7 +469,7 @@ To reduce front-end delay later, use asymmetric (low-delay) analysis windows for
 - `whisper` suite case: F1–F2 DR ≥ 85 % and voicing accuracy ≥ 95 %. `adult_high_f0`: F1 DR higher than v1's.
 
 ### M3: Resynthesis labeller, teacher v3
-*Status 2026-10-12: in progress (singing only so far).*
+*Status 2026-11-30: **accepted** (decisions D-163, tag `m3-accept`): teacher v3.1 against teacher v2 on dev and once on semi-private; the lockbox opens at M4. The checklist below is the record as of 2026-10-12.*
 - [ ] Training-pool corpora (§5.6) downloaded, licences recorded, manifests and leakage test extended. *Partly done: VocalSet, M4Singer, Zeroth-Korean and Common Voice Korean are on disk with licences recorded (D-015, D-017, `ATTRIBUTION.md`); only VocalSet has a manifest. VCTK and LibriTTS-R not downloaded.*
 - [x] Inverse filtering (IAIF; QCP later), track smoothing and perturbation, time-varying resonator cascade, QC, and label export including source H1–H2. *`va resynth` (D-016). QC weights clips by `tract_left` rather than rejecting on one threshold (D-016's VocalSet trial; `TRACT_LEFT_WEIGHT`); f0 and voicing losses are masked on resynthesised clips. Open: QCP, the singer's-formant cluster surviving inverse filtering at high f0 (D-016), coupling in the resynthesis.*
 - [ ] Resynthesised speech and singing corpora. *Singing done: VocalSet train and val, tracked by teacher_v2_d16k (`data/resynth/vocalset_{train,val}_d16k`, 10,888 / 3,800 clips). Speech: none yet (Zeroth-Korean next).*

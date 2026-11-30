@@ -1,0 +1,10 @@
+D-163 replica check: d163_v2_replica (today's trainer, branch from teacher_v2/ckpt_016000.pt) against teacher_v2_d16k, step 20000, synthetic validation.
+
+  F1_mae_hz    teacher_v2_d16k 22.0988  replica 22.1550  difference +0.0562  bound 0.3017  within
+  F2_mae_hz    teacher_v2_d16k 43.2989  replica 44.0414  difference +0.7425  bound 5.0425  within
+  F3_mae_hz    teacher_v2_d16k 58.7071  replica 59.2651  difference +0.5580  bound 1.0383  within
+  F4_mae_hz    teacher_v2_d16k 95.7449  replica 95.2045  difference -0.5405  bound 4.6674  within
+  f0_rpa       teacher_v2_d16k 0.9947  replica 0.9947  difference +0.0001  bound 0.0010  within
+  voicing_acc  teacher_v2_d16k 0.9929  replica 0.9932  difference +0.0002  bound 0.0010  within
+
+Reading: REPRODUCES: the second v2 seed is trained.
