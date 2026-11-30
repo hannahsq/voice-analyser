@@ -18,6 +18,7 @@ dependencies = [
     "pyyaml>=6",
     "soundfile>=0.12",
     "av>=14",  # in-process codecs for channel augmentation (synth/codecs.py)
+    "vocal-synth @ git+https://github.com/hannahsq/vocal-synth@v1.0.0rc1",  # synthesisers, resynthesis render, back end (D-164)
 ]
 
 [project.optional-dependencies]
