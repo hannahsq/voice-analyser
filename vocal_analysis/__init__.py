@@ -24,6 +24,7 @@ _PACKAGES = {
     "vocal_analysis.model": "voice_bench.model",  # the probes' `from ...model import` when run as `-m vocal_analysis...`
     "vocal_analysis.data.manifest": "voice_bench.data.manifest",
     "vocal_analysis.data.download": "voice_bench.data.download",
+    "vocal_analysis.eval.teacher_eval": "voice_bench.eval.model_eval",  # D-164 amendment 1: moved and renamed
 }
 # packages that stay here but had some submodules moved: package -> (new package, moved submodules)
 _PARTIAL = {
