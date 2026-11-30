@@ -5912,7 +5912,7 @@ Synthetic and training only; descriptive.
 
 ## D-164 (2026-11-30, Hannah: "Would you be able to start work on splitting out the benchmark suite into its own repo?", then her choices of 2026-11-30: the synthesiser in its own package, "Public GitHub, MIT", "Keep history"; seen beforehand: D-163's result, the import graph of `vocal_analysis/eval`, `baselines`, `synth` and `resynth` (below)): the benchmark split, bench v1.0 and the synthesiser package
 
-*Status*: **design recorded 2026-11-30; phase 1 started.** This is an engineering change, not an experiment. Its one test is phase 4's reproduction gate, fixed here before any code moves.
+*Status*: **phases 1-3 done locally 2026-11-30**: `vocal-synth` and `voice-bench` cut with history (`C:\github\vocal-synth`, `C:\githuboice-bench`, not pushed); voice-analyser switched on branch `d164-split` (not merged), its tests passing and a teacher's outputs and a probe's scores identical to main; phase 3b (the acceptance scorer) next; amendment 1 sets the gate's scope. Design recorded 2026-11-30. This is an engineering change, not an experiment. Its one test is phase 4's reproduction gate, fixed here before any code moves.
 
 - *Why*: plan section 12 and D-163. The evaluation code leaves the training repo, on the fsrs-rs / srs-benchmark pattern, so each later decision names the bench version it was scored with and no training change can move the yardstick.
 - *What the import graph showed* (it corrects the plan, which said `eval` imports only `models.infer` and `synth`):
@@ -5945,3 +5945,17 @@ Synthetic and training only; descriptive.
      - **If anything differs**, the cause is found and recorded before release. A difference that comes from moving code is a bug. A difference that turns out to be nondeterminism (thread counts, BLAS) is recorded with its size, and Hannah decides whether the release states a tolerance in place of exact equality.
      - Then `vocal-synth` v1.0 and `voice-bench` v1.0 are tagged and pushed, and voice-analyser pins them.
 - *Not in scope*: the student, M4's rule, and any change to a metric or a probe. Bench v1.0 is the code as scored at `m3-accept`, moved.
+- **Amendment 1 (2026-11-30, before any reproduction run; seen: phases 1-3's checks, D-163's reports as committed)**: what the cut found, and the gate's scope.
+  - *Backend*: all four `backend` modules went to vocal-synth, `slope` included, so `test_backend.py` moved with them.
+  - *The hard suite's cases*: they were already in the synthesiser (`shards.suite_cases`, `write_suite`), so they live in vocal-synth, not the bench.
+  - *The teacher's gold-set and suite scoring*: the scorer needs `teacher_eval`'s model-agnostic parts (`teacher_baselines`, `suite_metrics`, the report sections).
+    - They move to the bench as `voice_bench.eval.model_eval`, with the old path aliased.
+    - The adapter gains three optional attributes, so cache keys stay as they were: a default window, the checkpoint's step, and a version tag (fp32 against bf16).
+  - *Closed-phase columns*: the bench computes them through the adapter's `analyse`.
+    - `add_model.py`'s batched GPU path stays in voice-analyser as an optimisation.
+    - D-163's columns came from that GPU path (fp32; add_model's note: within 0.00 Hz of the CPU's at the 99th percentile), so a last-decimal difference there falls under phase 4's nondeterminism clause and is recorded, not counted as a moved-code bug.
+  - **The dropped-formant report stays out of bench v1.0** (Hannah, after the options were set out: "it's probably best to take the 'reproduces everything D-163 decided on' view of the wording").
+    - Why: its measures were built around one model's failure (the grid's cells sit where 5b tips), and D-153's files come from VocalSet, a training corpus.
+    - It stays in voice-analyser's scripts, reading the bench's outputs.
+    - **Phase 4's gate is reworded**: bench v1.0 reproduces everything D-163 decided on, to its printed decimal. That covers `gold_dev.txt`, `gold_semi.txt`, `d163.txt`'s suite, probe-tally and reading lines, and `reported.txt`'s tagged-checkpoint, f0-band and frame-position, and suite-F4 sections. D-163's defect lines and `reported.txt`'s B2 section come from voice-analyser, as before.
+  - *Later* (Hannah, the same day): the long-term fix is a singing corpus that can become a gold set, so the dropped formant gets a real-voice measure the bench can hold. Synthetic options (other renderers) may have to do in the medium term. Recorded in `considering.md` (2026-11-30).
