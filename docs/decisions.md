@@ -5912,7 +5912,7 @@ Synthetic and training only; descriptive.
 
 ## D-164 (2026-11-30, Hannah: "Would you be able to start work on splitting out the benchmark suite into its own repo?", then her choices of 2026-11-30: the synthesiser in its own package, "Public GitHub, MIT", "Keep history"; seen beforehand: D-163's result, the import graph of `vocal_analysis/eval`, `baselines`, `synth` and `resynth` (below)): the benchmark split, bench v1.0 and the synthesiser package
 
-*Status*: **phases 1-3 done locally 2026-11-30**: `vocal-synth` and `voice-bench` cut with history (`C:\github\vocal-synth`, `C:\github\voice-bench`, not pushed); voice-analyser switched on branch `d164-split` (not merged), its tests passing and a teacher's outputs and a probe's scores identical to main; phase 3b (the acceptance scorer) next; amendment 1 sets the gate's scope. Design recorded 2026-11-30. This is an engineering change, not an experiment. Its one test is phase 4's reproduction gate, fixed here before any code moves.
+*Status*: **phases 1-3 done locally 2026-11-30**: `vocal-synth` and `voice-bench` cut with history (`C:\github\vocal-synth`, `C:\github\voice-bench`, not pushed); voice-analyser switched on branch `d164-split` (not merged), its tests passing and a teacher's outputs and a probe's scores identical to main; phase 3b (the acceptance scorer) done and phase 4 (the gate) launched 2026-11-30 (amendment 2); amendment 1 sets the gate's scope. Design recorded 2026-11-30. This is an engineering change, not an experiment. Its one test is phase 4's reproduction gate, fixed here before any code moves.
 
 - *Why*: plan section 12 and D-163. The evaluation code leaves the training repo, on the fsrs-rs / srs-benchmark pattern, so each later decision names the bench version it was scored with and no training change can move the yardstick.
 - *What the import graph showed* (it corrects the plan, which said `eval` imports only `models.infer` and `synth`):
@@ -5959,3 +5959,16 @@ Synthetic and training only; descriptive.
     - It stays in voice-analyser's scripts, reading the bench's outputs.
     - **Phase 4's gate is reworded**: bench v1.0 reproduces everything D-163 decided on, to its printed decimal. That covers `gold_dev.txt`, `gold_semi.txt`, `d163.txt`'s suite, probe-tally and reading lines, and `reported.txt`'s tagged-checkpoint, f0-band and frame-position, and suite-F4 sections. D-163's defect lines and `reported.txt`'s B2 section come from voice-analyser, as before.
   - *Later* (Hannah, the same day): the long-term fix is a singing corpus that can become a gold set, so the dropped formant gets a real-voice measure the bench can hold. Synthetic options (other renderers) may have to do in the medium term. Recorded in `considering.md` (2026-11-30).
+- **Amendment 2 (2026-11-30, before the gate ran; seen: phase 3b's checks below, none of the gate's outputs)**: phase 3b, and how phase 4 runs.
+  - *Phase 3b*: `voice_bench.accept` is `d163_accept.py` and `d163_reported.py` driven by a JSON spec (models, checkpoints, directories, labels), with D-163's rule, tolerances and printed lines. `voice_bench.eval.model_eval` is `teacher_eval.py` through the adapter; `vocal_analysis.eval.teacher_eval` is its alias on the branch. The probe thresholds moved into the bench package.
+  - *Checks on D-163's cached dev predictions* (CPU, no inference; semi-private not re-read):
+    - `gold_dev.txt` is byte-identical.
+    - The reading's suite and probe-tally lines, and `reported.txt`'s dev lines, are identical.
+    - The closed-phase step on 25 utterances (529 frames) is within 0.003 Hz of D-163's GPU columns, with NaNs on the same frames.
+  - *A line-ending bug the cut exposed*: `manifest_hash` hashes bytes, and a fresh clone on Windows checked the manifests out with CRLF, which changes every cache key (not the scores). The bench pins `*.csv` to LF in `.gitattributes`. Release candidates are tagged locally: vocal-synth `3906664`, voice-bench `c7aedfc`.
+  - *How phase 4 runs* (`scripts/analysis/chains/d164_gate.sh`):
+    - Clean clones of both packages at `v1.0.0rc1` and of the `d164-split` branch go on `PYTHONPATH`, and the chain checks that every module comes from them.
+    - The working directory is `runs/d164_gate/work`, with a junction to `data/` for the probes' relative paths; the chain removes the junction at the end.
+    - The gold sets, suite and all 15 thresholded probes run on the GPU in fp32, as in D-163. The closed-phase columns run on the CPU through the adapter, against the same reference frames (`cache/m3w/ptdb_egg_sub.npz`'s `cp`).
+    - `scripts/analysis/d164_gate.py` compares the outputs line by line with D-163's reports, after dropping the lines amendment 1 excludes. It also lists, as diagnostics that decide nothing, any difference in the gold-set predictions, suite metrics, probe scores and closed-phase columns.
+    - The semi-private use is logged in `runs/orchestrator.log` when the chain reaches it and recorded here with the result.
