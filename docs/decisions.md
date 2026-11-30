@@ -5909,3 +5909,39 @@ Synthetic and training only; descriptive.
     - D-005's two licences (PTDB-TUG, MIR-1K) still need settling before any release.
 - *Code*: `scripts/analysis/d163_accept.py` (per-speaker metrics from the four checkpoints' predictions, seed means, the bootstrap, the guards, the probe tally and the reading); a chain `scripts/analysis/chains/d163.sh` for the replica check, the second seed and its probes, and `scripts/analysis/chains/d163_score.sh` for the scoring; `scripts/analysis/d163_reported.py` for the reported items.
 - *Cost*: the replica check (4000 steps, about 1.5 h GPU); the second seed (14,000 steps, about 5 h); probes for `teacher_v2s1_d16k` and the valley probe for `teacher_v2_d16k`; dev and semi-private scoring for four checkpoints. About 9-10 h of GPU in all. vtl-mri is told before the chain starts.
+
+## D-164 (2026-11-30, Hannah: "Would you be able to start work on splitting out the benchmark suite into its own repo?", then her choices of 2026-11-30: the synthesiser in its own package, "Public GitHub, MIT", "Keep history"; seen beforehand: D-163's result, the import graph of `vocal_analysis/eval`, `baselines`, `synth` and `resynth` (below)): the benchmark split, bench v1.0 and the synthesiser package
+
+*Status*: **design recorded 2026-11-30; phase 1 started.** This is an engineering change, not an experiment. Its one test is phase 4's reproduction gate, fixed here before any code moves.
+
+- *Why*: plan section 12 and D-163. The evaluation code leaves the training repo, on the fsrs-rs / srs-benchmark pattern, so each later decision names the bench version it was scored with and no training change can move the yardstick.
+- *What the import graph showed* (it corrects the plan, which said `eval` imports only `models.infer` and `synth`):
+  - `synth` imports nothing outside itself.
+  - The probes also use `resynth` (render, tracks, inverse), which needs three helpers from `backend` (`harmonics`, `corrections`, `vtl`; about 170 lines).
+  - Glue: `eval` and `baselines` also reach `data.manifest` (83 lines), `device` (51), `config` (`EvalConfig` and the data roots), `train.data.split_ids` (3 lines) and two helpers in `resynth.corpus` (`load_audio`, `_analysis_name`).
+  - The TVLP baseline loads the `external/voice-dataset-labeler` submodule.
+  - No moving file was ever renamed, so filtering by today's paths keeps each file's whole history.
+- *Three packages* (Hannah: the synthesiser in its own package; bench cannot depend on voice-analyser, which will pin it):
+  1. **`vocal-synth`** (package `vocal_synth`): all of `synth`; `resynth`'s `render`, `tracks` and `inverse`, plus `load_audio` and `_analysis_name` (`resynth/corpus.py`, which runs the teacher over corpora, stays in voice-analyser); `backend`'s `harmonics`, `corrections` and `vtl`. Its contract is the golden test (`tests/test_synth_golden.py`, `tests/data/synth_golden.json`) with every hash unchanged, plus the synthesis tests. Nothing in it imports torch.
+  2. **`voice-bench`** (package `voice_bench`):
+     - `eval`'s gold-set loaders, tiers (with `tiers.json`), metrics, phonation, closed-phase and QCP references, invariance and the probe suite, with its thresholds (`reports/probes/thresholds.json`);
+     - `baselines` (Praat, TVLP via the submodule, the f0 baselines);
+     - the manifest format and `data/manifests/*.csv`;
+     - an evaluation config (`EvalConfig` and the data roots);
+     - the hard suite's case definitions (`suite_v1` is rendered from them by `vocal-synth`, never shipped);
+     - a milestone-acceptance scorer generalised from `scripts/analysis/d163_accept.py` and the pieces of D-147, D-153 and D-155 it calls.
+     - It depends on `vocal-synth` and never on voice-analyser. Models enter through an **adapter protocol**: `load(checkpoint, device)` returns an object with `analyse(audio, sr) -> tracks` in `models.infer.analyse`'s output format. voice-analyser supplies the adapter for its teachers.
+  3. **voice-analyser** keeps training, models, `resynth/corpus.py`, the teacher's synthetic validation (`eval/teacher_eval.py`, which reads training shards), `eval/leakage.py` (training pools against evaluation sets) and every script. It pins both packages by tag.
+     - `vocal_analysis.synth`, `vocal_analysis.resynth`'s moved modules and `vocal_analysis.eval`'s moved modules stay importable as **aliases** of the new packages. Every older `scripts/analysis` script then runs unchanged, and so does every D-entry's code path.
+- *Licence and hosting* (Hannah: "Public GitHub, MIT"): both new repos are MIT, public, under hannahsq. Code only, never data: datasets stay where they are and loaders take their paths from config. Both are built locally first and pushed only after Hannah has looked at them. D-005's two licences (PTDB-TUG, MIR-1K) concern data, not this code, but still need settling before bench v1.0's release note names those sets.
+- *History* (Hannah: "Keep history"): each new repo is cut from a fresh clone of voice-analyser with `git filter-repo`, keeping only its paths, then renamed into its package. Both first commits after the cut say "split from voice-analyser at `m3-accept`" and give the commit. Commit messages keep their D- references, which point into this log. voice-analyser's own history is not rewritten.
+- *Phases*:
+  1. `vocal-synth` cut, renamed, its tests passing and its golden hashes unchanged.
+  2. voice-analyser switched to `vocal-synth` behind the aliases: full test suite, golden hashes, and one teacher's dev formant analysis of a few files identical to the bit against the `m3-accept` code.
+  3. `voice-bench` cut, the adapter written, voice-analyser switched behind the aliases, tests passing.
+  4. **The reproduction gate (bench v1.0)**: from a clean checkout of voice-bench and vocal-synth at their release candidates, with voice-analyser's adapter, re-score D-163 for the four checkpoints. Every number in `reports/analysis/d163/` (`gold_dev.txt`, `gold_semi.txt`, `d163.txt`, `reported.txt`) must be reproduced to its printed decimal.
+     - That is a second semi-private use, logged here when it happens. It is for reproduction only; no decision is read from it.
+     - D-163's suite and probe numbers come from cached probe scores. The gate re-scores them from the checkpoints, so it also tests that the probes are deterministic.
+     - **If anything differs**, the cause is found and recorded before release. A difference that comes from moving code is a bug. A difference that turns out to be nondeterminism (thread counts, BLAS) is recorded with its size, and Hannah decides whether the release states a tolerance in place of exact equality.
+     - Then `vocal-synth` v1.0 and `voice-bench` v1.0 are tagged and pushed, and voice-analyser pins them.
+- *Not in scope*: the student, M4's rule, and any change to a metric or a probe. Bench v1.0 is the code as scored at `m3-accept`, moved.
