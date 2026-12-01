@@ -1,0 +1,48 @@
+D-166: women's vowels (Peterson & Barney 1952), f0 200, 230 Hz, aspiration 15 dB HNR, LF along Fant's line and past its end; v3.1 and D-160
+phantom F1: read F1 < 0.8 x true F1; chain shift: read F2 within 10% of true F1; F3 jump: median frame-to-frame |change| (cents)
+
+Sources: Rd 1 (H1-H2 3.8 dB); Rd 1.5 (H1-H2 9.3 dB); Rd 2 (H1-H2 13.5 dB); Rd 2.5 (H1-H2 17.5 dB); Rd 2.7 (H1-H2 19.3 dB); Rd 2.7 Rk x1.08 (H1-H2 22.1 dB); Rd 2.7 Rk x1.15 (H1-H2 24.8 dB)
+
+phantom-F1 share, mean over cells, per source (close vowels / others):
+  d040_5b_s1_b20k      0.00/  0.00    0.00/  0.00    0.00/  0.00    0.00/  0.00    0.00/  0.00    0.00/  0.00    0.00/  0.00
+  d040_5b_s2_b20k      0.00/  0.00    0.00/  0.00    0.00/  0.00    0.00/  0.00    0.00/  0.00    0.00/  0.00    0.00/  0.00
+  d160_s1              0.00/  0.00    0.00/  0.00    0.00/  0.00    0.00/  0.00    0.00/  0.00    0.00/  0.00    0.00/  0.00
+  d160_s2              0.00/  0.00    0.00/  0.00    0.00/  0.00    0.00/  0.00    0.00/  0.00    0.00/  0.00    0.00/  0.00
+
+chain-shift share, mean over cells, per source (close vowels / others):
+  d040_5b_s1_b20k      0.00/  0.00    0.00/  0.00    0.00/  0.00    0.00/  0.00    0.00/  0.00    0.00/  0.00    0.00/  0.00
+  d040_5b_s2_b20k      0.00/  0.00    0.00/  0.00    0.00/  0.00    0.00/  0.00    0.00/  0.00    0.00/  0.00    0.00/  0.00
+  d160_s1              0.00/  0.00    0.00/  0.00    0.00/  0.00    0.00/  0.00    0.00/  0.00    0.00/  0.00    0.00/  0.00
+  d160_s2              0.00/  0.00    0.00/  0.00    0.00/  0.00    0.00/  0.00    0.00/  0.00    0.00/  0.00    0.00/  0.00
+
+F1 error (median, cents), mean over cells, per source (close vowels / others):
+  d040_5b_s1_b20k      +809/    +5    +716/    +8    +638/   +15    +618/   +17    +617/   +20    +604/   +20    +572/   +20
+  d040_5b_s2_b20k      +723/   -12    +709/    -6    +693/    -4    +676/    -4    +623/    -4    +559/    -2    +479/    -2
+  d160_s1              +270/   +15    +274/   +15    +228/   +20    +291/   +23    +464/   +23    +729/   +25    +726/   +23
+  d160_s2              +797/   +11    +736/   +14    +719/   +15    +721/   +14    +722/   +13    +682/   +13    +631/   +12
+
+F3 jump (cents), mean over cells, per source (close vowels / others):
+  d040_5b_s1_b20k        +1/    +1      +1/    +1      +1/    +1      +1/    +1      +1/    +1      +1/    +1      +1/    +1
+  d040_5b_s2_b20k        +1/    +1      +1/    +1      +1/    +1      +1/    +1      +1/    +1      +1/    +1      +1/    +1
+  d160_s1                +1/    +1      +1/    +1      +1/    +1      +1/    +1      +1/    +1      +1/    +1      +1/    +1
+  d160_s2                +1/    +1      +1/    +1      +1/    +1      +1/    +1      +1/    +1      +1/    +1      +1/    +1
+
+v3.1 R1 past the edge (off-line mean - Rd 2.7): d040_5b_s1_b20k +0.000 [+0.000, +0.000]; d040_5b_s2_b20k +0.000 [+0.000, +0.000] -> no effect
+    close: d040_5b_s1_b20k +0.000 [+0.000, +0.000]; d040_5b_s2_b20k +0.000 [+0.000, +0.000]
+    others: d040_5b_s1_b20k +0.000 [+0.000, +0.000]; d040_5b_s2_b20k +0.000 [+0.000, +0.000]
+v3.1 R2 within range (Rd 2.7 - Rd 1): d040_5b_s1_b20k +0.000 [+0.000, +0.000]; d040_5b_s2_b20k +0.000 [+0.000, +0.000] -> no effect
+    close: d040_5b_s1_b20k +0.000 [+0.000, +0.000]; d040_5b_s2_b20k +0.000 [+0.000, +0.000]
+    others: d040_5b_s1_b20k +0.000 [+0.000, +0.000]; d040_5b_s2_b20k +0.000 [+0.000, +0.000]
+D-160 R1 past the edge (off-line mean - Rd 2.7): d160_s1 +0.000 [+0.000, +0.000]; d160_s2 +0.000 [+0.000, +0.000] -> no effect
+    close: d160_s1 +0.000 [+0.000, +0.000]; d160_s2 +0.000 [+0.000, +0.000]
+    others: d160_s1 +0.000 [+0.000, +0.000]; d160_s2 +0.000 [+0.000, +0.000]
+D-160 R2 within range (Rd 2.7 - Rd 1): d160_s1 +0.000 [+0.000, +0.000]; d160_s2 +0.000 [+0.000, +0.000] -> no effect
+    close: d160_s1 +0.000 [+0.000, +0.000]; d160_s2 +0.000 [+0.000, +0.000]
+    others: d160_s1 +0.000 [+0.000, +0.000]; d160_s2 +0.000 [+0.000, +0.000]
+
+Readings:
+  v3.1: R1 past the edge (off-line mean - Rd 2.7): no effect
+  v3.1: R2 within range (Rd 2.7 - Rd 1): no effect
+  D-160: R1 past the edge (off-line mean - Rd 2.7): no effect
+  D-160: R2 within range (Rd 2.7 - Rd 1): no effect
+  overall: not reproduced by the source alone (phantom share < 0.05 in every source and model)
