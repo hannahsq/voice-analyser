@@ -3,7 +3,8 @@ chains/d164_gate.sh) with D-163's committed reports, line by line, after droppin
 (amendment 1: the dropped-formant lines of d163.txt and the B2 section of reported.txt). Also, as diagnostics that
 decide nothing: the gold-set predictions, suite metrics, probe scores and closed-phase columns against D-163's caches.
 
-    python scripts/analysis/d164_gate.py GATE_DIR   -> reports/analysis/d164/gate.{txt,json}
+    python scripts/analysis/d164_gate.py GATE_DIR               -> reports/analysis/d164/gate.{txt,json}
+    python scripts/analysis/d164_gate.py GATE_DIR --tolerance   -> reports/analysis/d164/gate_tolerance.txt (amendment 3)
 """
 
 from __future__ import annotations
@@ -58,6 +59,50 @@ def _compare(name: str, got: list[str], want: list[str]) -> dict:
                 d["max_abs_diff"] = max(abs(float(x) - float(y)) for x, y in zip(na, nb) if x != "nan" and y != "nan")
         diffs.append(d)
     return {"file": name, "lines": len(want), "identical": not diffs, "diffs": diffs}
+
+
+def _within(x: str, y: str) -> bool:
+    """Amendment 3: 3 significant figures, or one unit of the last printed decimal where that is coarser."""
+    if x == "nan" or y == "nan":
+        return x == y
+    a, b = float(x), float(y)
+    unit = 10.0 ** -(len(y.split(".")[1]) if "." in y else 0)
+    big = max(abs(a), abs(b))
+    sig = 10.0 ** (np.floor(np.log10(big)) - 2) if big > 0 else 0.0
+    return abs(a - b) <= max(unit, sig) * (1 + 1e-9)
+
+
+def tolerance(G: Path) -> None:
+    """Amendment 3's check on a gate directory -> reports/analysis/d164/gate_tolerance.txt."""
+    out_dir = G / "work/out"
+    pairs = [("gold_dev.txt", (D163 / "gold_dev.txt").read_text(encoding="utf-8").splitlines()),
+             ("gold_semi.txt", (D163 / "gold_semi.txt").read_text(encoding="utf-8").splitlines()),
+             ("reading.txt", _d163_reading()), ("reported.txt", _d163_reported())]
+    L = ["D-164 phase 4 under amendment 3's tolerance: each printed number within 3 significant figures of D-163's "
+         "(or one unit of its last printed decimal where coarser), and every line's text otherwise identical", ""]
+    ok = True
+    for name, want in pairs:
+        got = (out_dir / name).read_text(encoding="utf-8").splitlines()
+        bad, n_diff = [], 0
+        if len(got) != len(want):
+            bad.append(f"    {len(got)} lines against {len(want)}")
+        for k, (a, b) in enumerate(zip(got, want)):
+            if a == b:
+                continue
+            n_diff += 1
+            na, nb = NUM.findall(a), NUM.findall(b)
+            if len(na) != len(nb) or NUM.sub("#", a) != NUM.sub("#", b):
+                bad.append(f"    line {k + 1}: text differs")
+            else:
+                bad += [f"    line {k + 1}: {x} against {y} outside the tolerance"
+                        for x, y in zip(na, nb) if x != y and not _within(x, y)]
+        ok &= not bad
+        L.append(f"  {name:14s} {len(want):3d} lines, {n_diff} differ: " + ("WITHIN TOLERANCE" if not bad else "OUTSIDE"))
+        L += bad
+    L += ["", f"Gate under amendment 3: {'PASSES' if ok else 'FAILS'}"]
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "gate_tolerance.txt").write_text("\n".join(L) + "\n", encoding="utf-8")
+    print("\n".join(L))
 
 
 def _leaves(x, pre=""):
@@ -154,4 +199,7 @@ def main() -> None:
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    main()
+    if "--tolerance" in sys.argv:
+        tolerance(Path(next(a for a in sys.argv[1:] if a != "--tolerance")).resolve())
+    else:
+        main()

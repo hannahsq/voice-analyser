@@ -1,0 +1,8 @@
+D-164 phase 4 under amendment 3's tolerance: each printed number within 3 significant figures of D-163's (or one unit of its last printed decimal where coarser), and every line's text otherwise identical
+
+  gold_dev.txt    36 lines, 0 differ: WITHIN TOLERANCE
+  gold_semi.txt   36 lines, 1 differ: WITHIN TOLERANCE
+  reading.txt     31 lines, 0 differ: WITHIN TOLERANCE
+  reported.txt    41 lines, 0 differ: WITHIN TOLERANCE
+
+Gate under amendment 3: PASSES
