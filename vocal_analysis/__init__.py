@@ -1,8 +1,8 @@
 """Real-time vocal analysis pipeline (MK II). See docs/voice-analyser-mk2-plan.md.
 
-Since D-164 the synthesisers, the resynthesis render path and the back end live in the `vocal-synth` package, and the
+Since D-164 the synthesisers, the resynthesis render path and the back end live in the `voice-analyser-synth` package, and the
 evaluation code (gold-set loaders, tiers, metrics, references, probes, baselines, manifests, config, device) in
-`voice-bench`. Their old import paths stay valid as aliases of the same module objects (`_PACKAGES`, `_PARTIAL`), so
+`voice-analyser-bench`. Their old import paths stay valid as aliases of the same module objects (`_PACKAGES`, `_PARTIAL`), so
 every older script and decision's code path runs unchanged.
 """
 
@@ -16,20 +16,20 @@ __version__ = "0.0.1"
 
 # whole packages or modules: old name -> new name (a prefix match, so submodules follow)
 _PACKAGES = {
-    "vocal_analysis.synth": "vocal_synth.synth",
-    "vocal_analysis.backend": "vocal_synth.backend",
-    "vocal_analysis.baselines": "voice_bench.baselines",
-    "vocal_analysis.config": "voice_bench.config",
-    "vocal_analysis.device": "voice_bench.device",
-    "vocal_analysis.model": "voice_bench.model",  # the probes' `from ...model import` when run as `-m vocal_analysis...`
-    "vocal_analysis.data.manifest": "voice_bench.data.manifest",
-    "vocal_analysis.data.download": "voice_bench.data.download",
-    "vocal_analysis.eval.teacher_eval": "voice_bench.eval.model_eval",  # D-164 amendment 1: moved and renamed
+    "vocal_analysis.synth": "voice_analyser_synth.synth",
+    "vocal_analysis.backend": "voice_analyser_synth.backend",
+    "vocal_analysis.baselines": "voice_analyser_bench.baselines",
+    "vocal_analysis.config": "voice_analyser_bench.config",
+    "vocal_analysis.device": "voice_analyser_bench.device",
+    "vocal_analysis.model": "voice_analyser_bench.model",  # the probes' `from ...model import` when run as `-m vocal_analysis...`
+    "vocal_analysis.data.manifest": "voice_analyser_bench.data.manifest",
+    "vocal_analysis.data.download": "voice_analyser_bench.data.download",
+    "vocal_analysis.eval.teacher_eval": "voice_analyser_bench.eval.model_eval",  # D-164 amendment 1: moved and renamed
 }
 # packages that stay here but had some submodules moved: package -> (new package, moved submodules)
 _PARTIAL = {
-    "vocal_analysis.resynth": ("vocal_synth.resynth", frozenset(("render", "tracks", "inverse", "audio"))),
-    "vocal_analysis.eval": ("voice_bench.eval", frozenset(("datasets", "probes", "tiers", "metrics", "phonation",
+    "vocal_analysis.resynth": ("voice_analyser_synth.resynth", frozenset(("render", "tracks", "inverse", "audio"))),
+    "vocal_analysis.eval": ("voice_analyser_bench.eval", frozenset(("datasets", "probes", "tiers", "metrics", "phonation",
                                                            "closed_phase", "qcp", "invariance", "report"))),
 }
 
@@ -72,7 +72,7 @@ class _Alias(importlib.abc.MetaPathFinder, importlib.abc.Loader):
 
     def exec_module(self, module):
         # importlib sets __spec__ to the alias's spec even on a module it did not create; put the real one back, so
-        # the module's relative imports keep resolving inside vocal_synth (__package__ and __spec__.parent agree)
+        # the module's relative imports keep resolving inside voice_analyser_synth (__package__ and __spec__.parent agree)
         for alias, real in self._real_specs.items():
             if real.name == module.__name__:
                 module.__spec__ = real
@@ -81,6 +81,6 @@ class _Alias(importlib.abc.MetaPathFinder, importlib.abc.Loader):
 if not any(isinstance(f, _Alias) for f in sys.meta_path):
     sys.meta_path.insert(0, _Alias())
 
-# voice-bench scores models through an adapter (voice_bench/model.py); ours wraps models.infer. An environment
+# voice-analyser-bench scores models through an adapter (voice_analyser_bench/model.py); ours wraps models.infer. An environment
 # variable, so worker processes inherit it; a value already set wins
-os.environ.setdefault("VOICE_BENCH_ADAPTER", "vocal_analysis.bench_adapter")
+os.environ.setdefault("VOICE_ANALYSER_BENCH_ADAPTER", "vocal_analysis.bench_adapter")

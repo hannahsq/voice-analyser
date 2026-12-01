@@ -1,6 +1,6 @@
-"""voice-bench's model adapter for voice-analyser's teachers (D-164; the protocol is in voice_bench/model.py).
+"""voice-analyser-bench's model adapter for voice-analyser's teachers (D-164; the protocol is in voice_analyser_bench/model.py).
 
-`vocal_analysis` sets VOICE_BENCH_ADAPTER to this module when imported, so the probes and the acceptance scorer call
+`vocal_analysis` sets VOICE_ANALYSER_BENCH_ADAPTER to this module when imported, so the probes and the acceptance scorer call
 the same `load_teacher` and `analyse` they called before the split. The optional attributes keep the gold sets' cache
 keys and descriptions as `eval/teacher_eval.py` made them (D-164 amendment 1).
 """

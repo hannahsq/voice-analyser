@@ -23,7 +23,7 @@ import numpy as np
 from ..data.manifest import ManifestRow
 from ..synth.shards import _git_commit, _pack
 from .render import FS, ResynthConfig, render_variant, source_from_audio
-from .audio import _analysis_name, load_audio  # noqa: F401  (moved to vocal-synth, D-164; re-exported)
+from .audio import _analysis_name, load_audio  # noqa: F401  (moved to voice-analyser-synth, D-164; re-exported)
 
 FORMAT_VERSION = 1
 ANALYSIS_KEYS = ("f0", "voiced_p", "sonorant_p", "formants", "bandwidths", "formant_sigma_cents")
