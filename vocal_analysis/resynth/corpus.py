@@ -16,7 +16,6 @@ import json
 import os
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import asdict
-from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
@@ -24,26 +23,10 @@ import numpy as np
 from ..data.manifest import ManifestRow
 from ..synth.shards import _git_commit, _pack
 from .render import FS, ResynthConfig, render_variant, source_from_audio
+from .audio import _analysis_name, load_audio  # noqa: F401  (moved to voice-analyser-synth, D-164; re-exported)
 
 FORMAT_VERSION = 1
 ANALYSIS_KEYS = ("f0", "voiced_p", "sonorant_p", "formants", "bandwidths", "formant_sigma_cents")
-
-
-def load_audio(path: str | Path) -> np.ndarray:
-    """Mono float64 at 16 kHz."""
-    import soundfile as sf
-    from scipy.signal import resample_poly
-
-    x, sr = sf.read(str(path), dtype="float64", always_2d=True)
-    x = x.mean(axis=1)
-    if sr != FS:
-        r = Fraction(FS, sr)
-        x = resample_poly(x, r.numerator, r.denominator)
-    return x
-
-
-def _analysis_name(path: str) -> str:
-    return path.replace("/", "__").rsplit(".", 1)[0] + ".npz"
 
 
 def file_sha256(path: str | Path) -> str:
