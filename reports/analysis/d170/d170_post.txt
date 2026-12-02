@@ -1,0 +1,7 @@
+D-170 post hoc (deciding nothing)
+d040_5b_s1_b20k trunk: CV-fitted probe on KL held-out, closed vs open: AUC 0.599 (KL-fitted on CV was 0.592)
+d040_5b_s1_b20k input: CV-fitted probe on KL held-out, closed vs open: AUC 0.513 (KL-fitted on CV was 0.556)
+d040_5b_s2_b20k trunk: CV-fitted probe on KL held-out, closed vs open: AUC 0.527 (KL-fitted on CV was 0.439)
+d040_5b_s2_b20k input: CV-fitted probe on KL held-out, closed vs open: AUC 0.519 (KL-fitted on CV was 0.555)
+KL: murmur minus vowel, overall level -1.4 dB; band shape (40-300 / 300-1000 / 1000-3000 / 3000-8000 Hz, re frame mean) -0.7 -1.5 +1.3 +1.6 dB
+CV: murmur minus vowel, overall level -5.1 dB; band shape (40-300 / 300-1000 / 1000-3000 / 3000-8000 Hz, re frame mean) +5.0 -3.1 -3.0 -4.2 dB
