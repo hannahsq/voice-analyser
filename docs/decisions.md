@@ -6144,3 +6144,41 @@ Synthetic and training only; descriptive.
   - **C4**: 20 clips, 143 murmur targets (m 53, n 48, ŋ 42), 38 % of frames closed, every check holds; 3.3 s of CPU per second of audio (the murmur labels' root search on top of the waveguide).
   - *Reading*: KL can now render murmurs whose three places stay apart for every sampled speaker, with labels that match what the waveguide does. /n/'s zeros are high against the classic measurements because the sampler's port sits 0.7 cm above the 1996 speaker's; that and /n/'s weak pairing (half its zeros between two poles) are the things to settle before any model trains on these labels.
 - *Not in this decision*: any training or evaluation set, any model, the gate and the nasal heads (a later registration, after a frozen-trunk probe of murmur frames), oral stops (closure with the port closed), the cascade and interactive engines, the port's place.
+
+## D-170 (registered 2026-12-02, Hannah: "would you be able to test whether v3.1's trunk can tell the murmur frames apart? Presumably if not we'd need to add them to the training mix somehow before we add the heads?"; seen beforehand: D-168 and D-169's results; the Common Voice Korean frame-label counts below (TextGrids only); a mechanics check of the feature code on one file (the windowed per-frame extraction reproduces `analyse`'s voicing exactly); nothing of any model's features on murmurs): can v3.1's frozen trunk tell nasal murmur frames from vowel frames, on KL's murmurs and on real speech? And do KL's murmurs look like real ones to it?
+
+*Status*: registered.
+
+- *Why*: the next step in considering.md's murmur order (2026-12-02), as D-108 was for nasalised vowels (presence AUC 0.83, per clip). A gate works per frame, so this probe is per frame. It decides whether the gate and nasal heads can start from the frozen trunk, or whether the trunk has to learn murmurs first. Whatever it finds, the nasal heads need murmur-labelled synthetic clips in training, since only a synthesiser gives pole, zero and length targets. Real speech gives the gate a label through an alignment.
+- *Models*: v3.1, both seeds (`d040_5b_s1_b20k`, `d040_5b_s2_b20k`), frozen, fp32.
+- *Features*, per frame (frame i at i × 10 ms, `infer.analyse`'s 400-frame windows, each frame from its most central window): the encoder's output (128 dims, D-082's hook). Input baseline: the VQT log power the model is given (363 bins).
+- *Data*:
+  - **KL** (D-169): 360 clips to fit (seed 1701) and 120 held out (seed 1702), `kl_set` defaults with `p_murmur_target` 0.5. Each clip's murmurs share one place, cycling /m/, /n/, /ŋ/ by clip index. Frames the clip labels voiced; closed frames (`closure`) against open ones. Frames within 3 of a closure change are left out of both classes.
+  - **Common Voice 27.0 Korean** (CC0, never in a training pool; D-063's MFA alignment, `korean_mfa`): 1,769 files, 114 speakers. Middle 50 % of segments of at least 50 ms. Nasals: m, mʲ, mː (/m/); n, nː, ɲ (/n/); ŋ. Vowels: the 14 monophthong labels. Word-initial nasals are left out of the nasal class: Korean weakens their nasality, and they're scored separately. Frames the model calls voiced (`voiced_p` > 0.5). Labelled frames before that gate: 45,919 nasal (/m/ 9,725, /n/ 29,946, /ŋ/ 6,248), 123,317 vowel, 4,733 word-initial nasal. Up to 40,000 of each class are sampled, peak-normalised to 0.5.
+- *Probes*: logistic regression on standardised features, balanced class weights.
+  - KL: fitted on up to 60,000 frames; C from {0.001, 0.01, 0.1, 1} by clip-grouped 5-fold CV; scored on the held-out clips.
+  - Common Voice: speaker-grouped 5-fold out-of-fold scores, C from {0.01, 0.1, 1} picked once by the same grouped CV.
+  - Nulls: 50 label permutations (KL), 5 (Common Voice).
+  - Intervals: 1,000 bootstrap resamples of clips or speakers.
+- *Measures*:
+  - **KL AUC**: closed against open, held out.
+  - **CV AUC**: nasal against vowel, out of fold.
+  - **Transfer AUC**: the KL-fitted probe scored on the Common Voice frames.
+  - Reported, deciding nothing:
+    - the input baseline for each;
+    - KL murmurs against nasalised vowels (port > 0.05 cm²);
+    - KL place, 3-way balanced accuracy on closed frames;
+    - CV AUC with vowels next to a nasal left out;
+    - CV /m/ against /n/;
+    - how often the KL probe scores word-initial nasals above vowels.
+- *Rule*, on the trunk:
+  - **Q1, does it tell murmurs from vowels?** "**Yes**" if CV AUC ≥ 0.90 and KL AUC ≥ 0.95 on both seeds; "**no**" if CV AUC < 0.75 on both; otherwise "**partly**".
+  - **Q2, do KL's murmurs look like real ones to it?** "**Yes**" if the transfer AUC ≥ 0.85 on both seeds; "**no**" if < 0.70 on both; otherwise "**partly**".
+- *Expectation written beforehand*: Q1 "yes", with the input close behind: a murmur's spectrum is distinct (weak above 1 kHz, a strong low resonance). Q2 open: KL's clips have no channel, and v3.1 never saw the waveguide.
+- *What follows*:
+  - Murmur-labelled clips go into training before the heads in every case.
+  - Q1 "yes": the gate and the nasal heads can be tried first on the frozen trunk (as D-162 did), with KL murmur clips as their data, before a training arm.
+  - Q1 "partly" or "no": the trunk has to learn murmurs itself: a training arm with murmur clips in the mix, the heads, and a guard on the non-nasal formants (D-080).
+  - Q2 "no" or "partly": find what separates KL's murmurs from real ones (source, level, channel) before mixing them in.
+  - KL renders at about 3.3 s of CPU per second of audio, so a training pool may call for murmurs in the tube engine (`branches.murmur_transfer` gives the transfer function directly). That is a later decision.
+- *Cost*: CPU render (480 clips), about 15 min of GPU for features, CPU probes. Chain `scripts/analysis/chains/d170.sh`, script `scripts/analysis/d170_murmur_probe.py`, report `reports/analysis/d170/`.
