@@ -6313,3 +6313,45 @@ Synthetic and training only; descriptive.
   - **Check 2, "partly"**. STH96's shapes through CHIMERA (D1) make CHIMERA's /n/ 2.8 dB brighter in the 1000-TOP band (+0.6 → +3.4), just short of the bar. Its lowest peak rises from 365 to 442 Hz and the level from −5.8 to −2.9 dB. /m/ moves 0.1 dB.
     - The engines still differ by 1.6 dB on STH96's /n/ (+3.4 through CHIMERA against our +5.0). That is the part their discretisation and losses may account for.
   - *Reading*: both directions agree that /n/'s brightness in our model comes mostly from STH96's closed cavity, the narrow stretch just behind the closure. Check 2 falls 0.2 dB short of its bar, so by the registration this combination goes to Hannah. STH96's /n/ is one man's sustained MRI; CHIMERA's is an articulatory model's, with no source given. So swapping CHIMERA's in isn't a measured fix. What it shows is which part of the shape to look at.
+
+## D-174 (registered 2026-12-03, Hannah: "I'd go with fujimura's targets for now, yeah"; seen beforehand: D-169 to D-173's results, including the poles and band scores of the current, Dang (D-171's nose-ingredient variant B) and CHIMERA noses with STH96's unchanged /m/ and /n/ at perimeter ×1, and STH96's /n/ anchor behind its closure (sections 23-33: 0.96, 0.89, 1.22, 1.3, 1.3, 1.14, 0.77, 0.34, 0.15, 0.22, 0.21 cm²; closed 34-39); nothing of any other candidate below): a KL murmur revision chosen against Fujimura (1962)'s targets
+
+*Status*: **registered 2026-12-03**. Candidates are scored in the continuous model. A synthesis change follows only if the rule says so.
+
+- *Why*: D-170 to D-173 found two separate faults in our murmurs.
+  - **/m/**: the lowest murmur pole sits at 329 Hz (Fujimura 280-290). Dang's or CHIMERA's measured nose geometry lowers it to 269-299 Hz.
+  - **/n/**: our murmur is bright and its zero is high (2547 Hz against 1450-2200) because of STH96's narrow stretch just behind the closure. CHIMERA's wider cavity moves the zero to 1940 Hz.
+
+  The dev MRI has no /n/ frame to measure the cavity from (vtl-mri's counts, 2026-12-03), so the shape is chosen against Fujimura's measured acoustics. Measured /n/ shapes, when they exist, check it later.
+- *Setting*: as `fujimura_check.py` and D-173 check 1. Story's size, STH96's anchors through `murmur.murmur_shape` (no context blend), STH96's ports, the port at `branches.port_position_cm`. The reference is Story's /A i u E o/ through `tube.transfer`. The continuous model (`branches.murmur_transfer`, `murmur_poles`) is extended in the script to take a per-section nasal perimeter factor, with the same equations.
+- *Candidates*: one nose for both places, one /n/ variant, and /m/ unchanged in its oral shape.
+  - **Nose** (×2 perimeter scales, ×1 and ×2 on the nose's perimeter factor, for the higher bandwidths):
+    - **N0**: the current central nose;
+    - **N1**: Dang's Table II geometry with per-portion perimeters, one lumped maxillary sinus (33 cm³, ostium 0.123 cm² × 0.41 cm at 6.1 cm), rigid walls (D-171's nose-ingredient variant B);
+    - **N2**: CHIMERA's nose (D-172's B1).
+  - **/n/ behind the closure**, with k0 the first closed section and m = round(T / section length) sections replaced:
+    - **S0**: STH96 as it is;
+    - **W(T)**, a wedge: the m sections before k0 fall linearly from the area of section k0 − m − 1 toward 0 at the closure face, so section i of the ramp (0 at the back) is A·(1 − (i + 1) / (m + 1));
+    - **F(T)**, a filled neck: the m sections before k0 are raised to at least the median open area between the port and section k0 − m;
+    - T ∈ {0.4, 0.8, 1.2, 1.6, 2.0} cm for both.
+  - That makes 6 nose settings × 11 /n/ variants, scored on the man's size only.
+- *Targets* (Fujimura 1962, talker KS, read from his figures and Table I):
+  - **T1**: the lowest murmur pole at 250-320 Hz with a bandwidth of 30-100 Hz, for /m/ and /n/.
+  - **T2**: no spectral peak between 400 and 800 Hz with a prominence of at least 3 dB, in |H| on a 2 Hz grid over 100-2000 Hz.
+    - This restates D-171's T2, before any candidate is seen. A pole between 400 and 800 Hz with a zero right beside it (the sinus pair) cancels in the spectrum, and Fujimura's statement is about the spectrum ("no energy around 600 Hz").
+  - **T4**: each band (100-300 / 300-1000 / 1000-TOP; TOP 2300 Hz for /m/, 3000 for /n/) within 2 dB of Fujimura's: /m/ +4.05 / −4.15 / +0.65 (his two sets' mean), /n/ +4.3 / −2.1 / −2.0.
+  - **T5**: /n/'s first nostril zero at 1450-2200 Hz.
+  - *Reported, not targets*: D-171's T3 (the median bandwidth of poles at 1-3 kHz, his 60-280 Hz), since his own two /m/ fits disagree on it (40 and 120 Hz); /n/'s zero bandwidth (his 450-600 Hz); /ŋ/ against his KS /ŋ/ (formants 350, 1050, 1900, 2750 Hz; bandwidths 80, 100, 230, 100).
+- *Check, not used for choosing*: real Common Voice Korean on D-170's measure (4 bands, 40-300 / 300-1000 / 1000-3000 / 3000-8000 Hz, and the overall level against the vowels): level within 2 dB of −5.1, each band within 2.5 dB of +5.0 / −3.1 / −3.0 / −4.2, for /m/ and /n/.
+- *Rule*:
+  - Among the candidates meeting T1, T2 and T4 for /m/ and /n/, and T5 for /n/, the one with the smallest summed |T4 error| over both places is chosen.
+  - A tie goes to the fewer changes, in this order: N0 before N1 / N2, perimeter ×1 before ×2, S0 before W before F, smaller T first.
+  - **"Met"** if that candidate also passes the Common Voice check. **"Partly"** if it fails the check, or if no candidate meets every target; the best by targets met, then summed |T4 error|, is then reported. **"Not met"** if no candidate meets T1 and T4 together.
+  - KL changes only on "met". Otherwise the result goes to Hannah.
+- *On "met", the synthesis change* (voice-analyser-synth, KL only; cascade and tube golden cases identical; KL's regenerated with reason "D-174"):
+  - The chosen nose becomes `branches.nasal`'s central value. Per-section perimeter goes into KL's loss filters and the continuous model if N1 is chosen. The random draws keep their relative spreads around the new centre.
+  - The /n/ variant is applied to the anchor in `murmur.py` before the context blend.
+  - The waveguide must agree with the continuous model as in D-169's C2.
+  - Nasalised vowels change with the nose. The median change of F1-F3 labels on `kl_set`'s nasalised frames is reported.
+  - D-170's probe on the new murmurs follows as its own registration.
+- *Cost*: minutes of CPU. Script `scripts/analysis/d174_fit.py`, report in `reports/analysis/d174/`.
