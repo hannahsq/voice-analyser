@@ -6278,3 +6278,27 @@ Synthetic and training only; descriptive.
     - **/n/**: CHIMERA is genuinely duller than ours, and not through its nose. That is the "holds, not the nose" branch: the cause lies on its oral side or in its discretisation. Fujimura put /n/'s damping on the wedge-shaped termination of the oral cavity behind the closure, which D-171 left out of scope.
     - **/m/**: much of the difference was the reference. What remains (1.7 dB) is small next to ours minus Fujimura's (+2.9 / +4.4 dB against his two sets).
   - *Next (not registered)*: swap the oral side, as check 2 swapped the nose. CHIMERA's closed /n/ (and /m/) area function goes into our continuous model with our nose. If our /n/ then turns dull, the closed cavity's shape is the cause, and STH96's /n/ shape or its closure edge is what to revise. The converse, STH96's shapes through CHIMERA, would confirm it.
+
+## D-173 (registered 2026-12-03, Hannah: "Could you please run both?"; seen beforehand: D-171's and D-172's results; STH96's /m/ and /n/ anchors as `murmur.murmur_shape` gives them at Story's size (44 sections of 0.397 cm, port after section 22, closures at sections 41-43 for /m/ and 34-39 for /n/); nothing of CHIMERA's closed area functions or of either swap): does the closed oral cavity make CHIMERA's /n/ dull?
+
+*Status*: **registered 2026-12-03**. No model, no synthesis change; two descriptive checks with readings fixed now.
+
+- *Why*: D-172 found CHIMERA's /n/ 4.3 dB duller than ours above 1 kHz against a shared vowel reference, and its nose isn't the cause. What's left is the oral side or CHIMERA's discretisation. Fujimura put /n/'s damping on the wedge-shaped oral cavity behind the closure. Swapping the closed oral area function between the engines, one direction in each check, separates the two.
+- *Measures*: Fujimura's bands (`fujimura_check.bands`, TOP 2300 / 3000 Hz), D-170's level over 50-7945 Hz, and the lowest murmur peak or pole. **/n/ decides; /m/ is reported**: D-172 left only 1.7 dB between the engines for /m/.
+- **Check 1, CHIMERA's closed cavity in our continuous model**:
+  - *Setup*: as D-172's check 2 (B0: the current central nose; STH96's ports; Story's vowels through `tube.transfer`). Only the oral area function changes:
+    - **C0**: STH96's shape (D-172's B0, the baseline);
+    - **C1**: CHIMERA's own posture for the man's body (port 0.45 cm², as D-171). Its pharynx and oral areas per node and their lengths come from the driver's new `shapes` mode. The port sits at the pharynx tube's end, as in CHIMERA. Nodes below its closed area (2e-4 cm²) become exact closures. The result goes onto KL's sections through `kl._controls(..., closable=True)`, as `fujimura_check.py` does.
+  - *Reported, deciding nothing*: C1 scaled uniformly to Story's length (C1s), since CHIMERA's tract length differs.
+  - *Reading, C1 against C0, /n/'s 1000-TOP band*: "**the closed cavity is the cause**" if it falls by at least 3 dB; "**not the cavity**" if by less than 1 dB; "**partly**" otherwise.
+- **Check 2, STH96's shapes through CHIMERA**:
+  - *Setup*: as D-172's check 1 (man's body; Story's vowels through CHIMERA as the reference). Two shapes, both with CHIMERA's port at 0.45 cm²:
+    - **D0**: CHIMERA's own /m/ and /n/ postures (D-172's numbers);
+    - **D1**: STH96's shapes through the area override, the first 22 sections to the pharynx tube and the rest to the oral tube, with their own lengths.
+  - *Resampling*: the driver's new `override` mode resamples linearly as D-135 did, except that a node whose centre falls on a closed source section is closed, so that the closure survives. The vowels go through the same mode with the port shut.
+  - *Reading, D1 against D0, /n/'s 1000-TOP band*: "**confirms**" if it rises by at least 3 dB toward ours; "**doesn't**" if by less than 1 dB; "**partly**" otherwise.
+- *What follows*, for every combination:
+  - **Cavity is the cause, and check 2 confirms**: the shape behind /n/'s closure is what to revise. Next is a registered revision of the murmur shapes (CHIMERA-like or Fujimura's wedge, the closure edge), judged by D-171's T1-T4.
+  - **Neither**: the difference lies in CHIMERA's discretisation or lumped elements. We stop following CHIMERA there, and go back to Fujimura's targets with the port's place.
+  - **Any other combination**: reported, and the next step is chosen with Hannah.
+- *Cost*: seconds of CPU. The script `scripts/analysis/d173_cavity.py` needs `$CHIMERA_DRIVER`; the report goes in `reports/analysis/d173/`.
