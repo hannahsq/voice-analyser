@@ -6313,10 +6313,11 @@ Synthetic and training only; descriptive.
   - **Check 2, "partly"**. STH96's shapes through CHIMERA (D1) make CHIMERA's /n/ 2.8 dB brighter in the 1000-TOP band (+0.6 → +3.4), just short of the bar. Its lowest peak rises from 365 to 442 Hz and the level from −5.8 to −2.9 dB. /m/ moves 0.1 dB.
     - The engines still differ by 1.6 dB on STH96's /n/ (+3.4 through CHIMERA against our +5.0). That is the part their discretisation and losses may account for.
   - *Reading*: both directions agree that /n/'s brightness in our model comes mostly from STH96's closed cavity, the narrow stretch just behind the closure. Check 2 falls 0.2 dB short of its bar, so by the registration this combination goes to Hannah. STH96's /n/ is one man's sustained MRI; CHIMERA's is an articulatory model's, with no source given. So swapping CHIMERA's in isn't a measured fix. What it shows is which part of the shape to look at.
+  - *Correction (2026-12-03, after D-174's result)*: the reading above went further than check 1 shows. C1 swapped CHIMERA's whole /n/ tract (pharynx and oral cavity), not only the stretch behind the closure. D-174 then filled STH96's neck alone: that moved /n/'s zero into Fujimura's range but moved the 1000-TOP band by at most 0.4 dB. So the neck explains the zero, not the brightness. Where in CHIMERA's tract the 4 dB comes from is open; its much wider pharynx is the first candidate.
 
 ## D-174 (registered 2026-12-03, Hannah: "I'd go with fujimura's targets for now, yeah"; seen beforehand: D-169 to D-173's results, including the poles and band scores of the current, Dang (D-171's nose-ingredient variant B) and CHIMERA noses with STH96's unchanged /m/ and /n/ at perimeter ×1, and STH96's /n/ anchor behind its closure (sections 23-33: 0.96, 0.89, 1.22, 1.3, 1.3, 1.14, 0.77, 0.34, 0.15, 0.22, 0.21 cm²; closed 34-39); nothing of any other candidate below): a KL murmur revision chosen against Fujimura (1962)'s targets
 
-*Status*: **registered 2026-12-03**. Candidates are scored in the continuous model. A synthesis change follows only if the rule says so.
+*Status*: **done 2026-12-03: "not met"; no candidate reaches Fujimura's band shape, so KL is unchanged** (see Result). Registered 2026-12-03. Candidates scored in the continuous model.
 
 - *Why*: D-170 to D-173 found two separate faults in our murmurs.
   - **/m/**: the lowest murmur pole sits at 329 Hz (Fujimura 280-290). Dang's or CHIMERA's measured nose geometry lowers it to 269-299 Hz.
@@ -6355,3 +6356,16 @@ Synthetic and training only; descriptive.
   - Nasalised vowels change with the nose. The median change of F1-F3 labels on `kl_set`'s nasalised frames is reported.
   - D-170's probe on the new murmurs follows as its own registration.
 - *Cost*: minutes of CPU. Script `scripts/analysis/d174_fit.py`, report in `reports/analysis/d174/`.
+- *Result (2026-12-03, `reports/analysis/d174/d174_fit.txt`)*: **"not met"**. No candidate meets T1 and T4 together, so KL is not changed.
+  - **T4 fails everywhere**. The 1000-TOP band is +4.2 to +6.2 dB for /m/ (Fujimura +0.65) and +4.8 to +6.0 for /n/ (Fujimura −2.0), for every nose, perimeter and /n/ variant.
+    - A measured nose deepens the 300-1000 band (−7.6 to −7.8 for /m/) more than it lifts the low band.
+    - Doubling the nasal perimeter moves the bands by at most 0.5 dB.
+  - **T1**: met for /m/ by Dang's nose (270 Hz, bandwidth 58) and CHIMERA's (299, 72; ×2: 294, 84). For /n/ only Dang's meets it (283-287 Hz, bandwidth 48-55); CHIMERA's /n/ stays at 341-351 Hz. The current nose meets it for neither.
+  - **T2**: met for /m/ with the current and CHIMERA's noses; Dang's leaves a 438 Hz peak (5.1-5.7 dB). Failed for /n/ by every candidate: a peak at 536-630 Hz of 5.1-15.2 dB, lowest with CHIMERA's nose.
+  - **T5**: the filled neck of 0.8 cm or more puts /n/'s zero inside Fujimura's range (2008, 1897, 1855 and 1822 Hz for 0.8-2.0 cm). The wedge doesn't (2301-2649 Hz). The zero's bandwidth stays 27-36 Hz in every candidate (Fujimura 450-600).
+  - *Best by the rule* (targets met, then summed |T4 error|): Dang's nose ×1 with the 2.0 cm filled neck, 3 of 7. It fails the Common Voice check (level −0.1 / +2.6 dB for /m/ / /n/ against −5.1).
+  - *Reported*: T3's median bandwidth at 1-3 kHz is 41-45 Hz (Fujimura's Table I 90-280). /ŋ/ with that nose has poles at 291, 627, 1195 and 2080 Hz (KS: 350, 1050, 1900, 2750).
+  - *Reading*:
+    - **The neck behind /n/'s closure sets its zero, but not the brightness**. The filled neck moves the zero by 700 Hz and the 1000-TOP band by at most 0.4 dB.
+    - So D-173's check 1 does not show what its reading said. C1 swapped CHIMERA's whole /n/ tract, pharynx included, not only the cavity behind the closure. Its 4 dB drop must come from elsewhere in that tract. CHIMERA's /n/ pharynx is wide (3.0-5.0 cm² over most of it); STH96's is narrow (0.15-0.36 cm² over its first 2.4 cm, then 0.7-2.9).
+    - A zero as wide as Fujimura's /n/ zero (450-600 Hz) needs losses at the closed cavity, which no candidate here adds.
