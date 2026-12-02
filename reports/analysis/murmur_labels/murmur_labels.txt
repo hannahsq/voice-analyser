@@ -1,0 +1,40 @@
+576 configurations, 2 failed
+== lips open (nasalised vowel, branched_poles): oral labels below 4 kHz 451, mixed 31%
+     port 0.2 cm2: mixed 23%
+     port 0.8 cm2: mixed 40%
+== /m/ (144): side branch 7.6 cm [6.5-8.7]
+   first oral zero median 791 Hz [5-95 % 456-1042]; none below 5000 Hz in 2
+     L 12.95: first zero median 901 Hz
+     L 14.50: first zero median 752 Hz
+     L 15.60: first zero median 892 Hz
+     L 17.46: first zero median 694 Hz
+   lowest pole median 367 Hz [5-95 % 271-459], its oral share median 0.44; poles below 4 kHz median 6
+   sinus zero median 530 Hz
+   port 0.2 cm2: oral labels below 4 kHz 225, mixed 35%
+   port 0.8 cm2: oral labels below 4 kHz 233, mixed 50%
+   zeros below 4 kHz 178: nearest pole median 154 c, second 473 c; clear partner (< 300 c, the next at least twice as far) 53%
+   partner pole's oral share median 0.91; partner labelled oral (clear) 71%
+== /n/ (144): side branch 5.9 cm [5.0-6.7]
+   first oral zero median 929 Hz [5-95 % 636-1476]; none below 5000 Hz in 2
+     L 12.95: first zero median 1025 Hz
+     L 14.50: first zero median 886 Hz
+     L 15.60: first zero median 992 Hz
+     L 17.46: first zero median 777 Hz
+   lowest pole median 373 Hz [5-95 % 271-473], its oral share median 0.42; poles below 4 kHz median 6
+   sinus zero median 530 Hz
+   port 0.2 cm2: oral labels below 4 kHz 222, mixed 36%
+   port 0.8 cm2: oral labels below 4 kHz 225, mixed 51%
+   zeros below 4 kHz 142: nearest pole median 161 c, second 523 c; clear partner (< 300 c, the next at least twice as far) 61%
+   partner pole's oral share median 0.95; partner labelled oral (clear) 87%
+== /ŋ/ (144): side branch 1.7 cm [1.5-2.0]
+   first oral zero median 3914 Hz [5-95 % 3482-4858]; none below 5000 Hz in 96
+     L 12.95: first zero median 4458 Hz
+     L 14.50: first zero median 4007 Hz
+     L 15.60: first zero median 3822 Hz
+     L 17.46: first zero median 3615 Hz
+   lowest pole median 406 Hz [5-95 % 288-541], its oral share median 0.26; poles below 4 kHz median 5
+   sinus zero median 530 Hz
+   port 0.2 cm2: oral labels below 4 kHz 158, mixed 59%
+   port 0.8 cm2: oral labels below 4 kHz 165, mixed 62%
+   zeros below 4 kHz 26: nearest pole median 106 c, second 267 c; clear partner (< 300 c, the next at least twice as far) 65%
+   partner pole's oral share median 1.00; partner labelled oral (clear) 88%
