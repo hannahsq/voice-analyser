@@ -1,0 +1,42 @@
+D-169 checks C3 (N 200 per place) and C4 (20 clips)
+C3, context vowel as kl_set (box; deciding):
+label failures 0 of 600 (0.0%)
+  /m/ first zero x L/17.46: median 957, 5-95 % 739-1173 Hz; none below 7.5 kHz 0%
+  /n/ first zero x L/17.46: median 2529, 5-95 % 2125-3006 Hz; none below 7.5 kHz 0%
+  /ng/ first zero x L/17.46: median 5698, 5-95 % 4207-none below 7.5 kHz Hz; none below 7.5 kHz 27%
+  medians ordered True; /m/ 95th < /n/ 5th True; /n/ 95th < /ŋ/ 5th True -> C3 PASS
+    L < 14  ( 85): raw first zero median 1368 Hz, inside Fujimura's 750-1250 Hz 36%
+    14-16   ( 47): raw first zero median 1094 Hz, inside Fujimura's 750-1250 Hz 77%
+    L >= 16 ( 68): raw first zero median 971 Hz, inside Fujimura's 750-1250 Hz 93%
+    zeros below 4 kHz 222: clear partner 79%, partner's oral share median 0.89
+    poles below 4 kHz median 6; lowest pole median 396 Hz, its oral share 0.41; raw zero nan-median 1139 Hz
+    L < 14  ( 80): raw first zero median 3637 Hz, inside Fujimura's 1450-2200 Hz 0%
+    14-16   ( 51): raw first zero median 2906 Hz, inside Fujimura's 1450-2200 Hz 0%
+    L >= 16 ( 69): raw first zero median 2514 Hz, inside Fujimura's 1450-2200 Hz 9%
+    zeros below 4 kHz 183: clear partner 55%, partner's oral share median 0.52
+    poles below 4 kHz median 6; lowest pole median 408 Hz, its oral share 0.18; raw zero nan-median 2964 Hz
+    L < 14  ( 73): raw first zero median 6489 Hz, inside Fujimura's 3000- Hz 44%
+    14-16   ( 50): raw first zero median 6269 Hz, inside Fujimura's 3000- Hz 80%
+    L >= 16 ( 77): raw first zero median 5560 Hz, inside Fujimura's 3000- Hz 96%
+    poles below 4 kHz median 5; lowest pole median 412 Hz, its oral share 0.10; raw zero nan-median 6050 Hz
+C3, context vowel conversational (reported):
+label failures 0 of 600 (0.0%)
+  /m/ first zero x L/17.46: median 1000, 5-95 % 779-1207 Hz; none below 7.5 kHz 0%
+  /n/ first zero x L/17.46: median 2554, 5-95 % 2155-3025 Hz; none below 7.5 kHz 0%
+  /ng/ first zero x L/17.46: median 5860, 5-95 % 4362-none below 7.5 kHz Hz; none below 7.5 kHz 30%
+  medians ordered True; /m/ 95th < /n/ 5th True; /n/ 95th < /ŋ/ 5th True (deciding nothing)
+    L < 14  ( 85): raw first zero median 1390 Hz, inside Fujimura's 750-1250 Hz 25%
+    14-16   ( 47): raw first zero median 1170 Hz, inside Fujimura's 750-1250 Hz 70%
+    L >= 16 ( 68): raw first zero median 980 Hz, inside Fujimura's 750-1250 Hz 93%
+    zeros below 4 kHz 221: clear partner 81%, partner's oral share median 0.89
+    poles below 4 kHz median 6; lowest pole median 391 Hz, its oral share 0.38; raw zero nan-median 1180 Hz
+    L < 14  ( 80): raw first zero median 3617 Hz, inside Fujimura's 1450-2200 Hz 0%
+    14-16   ( 51): raw first zero median 2927 Hz, inside Fujimura's 1450-2200 Hz 2%
+    L >= 16 ( 69): raw first zero median 2548 Hz, inside Fujimura's 1450-2200 Hz 12%
+    zeros below 4 kHz 180: clear partner 57%, partner's oral share median 0.54
+    poles below 4 kHz median 6; lowest pole median 414 Hz, its oral share 0.19; raw zero nan-median 2982 Hz
+    L < 14  ( 73): raw first zero median 6535 Hz, inside Fujimura's 3000- Hz 37%
+    14-16   ( 50): raw first zero median 6332 Hz, inside Fujimura's 3000- Hz 84%
+    L >= 16 ( 77): raw first zero median 5603 Hz, inside Fujimura's 3000- Hz 94%
+    poles below 4 kHz median 5; lowest pole median 425 Hz, its oral share 0.11; raw zero nan-median 5986 Hz
+C4: 20 clips, closed frames 38%, murmur targets 143 (m 53, n 48, ng 42), 3.3 s per s of audio; failed checks: [] -> C4 PASS

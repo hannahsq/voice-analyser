@@ -24,6 +24,8 @@ Level-1 interaction after Titze: the glottal flow comes from the glottal area, t
 
 A time-domain acoustic simulation, ported from voice-dataset-labeler with three fixes (2026-10-30/31; module docstring). Pressure waves travel along roughly 65 sections. Walls are mass-spring-damper elements, boundary-layer losses are fitted filters, and the glottis is a quadratic flow law solved against the waveguide's own pressure. A coupled subglottal tract sits below it. No parameter sets how far F1 moves when the glottis opens; the movement comes from the simulation. Its labels are the rigid-glottis poles of the same tube, and agree with `tube.poles` within 1 % (D-058). It reproduced OPENGLOT II's growth of the overread with the gap (D-060), and is admitted as an interaction reference.
 
+It can also close the oral tract (D-169, opt-in): a section of zero area becomes a rigid wall, so with the velum open only the nostrils radiate, as in a nasal murmur. Murmur targets start from measured /m n ŋ/ area functions (Story, Titze & Hoffman 1996). Their labels are every pole of the coupled system, the nostril output's zeros, and each zero's partner pole. The oral F1-F4 are masked on closed frames.
+
 ## How they relate
 
 `tube.py` isn't a renderer itself. It's the tract model the cascade's tube clips, the interactive source, and KL all share. That's why D-058 and D-060 can compare them on the same Story vowels and labels. The interactive tube and KL show the same direction and size of gap growth in teacher v3.1's F1 (D-058). Neither was in v3.1's training data.
