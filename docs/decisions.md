@@ -6238,7 +6238,7 @@ Synthetic and training only; descriptive.
 
 ## D-172 (registered 2026-12-03, Hannah: "Those sound like good things to check next, please go ahead ❤️"; seen beforehand: D-171's result and everything it lists; nothing of either check below): is CHIMERA's dull murmur shape real against a shared vowel reference, and does its nose make our murmurs dull?
 
-*Status*: **registered 2026-12-03**. No model, no synthesis change; two descriptive checks with readings fixed now.
+*Status*: **done 2026-12-03: check 1 "partly" (/m/'s dullness was mostly the reference, /n/'s holds), check 2 "not the nose"** (see Result). Registered 2026-12-03. No model, no synthesis change.
 
 - *Why*: D-171 found that no single ingredient of CHIMERA carries its dull murmur shape. What every ablation kept: its nose geometry and closed oral cavity, its discretisation, and the reference. Its murmurs were scored against its own open postures, whose upper peaks are 11-30 Hz wide, while our model's murmurs are scored against Story's vowels through `tube.transfer`. Check 1 puts both engines on one reference; check 2 tests the nose geometry directly.
 - **Check 1, a shared reference**:
@@ -6260,3 +6260,21 @@ Synthetic and training only; descriptive.
   - Check 1 "holds" and check 2 "not the nose": the cause lies on CHIMERA's oral side or in its discretisation. Next, compare its closed oral cavity with STH96's shapes.
   - Check 1 "a reference artefact": CHIMERA is not a murmur model to copy. Fujimura stays the target, and the next ingredients are the port's place and /n/'s closure edge.
 - *Cost*: seconds of CPU. The script `scripts/analysis/d172_reference.py` needs `$CHIMERA_DRIVER` and D-171's work directory; the report goes in `reports/analysis/d172/`.
+- *Result (2026-12-03, `reports/analysis/d172/d172.txt`)*. The script reruns the driver's `murmur` mode itself, so it doesn't need D-171's work directory after all (the output is the same, deterministic).
+  - **Check 1, "partly"**. CHIMERA's /m/ and /n/ against Story's vowels through CHIMERA:
+
+    | | Fujimura's bands | Level |
+    |---|---|---|
+    | /m/ | +5.0 / −6.3 / +2.5 | −6.3 dB |
+    | /n/ | +4.2 / −4.4 / +0.6 | −5.8 dB |
+
+    Against its own open postures they were −0.6 and −1.6 dB in the 1000-TOP band. CHIMERA's open postures are 2.2-3.1 dB brighter there than Story's vowels through CHIMERA, which in turn are within 1 dB of Story's vowels through `tube.transfer`. So D-171's reference made CHIMERA's murmurs look duller by about 2-3 dB.
+    - Ours minus CHIMERA's in the 1000-TOP band: /m/ +1.7 dB (between the bars), /n/ +4.3 (holds).
+    - Against the shared reference, CHIMERA's /m/ is close to Fujimura's (+4.3 / −4.9 / +1.4) and its levels are near the real −5.1 dB.
+  - **Check 2, "not the nose"**. CHIMERA's nose in our continuous model makes our murmurs slightly *brighter* (the 1000-TOP band +1.9 for /m/, +0.8 for /n/), so the 1000-TOP band does not fall at all.
+    - It does lower /m/'s first pole to 299 Hz (bandwidth 72 Hz), inside D-171's T1, as Dang's geometry did. /n/'s stays at 351 Hz.
+    - B2 (perimeter 8) widens the poles above 1 kHz to 70-135 Hz but leaves the band shape the same within 0.7 dB.
+  - *The registration's "What follows" has no branch for check 1 "partly"* (a gap, noted with the results seen). Read per place, against the branches as written:
+    - **/n/**: CHIMERA is genuinely duller than ours, and not through its nose. That is the "holds, not the nose" branch: the cause lies on its oral side or in its discretisation. Fujimura put /n/'s damping on the wedge-shaped termination of the oral cavity behind the closure, which D-171 left out of scope.
+    - **/m/**: much of the difference was the reference. What remains (1.7 dB) is small next to ours minus Fujimura's (+2.9 / +4.4 dB against his two sets).
+  - *Next (not registered)*: swap the oral side, as check 2 swapped the nose. CHIMERA's closed /n/ (and /m/) area function goes into our continuous model with our nose. If our /n/ then turns dull, the closed cavity's shape is the cause, and STH96's /n/ shape or its closure edge is what to revise. The converse, STH96's shapes through CHIMERA, would confirm it.

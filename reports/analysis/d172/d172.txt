@@ -1,0 +1,14 @@
+D-172: murmur minus vowel; Fujimura's bands 100-300 / 300-1000 / 1000-TOP (dB; TOP 2300 /m/, 3000 /n/), D-170's level over 50-7945 Hz
+== check 2: noses in our continuous model (STH96 /m n/ shapes and ports; Story's vowels through tube.transfer)
+  B0 current central nose: /m/ +1.2 -4.1 +4.3, level +1.0, poles 329(58) 461(65) 1059(20) 1228(50) 2322(41) 3136(82); /n/ -3.4 -1.4 +5.0, level +3.9, poles 357(54) 582(59) 1322(50) 1962(36) 2767(53) 3034(71)
+  B1 CHIMERA's nose (42 sections), perimeter 3.2: /m/ +3.5 -7.6 +6.2, level -0.6, poles 299(72) 539(77) 1060(19) 1403(59) 2213(58) 3057(72); /n/ -1.4 -4.0 +5.7, level +2.5, poles 351(59) 618(79) 1496(56) 1966(46) 2640(64) 2973(55)
+  B2 CHIMERA's nose, perimeter 8 (3.2 x 2.5): /m/ +3.8 -7.8 +6.1, level -1.4, poles 292(90) 535(84) 1060(20) 1378(105) 2185(111) 3023(135); /n/ -0.7 -4.5 +5.6, level +1.7, poles 341(79) 612(90) 1474(101) 1952(72) 2614(120) 2958(76)
+  B1's fall in the 1000-TOP band from B0: /m/ -1.9, /n/ -0.8 dB -> check 2: not the nose
+== check 1: CHIMERA's /m n/ (man's body, port 0.45) against two references
+  Story's vowels through CHIMERA, peaks: A 779(47) 1110(41) 2645(58) 2752(156); i 332(108) 2273(15) 2784(218) 3768(24); u 371(98) 1239(38) 2422(12) 4053(13); E 617(47) 1738(36) 2478(79) 3509(50); o 469(79) 947(33) 2507(15) 3939(15)
+  against Story's vowels through CHIMERA: /m/ +5.0 -6.3 +2.5, level -6.3; /n/ +4.2 -4.4 +0.6, level -5.8
+  against CHIMERA's 40 open postures: /m/ +6.7 -5.7 -0.6, level -8.5; /n/ +5.8 -3.9 -1.6, level -8.0
+  1000-TOP band, ours (B0) minus CHIMERA's against Story's vowels: /m/ +1.7, /n/ +4.3 dB -> check 1: partly
+  (TOP 2300) Story's vowels through CHIMERA minus through tube.transfer: -1.0 +0.6 +0.5; minus CHIMERA's open postures: +1.7 +0.6 -3.1
+  (TOP 3000) Story's vowels through CHIMERA minus through tube.transfer: -0.8 +0.8 -0.1; minus CHIMERA's open postures: +1.6 +0.5 -2.2
+references: Fujimura /m/ +4.3 -4.9 +1.4 and +3.8 -3.4 -0.1, /n/ +4.3 -2.1 -2.0; Common Voice /m/ +5.8 -3.2 -3.2, /n/ +5.7 -2.9 -2.9, level -5.1
