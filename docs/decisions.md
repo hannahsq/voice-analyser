@@ -6191,3 +6191,38 @@ Synthetic and training only; descriptive.
     - **Band levels** (the VQT input, murmur minus vowel medians). Real: 5.1 dB quieter overall; relative to each frame's mean, +5.0 dB at 40-300 Hz, −3.1 at 300-1000, −3.0 at 1-3 kHz, −4.2 at 3-8 kHz. KL: 1.4 dB quieter; −0.7, −1.5, +1.3, +1.6. KL's murmurs lack the real murmur's shape, low-heavy and dull above 300 Hz, and tilt the other way.
     - **D-169's labels.** KL's murmur poles have vowel-like bandwidths, a median of 41-80 Hz for the lowest four; the lowest sits near 400 Hz. Murmurs are usually described with a lower first resonance (about 250-300 Hz for /m/ in Fujimura's 1962 men) and heavily damped higher ones.
   - *Reading*: on real speech v3.1's trunk tells murmurs from vowels well, better than its input (0.96 against 0.89), and it partly carries place. A gate for real speech could start from the frozen trunk. KL's murmurs as rendered are acoustically too close to vowels: too little loss in the nose, probably, and a first resonance too high. That points at the provisional nasal tract (`branches.nasal`: a smooth profile with magnitudes from the MRI literature, not tabulated values). Under the registered consequence (Q2 "no"), that comes first: KL's murmurs don't go into a training mix until they look like real ones to the trunk. Common Voice's band shape can serve as a calibration target, a dev use. A later transfer test should then use other real speech, since a target fitted on Common Voice can't also test against it.
+
+## D-171 (registered 2026-12-03, Hannah: "Yes please ❤️" to a considering.md note and to putting the bandwidth target into a nasal-tract revision's registration; seen beforehand: D-170's result; the nose-ingredient, Fujimura and swap checks (considering.md, 2026-12-02); CHIMERA's murmurs on the same measures (below); nothing of Part A's ablations or of any Part B candidate): what makes CHIMERA's murmurs dull, and can KL's nose be revised to meet measured murmur targets?
+
+*Status*: **registered 2026-12-03**. No model; a synthesis change in Part B only if its rule says so.
+
+- *Why*: D-170 found KL's murmurs too loud and bright for real ones (level −1.4 against −5.1 dB; 1-8 kHz above the vowels where real murmurs sit 3-4 dB below). Fujimura (1962)'s fitted murmurs reproduce the real band shape, so the measure holds and KL's nose is what's wrong. Measured geometry alone (Dang, Honda & Suzuki 1994) moves the lowest pole to where Fujimura has it, but leaves 1 kHz and up bright, and extra nasal loss makes the shape brighter still.
+- *Seen beforehand, CHIMERA* (`considering.md`, 2026-12-03; 6259e88 through D-135's local fork and driver, the driver's new `murmur` mode): its own /m/ and /n/ postures (inventory targets on NEUTRAL, port 0.45 cm², a true closure), a man's body, against 40 open postures as the reference. Fujimura's bands (100-300 / 300-1000 / 1000-TOP): /m/ +6.7 / −5.7 / −0.6, /n/ +5.8 / −3.9 / −1.6; D-170's level −8.5 / −8.0 dB. So CHIMERA has the real shape and is about 3 dB too quiet. Its lowest murmur peak, though, is 340 (/m/) and 365 Hz (/n/) with bandwidths of about 170 Hz, against Fujimura's 280-300 Hz with 30-60 Hz. CHIMERA's damping does what Fujimura's low, narrow first resonance does, which a band measure can't tell apart. Hence the bandwidth targets below. A port of STH96's size (1.1 cm²) changes CHIMERA's bands by about 1 dB.
+- *Part A, diagnosis* (CHIMERA only, descriptive; deterministic, so no noise floor).
+  - *Setup*: as above; each ablation recomputes the vowel reference too, since some change the vowels as well. The fork gains one switch per ingredient (environment variables, local only like the fork).
+  - *Ablations, one at a time from CHIMERA's default*:
+    - **A1**: no wall radiation (pharynx and oral tubes radiate 0 instead of 25 % of their wall flow);
+    - **A2**: rigid pharynx and oral walls (no wall shunt, so no wall radiation either);
+    - **A3**: rigid nasal walls;
+    - **A4**: nasal viscous factor 2.5 → 1;
+    - **A5**: nasal perimeter factor 3.2 → 1;
+    - **A6**: no maxillary sinus;
+    - **A7**: no piriform fossae.
+  - *Measures*: Fujimura's bands for /m/ (TOP 2300 Hz) and /n/ (TOP 3000 Hz); D-170's level; the lowest peak and its −3 dB bandwidth.
+  - *Reading, fixed now*: an ingredient **carries** the dull shape if removing it raises the 1000-TOP band by at least 2 dB for /m/ or /n/.
+  - *Expectation written beforehand*: A1 carries it. During a closure, the walls of the closed mouth and pharynx radiate at low frequencies, the source considering.md left open on 2026-12-02 ("sound through the cheeks and lips during a closure"); `tube.py` and KL have no wall radiation.
+- *Part B, KL's nose* (voice-analyser-synth; KL only, so cascade and tube golden cases stay identical; KL's golden cases may be regenerated, reason "D-171").
+  - *Ingredients*: (i) Dang's measured geometry against the current provisional one: Table II's portion averages with a per-portion perimeter, which needs a per-section perimeter factor in KL's loss filters and in the continuous model; (ii) each ingredient Part A finds carrying, ported to the waveguide and the continuous model alike. Wall radiation, for example, would add a share of the oral and pharyngeal wall flow to the output.
+  - *Candidates*: geometry {current, Dang} × each carried ingredient {off, CHIMERA's value × 0.5, × 1, × 2}. If nothing carries, Part B stops there and reports; KL is not changed.
+  - *Setting*: Story's size, the sampler's central nose (`branches.nasal(..., rng=None)` or Dang's), STH96's /m/ and /n/ shapes and ports, as `fujimura_check.py`.
+  - *Targets, from Fujimura (1962)*:
+    - **T1**: the lowest murmur pole at 250-320 Hz with a bandwidth of 30-100 Hz (his Table I: 40-80 Hz);
+    - **T2**: no pole between 400 and 800 Hz with a bandwidth under 150 Hz;
+    - **T3**: the median bandwidth of the poles between 1 and 3 kHz at 80-300 Hz (his: 60-280);
+    - **T4**: each of the three bands within 2 dB of Fujimura's (the mean of his two /m/ sets; his one /n/ set).
+  - *Check, not used for choosing*: real Common Voice Korean on D-170's measure, level within 2 dB of −5.1 and each band within 2.5 dB of +5.0 / −3.1 / −3.0 / −4.2.
+  - *Rule*: among candidates meeting T1-T4 on both places, the smallest summed |T4 error|; a tie goes to fewer changes. The result is "**met**" if that candidate also passes the Common Voice check, "**partly**" if it fails it or if the best candidate meets only some targets, and "**not met**" if none meets T1. KL's nose changes only on "met"; otherwise the result is reported and Hannah decides. On "met", the waveguide must agree with the continuous model as in D-169's C2 (poles within 3 % for the lowest two, 1 % for the rest) before anything is committed.
+  - *Reported, deciding nothing*: how the new nose moves nasalised vowels' labels (median change of F1-F3 on `kl_set`'s nasalised frames).
+- *Out of scope*: the port's place and /n/'s closure edge, which set /n/'s zero (2547 Hz with 34 Hz against Fujimura's 1450-2200 with 600); a later entry. Also /ŋ/, which has no real target here (CHIMERA's own /ŋ/ comes out 33 dB below its vowels, unexplained and not used).
+- *What follows*: on "met", D-170's probe is rerun on the new murmurs as its own registration. Common Voice is a check here, never fitted, so it stays usable as dev there; ARCTIC's phone labels (an evaluation use of an evaluation set) would confirm.
+- *Cost*: CPU only: seconds per CHIMERA ablation; Part B's grid in the continuous model, minutes. Scripts: `scripts/analysis/d171_chimera.py` (Part A, needs `$CHIMERA_DRIVER`), `scripts/analysis/d171_nose.py` (Part B); reports in `reports/analysis/d171/`.
