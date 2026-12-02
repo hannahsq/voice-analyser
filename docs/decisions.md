@@ -6369,3 +6369,25 @@ Synthetic and training only; descriptive.
     - **The neck behind /n/'s closure sets its zero, but not the brightness**. The filled neck moves the zero by 700 Hz and the 1000-TOP band by at most 0.4 dB.
     - So D-173's check 1 does not show what its reading said. C1 swapped CHIMERA's whole /n/ tract, pharynx included, not only the cavity behind the closure. Its 4 dB drop must come from elsewhere in that tract. CHIMERA's /n/ pharynx is wide (3.0-5.0 cm² over most of it); STH96's is narrow (0.15-0.36 cm² over its first 2.4 cm, then 0.7-2.9).
     - A zero as wide as Fujimura's /n/ zero (450-600 Hz) needs losses at the closed cavity, which no candidate here adds.
+
+## D-175 (registered 2026-12-03, Hannah: "Yes please ❤️"; seen beforehand: D-171 to D-174's results, including CHIMERA's /m n/ node areas (D-173's `shapes` output), D-173's C1 and D-174's grid, and `fujimura_swap.py`'s rebuild of our /m/ (2026-12-02: +1.8 / −3.2 / +2.2 from its poles and zeros to 7.5 kHz, against +1.2 / −4.1 / +4.3 for the full transfer); nothing of the arms below): where does CHIMERA's 4 dB on /n/ come from, and is our full transfer comparable to Fujimura's rebuilt spectra?
+
+*Status*: **registered 2026-12-03**. No model, no synthesis change; two descriptive parts with readings fixed now.
+
+- *Why*: D-174 found no nose or /n/ shape behind the closure reaching Fujimura's band shape. Its corrected reading of D-173 left two leads. (1) D-173's C1 swapped CHIMERA's whole /n/ tract, and its pharynx is much wider than STH96's. (2) Fujimura's spectra are rebuilt from a few poles and zeros, ours are full transfer functions, and our /m/'s own rebuild was 2 dB less bright.
+- *Setting*: as D-173's check 1. Our continuous model, the current central nose (N0), STH96's ports, Story's /A i u E o/ through `tube.transfer` as the reference, Fujimura's bands (TOP 2300 / 3000 Hz).
+- **Part 1, which half of CHIMERA's tract**. Each tract joins a pharynx (glottis to port) and an oral part (port to lips), each with its own length; the port sits at their join. CHIMERA's nodes come from D-173's `shapes` output, with closed nodes exact zeros. Arms, for /m/ and /n/:
+  - **C0**: STH96 / STH96 (D-173's C0);
+  - **C1**: CHIMERA / CHIMERA (D-173's C1);
+  - **P**: CHIMERA's pharynx, STH96's oral part;
+  - **O**: STH96's pharynx, CHIMERA's oral part;
+  - **E** (reported, deciding nothing): STH96's tract with its first 2.4 cm (the narrow epilarynx, 6 sections) replaced by CHIMERA's area over the same span.
+  - *Reading, /n/'s 1000-TOP band*: an arm **carries** CHIMERA's difference if it falls by at least 3 dB from C0. If only P carries it, it's **"the pharynx"**; if only O, **"the oral part"**; if both, **"either"**; if neither while C1 does, **"both together"**.
+- **Part 2, the method**. Every Part 1 arm, and D-174's best candidate (Dang's nose ×1 with the 2.0 cm filled neck), is scored three ways, always against the same full-transfer vowel reference:
+  - **full**: `murmur_transfer`, as before;
+  - **R-all**: rebuilt with `fujimura_check.pz` from all its poles and zeros up to 7.5 kHz (`murmur_poles`), the sinus zero included, as `fujimura_swap.py`;
+  - **R-fuj**: rebuilt as Fujimura's own fits were. /m/: its poles up to 2600 Hz and zeros up to 2300 Hz, plus his correction of real-axis zeros at 1000 and 2000 Hz. /n/: its poles up to 3700 Hz and zeros up to 3100 Hz, plus his fixed poles at 4500, 5000, 5500 and 7000 Hz (200 Hz bandwidths, as `fujimura_check.py`).
+  - *Reading*: **"the method matters"** if, on C0, full minus R-fuj in the 1000-TOP band is at least 2 dB for /m/ or /n/. Then later murmur revisions score T4 on R-fuj spectra, like with like. Otherwise T4 stays on full transfers.
+  - D-174's verdict stands either way. If its best candidate meets T4 on R-fuj, that is reported, and acting on it needs a new registration.
+- *Next, fixed now*: whichever half carries the 4 dB is what a further revision would change. STH96's /n/ is measured, so a change on the pharynx side would need measured support (vtl-mri's dev frames give pharynx widths for any sound, not only nasals). A method that matters changes how the targets are scored, not the targets.
+- *Cost*: seconds of CPU. Script `scripts/analysis/d175_split.py`, which reads D-173's `shapes` output (`CHIMERA_SHAPES`, or `$CHIMERA_DRIVER` to make it). Report in `reports/analysis/d175/`.
