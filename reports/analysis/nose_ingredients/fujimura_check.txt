@@ -1,0 +1,12 @@
+murmur minus vowel, band shape (dB): 100-300 / 300-1000 / 1000-TOP, relative to the mean over 100-TOP
+== /m/ (TOP 2300 Hz)
+  Fujimura set 1: +4.3 -4.9 +1.4
+  Fujimura set 2: +3.8 -3.4 -0.1
+  model, current nose: +1.2 -4.1 +4.3
+  model, Dang nose (variant E): +3.6 -6.8 +5.0
+  real Common Voice /m/ (9251 frames): +5.8 -3.2 -3.2
+== /n/ (TOP 3000 Hz)
+  Fujimura set 1: +4.3 -2.1 -2.0
+  model, current nose: -3.4 -1.4 +5.0
+  model, Dang nose (variant E): -1.2 -4.7 +6.3
+  real Common Voice /n/ (27547 frames): +5.7 -2.9 -2.9
