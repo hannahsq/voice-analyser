@@ -6235,3 +6235,28 @@ Synthetic and training only; descriptive.
     - its lumped node-branch discretisation;
     - the reference. The measure compares murmurs with vowels within each engine. CHIMERA's open postures have upper peaks 11-30 Hz wide, so its vowels may be brighter than Story's vowels through `tube.transfer`, and murmur minus vowel would then look dull partly because the vowels are bright.
   - *Next (not registered)*: (a) CHIMERA's nose (areas, perimeter, losses, sinus) in our continuous model with STH96's oral shapes: if our murmurs turn dull, the nose's geometry is the cause. (b) CHIMERA's murmurs scored against Story's vowels rendered through CHIMERA (D-135's area override), so that both engines share a reference.
+
+## D-172 (registered 2026-12-03, Hannah: "Those sound like good things to check next, please go ahead ❤️"; seen beforehand: D-171's result and everything it lists; nothing of either check below): is CHIMERA's dull murmur shape real against a shared vowel reference, and does its nose make our murmurs dull?
+
+*Status*: **registered 2026-12-03**. No model, no synthesis change; two descriptive checks with readings fixed now.
+
+- *Why*: D-171 found that no single ingredient of CHIMERA carries its dull murmur shape. What every ablation kept: its nose geometry and closed oral cavity, its discretisation, and the reference. Its murmurs were scored against its own open postures, whose upper peaks are 11-30 Hz wide, while our model's murmurs are scored against Story's vowels through `tube.transfer`. Check 1 puts both engines on one reference; check 2 tests the nose geometry directly.
+- **Check 1, a shared reference**:
+  - *Setup*: CHIMERA's default /m/ and /n/ (D-171 Part A's `default` run: man's body, inventory targets on NEUTRAL, port 0.45 cm²) are scored against Story's /A i u E o/ (`tube.vowel_areas`, 44 sections, Story's length) rendered through CHIMERA. As in D-135, the areas go through the fork's area override (first 22 sections to the pharynx, the rest to the oral tube, half the length each), velum at NEUTRAL (port shut), man's body. The driver gains a `storyref` mode for this. The measure is Fujimura's bands (`fujimura_check.bands`, TOP 2300 / 3000 Hz).
+  - *Reading, on the 1000-TOP band*: let ours be the current model's (+4.3 for /m/, +5.0 for /n/, against Story's vowels through `tube.transfer`).
+    - "**Holds**" if CHIMERA's sits at least 3 dB below ours for both places.
+    - "**A reference artefact**" if it comes within 1 dB of ours, or above, for both places.
+    - "**Partly**" otherwise.
+  - *Reported, deciding nothing*: the band shape of Story's vowels through CHIMERA minus through `tube.transfer`, and minus CHIMERA's open postures.
+- **Check 2, CHIMERA's nose in our continuous model**:
+  - *Setup*: `branches.murmur_transfer` and `murmur_poles` as in `fujimura_check.py` (Story's size, STH96's /m/ and /n/ shapes and ports, Story's vowels through `tube.transfer` as the reference), with three noses:
+    - **B0**: the current central nose (`branches.nasal(..., rng=None)`), as a baseline;
+    - **B1**: CHIMERA's nose at a man's size, in our `Nasal` with our loss law: 11.4 cm; areas 2.6 cm² over the first 18 %, then 2.0 falling linearly by 0.6 per unit length up to 75 %, 1.4 cm² to 90 %, and 1.0 cm² to the nostrils; perimeter factor 3.2; a 14 cm³ sinus at 45 % with a 0.12 cm² × 0.5 cm neck;
+    - **B2**: B1 with a perimeter factor of 8 (3.2 × 2.5), standing in for CHIMERA's × 2.5 viscous loss. Our model scales its heat-conduction loss with it, so B2 is an approximation.
+  - *Reading, on the 1000-TOP band, B1 against B0*: "**the nose is the cause**" if it falls by at least 3 dB for both places; "**not the nose**" if by less than 1 dB for both; "**partly**" otherwise. B2 is reported alongside.
+  - *Also reported*: the lowest murmur pole and its bandwidth, and D-170's level.
+- *What follows*:
+  - Check 1 "holds" and check 2 "the nose is the cause": CHIMERA's nose becomes an ingredient of a registered KL revision, chosen against D-171's Fujimura targets T1-T4 (which are unchanged).
+  - Check 1 "holds" and check 2 "not the nose": the cause lies on CHIMERA's oral side or in its discretisation. Next, compare its closed oral cavity with STH96's shapes.
+  - Check 1 "a reference artefact": CHIMERA is not a murmur model to copy. Fujimura stays the target, and the next ingredients are the port's place and /n/'s closure edge.
+- *Cost*: seconds of CPU. The script `scripts/analysis/d172_reference.py` needs `$CHIMERA_DRIVER` and D-171's work directory; the report goes in `reports/analysis/d172/`.
