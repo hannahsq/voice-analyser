@@ -1,0 +1,11 @@
+D-173: murmur minus vowel; Fujimura's bands 100-300 / 300-1000 / 1000-TOP (dB; TOP 2300 /m/, 3000 /n/), D-170's level over 50-7945 Hz. /n/ decides, /m/ is reported
+== check 1: closed oral area functions in our continuous model (current central nose, STH96 ports)
+  C0 STH96's shapes: /m/ +1.2 -4.1 +4.3, level +1.0, length 17.5 cm, closure at 16.41 cm, poles 329(58) 461(65) 1059(20) 1228(50) 2322(41) 3136(82), zeros 1005(20) 4332(24); /n/ -3.4 -1.4 +5.0, level +3.9, length 17.5 cm, closure at 13.67 cm, poles 357(54) 582(59) 1322(50) 1962(36) 2767(53) 3034(71), zeros 2547(34)
+  C1 CHIMERA's closed postures: /m/ +2.3 -4.4 +3.2, level +0.1, length 16.95 cm, closure at 16.41 cm, poles 320(59) 450(66) 1136(20) 1249(50) 2395(35) 2987(72), zeros 1075(18) 4068(22); /n/ +1.1 -1.9 +0.9, level +0.7, length 17.77 cm, closure at 14.22 cm, poles 334(55) 474(64) 1250(50) 1645(23) 2606(39) 2992(69), zeros 1940(20)
+  C1s CHIMERA's, scaled to Story's length: /m/ +2.3 -4.8 +4.0, level +0.1, length 17.5 cm, closure at 16.95 cm, poles 318(60) 448(66) 1103(19) 1243(50) 2344(33) 2958(72), zeros 1041(18) 3937(22); /n/ +1.2 -1.8 +0.8, level +0.7, length 17.5 cm, closure at 13.95 cm, poles 334(55) 476(64) 1260(50) 1662(22) 2626(43) 3030(67), zeros 1926(20)
+  C1's fall in the 1000-TOP band from C0: /n/ +4.0 dB (/m/ +1.1) -> check 1: the closed cavity is the cause
+== check 2: through CHIMERA (man's body, port 0.45), against Story's vowels through the override
+  D0 CHIMERA's own postures: /m/ +5.0 -6.3 +2.5, level -6.3, peaks 340(168) 585(NaN) 882(264) 1134(21) 1376(90) 2345(87); /n/ +4.2 -4.4 +0.6, level -5.8, peaks 365(172) 598(399) 1378(90) 1611(20) 2400(107) 2734(17)
+  D1 STH96's shapes: /m/ +4.4 -5.8 +2.6, level -5.2, peaks 358(170) 589(441) 864(223) 1058(24) 1359(90) 2317(83); /n/ +0.3 -3.4 +3.4, level -2.9, peaks 442(175) 649(450) 1373(80) 1798(30) 2831(19) 3441(29)
+  D1's rise in the 1000-TOP band from D0: /n/ +2.8 dB (/m/ +0.1) -> check 2: partly
+references: ours (C0) /m/ top +4.3, /n/ +5.0; Fujimura /m/ +4.3 -4.9 +1.4 and +3.8 -3.4 -0.1, /n/ +4.3 -2.1 -2.0; Common Voice /m/ +5.8 -3.2 -3.2, /n/ +5.7 -2.9 -2.9, level -5.1

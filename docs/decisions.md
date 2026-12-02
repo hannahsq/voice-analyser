@@ -6281,7 +6281,7 @@ Synthetic and training only; descriptive.
 
 ## D-173 (registered 2026-12-03, Hannah: "Could you please run both?"; seen beforehand: D-171's and D-172's results; STH96's /m/ and /n/ anchors as `murmur.murmur_shape` gives them at Story's size (44 sections of 0.397 cm, port after section 22, closures at sections 41-43 for /m/ and 34-39 for /n/); nothing of CHIMERA's closed area functions or of either swap): does the closed oral cavity make CHIMERA's /n/ dull?
 
-*Status*: **registered 2026-12-03**. No model, no synthesis change; two descriptive checks with readings fixed now.
+*Status*: **done 2026-12-03: check 1 "the closed cavity is the cause", check 2 "partly" (+2.8 dB against the 3 dB bar)**; a combination left to Hannah (see Result). Registered 2026-12-03. No model, no synthesis change.
 
 - *Why*: D-172 found CHIMERA's /n/ 4.3 dB duller than ours above 1 kHz against a shared vowel reference, and its nose isn't the cause. What's left is the oral side or CHIMERA's discretisation. Fujimura put /n/'s damping on the wedge-shaped oral cavity behind the closure. Swapping the closed oral area function between the engines, one direction in each check, separates the two.
 - *Measures*: Fujimura's bands (`fujimura_check.bands`, TOP 2300 / 3000 Hz), D-170's level over 50-7945 Hz, and the lowest murmur peak or pole. **/n/ decides; /m/ is reported**: D-172 left only 1.7 dB between the engines for /m/.
@@ -6302,3 +6302,14 @@ Synthetic and training only; descriptive.
   - **Neither**: the difference lies in CHIMERA's discretisation or lumped elements. We stop following CHIMERA there, and go back to Fujimura's targets with the port's place.
   - **Any other combination**: reported, and the next step is chosen with Hannah.
 - *Cost*: seconds of CPU. The script `scripts/analysis/d173_cavity.py` needs `$CHIMERA_DRIVER`; the report goes in `reports/analysis/d173/`.
+- *Result (2026-12-03, `reports/analysis/d173/d173.txt`)*:
+  - **Check 1, "the closed cavity is the cause"**. With CHIMERA's closed /n/ in our continuous model (C1), /n/'s 1000-TOP band falls 4.0 dB: from −3.4 / −1.4 / +5.0 to +1.1 / −1.9 / +0.9.
+    - The nostril zero moves from 2547 Hz (34 Hz wide) to 1940 Hz, inside Fujimura's 1450-2200 Hz.
+    - Scaled to Story's length (C1s), it is the same within 0.1 dB, so it's the shape, not the length.
+    - The port is in the same place in both (8.7 cm), so D-169's suspicion about the port's place doesn't explain /n/'s high zero. The cavity does.
+    - CHIMERA's /n/ cavity behind the closure stays wide (2.0-2.7 cm²) up to a short taper (1.44, then 0.15 cm²) just before a one-node closure at 14.2 cm. STH96's has about 1.6 cm of 0.15-0.34 cm² behind its closure at 13.7 cm, a narrow neck.
+    - /m/ falls 1.1 dB, its zero moving from 1005 to 1075 Hz.
+    - The low band is still short of Fujimura's (+1.1 against +4.3): the first pole stays at 334 Hz.
+  - **Check 2, "partly"**. STH96's shapes through CHIMERA (D1) make CHIMERA's /n/ 2.8 dB brighter in the 1000-TOP band (+0.6 → +3.4), just short of the bar. Its lowest peak rises from 365 to 442 Hz and the level from −5.8 to −2.9 dB. /m/ moves 0.1 dB.
+    - The engines still differ by 1.6 dB on STH96's /n/ (+3.4 through CHIMERA against our +5.0). That is the part their discretisation and losses may account for.
+  - *Reading*: both directions agree that /n/'s brightness in our model comes mostly from STH96's closed cavity, the narrow stretch just behind the closure. Check 2 falls 0.2 dB short of its bar, so by the registration this combination goes to Hannah. STH96's /n/ is one man's sustained MRI; CHIMERA's is an articulatory model's, with no source given. So swapping CHIMERA's in isn't a measured fix. What it shows is which part of the shape to look at.
