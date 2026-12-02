@@ -1,0 +1,13 @@
+Refit of Story (2005) tier II to the measured /m n ŋ/ of Story, Titze & Hoffman (1996): zeros of the nostril output (Hz), shape fit, and variation around the fit (scripts/analysis/murmur_refit.py).
+/m/ measured zeros [936, 3879]; Story 2005 Table I parameters [577, 4216]; refit [934, 3873] (shape R 0.89, rms 1.06 cm2)
+   refit q1 -1.10 q2 -0.87 lc 42.0 rc 10.6 sc 1.51 mc 1.31
+   the refit constriction on context vowels (q from vowel_centres(17.46)): A [653, 3675]; i [959, 4134]; u [673, 4852]; N [910, 4014]
+   jittered (200): first zero median 923 Hz, 5-95 % 783-1107, none below 5 kHz 0%
+/n/ measured zeros [2257]; Story 2005 Table I parameters [1338, 4145]; refit [2258] (shape R 0.92, rms 0.34 cm2)
+   refit q1 -0.10 q2 0.33 lc 38.7 rc 20.0 sc 0.23 mc 1.21
+   the refit constriction on context vowels (q from vowel_centres(17.46)): A [1355]; i [4194]; u [2793]; N [2554]
+   jittered (200): first zero median 2216 Hz, 5-95 % 1746-2894, none below 5 kHz 1%
+/ng/ measured zeros [3936]; Story 2005 Table I parameters [2073]; refit [3935] (shape R 0.94, rms 0.88 cm2)
+   refit q1 6.00 q2 0.72 lc 32.4 rc 17.2 sc 0.36 mc 2.01
+   the refit constriction on context vowels (q from vowel_centres(17.46)): A [4551]; i []; u []; N []
+   jittered (200): first zero median 3192 Hz, 5-95 % 2001-4693, none below 5 kHz 26%
