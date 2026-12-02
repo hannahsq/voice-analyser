@@ -6372,7 +6372,7 @@ Synthetic and training only; descriptive.
 
 ## D-175 (registered 2026-12-03, Hannah: "Yes please ❤️"; seen beforehand: D-171 to D-174's results, including CHIMERA's /m n/ node areas (D-173's `shapes` output), D-173's C1 and D-174's grid, and `fujimura_swap.py`'s rebuild of our /m/ (2026-12-02: +1.8 / −3.2 / +2.2 from its poles and zeros to 7.5 kHz, against +1.2 / −4.1 / +4.3 for the full transfer); nothing of the arms below): where does CHIMERA's 4 dB on /n/ come from, and is our full transfer comparable to Fujimura's rebuilt spectra?
 
-*Status*: **registered 2026-12-03**. No model, no synthesis change; two descriptive parts with readings fixed now.
+*Status*: **done 2026-12-03: Part 1 "both together" (the pharynx 0.02 dB short of its bar, mostly the epilarynx); Part 2 "the method matters" by its rule, but its premise doesn't hold, so T4 stays on full transfers pending Hannah** (see Result and amendment 1). Registered 2026-12-03. No model, no synthesis change.
 
 - *Why*: D-174 found no nose or /n/ shape behind the closure reaching Fujimura's band shape. Its corrected reading of D-173 left two leads. (1) D-173's C1 swapped CHIMERA's whole /n/ tract, and its pharynx is much wider than STH96's. (2) Fujimura's spectra are rebuilt from a few poles and zeros, ours are full transfer functions, and our /m/'s own rebuild was 2 dB less bright.
 - *Setting*: as D-173's check 1. Our continuous model, the current central nose (N0), STH96's ports, Story's /A i u E o/ through `tube.transfer` as the reference, Fujimura's bands (TOP 2300 / 3000 Hz).
@@ -6391,3 +6391,20 @@ Synthetic and training only; descriptive.
   - D-174's verdict stands either way. If its best candidate meets T4 on R-fuj, that is reported, and acting on it needs a new registration.
 - *Next, fixed now*: whichever half carries the 4 dB is what a further revision would change. STH96's /n/ is measured, so a change on the pharynx side would need measured support (vtl-mri's dev frames give pharynx widths for any sound, not only nasals). A method that matters changes how the targets are scored, not the targets.
 - *Cost*: seconds of CPU. Script `scripts/analysis/d175_split.py`, which reads D-173's `shapes` output (`CHIMERA_SHAPES`, or `$CHIMERA_DRIVER` to make it). Report in `reports/analysis/d175/`.
+- *Result (2026-12-03, `reports/analysis/d175/d175.txt`)*:
+  - **Part 1, "both together"**. /n/'s 1000-TOP band (full transfer) falls from C0 by:
+
+    | Arm | Fall |
+    |---|---|
+    | C1 | 4.02 dB |
+    | P (CHIMERA's pharynx) | 2.98 dB, 0.02 short of the bar |
+    | O (CHIMERA's oral part) | 1.38 dB, and it moves the zero to 1935 Hz |
+    | E (CHIMERA's first 2.4 cm only) | 2.65 dB |
+
+    So most of the 4 dB is the epilarynx. That is no fix, though. STH96's /n/ epilarynx (0.15-0.26 cm² over its first five sections) is as narrow as Story's vowels' over the same sections (0.09-0.65 cm²), which are the reference, and CHIMERA's (1.0-1.5 cm²) is wide for its vowels too. Widening it in the murmur alone makes the murmur duller *relative to vowels that keep theirs*. The epilarynx doesn't change between a vowel and the nasal next to it, so this is a reference mismatch, not a cause to fix. /m/ moves less (C1 1.1, P −0.7, O 2.2 dB).
+  - **Part 2, "the method matters" by its rule**. C0's 1000-TOP band, full minus R-fuj, is +2.5 dB (/m/) and +4.5 dB (/n/). On R-fuj, C0 is /m/ +1.6 / −2.7 / +1.8 and /n/ −1.2 / +0.7 / +0.5. D-174's best candidate is /m/ +4.9 / −6.2 / +2.4 and /n/ +2.6 / −2.9 / +0.6, failing T4 on R-fuj for both places (by 2.05 and 2.6 dB in one band each).
+  - *Amendment 1 (2026-12-03, results seen): the registered action for Part 2 is not taken; Hannah decides*. Its premise was that Fujimura's spectra are truncated rebuilds that would differ from full spectra the way ours do. That's wrong. He fitted his poles, zeros and corrections (the real-axis zeros, the fixed higher poles) to *measured* spectra over the band, by analysis-by-synthesis, so within the band his rebuilds approximate the measured spectra. Truncating our model's poles and adding *his* corrections does not approximate *our* spectrum: it differs from ours by 2.5-4.5 dB. The like-for-like counterpart of his fits is therefore our full transfer. Real Common Voice's full spectra are as dull as his (/n/) or duller (/m/), which agrees. So T4 stays on full transfers, and Part 2's figures measure how much our upper poles above his fitting band brighten the band, not a method artefact.
+  - *Where this leaves the murmur revision*:
+    - Dang's nose meets the first-pole target for both places.
+    - A filled neck behind /n/'s closure puts its zero in Fujimura's range.
+    - The remaining 4-6 dB of brightness above 1 kHz isn't explained by any nose, cavity or pharynx change tried. Its untested candidates are outside the tube's geometry: the glottal source during a closure (source-tract interaction with a closed mouth), losses in the closed cavity (Fujimura's wide /n/ zero needs them), and Common Voice's lossy coding at the low levels of murmur frames (Fujimura's analogue data agree with it, so this is the least likely).

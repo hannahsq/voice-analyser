@@ -1,0 +1,19 @@
+D-175: murmur minus vowel, Fujimura's bands 100-300 / 300-1000 / 1000-TOP (dB); full transfer | R-all | R-fuj
+Fujimura: /m/ +4.05 -4.15 +0.65 (mean of his two sets), /n/ +4.3 -2.1 -2.0
+== /m/ (current central nose)
+  C0  full +1.2 -4.1 +4.3 | R-all +1.8 -3.2 +2.2 | R-fuj +1.6 -2.7 +1.8; length 17.46 cm, port 8.73 cm; poles 329(58) 461(65) 1059(20) 1228(50) 2322(41) 3136(82); zeros 1005(20) 4332(24) 6389(30) 438(73)
+  C1  full +2.3 -4.4 +3.2 | R-all +2.8 -3.4 +1.2 | R-fuj +2.8 -2.9 +0.5; length 16.9 cm, port 8.69 cm; poles 320(59) 450(66) 1136(20) 1249(50) 2395(35) 2987(72); zeros 1075(18) 4068(22) 6397(28) 438(73)
+  P   full +1.7 -5.1 +5.0 | R-all +2.2 -4.1 +3.0 | R-fuj +2.2 -3.6 +2.2; length 17.42 cm, port 8.69 cm; poles 322(59) 453(66) 1076(21) 1249(50) 2329(34) 2987(73); zeros 1005(20) 4333(24) 6390(30) 438(73)
+  O   full +2.0 -3.3 +2.1 | R-all +2.5 -2.4 +0.1 | R-fuj +2.3 -1.9 -0.2; length 16.94 cm, port 8.73 cm; poles 326(58) 457(66) 1107(18) 1231(51) 2415(44) 3154(78); zeros 1074(18) 4068(22) 6397(28) 438(73)
+  E   full +1.1 -4.1 +4.4 | R-all +1.6 -3.2 +2.4 | R-fuj +1.5 -2.7 +1.8; length 17.46 cm, port 8.73 cm; poles 328(58) 460(66) 1050(20) 1224(50) 2289(40) 3085(77); zeros 1005(20) 4332(24) 6389(30) 438(73)
+== /n/ (current central nose)
+  C0  full -3.4 -1.4 +5.0 | R-all -2.1 +0.1 +2.0 | R-fuj -1.2 +0.7 +0.5; length 17.46 cm, port 8.73 cm; poles 357(54) 582(59) 1322(50) 1962(36) 2767(53) 3034(71); zeros 2547(34) 5625(82) 438(73)
+  C1  full +1.1 -1.9 +0.9 | R-all +2.3 -0.4 -1.9 | R-fuj +3.0 +0.1 -3.2; length 17.71 cm, port 8.69 cm; poles 334(55) 474(64) 1250(50) 1645(23) 2606(39) 2992(69); zeros 1940(20) 6110(34) 438(73)
+  P   full +0.0 -1.8 +2.0 | R-all +1.3 -0.3 -0.9 | R-fuj +1.9 +0.2 -2.1; length 17.42 cm, port 8.69 cm; poles 340(54) 489(62) 1251(50) 2004(31) 2755(44) 2993(67); zeros 2550(34) 5607(82) 438(73)
+  O   full -2.0 -1.4 +3.6 | R-all -0.8 +0.1 +0.7 | R-fuj +0.1 +0.8 -0.9; length 17.74 cm, port 8.73 cm; poles 352(54) 541(61) 1309(52) 1681(26) 2609(48) 3031(74); zeros 1935(20) 6102(33) 438(73)
+  E   full -2.1 -0.1 +2.3 | R-all -0.9 +1.4 -0.6 | R-fuj -0.3 +1.8 -1.7; length 17.46 cm, port 8.73 cm; poles 355(54) 553(60) 1203(42) 1692(41) 2679(35) 2944(79); zeros 2547(34) 5625(82) 438(73)
+== D-174's best candidate (Dang's nose x1; /n/ with the 2.0 cm filled neck)
+  /m/ full +4.5 -7.8 +5.2 | R-all +5.0 -6.7 +3.1 | R-fuj +4.9 -6.2 +2.4; T4 on R-fuj: False
+  /n/ full +0.2 -5.4 +5.7 | R-all +1.5 -3.8 +2.6 | R-fuj +2.6 -2.9 +0.6; T4 on R-fuj: False
+Part 1: /n/'s 1000-TOP band, fall from C0 (full): C1 +4.0, P +3.0, O +1.4, E +2.6 -> both together
+Part 2: C0's 1000-TOP band, full minus R-fuj: /m/ +2.5, /n/ +4.5 -> the method matters
