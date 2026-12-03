@@ -6408,3 +6408,31 @@ Synthetic and training only; descriptive.
     - Dang's nose meets the first-pole target for both places.
     - A filled neck behind /n/'s closure puts its zero in Fujimura's range.
     - The remaining 4-6 dB of brightness above 1 kHz isn't explained by any nose, cavity or pharynx change tried. Its untested candidates are outside the tube's geometry: the glottal source during a closure (source-tract interaction with a closed mouth), losses in the closed cavity (Fujimura's wide /n/ zero needs them), and Common Voice's lossy coding at the low levels of murmur frames (Fujimura's analogue data agree with it, so this is the least likely).
+
+## D-176 (registered 2026-12-03, Hannah: "Yes please ❤️" to comparing current KL with a band-shape control, after "Sorry, 1 against 4?"; seen beforehand: D-170's results, including its transfer AUCs per seed and the post hoc band levels, and D-171 to D-175's; nothing of KL renders scored on Fujimura's bands, and nothing of the filtered arm): is the brightness what keeps KL's murmurs from looking like real ones to v3.1's trunk?
+
+*Status*: **registered 2026-12-03**. A control, not a synthesis change: the filter below is never put into KL or a training pool by this entry.
+
+- *Why*: D-174 and D-175 left a 4-6 dB excess above 1 kHz in KL's murmurs that no nose, cavity or pharynx change explains. Its remaining candidates (the source during a closure, losses in the closed cavity) are harder to test. Before chasing them, this asks whether that brightness matters for what M4 needs: D-170's transfer, a probe fitted on KL murmurs scored on real ones. Two candidate arms were considered and left out (Hannah's choice): D-174's partial fixes, which change level the wrong way as well (−0.1 / +2.6 dB against current −1.4 and real −5.1), and CHIMERA's tract, which mostly dulls /n/ and does it through a wide epilarynx.
+- *Arms*, both on D-170's clips (360 to fit, seed 1701; 120 held out, seed 1702) and its Common Voice frames, labels, probes and nulls unchanged:
+  - **A1, current KL**: D-170 as run. Its cached features (`cache/d170`) are reused, not recomputed, so its figures are D-170's: transfer AUC 0.592 / 0.439 on seeds 1 / 2.
+  - **A4, band-shape filter**: the same rendered audio, with a fixed gain curve applied to murmur frames only. Nothing else differs.
+- *The filter*:
+  - Applied on a short-time Fourier transform (1024 points, 10 ms hop, overlap-add) to each clip's audio, gated by the clip's `closure` label, with 20 ms linear ramps at each closure change. D-170 already leaves frames within 3 of a change out of both classes.
+  - Its gain per place is piecewise constant in Fujimura's three bands (100-300, 300-1000, 1000-TOP Hz; TOP 2300 for /m/, 3000 for /n/ and /ŋ/), smoothed over a third of an octave at each edge. The lowest band's gain holds below 100 Hz and the top band's above TOP.
+  - *Targets*: Fujimura's /m/ +4.05 / −4.15 / +0.65 and /n/ +4.3 / −2.1 / −2.0. He gives no /ŋ/, so /ŋ/ takes the mean of the two (+4.175 / −3.125 / −0.675). Common Voice is never used to set it: it's the test.
+  - *Calibration*, on a separate render of 120 clips (seed 1703, D-170's settings): KL's murmur minus vowel on Fujimura's bands, measured on the VQT input (`bin_frequencies`), murmurs as D-170's closed frames and vowels as its open voiced frames with port ≤ 0.05 cm², the mean over frames per place. The gain is target minus that. One refinement on the calibration clips is allowed (filter them, measure again, correct the residual). A constant per place then keeps D-170's overall level measure (murmur minus vowel median of the VQT log power) where it was: brightness is the one thing changed.
+  - *Gate, before any GPU*: A4's 360 fitting clips, measured the same way, must be within ±1 dB of the targets in every band for every place, and their level within ±0.5 dB of A1's. If not, the calibration is redone (at most twice more, each attempt recorded); if it still fails, the entry stops there and is reported.
+- *Measure*: the transfer AUC on the trunk, per seed, as D-170. Reported, deciding nothing: KL held-out AUC, the input baseline, reverse transfer (Common Voice probe on A4's held-out frames), D-170's four VQT bands (40-300 / 300-1000 / 1000-3000 / 3000-8000 Hz) for A4 next to A1 and real, and word-initial nasals.
+- *Rule*, written around the seed noise (D-170's seeds differ by 0.15, their speaker bootstrap intervals by about ±0.02):
+  - **"Brightness matters"** if A4's transfer AUC is at least 0.10 above A1's on both seeds.
+  - **"It doesn't"** if A4 is less than 0.05 above A1, or below it, on both seeds.
+  - **"Unclear"** otherwise.
+  - D-170's Q2 thresholds (0.85 / 0.70) are reported against A4, deciding nothing.
+- *Expectation written beforehand*: "it doesn't" or "unclear". The reverse transfer in D-170 was near chance (0.60 / 0.53), which suggests more than one difference; KL's resonances are also too sharp (D-169) and its murmurs too loud, and the filter changes neither.
+- *What follows*:
+  - "Brightness matters": the physical candidates (the glottal source during a closure, losses in the closed cavity) get their own registration. The filter itself isn't adopted.
+  - "It doesn't": the brightness is set aside. Level and the resonances' sharpness come next, and a KL murmur revision with Dang's nose (the part with measured support) can be registered without waiting on the brightness.
+  - "Unclear": reported; Hannah decides.
+- *Checked beforehand*: the filter reaches the measure (audio → VQT input → trunk → probe; the probe is refitted on A4's frames). D-170's CV features hold the trunk's output for Common Voice and are reused; only A4's KL frames need the GPU.
+- *Cost*: a CPU render of the 120 calibration clips (A4 filters D-170's cached audio, so it needs no render of its own), about 8 min of GPU, CPU probes. Script `scripts/analysis/d176_bright.py`, chain `scripts/analysis/chains/d176.sh`, report `reports/analysis/d176/`.
