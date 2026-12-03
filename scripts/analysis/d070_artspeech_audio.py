@@ -12,13 +12,16 @@ from __future__ import annotations
 
 import io
 import json
+import os
 import sys
 import zipfile
 from pathlib import Path
 
 import numpy as np
 
-ZIPS = Path("C:/github/datasets/isaieva2021_french_rtmri/download")
+# The MRI datasets moved into C:/github/datasets/mri on 2026-12-03 (they were at C:/github/datasets); VA_MRI_DATA overrides.
+MRI_DATA = Path(os.environ.get("VA_MRI_DATA", "C:/github/datasets/mri"))
+ZIPS = MRI_DATA / "isaieva2021_french_rtmri" / "download"
 SPEAKERS = {"P1": "m", "P7": "f"}  # vtl-mri V-023 (DICOM PatientSex)
 D068 = Path("cache/d068/files.json")
 CACHE = Path("cache/d070")

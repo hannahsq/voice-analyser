@@ -14,14 +14,17 @@ with a speaker bootstrap; for USC, the paired repeat difference |r1 - r2| of the
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
 
 import numpy as np
 
-USC = Path("C:/github/datasets/usc75_2drt_video/full")
-SEX = Path("C:/github/datasets/usc75_subjects/sex.tsv")
+# The MRI datasets moved into C:/github/datasets/mri on 2026-12-03 (they were at C:/github/datasets); VA_MRI_DATA overrides.
+MRI_DATA = Path(os.environ.get("VA_MRI_DATA", "C:/github/datasets/mri"))
+USC = MRI_DATA / "usc75_2drt_video" / "full"
+SEX = MRI_DATA / "usc75_subjects" / "sex.tsv"
 CACHE = Path("cache/d068")
 OUT = Path("reports/analysis/d068")
 PASSAGES = ("06_rainbow", "07_grandfather1", "08_grandfather2", "09_northwind1", "10_northwind2")
