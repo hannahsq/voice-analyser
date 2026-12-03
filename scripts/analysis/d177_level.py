@@ -8,7 +8,7 @@ PRIVATE_DIR, never to the repo. See decisions.md D-177.
     python d177_level.py features                          (GPU, VA_DEVICE=cuda: trunk output on A5's and A6's KL clips)
     python d177_level.py probe PRIVATE_DIR OUT_DIR         (CPU: probes, the rule; OUT_DIR gets no private values)
     python d177_level.py check SESSION_DIR PRIVATE_DIR     (CPU: blocks 3-4 against the target; reported)
-    python d177_level.py partb SESSION_DIR PRIVATE_DIR     (CPU: block 5, M2 against M1)
+    python d177_level.py partb SESSION_DIR PRIVATE_DIR OUT_DIR   (CPU: block 5, M2 against M1; OUT_DIR gets the reading only)
 
 Session layout: block_0/silence.flac (room tone), block_2/round_<r>.flac (one file per round, takes in take-list
 order, a redo directly after the take it replaces), protocol/take_list.md (the order and the ticked redos).
@@ -419,6 +419,183 @@ def probe(priv: Path, out_dir: Path):
                                                        gate={a: gate[a]["passed"] for a in ("A5", "A6")}), indent=1), encoding="utf-8")
 
 
+
+# ----------------------------------------------------------------------------- blocks 3-5 (fixed before they are read)
+
+WORD_NASAL = {"hammer": "m", "summer": "m", "lemon": "m", "humour": "m", "banner": "n", "dinner": "n", "honey": "n",
+              "tuna": "n", "singer": "ng", "hanger": "ng", "ringing": "ng", "longing": "ng"}
+
+
+def _table_rows(take_list: Path, start: str, end: str | None) -> dict[str, list[list[str]]]:
+    t = take_list.read_text(encoding="utf-8")
+    blk = t[t.index(start): t.index(end) if end else len(t)]
+    out = {}
+    for m in re.finditer(r"### (.+?)\n(.*?)(?=\n### |\Z)", blk, re.S):
+        rows = []
+        for line in m.group(2).splitlines():
+            c = [x.strip() for x in line.strip().strip("|").split("|")]
+            if len(c) >= 3 and c[0].isdigit():
+                rows.append(c)
+        out[m.group(1).strip()] = rows
+    if not out:  # a block with one table and no sub-headings (block 4)
+        out["all"] = [c for c in ([x.strip() for x in line.strip().strip("|").split("|")] for line in blk.splitlines())
+                      if len(c) >= 3 and c[0].isdigit()]
+    return out
+
+
+def _session_takes(path: Path, n_expected: int, noise_p, floor_db, log: list, tag: str):
+    """(raw V, subtracted V, utterances, clip times) or None when the utterance count doesn't match."""
+    y = _load16(path)
+    Vr, V = vqt_db(y), vqt_db(y, noise_p)
+    U = utterances(power_db(Vr), floor_db)
+    if len(U) != n_expected:
+        log.append(f"{tag}: {len(U)} utterances, {n_expected} expected; left out until mapped by hand")
+        return None
+    return Vr, V, U, _clip_runs(path)
+
+
+def _clipped_utt(u, clips) -> bool:
+    return bool(np.any((clips >= u[0] * HOP_S) & (clips <= (u[-1] + 1) * HOP_S)))
+
+
+def _measure_pairs(pairs, V) -> dict:
+    """pairs: list of (core frames, vowel frames). Pooled medians, core minus vowel."""
+    lc, bc = frame_feats(V[np.concatenate([c for c, _ in pairs])])
+    lv, bv = frame_feats(V[np.concatenate([v for _, v in pairs])])
+    return dict(n=len(pairs), level=float(np.median(lc) - np.median(lv)), bands=(np.median(bc, 0) - np.median(bv, 0)).tolist())
+
+
+def check(session: Path, priv: Path):
+    """Blocks 3 (words, per place, the longest murmur with vowel on both sides) and 4 (sentences, every such murmur,
+    pooled over places) against block 2's target. Reported; the committed line says only whether any difference
+    exceeds 2 dB."""
+    noise_p, floor_db = noise_power(session)
+    tl = session / "protocol" / "take_list.md"
+    tgt = json.loads((priv / "target.json").read_text(encoding="utf-8"))["target"]
+    log, res = [], {}
+    words = _table_rows(tl, "## Block 3", "## Block 4")
+    per_place = {p: [] for p in PLACES}
+    Vs = []
+    for r, (name, rows) in enumerate(sorted(words.items()), 1):
+        f = session / "block_3" / f"round_{r}.flac"
+        st = _session_takes(f, len(rows), noise_p, floor_db, log, f"block 3 round {r}") if f.exists() else None
+        if st is None:
+            continue
+        Vr, V, U, clips = st
+        for row, u in zip(rows, U):
+            w = row[1].strip("*")
+            if _clipped_utt(u, clips):
+                continue
+            m = murmur_runs(Vr, u)
+            fr = take_frames(V, u, m[0]) if m else None
+            if fr is not None:
+                per_place[WORD_NASAL[w]].append((len(Vs), fr))
+        Vs.append(V)
+    for p in PLACES:
+        pr = per_place[p]
+        if pr:
+            cat = [(c + sum(len(v) for v in Vs[:i]), v + sum(len(v) for v in Vs[:i])) for i, (c, v) in pr]
+            res[f"words_{p}"] = _measure_pairs(cat, np.concatenate(Vs))
+    sent = _table_rows(tl, "## Block 4", "## Block 5")
+    rows = sum(sent.values(), []) if sent else []
+    f4 = sorted((session / "block_4").glob("*.flac"))
+    pairs, V4 = [], None
+    if f4 and rows:
+        st = _session_takes(f4[0], len(rows), noise_p, floor_db, log, "block 4")
+        if st is not None:
+            Vr, V4, U, clips = st
+            for u in U:
+                if _clipped_utt(u, clips):
+                    continue
+                for m in murmur_runs(Vr, u, longest_only=False):
+                    fr = _frames_multi(V4, u, m, murmur_runs(Vr, u, longest_only=False))
+                    if fr is not None:
+                        pairs.append(fr)
+            if pairs:
+                res["sentences_pooled"] = _measure_pairs(pairs, V4)
+    tmean = dict(level=float(np.mean([tgt[p]["level"] for p in PLACES])), bands=np.mean([tgt[p]["bands"] for p in PLACES], 0).tolist())
+    flags = {}
+    for k, v in res.items():
+        ref = tgt[k.split("_")[1]] if k.startswith("words_") else tmean
+        dif = [v["level"] - ref["level"]] + [a - b for a, b in zip(v["bands"], ref["bands"])]
+        v["diff_from_target"] = dif
+        flags[k] = bool(np.max(np.abs(dif)) > 2.0)
+    (priv / "check.json").write_text(json.dumps(dict(results=res, flags=flags, log=log), indent=1), encoding="utf-8")
+    print("\n".join(log) or "blocks 3-4 mapped")
+    print("differs from block 2's target by more than 2 dB (level or any band): "
+          + ", ".join(f"{k} (n={res[k]['n']}): {'yes' if v else 'no'}" for k, v in flags.items()))
+
+
+def _frames_multi(V, u, mur, all_runs):
+    """Core of one murmur; vowel frames: the utterance's frames outside every murmur (VOW_SKIP from each, and from the
+    utterance's ends)."""
+    core = mur[CORE_SKIP[0]: len(mur) - CORE_SKIP[1]]
+    bad = np.zeros(len(V), bool)
+    for r in all_runs:
+        bad[max(0, r[0] - VOW_SKIP): r[-1] + VOW_SKIP + 1] = True
+    vow = u[(u >= u[0] + VOW_SKIP) & (u <= u[-1] - VOW_SKIP)]
+    vow = vow[~bad[vow]]
+    if len(core) < CORE_MIN or len(vow) < VOW_MIN:
+        return None
+    return core, vow
+
+
+def partb(session: Path, priv: Path, out_dir: Path):
+    """Block 5: per nasal and register, per murmur: core median minus its take's vowel median (level, four bands);
+    register value = the mean over murmurs; M2 - M1 with a bootstrap over murmurs (1000, seed 177). Reading on the
+    four bands (level reported): "changes" if for >= 2 nasals the same band's |M2 - M1| >= 2 dB with a 95 % interval
+    excluding 0; "no sign" if no band reaches that for any nasal; "mixed" otherwise."""
+    noise_p, floor_db = noise_power(session)
+    tl = session / "protocol" / "take_list.md"
+    tabs = _table_rows(tl, "## Block 5", "## Block 6")
+    log, per = [], {}
+    for reg in ("M1", "M2"):
+        rows = next(v for k, v in tabs.items() if k.startswith(reg))
+        f = session / "block_5" / f"{reg.lower()}_round1.flac"
+        st = _session_takes(f, len(rows), noise_p, floor_db, log, f"block 5 {reg}") if f.exists() else None
+        if st is None:
+            continue
+        Vr, V, U, clips = st
+        for row, u in zip(rows, U):
+            ipa = row[2].strip("/")
+            nas = next((NASAL_OF[k] for k in NASAL_OF if k in ipa), None)
+            if nas is None or _clipped_utt(u, clips):
+                continue
+            runs = murmur_runs(Vr, u, longest_only=False)
+            for m in runs:
+                fr = _frames_multi(V, u, m, runs)
+                if fr is None:
+                    continue
+                lc, bc = frame_feats(V[fr[0]])
+                lv, bv = frame_feats(V[fr[1]])
+                per.setdefault((nas, reg), []).append([np.median(lc) - np.median(lv), *(np.median(bc, 0) - np.median(bv, 0))])
+    rng = np.random.default_rng(177)
+    res, hits = {}, {}
+    for p in PLACES:
+        a, b = np.array(per.get((p, "M1"), [])), np.array(per.get((p, "M2"), []))
+        if len(a) < 2 or len(b) < 2:
+            log.append(f"/{p}/: too few murmurs (M1 {len(a)}, M2 {len(b)})")
+            continue
+        diff = b.mean(0) - a.mean(0)
+        boot = np.array([b[rng.integers(0, len(b), len(b))].mean(0) - a[rng.integers(0, len(a), len(a))].mean(0) for _ in range(1000)])
+        lo, hi = np.percentile(boot, [2.5, 97.5], axis=0)
+        res[p] = dict(n_m1=len(a), n_m2=len(b), diff=diff.tolist(), lo=lo.tolist(), hi=hi.tolist())
+        hits[p] = [bool(abs(diff[k]) >= 2.0 and (lo[k] > 0 or hi[k] < 0)) for k in range(1, 5)]
+    names = [f"{lo}-{hi}" for lo, hi in BANDS]
+    band_counts = [sum(hits[p][k] for p in hits) for k in range(4)]
+    reading = ("the murmur's shape changes with register" if max(band_counts, default=0) >= 2
+               else "no sign" if not any(any(h) for h in hits.values()) else "mixed")
+    (priv / "partb.json").write_text(json.dumps(dict(results=res, hits=hits, reading=reading, log=log), indent=1), encoding="utf-8")
+    involved = [names[k] for k in range(4) if band_counts[k]]
+    big = max((abs(res[p]["diff"][k]) for p in res for k in range(1, 5)), default=float("nan"))
+    lines = [f"D-177 Part B (register, block 5): {reading}",
+             f"  murmurs per nasal (M1 / M2): " + ", ".join(f"/{p}/ {res[p]['n_m1']} / {res[p]['n_m2']}" for p in res),
+             f"  bands meeting the bar (number of nasals): " + (", ".join(f"{names[k]} Hz ({band_counts[k]})" for k in range(4) if band_counts[k]) or "none"),
+             f"  largest |M2 - M1| in any band: {big:.1f} dB"] + [f"  {x}" for x in log]
+    print("\n".join(lines))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "d177_partb.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
@@ -431,5 +608,9 @@ if __name__ == "__main__":
         features()
     elif a[:1] == ["probe"] and len(a) == 3:
         probe(Path(a[1]), Path(a[2]))
+    elif a[:1] == ["check"] and len(a) == 3:
+        check(Path(a[1]), Path(a[2]))
+    elif a[:1] == ["partb"] and len(a) == 4:
+        partb(Path(a[1]), Path(a[2]), Path(a[3]))
     else:
         raise SystemExit(__doc__)
