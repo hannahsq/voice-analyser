@@ -3,7 +3,9 @@ shape against its vowel change with register (Part B)? Targets come from a priva
 its paths are arguments, and everything derived from it (targets, gains, gate values, per-take numbers) is written to
 PRIVATE_DIR, never to the repo. See decisions.md D-177.
 
-    python d177_level.py target SESSION_DIR PRIVATE_DIR    (CPU: the private target from block 2)
+    python d177_level.py prep SESSION_DIR PRIVATE_DIR      (CPU: cut the takes for MFA; amendment 1)
+    run-mfa.cmd align PRIVATE_DIR/mfa/corpus PRIVATE_DIR/mfa/dict.txt english_mfa PRIVATE_DIR/mfa/out --clean --single_speaker
+    python d177_level.py target SESSION_DIR PRIVATE_DIR    (CPU: the private target from block 2's aligned takes)
     python d177_level.py calib PRIVATE_DIR                 (CPU: A5 and A6 gains on D-170's fitting clips, filter, gate)
     python d177_level.py features                          (GPU, VA_DEVICE=cuda: trunk output on A5's and A6's KL clips)
     python d177_level.py probe PRIVATE_DIR OUT_DIR         (CPU: probes, the rule; OUT_DIR gets no private values)
@@ -596,12 +598,302 @@ def partb(session: Path, priv: Path, out_dir: Path):
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "d177_partb.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
+
+# ----------------------------------------------------------------------------- amendment 1: forced alignment (MFA)
+#
+#   python d177_level.py prep SESSION_DIR PRIVATE_DIR      (cut takes into PRIVATE_DIR/mfa/corpus, write the dictionary)
+#   run-mfa.cmd align PRIVATE_DIR/mfa/corpus PRIVATE_DIR/mfa/dict.txt english_mfa PRIVATE_DIR/mfa/out --clean --single_speaker
+#   then target / check / partb read PRIVATE_DIR/mfa/out (the spectral-cue rule above is no longer used).
+
+PAD_S = 0.15
+VOWEL_PHONE = {"FLEECE": "iː", "GOOSE": "ʉː", "FOOL": "uː", "PALM": "aː", "THOUGHT": "oː"}
+NASAL_PHONE = {"m": "m", "n": "n", "ng": "ŋ"}
+PHONE_NASAL = {"m": "m", "n": "n", "ŋ": "ng"}
+MFA_VOWELS = {"a", "aː", "e", "eː", "i", "iː", "o", "oː", "u", "uː", "æ", "ɐ", "ɑ", "ɑː", "ɒ", "ɒː", "ɔ", "ə", "ɚ", "ɛ",
+              "ɛː", "ɜ", "ɜː", "ɝ", "ɪ", "ʉ", "ʉː", "ʊ", "aj", "aw", "ej", "ow", "ɔj", "əw"}
+WORD_PRON = {"hammer": "h æ m ə", "summer": "s ɐ m ə", "lemon": "l e m ə n", "humour": "h j ʉː m ə",
+             "banner": "b æ n ə", "dinner": "d ɪ n ə", "honey": "h ɐ n i", "tuna": "tʃ ʉː n ə",
+             "singer": "s ɪ ŋ ə", "hanger": "h æ ŋ ə", "ringing": "ɹ ɪ ŋ ɪ ŋ", "longing": "l ɔ ŋ ɪ ŋ",
+             "ian's": "iː ə n z"}
+SUNG_PRON = {"amamama": "ɐ m ɐ m ɐ m ɐ", "ananana": "ɐ n ɐ n ɐ n ɐ", "angangang": "ɐ ŋ ɐ ŋ ɐ ŋ ɐ", "ah": "aː"}
+US_DICT = Path.home() / "Documents" / "MFA" / "pretrained_models" / "dictionary" / "english_us_mfa.dict"
+
+
+def _write_take(corpus: Path, tid: str, y: np.ndarray, u: np.ndarray, lab: str) -> float:
+    import soundfile as sf
+
+    a = max(0, int((u[0] * HOP_S - PAD_S) * FS))
+    b = min(len(y), int(((u[-1] + 1) * HOP_S + PAD_S) * FS))
+    sf.write(str(corpus / f"{tid}.wav"), y[a:b], FS, subtype="PCM_16")
+    (corpus / f"{tid}.lab").write_text(lab, encoding="utf-8")
+    return a / FS
+
+
+def prep(session: Path, priv: Path):
+    import shutil
+
+    noise_p, floor_db = noise_power(session)
+    tl = session / "protocol" / "take_list.md"
+    corpus = priv / "mfa" / "corpus"
+    if corpus.exists():
+        shutil.rmtree(corpus)
+    corpus.mkdir(parents=True)
+    index, log, pron = [], [], {}
+
+    def takes(path, n_expected, tag):
+        y = _load16(path)
+        U = utterances(power_db(vqt_db(y)), floor_db)
+        if len(U) != n_expected:
+            log.append(f"{tag}: {len(U)} utterances, {n_expected} expected; left out until mapped by hand")
+            return y, None
+        return y, U
+
+    for r, rows in sorted(block2_rows(tl).items()):
+        f = session / "block_2" / f"round_{r}.flac"
+        if not f.exists():
+            continue
+        y, U = takes(f, len(rows) + sum(x["redo"] for x in rows), f"block 2 round {r}")
+        if U is None:
+            continue
+        k = 0
+        for j, row in enumerate(rows):
+            k += row["redo"]
+            tok = f"vnv_{row['vowel'].lower()}_{row['nasal']}"
+            v = VOWEL_PHONE[row["vowel"]]
+            pron[tok] = f"{v} {NASAL_PHONE[row['nasal']]} {v}"
+            tid = f"b2_r{r}_{j:02d}"
+            t0 = _write_take(corpus, tid, y, U[k], tok)
+            index.append(dict(id=tid, block=2, file=str(f), t0=t0, u=[int(U[k][0]), int(U[k][-1])], vowel=row["vowel"], nasal=row["nasal"]))
+            k += 1
+    words = _table_rows(tl, "## Block 3", "## Block 4")
+    for r, (name, rows) in enumerate(sorted(words.items()), 1):
+        f = session / "block_3" / f"round_{r}.flac"
+        if not f.exists():
+            continue
+        y, U = takes(f, len(rows), f"block 3 round {r}")
+        if U is None:
+            continue
+        for j, (row, u) in enumerate(zip(rows, U)):
+            w = row[1].strip("*")
+            pron[w] = WORD_PRON[w]
+            tid = f"b3_r{r}_{j:02d}"
+            t0 = _write_take(corpus, tid, y, u, w)
+            index.append(dict(id=tid, block=3, file=str(f), t0=t0, u=[int(u[0]), int(u[-1])], word=w, nasal=WORD_NASAL[w]))
+    f4 = sorted((session / "block_4").glob("*.flac"))
+    sent = sum(_table_rows(tl, "## Block 4", "## Block 5").values(), [])
+    if f4 and sent:
+        y = _load16(f4[0])
+        text = " ".join(row[1] for row in sent)
+        toks = [re.sub(r"[^a-z']", "", w.lower()) for w in text.split()]
+        us = {}
+        for line in US_DICT.read_text(encoding="utf-8").splitlines():
+            parts = line.split("\t")
+            if parts[0] in toks and parts[0] not in us:
+                us[parts[0]] = parts[-1]
+        for w in toks:
+            pron.setdefault(w, WORD_PRON.get(w) or us.get(w))
+        missing = [w for w in toks if not pron.get(w)]
+        if missing:
+            log.append(f"block 4: no pronunciation for {sorted(set(missing))}; block 4 left out")
+        else:
+            u = np.arange(0, len(y) // 160)
+            tid = "b4_all"
+            t0 = _write_take(corpus, tid, y, u, " ".join(toks))
+            index.append(dict(id=tid, block=4, file=str(f4[0]), t0=t0, u=[0, int(u[-1])]))
+    tabs = _table_rows(tl, "## Block 5", "## Block 6")
+    for reg in ("M1", "M2"):
+        rows = next((v for k, v in tabs.items() if k.startswith(reg)), [])
+        f = session / "block_5" / f"{reg.lower()}_round1.flac"
+        if not f.exists() or not rows:
+            continue
+        y, U = takes(f, len(rows), f"block 5 {reg}")
+        if U is None:
+            continue
+        for j, (row, u) in enumerate(zip(rows, U)):
+            item = row[1].strip("*").split()[0]
+            pron[item] = SUNG_PRON[item]
+            tid = f"b5_{reg.lower()}_{j:02d}"
+            t0 = _write_take(corpus, tid, y, u, item)
+            index.append(dict(id=tid, block=5, file=str(f), t0=t0, u=[int(u[0]), int(u[-1])], register=reg, item=item))
+    (priv / "mfa" / "dict.txt").write_text("\n".join(f"{k}\t{v}" for k, v in sorted(pron.items())) + "\n", encoding="utf-8")
+    (priv / "mfa" / "index.json").write_text(json.dumps(dict(takes=index, log=log), indent=1, ensure_ascii=False), encoding="utf-8")
+    print("\n".join(log) or "all mapped")
+    print(f"{len(index)} takes written: " + ", ".join(f"block {b} {sum(t['block'] == b for t in index)}" for b in (2, 3, 4, 5)))
+
+
+def _phones(priv: Path, tid: str):
+    d = _d170()
+    tg = priv / "mfa" / "out" / f"{tid}.TextGrid"
+    if not tg.exists():
+        return None
+    return [(a, b, s) for a, b, s in d._tiers(str(tg))["phones"] if s not in ("", "sil", "spn")]
+
+
+class _Files:
+    """Noise-subtracted VQT and clip times per session file, computed once."""
+
+    def __init__(self, session: Path):
+        self.noise_p, _ = noise_power(session)
+        self.c = {}
+
+    def get(self, f: str):
+        if f not in self.c:
+            self.c[f] = (vqt_db(_load16(Path(f)), self.noise_p), _clip_runs(Path(f)))
+        return self.c[f]
+
+
+def _fr(t0: float, a: float, b: float) -> np.ndarray:
+    """File frames whose centres lie in [t0 + a, t0 + b)."""
+    lo, hi = int(np.ceil((t0 + a) / HOP_S)), int(np.ceil((t0 + b) / HOP_S))
+    return np.arange(lo, hi)
+
+
+def _nasal_pairs(ph, t0: float, all_vowels: bool = False):
+    """[(core frames, vowel frames)] for nasals with an aligned vowel on each side. Murmur at least MUR_MIN frames, each
+    neighbouring vowel at least VOW_MIN; core trimmed by CORE_SKIP, vowels by VOW_SKIP at both of their ends. With
+    all_vowels, the vowel frames are every vowel of the take (Part B)."""
+    out = []
+    vow_all = [_fr(t0, a, b) for a, b, s in ph if s in MFA_VOWELS]
+    for i in range(1, len(ph) - 1):
+        a, b, s = ph[i]
+        if s not in PHONE_NASAL or ph[i - 1][2] not in MFA_VOWELS or ph[i + 1][2] not in MFA_VOWELS:
+            continue
+        mur = _fr(t0, a, b)
+        v1, v2 = _fr(t0, *ph[i - 1][:2]), _fr(t0, *ph[i + 1][:2])
+        if len(mur) < MUR_MIN or len(v1) < VOW_MIN or len(v2) < VOW_MIN:
+            continue
+        core = mur[CORE_SKIP[0]: len(mur) - CORE_SKIP[1]]
+        vs = vow_all if all_vowels else [v1, v2]
+        vow = np.concatenate([v[VOW_SKIP: len(v) - VOW_SKIP] for v in vs])
+        if len(core) >= CORE_MIN and len(vow) >= VOW_MIN:
+            out.append((PHONE_NASAL[s], core, vow))
+    return out
+
+
+def _clip_in(t, clips) -> bool:
+    return bool(np.any((clips >= t["u"][0] * HOP_S) & (clips <= (t["u"][1] + 1) * HOP_S)))
+
+
+def target_aligned(session: Path, priv: Path):
+    idx = json.loads((priv / "mfa" / "index.json").read_text(encoding="utf-8"))
+    F = _Files(session)
+    takes, log = [], list(idx["log"])
+    for t in [x for x in idx["takes"] if x["block"] == 2]:
+        V, clips = F.get(t["file"])
+        if _clip_in(t, clips):
+            log.append(f"{t['id']}: clipped, dropped")
+            continue
+        ph = _phones(priv, t["id"])
+        pr = [x for x in (_nasal_pairs(ph, t["t0"]) if ph else []) if x[0] == t["nasal"]]
+        if len(pr) != 1:
+            log.append(f"{t['id']} ({t['vowel']} /{t['nasal']}/): {'no alignment' if ph is None else 'murmur or vowels too short'}, dropped")
+            continue
+        _, core, vow = pr[0]
+        lc, bc = frame_feats(V[core])
+        lv, bv = frame_feats(V[vow])
+        takes.append(dict(id=t["id"], vowel=t["vowel"], nasal=t["nasal"], murmur_ms=int((len(core) + sum(CORE_SKIP)) * 10),
+                          lev_core=lc, b_core=bc, lev_vow=lv, b_vow=bv))
+    tgt = {}
+    for p in PLACES:
+        ctx = []
+        for v in VOWEL_PHONE:
+            T = [x for x in takes if x["nasal"] == p and x["vowel"] == v]
+            if not T:
+                continue
+            cat = lambda k: np.concatenate([x[k] for x in T])  # noqa: E731
+            ctx.append(dict(vowel=v, n_takes=len(T), level=float(np.median(cat("lev_core")) - np.median(cat("lev_vow"))),
+                            bands=(np.median(cat("b_core"), 0) - np.median(cat("b_vow"), 0)).tolist()))
+        tgt[p] = dict(contexts=ctx, level=float(np.mean([c["level"] for c in ctx])) if ctx else None,
+                      bands=np.mean([c["bands"] for c in ctx], 0).tolist() if ctx else None)
+    (priv / "target.json").write_text(json.dumps(dict(target=tgt, log=log, n_takes=len(takes),
+                                                      takes=[dict(id=x["id"], vowel=x["vowel"], nasal=x["nasal"], murmur_ms=x["murmur_ms"]) for x in takes]),
+                                                 indent=1, ensure_ascii=False), encoding="utf-8")
+    print("\n".join(log) or "no drops")
+    print(f"{len(takes)} takes kept; contexts per place: " + ", ".join(f"/{p}/ {len(tgt[p]['contexts'])}" for p in PLACES))
+
+
+def check_aligned(session: Path, priv: Path):
+    idx = json.loads((priv / "mfa" / "index.json").read_text(encoding="utf-8"))
+    tgt = json.loads((priv / "target.json").read_text(encoding="utf-8"))["target"]
+    F = _Files(session)
+    groups = {}
+    for t in [x for x in idx["takes"] if x["block"] in (3, 4)]:
+        V, clips = F.get(t["file"])
+        ph = _phones(priv, t["id"])
+        if ph is None or (t["block"] == 3 and _clip_in(t, clips)):
+            continue
+        for nas, core, vow in _nasal_pairs(ph, t["t0"]):
+            if t["block"] == 3 and nas != t["nasal"]:
+                continue
+            key = f"words_{nas}" if t["block"] == 3 else "sentences_pooled"
+            groups.setdefault(key, []).append((t["file"], core, vow))
+    res = {}
+    for key, items in groups.items():
+        lc = np.concatenate([frame_feats(F.get(f)[0][c])[0] for f, c, _ in items])
+        bc = np.concatenate([frame_feats(F.get(f)[0][c])[1] for f, c, _ in items])
+        lv = np.concatenate([frame_feats(F.get(f)[0][v])[0] for f, _, v in items])
+        bv = np.concatenate([frame_feats(F.get(f)[0][v])[1] for f, _, v in items])
+        res[key] = dict(n=len(items), level=float(np.median(lc) - np.median(lv)), bands=(np.median(bc, 0) - np.median(bv, 0)).tolist())
+    tmean = dict(level=float(np.mean([tgt[p]["level"] for p in PLACES])), bands=np.mean([tgt[p]["bands"] for p in PLACES], 0).tolist())
+    flags = {}
+    for k, v in res.items():
+        ref = tgt[k.split("_")[1]] if k.startswith("words_") else tmean
+        dif = [v["level"] - ref["level"]] + [a - b for a, b in zip(v["bands"], ref["bands"])]
+        v["diff_from_target"] = dif
+        flags[k] = bool(np.max(np.abs(dif)) > 2.0)
+    (priv / "check.json").write_text(json.dumps(dict(results=res, flags=flags), indent=1), encoding="utf-8")
+    print("differs from block 2's target by more than 2 dB (level or any band): "
+          + (", ".join(f"{k} (n={res[k]['n']}): {'yes' if v else 'no'}" for k, v in flags.items()) or "no murmurs long enough"))
+
+
+def partb_aligned(session: Path, priv: Path, out_dir: Path):
+    """As `partb`, with aligned spans: per murmur, core median minus the median over every vowel of its take."""
+    idx = json.loads((priv / "mfa" / "index.json").read_text(encoding="utf-8"))
+    F = _Files(session)
+    per, log = {}, []
+    for t in [x for x in idx["takes"] if x["block"] == 5]:
+        V, clips = F.get(t["file"])
+        ph = _phones(priv, t["id"])
+        if ph is None or _clip_in(t, clips):
+            continue
+        for nas, core, vow in _nasal_pairs(ph, t["t0"], all_vowels=True):
+            lc, bc = frame_feats(V[core])
+            lv, bv = frame_feats(V[vow])
+            per.setdefault((nas, t["register"]), []).append([np.median(lc) - np.median(lv), *(np.median(bc, 0) - np.median(bv, 0))])
+    rng = np.random.default_rng(177)
+    res, hits = {}, {}
+    for p in PLACES:
+        a, b = np.array(per.get((p, "M1"), [])), np.array(per.get((p, "M2"), []))
+        if len(a) < 2 or len(b) < 2:
+            log.append(f"/{p}/: too few murmurs (M1 {len(a)}, M2 {len(b)})")
+            continue
+        diff = b.mean(0) - a.mean(0)
+        boot = np.array([b[rng.integers(0, len(b), len(b))].mean(0) - a[rng.integers(0, len(a), len(a))].mean(0) for _ in range(1000)])
+        lo, hi = np.percentile(boot, [2.5, 97.5], axis=0)
+        res[p] = dict(n_m1=len(a), n_m2=len(b), diff=diff.tolist(), lo=lo.tolist(), hi=hi.tolist())
+        hits[p] = [bool(abs(diff[k]) >= 2.0 and (lo[k] > 0 or hi[k] < 0)) for k in range(1, 5)]
+    names = [f"{lo}-{hi}" for lo, hi in BANDS]
+    counts = [sum(hits[p][k] for p in hits) for k in range(4)]
+    reading = ("the murmur's shape changes with register" if max(counts, default=0) >= 2
+               else "no sign" if not any(any(h) for h in hits.values()) else "mixed")
+    (priv / "partb.json").write_text(json.dumps(dict(results=res, hits=hits, reading=reading, log=log), indent=1), encoding="utf-8")
+    big = max((abs(res[p]["diff"][k]) for p in res for k in range(1, 5)), default=float("nan"))
+    lines = [f"D-177 Part B (register, block 5): {reading}",
+             "  murmurs per nasal (M1 / M2): " + ", ".join(f"/{p}/ {res[p]['n_m1']} / {res[p]['n_m2']}" for p in res),
+             "  bands meeting the bar (number of nasals): " + (", ".join(f"{names[k]} Hz ({counts[k]})" for k in range(4) if counts[k]) or "none"),
+             f"  largest |M2 - M1| in any band: {big:.1f} dB"] + [f"  {x}" for x in log]
+    print("\n".join(lines))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "d177_partb.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     a = sys.argv[1:]
-    if a[:1] == ["target"] and len(a) == 3:
-        target(Path(a[1]), Path(a[2]))
+    if a[:1] == ["prep"] and len(a) == 3:
+        prep(Path(a[1]), Path(a[2]))
+    elif a[:1] == ["target"] and len(a) == 3:
+        target_aligned(Path(a[1]), Path(a[2]))
     elif a[:1] == ["calib"] and len(a) == 2:
         calib(Path(a[1]))
     elif a[:1] == ["features"]:
@@ -609,8 +901,8 @@ if __name__ == "__main__":
     elif a[:1] == ["probe"] and len(a) == 3:
         probe(Path(a[1]), Path(a[2]))
     elif a[:1] == ["check"] and len(a) == 3:
-        check(Path(a[1]), Path(a[2]))
+        check_aligned(Path(a[1]), Path(a[2]))
     elif a[:1] == ["partb"] and len(a) == 4:
-        partb(Path(a[1]), Path(a[2]), Path(a[3]))
+        partb_aligned(Path(a[1]), Path(a[2]), Path(a[3]))
     else:
         raise SystemExit(__doc__)
