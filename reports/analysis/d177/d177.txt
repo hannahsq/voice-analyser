@@ -1,0 +1,10 @@
+D-177: transfer AUC (trunk, KL-fitted probe on Common Voice), per seed d040_5b_s1_b20k / d040_5b_s2_b20k
+Gate (fitting clips; values private): A5 passed, A6 passed
+  A1: 0.592 [0.572, 0.611] / 0.439 [0.418, 0.471]; KL held-out 0.943 / 0.943; input transfer 0.556 / 0.555
+  A4: 0.669 [0.650, 0.689] / 0.614 [0.575, 0.670]; KL held-out 0.961 / 0.962; input transfer 0.688 / 0.687
+  A5: 0.743 [0.719, 0.771] / 0.676 [0.637, 0.737]; KL held-out 0.973 / 0.977; input transfer 0.733 / 0.732
+  A6: 0.754 [0.731, 0.780] / 0.706 [0.673, 0.744]; KL held-out 0.995 / 0.992; input transfer 0.745 / 0.744
+Level (A5 - A4): +0.075, +0.062 -> unclear
+Shape to 8 kHz (A6 - A5): +0.011, +0.030 -> it doesn't
+D-170's Q2 on A5 (reported): partly; A5 - A1: +0.151, +0.237
+D-170's Q2 on A6 (reported): partly; A6 - A1: +0.162, +0.267

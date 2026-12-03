@@ -6459,7 +6459,7 @@ Synthetic and training only; descriptive.
 
 ## D-177 (registered 2026-12-03, Hannah: "I'm happy to register it as-is"; seen beforehand: D-170 and D-176's results; a quality check of a private recording's first block (three vowel-nasal-vowel takes per nasal, in /ɐː/ only): murmur level about 4.5 dB below the vowel and a band shape, both on a rougher measure (band energy against frame total, 40 ms FFT frames) than the one below, its noise margins and echo decay; nothing of the session's other blocks, and nothing of any arm below): do level and the band above 3 kHz matter for KL's murmurs, and does the murmur's shape against its vowel change with register?
 
-*Status*: **registered 2026-12-03**. Controls, not a synthesis change: no filter here goes into KL or a training pool.
+*Status*: **done 2026-12-03: level "unclear" (+0.075 and +0.062, both seeds up), the shape to 8 kHz "it doesn't"; Part B "the murmur's shape changes with register"** (see Result). Registered 2026-12-03. Controls, not a synthesis change: no filter here goes into KL or a training pool.
 
 - *Why*: D-176's band-shape control (A4) raised the transfer AUC on both seeds (+0.076, +0.175) but left the two largest band-level gaps untouched: level (KL −1.4 dB against real −5.1) and the band above 3 kHz (Fujimura's fits stop near 3 kHz; A4 sits 2-3.4 dB above real there). Common Voice can't set those targets (it's the test), and the literature gives no level comparable to D-170's measure. A private recording session (inference only, nothing of it kept here) gives both from an independent source. The session also holds vowel-nasal sequences sung on one pitch in M1 and M2, which bear on D-175's untested source candidate.
 - *Data, private*: one speaker's session (2026-12-03 on), recorded for this entry (take list seed 177, outside the repo). Inference-only measurement: no model is trained on it, nothing derived from it is released, and its per-take numbers, targets and gains stay outside the repo (`runs/d177_private`). The committed report gives transfer AUCs, gate pass or fail, and differences, never the targets themselves.
@@ -6494,3 +6494,26 @@ Synthetic and training only; descriptive.
   - *Why not a better cue*: any cue chooses murmur frames by the spectral contrast the target then measures, which biases the target. Forced alignment places the boundaries with trained phone models instead.
   - *The change*: each take (cut by the registered power rule) is aligned with MFA's `english_mfa` acoustic model (3.1.0), with the item's phones given (e.g. /iː m iː/; PALM as /aː/, the model's nearest phone). **Murmur**: the aligned nasal. **Vowels**: the two aligned vowels. The registered trims are unchanged (core without the murmur's first 100 ms and last 50 ms; vowels without 50 ms next to the murmur and at the ends), as are the 150 ms minimum murmur and 100 ms minimum vowel. Blocks 3-5 are aligned the same way, from their words, sentences (MFA's English dictionary, with any missing word given by hand) and sung syllables.
   - *Round 2*: 11 takes in the file, 15 in the list, none merged (all 1.0-1.2 s). It stays out until Hannah says which four are missing.
+  - *Round 2, mapped (2026-12-03, before any target value was seen)*: Hannah: rows 1-6 and 11-15 are the takes recorded; rows 7-10 were dropped. Passed to the script as a private mapping file.
+- *Result (2026-12-03, `reports/analysis/d177/`; targets, gains and gate values private)*:
+  - *Alignment*: all 132 takes aligned. 38 of block 2's 71 takes meet the registered minimums (murmur at least 150 ms, each vowel at least 100 ms): every place keeps three or four vowel contexts (/m/: PALM, THOUGHT, FLEECE, FOOL; /n/: PALM, THOUGHT, FLEECE, GOOSE; /ŋ/: PALM, THOUGHT, GOOSE). The losses are mostly GOOSE and FOOL, where the aligner, like the spectrograms, finds little to separate the murmur from the vowel next to a long nasal.
+  - *Gate*: A5 and A6 passed on the first calibration, for every place.
+  - *Transfer AUC, trunk*:
+
+    | Arm | Seed 1 | Seed 2 |
+    |---|---|---|
+    | A1 (current KL) | 0.592 [0.572, 0.611] | 0.439 [0.418, 0.471] |
+    | A4 (Fujimura's shape) | 0.669 [0.650, 0.689] | 0.614 [0.575, 0.670] |
+    | A5 (A4 plus level) | 0.743 [0.719, 0.771] | 0.676 [0.637, 0.737] |
+    | A6 (the private shape to 8 kHz, plus level) | 0.754 [0.731, 0.780] | 0.706 [0.673, 0.744] |
+
+    - **Level (A5 − A4)**: +0.075, +0.062. Up on both seeds, under 0.10 on both: **"unclear"**. The expectation ("it doesn't") was wrong in direction: level helps about as much as D-176's shape did.
+    - **The shape to 8 kHz (A6 − A5)**: +0.011, +0.030: **"it doesn't"**.
+    - Reported: A6 − A1 is +0.162 and +0.267; D-170's Q2 on A5 and A6 is "partly" (one seed at 0.70 or above). KL held-out AUC 0.943 → 0.973 / 0.977 (A5) → 0.995 / 0.992 (A6). Input (VQT) transfer 0.556 → 0.733 (A5) → 0.745 (A6).
+  - *Blocks 3-4*: no murmur in the words or sentences meets the minimums (natural murmurs are shorter than 150 ms with 100 ms of vowel on each side), so the check is empty.
+  - **Part B, "the murmur's shape changes with register"**: above 3 kHz, the murmur against its vowel is brighter in M2 than in M1 for /m/ (+3.4 dB) and /ŋ/ (+5.7 dB), each interval excluding 0; /n/ goes the same way (+1.9 dB) with an interval including 0. One nasal also meets the bar at 40-300 Hz. Murmurs per nasal: 4-6 per register.
+  - *Reading*:
+    - Band level and band shape together take the transfer from about 0.5 to 0.7-0.75. Shape (D-176) and level each give about +0.07. Extending the shape past Fujimura's band to 8 kHz adds nothing, so the band above 3 kHz isn't a gap that matters here.
+    - About 0.1-0.15 remains below D-170's 0.85, after every band-level descriptor has been matched. What's left is inside the bands: the resonances' sharpness (D-169: vowel-like bandwidths) and the murmur's fine spectral structure.
+    - Part B points at the source: with the firmer closure of M1, the murmur is duller against its vowel above 3 kHz, the direction KL lacks. One voice, few murmurs, and register moves more than the source, so it ranks the candidates rather than settling one.
+  - *What follows, by the registered branches*: level "unclear" isn't a registered branch, so Hannah decides; Part B "changes" makes source-tract interaction during a closure the leading physical candidate for KL's level and brightness; the next murmur revision (Dang's nose, measured) addresses the bandwidths, with D-170's probe as its measure.

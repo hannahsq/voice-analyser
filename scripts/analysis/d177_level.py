@@ -648,10 +648,15 @@ def prep(session: Path, priv: Path):
             return y, None
         return y, U
 
+    rmap_f = priv / "round_map.json"  # hand mapping: round -> the take-list rows (1-based) actually recorded
+    rmap = json.loads(rmap_f.read_text(encoding="utf-8")) if rmap_f.exists() else {}
     for r, rows in sorted(block2_rows(tl).items()):
         f = session / "block_2" / f"round_{r}.flac"
         if not f.exists():
             continue
+        if str(r) in rmap:
+            rows = [rows[i - 1] for i in rmap[str(r)]]
+            log.append(f"block 2 round {r}: rows {rmap[str(r)]} only (mapped by hand)")
         y, U = takes(f, len(rows) + sum(x["redo"] for x in rows), f"block 2 round {r}")
         if U is None:
             continue

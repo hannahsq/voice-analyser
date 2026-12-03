@@ -1,0 +1,4 @@
+D-177 Part B (register, block 5): the murmur's shape changes with register
+  murmurs per nasal (M1 / M2): /m/ 5 / 6, /n/ 6 / 5, /ng/ 4 / 5
+  bands meeting the bar (number of nasals): 40-300 Hz (1), 3000-8000 Hz (2)
+  largest |M2 - M1| in any band: 5.7 dB
