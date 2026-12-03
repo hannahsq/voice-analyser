@@ -6411,7 +6411,7 @@ Synthetic and training only; descriptive.
 
 ## D-176 (registered 2026-12-03, Hannah: "Yes please ❤️" to comparing current KL with a band-shape control, after "Sorry, 1 against 4?"; seen beforehand: D-170's results, including its transfer AUCs per seed and the post hoc band levels, and D-171 to D-175's; nothing of KL renders scored on Fujimura's bands, and nothing of the filtered arm): is the brightness what keeps KL's murmurs from looking like real ones to v3.1's trunk?
 
-*Status*: **registered 2026-12-03**. A control, not a synthesis change: the filter below is never put into KL or a training pool by this entry.
+*Status*: **done 2026-12-03: "unclear" by the rule (A4 better on both seeds, +0.076 and +0.175, but under 0.10 on seed 1); Hannah decides** (see Result). Registered 2026-12-03. A control, not a synthesis change: the filter below is never put into KL or a training pool by this entry.
 
 - *Why*: D-174 and D-175 left a 4-6 dB excess above 1 kHz in KL's murmurs that no nose, cavity or pharynx change explains. Its remaining candidates (the source during a closure, losses in the closed cavity) are harder to test. Before chasing them, this asks whether that brightness matters for what M4 needs: D-170's transfer, a probe fitted on KL murmurs scored on real ones. Two candidate arms were considered and left out (Hannah's choice): D-174's partial fixes, which change level the wrong way as well (−0.1 / +2.6 dB against current −1.4 and real −5.1), and CHIMERA's tract, which mostly dulls /n/ and does it through a wide epilarynx.
 - *Arms*, both on D-170's clips (360 to fit, seed 1701; 120 held out, seed 1702) and its Common Voice frames, labels, probes and nulls unchanged:
@@ -6440,3 +6440,19 @@ Synthetic and training only; descriptive.
   - **Attempt 1 failed the gate** for /n/ and /ŋ/; /m/ passed. Calibration on seed 1703 converged (every band within 0.06 dB of the target, level kept), but on the fitting clips (seed 1701) A4 came to /n/ +6.20 / −2.69 / −3.26 (target +4.3 / −2.1 / −2.0) and /ŋ/ +5.57 / −3.66 / −1.58 (target +4.18 / −3.12 / −0.68).
   - **Why**: KL's murmur band shape varies a lot between sets of clips. Unfiltered /n/ was −1.36 / −0.68 / +2.10 on the calibration clips (40 /n/ clips) and +0.59 / −1.29 / +0.82 on the fitting clips (120). That puts the spread between clips near 10 dB per band, so a separate render of any practical size meets ±1 dB on the fitting clips only by luck. The separate render was a precaution, not something the measure needs.
   - **Attempt 2**: the same procedure (one step, one refinement, a level constant per place), with the 360 fitting clips as the calibration set. It isn't circular for the decision: the probe is scored on Common Voice, which never sets the filter. The gate is then checked on the fitting clips as registered, and the 120 held-out clips, filtered with the same gains but not used to fit them, are reported as the honest check of the shape. Attempt 1's gains and gate are kept in `cache/d176/` and reported.
+- *Result (2026-12-03, `reports/analysis/d176/d176.txt`; gains and gate in `d176_gains.json` and `d176_gate.json`)*: **"unclear"**.
+  - *Gate, attempt 2*: passed. A4's fitting clips are within 0.06 dB of the targets in every band, level unchanged (within 0.01 dB). Held-out (reported): /m/ +4.80 / −4.67 / +0.40, /ŋ/ +4.26 / −3.70 / −0.22, /n/ +1.85 / −0.92 / −0.85; /n/ misses by up to 2.4 dB because the held-out /n/ clips start far from the fitting ones (A1 −1.83 / −0.14 / +1.98 against +0.59 / −1.29 / +0.82).
+  - *Transfer AUC, trunk*:
+
+    | Seed | A1 | A4 | A4 − A1 |
+    |---|---|---|---|
+    | 1 | 0.592 [0.572, 0.611] | 0.669 [0.650, 0.689] | +0.076 |
+    | 2 | 0.439 [0.418, 0.471] | 0.614 [0.575, 0.670] | +0.175 |
+
+    A4 is higher on both seeds, with speaker-bootstrap intervals that don't overlap A1's, but seed 1 is under the 0.10 margin, so the rule gives **"unclear"**. Both stay under D-170's 0.70, so Q2 on A4 is still "no".
+  - *Reported, deciding nothing*:
+    - Input (VQT) transfer: 0.556 / 0.555 → 0.688 / 0.687, above the trunk's A4 figure on both seeds.
+    - Reverse transfer (Common Voice probe on A4's held-out frames): 0.676 / 0.618 (D-170: 0.60 / 0.53).
+    - KL held-out AUC 0.943 → 0.961 / 0.962; place balanced accuracy unchanged (0.81 / 0.80). Word-initial nasals above vowels 0.72 / 0.45 → 0.78 / 0.65.
+    - D-170's VQT bands (40-300 / 300-1000 / 1000-3000 / 3000-8000 Hz), held-out: A1 level −1.4 dB, −0.7 / −1.5 / +1.3 / +1.6; A4 level −1.4, +2.8 / −3.3 / −0.9 / −0.8; real −5.1, +5.0 / −3.1 / −3.0 / −4.2. Fujimura's shape is milder than Common Voice's above 1 kHz on these bands (his fits stop at 2.3-3.1 kHz), so A4 still sits 2-3.4 dB above real there, and its level is 3.7 dB above real by design.
+  - *Reading*: the band shape matters in the direction expected on both seeds and on the input, but it closes a small part of the gap: transfer goes from about 0.5 to 0.6-0.7, not near 0.85. What A4 left untouched are the largest remaining differences: level (−1.4 against −5.1 dB), brightness above 3 kHz, and the resonances' sharpness. Under the registered "What follows", "unclear" goes to Hannah.

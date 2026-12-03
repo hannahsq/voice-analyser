@@ -1,0 +1,13 @@
+D-176: A1 current KL (D-170 as run) against A4 (Fujimura's band shape on murmur frames, level kept)
+Gate (A4's fitting clips, Fujimura's bands on the VQT input; level re vowels):
+  /m/ target +4.05 -4.15 +0.65; A1 +1.89 -1.90 +0.25 (level -1.06); A4 +4.03 -4.13 +0.62 (level -1.05)
+  /n/ target +4.30 -2.10 -2.00; A1 +0.59 -1.29 +0.82 (level +0.05); A4 +4.28 -2.09 -2.00 (level +0.06)
+  /ng/ target +4.17 -3.12 -0.68; A1 -1.22 -1.31 +2.65 (level +1.41); A4 +4.12 -3.13 -0.71 (level +1.41)
+== d040_5b_s1_b20k (trunk): transfer AUC A1 0.592 [0.572, 0.611] -> A4 0.669 [0.650, 0.689], difference +0.076
+   KL held-out AUC A1 0.943 -> A4 0.961; input transfer A1 0.556 -> A4 0.688; reverse transfer (CV probe on A4's held-out) 0.676; word-initial nasals above vowels 0.72 -> 0.78
+== d040_5b_s2_b20k (trunk): transfer AUC A1 0.439 [0.418, 0.471] -> A4 0.614 [0.575, 0.670], difference +0.175
+   KL held-out AUC A1 0.943 -> A4 0.962; input transfer A1 0.555 -> A4 0.687; reverse transfer (CV probe on A4's held-out) 0.618; word-initial nasals above vowels 0.45 -> 0.65
+A1 held-out, D-170's VQT bands (40-300 / 300-1000 / 1000-3000 / 3000-8000 Hz): level -1.4 dB; -0.7 -1.5 +1.3 +1.6
+A4 held-out, D-170's VQT bands (40-300 / 300-1000 / 1000-3000 / 3000-8000 Hz): level -1.4 dB; +2.8 -3.3 -0.9 -0.8
+Real (Common Voice): level -5.1 dB; +5.0 -3.1 -3.0 -4.2
+Rule: A4 minus A1 transfer AUC +0.076, +0.175 -> unclear; D-170's Q2 on A4 (reported): no
