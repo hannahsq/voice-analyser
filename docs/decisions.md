@@ -6539,3 +6539,47 @@ Synthetic and training only; descriptive.
   - "The resonance structure matters": the next step is the higher poles' bandwidths (losses in the nose's walls and the closed cavity), measured against Fujimura's T3.
   - Neither: KL's nose stays; the source during a closure (D-177 Part B) is next.
 - *Cost*: a CPU render of 480 clips (about 15-25 min), D5's calibration and gate on the CPU, about 3 min of GPU (two arms × two seeds), CPU probes. Script `scripts/analysis/d178_dang.py`, chain `scripts/analysis/chains/d178.sh`, report `reports/analysis/d178/`; D5's gains stay private with D-177's.
+
+## D-179 (registered 2026-12-04, Hannah: "Your draft looks good to me, but could you leave the Dang's nose out only if it hurts?"; drafted 2026-12-03 while D-178 ran; registered after D-178's chain finished, with none of its results seen; seen beforehand: D-170 to D-177's results; D-178's registration and its label check (identical); a labels-only check of D-178's nose on 24 clips of seed 1799 (lowest murmur pole at Story's size: /m/ 322 → 277 Hz, /n/ 395 → 292, /ŋ/ 297 → 292); and the feasibility check below): the source during a closure, on its own and with D-178's nose
+
+*Status*: **registered 2026-12-04**. Controls, not a synthesis change: nothing here goes into KL or a training pool.
+
+- *Why*: D-177's Part B found a voice's murmur against its vowel brighter above 3 kHz in M2 than in M1 (+3.4 dB for /m/, +5.7 for /ŋ/). If the source during a murmur were the vowel's, the murmur-to-vowel ratio wouldn't depend on register. So the source changes during a closure, and more in M1, the register with the firmer closure. KL keeps the vowel's source through every closure: its glottal area pulse follows the clip's Rd and envelope, and only KL's flow responds to the closed tract (level-1 interaction). Hannah (2026-12-03): run this whatever D-178 finds, with D-178's nose included unless it fails, and look at combinations for cross-terms.
+- *Feasibility (seed 1799, 24 clips, current nose, before drafting)*: Rd raised during closures by 0.5, 1.0 and 2.4 (capped at RD_MAX 2.7; median clip Rd 1.73), measured as D-176 does (KL against KL's own vowels).
+  - /m/: Fujimura's bands go from +1.3 / −0.7 / −0.7 to +3.2 / −1.3 / −2.3, and the level drops by 3.0 dB.
+  - /n/: the top band drops by 1.6 dB, with the level unchanged.
+  - /ŋ/: no change of more than 0.3 dB.
+  - The change saturates: +0.5 already gives most of it, since most clips reach the cap. So the knob is bounded. It moves the bands KL gets wrong in the right direction, but by less than the gaps (D-174: KL's 1000-TOP band 4-6 dB too bright).
+- *The change*: during a closure, each clip's Rd moves to RD_MAX: Rd′(t) = Rd(t) + c(t)·(RD_MAX − Rd(t)). c is the clip's closure label (10 ms frames, interpolated to the 1 ms control points), smoothed by a 21 ms moving average so it ramps over about 20 ms like D-176's filter.
+  - Through `interactive.glottal_area_track`, a higher Rd lengthens the open phase, widens the closed-phase gap (`gap_from_open_quotient`) and lengthens the return phase. In KL, the wider mean opening also damps the tract's resonances through the waveguide's own glottis. So the change reaches the in-band structure (bandwidths, harmonic richness, aspiration's share), not only the band levels.
+  - **The ceiling, not a fitted value**: the strongest change KL's source allows, with no parameter tuned on any target. "It doesn't" then rules out a source-tilt explanation within KL's source; a positive result is followed by a dose step.
+  - The `rd` label stays as drawn; no probe reads it. The patch is applied in each render worker; voice-analyser-synth is unchanged.
+  - *Check before any GPU*: each new arm's voicing, closure and port labels are identical to D-170's, frame for frame.
+- *Arms* (D-170's clips and probes, as D-178):
+  - **S1**: A1's clips with the closure source. One change from A1.
+  - **S5**: S1 with an A5-style filter recalibrated on S1's fitting clips by D-178's D5 procedure, to the same targets and gate. One change from A5: the source's effects inside the bands.
+  - **The nose factor**, decided by D-178's result before any S arm is rendered: left out only where the nose hurts. D-178's "it doesn't" pools no gain with a loss, and a nose that does nothing alone can still matter in combination (Hannah, 2026-12-04). Each pair is decided on its own:
+    - DS1 is run unless D1 is at least 0.05 below A1 on both seeds;
+    - DS5 is run unless D5 is at least 0.05 below A5 on both seeds.
+    - **DS1**: D1's clips with the closure source. One change from D1, and the fourth cell of a 2 × 2 with A1, D1 and S1.
+    - **DS5**: DS1 with the recalibrated filter. One change from D5, and the fourth cell with A5, D5 and S5.
+- *Measure and rule*: the trunk's transfer AUC per seed, with D-176's margins.
+  - **S1 against A1**: **"the closure source helps"** (at least +0.10 on both seeds), **"it doesn't"** (under +0.05 on both, including any drop), **"unclear"** otherwise.
+  - **S5 against A5**: the same margins: **"the source matters inside the bands"**, **"it doesn't"**, **"unclear"**.
+  - With the nose factor: **DS1 against D1** and **DS5 against D5**, the same margins and wording.
+  - **The interaction**, with the nose factor: on the probit scale (d′ = √2·Φ⁻¹(AUC)), because AUC compresses near 1 and two gains that add on the d′ scale would look sub-additive in AUC. I = d′(DS) − d′(D) − d′(S) + d′(A), per seed, separately for the unfiltered cells (A1, D1, S1, DS1) and the filtered ones (A5, D5, S5, DS5).
+    - **"More than additive"**: I ≥ +0.4 on both seeds. 0.4 in d′ is about 0.10 in AUC at 0.7-0.8.
+    - **"Less than additive"**: I ≤ −0.4 on both seeds.
+    - **"Additive"**: |I| < 0.2 on both seeds.
+    - **"Unclear"** otherwise.
+    - With two trunk seeds, only a cross-term about as large as a main effect can be called. The margins say so rather than hide it.
+  - *Reported, deciding nothing*: D-170's level and four bands and Fujimura's bands on S1 (and DS1) against A1 (and D1); KL held-out AUC; input transfer; reverse transfer; D-170's Q2; the share of closure frames whose Rd was already within 0.1 of the cap.
+- *Expectation written beforehand*:
+  - **S1 against A1: "unclear"**. The level and the /m/ and /n/ top bands move toward real murmurs, the direction in which A4 and A5 each gained about 0.07. But the movement is under half the gap, and /ŋ/ doesn't move.
+  - **S5 against A5: "it doesn't"**. The in-band effect of a wider glottis on a murmur is small next to the nasal tract's own losses.
+  - **The interaction, if run: "additive"**. The nose acts on the low poles; the source acts on level and the top band.
+- *What follows*:
+  - "Helps" or "matters": a closure-dependent source goes into KL (voice-analyser-synth). Its size is a dose step registered then, and the range comes from public measurements, never from the private recordings. KL's golden cases are regenerated.
+  - Neither: KL's source stays. The in-band gap is then left to losses at the closed oral cavity and the nasal walls (D-174: no candidate gave /n/'s zero Fujimura's 450-600 Hz bandwidth). Those are next.
+  - "More than additive": combinations become the default way to test murmur changes (one 2 × 2 per new factor).
+- *Cost*: one CPU render of 480 clips (about 20 min), two with the nose factor; S5's (and DS5's) calibration and gate on the CPU; about 3 min of GPU per two arms (up to 7 min); CPU probes. Script `scripts/analysis/d179_source.py`, chain `scripts/analysis/chains/d179.sh`, report `reports/analysis/d179/`. The filter gains stay private with D-177's.
