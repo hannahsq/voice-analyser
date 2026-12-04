@@ -6520,7 +6520,7 @@ Synthetic and training only; descriptive.
 
 ## D-178 (registered 2026-12-03, Hannah: "I think D-178 looks good as-is"; seen beforehand: D-170 to D-177's results, including D-174's continuous-model scores of Dang's nose (×1, STH96's /m/ and /n/ unchanged: /m/ +4.5 / −7.8 / +5.2 with its first pole at 270 Hz (bandwidth 58) and a 438 Hz peak; /n/ −0.0 / −5.1 / +5.6, first pole 287 Hz (48)); nothing of KL renders with it): Dang's measured nose in KL, on its own and with the band levels held at A5's
 
-*Status*: **registered 2026-12-03**. Renders through a patched nose; KL's own nose changes only through a later, separate step if the rule says so.
+*Status*: **done 2026-12-04: Dang's nose "unclear" (+0.059, +0.073), the resonance structure "it doesn't" (+0.009, −0.035)** (see Result). Registered 2026-12-03. Renders through a patched nose; KL's own nose changes only through a later, separate step if the rule says so.
 
 - *Why*: D-176 and D-177 matched KL's murmur band shape and level to measured targets and took the transfer AUC from about 0.5 to 0.70-0.75; the band above 3 kHz added nothing. What's left lies inside the bands, and D-169 found KL's murmur resonances vowel-like (first pole near 400 Hz, narrow bandwidths). Dang, Honda & Suzuki (1994)'s measured nose (MRI, with the maxillary sinuses) puts the first pole where Fujimura's is (D-174: 270-287 Hz, bandwidths 48-58 Hz). It is the part of D-174's best candidate with measured support (Hannah chose it before the source candidate, 2026-12-03).
 - *The nose*: D-174's `dang_nose` (Table II's three segments: lengths 3.9 / 4.4 / 3.4 cm, areas 2.0 / 2.43 / 1.35 cm², perimeter factors 1.16 / 3.65 / 2.08, linear over 1 cm at each join; both maxillary sinuses lumped: 33 cm³ through a 0.123 cm² × 0.41 cm ostium at 6.1 cm), scaled to each KL speaker as `branches.nasal` scales its own (lengths × k, areas × k², sinus volume × k³, ostium area × k², ostium length × k; k = tract length / Story's). KL's per-speaker draw of the current nose is still made, so each clip's random stream, and with it everything else in the clip, is unchanged; its values are discarded. So D1's noses vary by speaker size only, where the current ones also vary in shape and losses. The waveguide takes the per-section perimeter factor (the port section gets the first section's).
@@ -6539,6 +6539,36 @@ Synthetic and training only; descriptive.
   - "The resonance structure matters": the next step is the higher poles' bandwidths (losses in the nose's walls and the closed cavity), measured against Fujimura's T3.
   - Neither: KL's nose stays; the source during a closure (D-177 Part B) is next.
 - *Cost*: a CPU render of 480 clips (about 15-25 min), D5's calibration and gate on the CPU, about 3 min of GPU (two arms × two seeds), CPU probes. Script `scripts/analysis/d178_dang.py`, chain `scripts/analysis/chains/d178.sh`, report `reports/analysis/d178/`; D5's gains stay private with D-177's.
+- *Result (2026-12-04, `reports/analysis/d178/`; D5's gains and gate values private)*:
+  - *Checks*: D1's voicing, closure and port labels are identical to D-170's on both splits. D5's gate passed on the first calibration for every place.
+  - *Before the run (2026-12-03, after registering)*: a labels-only check on 24 clips of seed 1799 put the lowest murmur pole, scaled to Story's size, at /m/ 322 → 277 Hz, /n/ 395 → 292 and /ŋ/ 297 → 292. The nose lowers the first pole for /m/ and /n/, but hardly for /ŋ/.
+  - *Transfer AUC, trunk*:
+
+    | Arm | Seed 1 | Seed 2 |
+    |---|---|---|
+    | A1 (current KL) | 0.592 [0.572, 0.611] | 0.439 [0.418, 0.471] |
+    | D1 (Dang's nose) | 0.651 [0.627, 0.675] | 0.512 [0.468, 0.577] |
+    | A5 (D-177) | 0.743 [0.719, 0.771] | 0.676 [0.637, 0.737] |
+    | D5 (Dang's nose, band levels held at A5's) | 0.752 [0.727, 0.789] | 0.641 [0.594, 0.714] |
+
+    - **Dang's nose (D1 − A1)**: +0.059, +0.073: **"unclear"**, as expected.
+    - **The resonance structure (D5 − A5)**: +0.009, −0.035: **"it doesn't"**, as expected.
+    - *Reported*:
+      - KL held-out AUC: 0.943 → 0.964 / 0.971 (D1); 0.972 / 0.981 (D5).
+      - Input (VQT) transfer: 0.556 → 0.626 (D1); 0.711 (D5, against A5's 0.733).
+      - Reverse transfer: D1 0.613 / 0.584 (A1 0.60 / 0.53); D5 0.727 / 0.682. D-170's probe has no reverse-transfer output, so it was added after the run as `d178_dang.py reverse` (D-176's computation), in `d178_reverse.txt`.
+      - D-170's Q2: "no" on D1, "partly" on D5.
+  - *Bands on the fitting clips (KL against its own vowels, `d178.txt`)*:
+    - D1 against A1: the level falls 0.8-1.9 dB; 300-1000 Hz deepens by 1.7-2.6 dB; 3000-8000 Hz brightens by 1.7-2.2 dB.
+    - On Fujimura's bands, /m/ moves toward his low and middle bands (+1.9 / −1.9 → +3.3 / −3.5, against +4.05 / −4.15), and every place's top band stays or brightens.
+    - D1's lowest murmur pole labels (medians, at the clips' own sizes): 327 / 337 / 342 Hz, with bandwidths 65 / 57 / 53 Hz.
+  - *Reading*:
+    - Dang's nose gains about as much as the band shape (D-176) and the level (D-177) each did. It moves two of the band descriptors toward real murmurs: a deeper 300-1000 Hz dip and a lower level.
+    - With the band levels held at A5's, nothing is left (D5 ≈ A5). Where the nose puts its low poles adds nothing the trunk uses beyond what it does to the band levels. The remaining gap of about 0.1-0.15 is not the low poles' placement.
+    - The nose also brightens 3-8 kHz, the direction D-174 found KL already wrong in. That fits D-174's T3: the higher poles stay narrow (41-45 Hz).
+  - *What follows*:
+    - "Unclear" isn't a registered branch, so KL's nose stays as it is pending Hannah.
+    - Neither comparison hurts (D5 − A5 is −0.035 on one seed, not 0.05 below on both), so D-179 runs both nose cells, DS1 and DS5.
 
 ## D-179 (registered 2026-12-04, Hannah: "Your draft looks good to me, but could you leave the Dang's nose out only if it hurts?"; drafted 2026-12-03 while D-178 ran; registered after D-178's chain finished, with none of its results seen; seen beforehand: D-170 to D-177's results; D-178's registration and its label check (identical); a labels-only check of D-178's nose on 24 clips of seed 1799 (lowest murmur pole at Story's size: /m/ 322 → 277 Hz, /n/ 395 → 292, /ŋ/ 297 → 292); and the feasibility check below): the source during a closure, on its own and with D-178's nose
 

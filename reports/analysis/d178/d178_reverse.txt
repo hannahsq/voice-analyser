@@ -1,0 +1,3 @@
+D-178: reverse transfer (CV-fitted trunk probe on each arm's KL held-out frames), per seed d040_5b_s1_b20k / d040_5b_s2_b20k
+  D1: 0.613 / 0.584
+  D5: 0.727 / 0.682

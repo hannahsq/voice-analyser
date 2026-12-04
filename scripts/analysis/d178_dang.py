@@ -361,8 +361,40 @@ def probe(priv: Path, out_dir: Path):
                                                        gate=gate["passed"], measures=ms), indent=1), encoding="utf-8")
 
 
+def reverse(out_dir: Path, arms=ARMS, cache: Path = CACHE, prefix: str = "d178"):
+    """Reported, deciding nothing (registered, added after the run since D-170's probe has no such output): reverse
+    transfer as D-176 computes it, a Common Voice probe (the arm's own C) scored on the arm's KL held-out frames."""
+    d = _d170()
+    lines = [f"{prefix.upper().replace('D', 'D-', 1)}: reverse transfer (CV-fitted trunk probe on each arm's KL held-out frames), per seed "
+             + " / ".join(d.MODELS)]
+    res = {}
+    for arm in arms:
+        d.CACHE = cache / arm
+        pj = json.loads((out_dir / f"{prefix}_{arm.lower()}_probe.json").read_text(encoding="utf-8"))
+        tr_va = d._kl_frames("val")
+        cv = json.loads((cache / arm / "cv_labels.json").read_text(encoding="utf-8"))
+        cls = np.concatenate([np.array(r["cls"], int) for r in cv])
+        spk = np.concatenate([[r["speaker"]] * len(r["frames"]) for r in cv])
+        res[arm] = []
+        for name in d.MODELS:
+            F = np.load(cache / arm / f"feat_{name}.npz")
+            Xcv, Xva = F["cv_h"].astype(np.float32), F["kl_val_h"].astype(np.float32)
+            ok = np.isfinite(Xcv).all(1) & (F["cv_vp"] > 0.5) & np.isin(cls, (0, 1))
+            idx = np.sort(np.random.default_rng(5).choice(np.flatnonzero(ok), min(80000, int(ok.sum())), replace=False))
+            m, _ = d._fit(Xcv[idx], (cls[idx] == 1).astype(int), spk[idx], Cs=(pj[name]["trunk"]["C"],))
+            okv = tr_va["use"] & np.isfinite(Xva).all(1)
+            res[arm].append(float(d._auc(tr_va["y"][okv], m.decision_function(Xva[okv]))))
+        lines.append(f"  {arm}: " + " / ".join(f"{x:.3f}" for x in res[arm]))
+    print("\n".join(lines))
+    (out_dir / f"{prefix}_reverse.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (out_dir / f"{prefix}_reverse.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
+    if cmd == "reverse":
+        reverse(Path(sys.argv[2]))
+        sys.exit(0)
     if cmd == "render":
         render()
     elif cmd == "calib":
