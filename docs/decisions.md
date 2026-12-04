@@ -6572,7 +6572,7 @@ Synthetic and training only; descriptive.
 
 ## D-179 (registered 2026-12-04, Hannah: "Your draft looks good to me, but could you leave the Dang's nose out only if it hurts?"; drafted 2026-12-03 while D-178 ran; registered after D-178's chain finished, with none of its results seen; seen beforehand: D-170 to D-177's results; D-178's registration and its label check (identical); a labels-only check of D-178's nose on 24 clips of seed 1799 (lowest murmur pole at Story's size: /m/ 322 → 277 Hz, /n/ 395 → 292, /ŋ/ 297 → 292); and the feasibility check below): the source during a closure, on its own and with D-178's nose
 
-*Status*: **registered 2026-12-04**. Controls, not a synthesis change: nothing here goes into KL or a training pool.
+*Status*: **done 2026-12-04: the closure source "helps" (S1 − A1 +0.137, +0.207; DS1 − D1 +0.109, +0.160), "it doesn't" inside the bands (S5 − A5 +0.017, +0.018; DS5 − D5 +0.008, +0.035); nose and source "additive"** (see Result). Registered 2026-12-04. Controls, not a synthesis change: nothing here goes into KL or a training pool.
 
 - *Why*: D-177's Part B found a voice's murmur against its vowel brighter above 3 kHz in M2 than in M1 (+3.4 dB for /m/, +5.7 for /ŋ/). If the source during a murmur were the vowel's, the murmur-to-vowel ratio wouldn't depend on register. So the source changes during a closure, and more in M1, the register with the firmer closure. KL keeps the vowel's source through every closure: its glottal area pulse follows the clip's Rd and envelope, and only KL's flow responds to the closed tract (level-1 interaction). Hannah (2026-12-03): run this whatever D-178 finds, with D-178's nose included unless it fails, and look at combinations for cross-terms.
 - *Feasibility (seed 1799, 24 clips, current nose, before drafting)*: Rd raised during closures by 0.5, 1.0 and 2.4 (capped at RD_MAX 2.7; median clip Rd 1.73), measured as D-176 does (KL against KL's own vowels).
@@ -6613,3 +6613,38 @@ Synthetic and training only; descriptive.
   - Neither: KL's source stays. The in-band gap is then left to losses at the closed oral cavity and the nasal walls (D-174: no candidate gave /n/'s zero Fujimura's 450-600 Hz bandwidth). Those are next.
   - "More than additive": combinations become the default way to test murmur changes (one 2 × 2 per new factor).
 - *Cost*: one CPU render of 480 clips (about 20 min), two with the nose factor; S5's (and DS5's) calibration and gate on the CPU; about 3 min of GPU per two arms (up to 7 min); CPU probes. Script `scripts/analysis/d179_source.py`, chain `scripts/analysis/chains/d179.sh`, report `reports/analysis/d179/`. The filter gains stay private with D-177's.
+- *Result (2026-12-04, `reports/analysis/d179/`; S5's and DS5's gains and gate values private)*:
+  - *Checks*: S1's and DS1's voicing, closure and port labels are identical to D-170's on both splits. S5's and DS5's gates passed on the first calibration, for every place. Of S1's closure frames, 6.5 % already had a drawn Rd within 0.1 of the cap.
+  - *The nose factor*: by D-178's result neither comparison hurts, so both DS cells ran.
+  - *Transfer AUC, trunk (d′ in brackets)*:
+
+    | Arm | Seed 1 | Seed 2 |
+    |---|---|---|
+    | A1 (current KL) | 0.592 (+0.33) | 0.439 (−0.22) |
+    | D1 (Dang's nose) | 0.651 (+0.55) | 0.512 (+0.04) |
+    | S1 (closure source) | 0.729 (+0.86) | 0.646 (+0.53) |
+    | DS1 (both) | 0.760 (+1.00) | 0.672 (+0.63) |
+    | A5 | 0.743 (+0.92) | 0.676 (+0.65) |
+    | D5 | 0.752 (+0.96) | 0.641 (+0.51) |
+    | S5 | 0.760 (+1.00) | 0.694 (+0.72) |
+    | DS5 | 0.761 (+1.00) | 0.676 (+0.65) |
+
+    - **S1 − A1**: +0.137, +0.207: **"the closure source helps"**. The expectation ("unclear") was wrong in size: the source alone gains about as much as D-176's shape and D-177's level filters together (A5 − A1 +0.151, +0.237).
+    - **S5 − A5**: +0.017, +0.018: **"it doesn't"**, as expected.
+    - **DS1 − D1**: +0.109, +0.160: **"helps"**. **DS5 − D5**: +0.008, +0.035: **"it doesn't"**.
+    - **Interaction (d′)**: unfiltered −0.09, −0.16; filtered −0.04, +0.06: **"additive"** both times, as expected.
+    - *Reported*:
+      - KL held-out AUC: 0.959 (S1), 0.975 / 0.979 (DS1).
+      - Input transfer: 0.631 (S1), 0.665 (DS1).
+      - Reverse transfer: S1 0.686 / 0.651, DS1 0.702 / 0.694, S5 0.749 / 0.718, DS5 0.722 / 0.708.
+      - D-170's Q2 is "partly" on every arm.
+  - *Bands on the fitting clips (KL against its own vowels, `d179.txt`)*:
+    - S1 against A1: the murmur's level falls by 1.9-3.4 dB. The low band rises, and 1000-3000 Hz and 3000-8000 Hz fall by 0.8-1.6 dB, for every place: /ŋ/ moves too, unlike in the feasibility check's 24 clips.
+    - DS1 combines both changes: the level falls by 4.0-4.9 dB for /m/ and /n/, and 300-1000 Hz has the nose's deeper dip.
+  - *Reading*:
+    - **A source that changes during the closure accounts for most of what the band filters did.** Rd moved to its ceiling, with no target fitted, takes KL's murmurs from 0.59 / 0.44 to 0.73 / 0.65. A5's filters, fitted to measured targets, reach 0.74 / 0.68. So the level and the brightness that KL's murmurs get wrong come largely from KL keeping the vowel's source through the closure, as D-177's Part B suggested.
+    - With the band levels held (S5, DS5), the source adds nothing, and neither did the nose (D-178). The remaining gap of about 0.1-0.15 below D-170's 0.85 lies inside the bands. Neither the low poles' placement nor a wider glottis touches it.
+    - Nose and source add on the d′ scale, with no cross-term that two seeds could show. Together (DS1) they reach about what A5 does, without any filter.
+  - *What follows, by the registered branches*:
+    - "Helps": a closure-dependent source goes into KL, in voice-analyser-synth. Its size is a dose step registered then, with the range from public measurements, never from the private recordings; KL's golden cases are regenerated.
+    - The in-band gap is the next murmur question, and losses at the closed oral cavity and the nasal walls are the open candidates (D-174: no candidate gave /n/'s zero Fujimura's 450-600 Hz bandwidth).

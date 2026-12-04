@@ -1,0 +1,24 @@
+D-179: transfer AUC (trunk, KL-fitted probe on Common Voice), per seed d040_5b_s1_b20k / d040_5b_s2_b20k
+Label check: passed (render step); gates (fitting clips; values private): S5 passed, DS5 passed
+  A1: 0.592 [0.572, 0.611] / 0.439 [0.418, 0.471]; d' +0.33 / -0.22; KL held-out 0.943 / 0.943; input transfer 0.556 / 0.555
+  D1: 0.651 [0.627, 0.675] / 0.512 [0.468, 0.577]; d' +0.55 / +0.04; KL held-out 0.964 / 0.971; input transfer 0.626 / 0.625
+  S1: 0.729 [0.709, 0.748] / 0.646 [0.620, 0.685]; d' +0.86 / +0.53; KL held-out 0.959 / 0.959; input transfer 0.631 / 0.630
+  DS1: 0.760 [0.736, 0.785] / 0.672 [0.632, 0.726]; d' +1.00 / +0.63; KL held-out 0.975 / 0.979; input transfer 0.665 / 0.664
+  A5: 0.743 [0.719, 0.771] / 0.676 [0.637, 0.737]; d' +0.92 / +0.65; KL held-out 0.973 / 0.977; input transfer 0.733 / 0.732
+  D5: 0.752 [0.727, 0.789] / 0.641 [0.594, 0.714]; d' +0.96 / +0.51; KL held-out 0.972 / 0.981; input transfer 0.711 / 0.710
+  S5: 0.760 [0.740, 0.788] / 0.694 [0.666, 0.739]; d' +1.00 / +0.72; KL held-out 0.975 / 0.977; input transfer 0.709 / 0.708
+  DS5: 0.761 [0.733, 0.793] / 0.676 [0.635, 0.734]; d' +1.00 / +0.65; KL held-out 0.978 / 0.981; input transfer 0.685 / 0.684
+S1-A1: +0.137, +0.207 -> the closure source helps
+S5-A5: +0.017, +0.018 -> it doesn't
+DS1-D1: +0.109, +0.160 -> the closure source helps
+DS5-D5: +0.008, +0.035 -> it doesn't
+Interaction (unfiltered, d'): -0.09, -0.16 -> additive
+Interaction (filtered, d'): -0.04, +0.06 -> additive
+D-170's Q2 on S1 (reported): partly; S1 - A1: +0.137, +0.207
+D-170's Q2 on S5 (reported): partly; S5 - A1: +0.168, +0.255
+D-170's Q2 on DS1 (reported): partly; DS1 - A1: +0.167, +0.233
+D-170's Q2 on DS5 (reported): partly; DS5 - A1: +0.169, +0.237
+/m/ (fitting clips; reported): A1 level -1.1 bands [2.0, -2.4, -0.8, 0.4] Fujimura [1.9, -1.9, 0.3]; D1 level -1.9 bands [2.9, -4.7, -0.9, 2.6] Fujimura [3.3, -3.5, 0.7]; S1 level -3.4 bands [4.0, -3.0, -2.1, -0.4] Fujimura [2.7, -2.2, -0.5]; DS1 level -4.2 bands [4.3, -4.9, -2.2, 1.3] Fujimura [3.9, -3.6, 0.1]
+/n/ (fitting clips; reported): A1 level +0.1 bands [0.0, -1.3, 0.7, 0.5] Fujimura [0.6, -1.3, 0.8]; D1 level -0.8 bands [0.3, -3.9, 0.5, 2.7] Fujimura [1.9, -3.1, 1.5]; S1 level -3.3 bands [2.5, -2.1, -1.3, -0.6] Fujimura [2.0, -1.6, -0.2]; DS1 level -4.8 bands [2.3, -4.0, -1.4, 1.7] Fujimura [2.9, -3.0, 0.4]
+/ng/ (fitting clips; reported): A1 level +1.4 bands [-1.4, -0.9, 3.7, 0.0] Fujimura [-1.2, -1.3, 2.6]; D1 level -0.5 bands [-1.0, -2.8, 3.3, 2.1] Fujimura [-0.0, -2.6, 2.9]; S1 level -0.5 bands [0.1, -1.6, 2.1, -0.4] Fujimura [-0.3, -1.6, 2.1]; DS1 level -2.6 bands [0.0, -2.9, 1.7, 1.6] Fujimura [0.6, -2.7, 2.3]
+Closure frames whose drawn Rd was already within 0.1 of RD_MAX (S1 fitting clips): 0.065
