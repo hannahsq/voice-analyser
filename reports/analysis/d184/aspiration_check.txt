@@ -1,0 +1,26 @@
+Exploratory check after D-184: D-170's level and bands (40-300 / 300-1000 / 1000-3000 / 3000-8000 Hz), murmur minus vowel, on D-170's 120 held-out KL clips (seed 1702), with the aspiration varied
+  re-render against D-170's cache: max difference 0.0e+00 of the peak; clip HNR 10.5-35.0 dB (median 22.5)
+  KL's own glottal flow, murmur RMS / vowel RMS (median over clips): /m/ 1.031, /n/ 0.995, /ng/ 1.011
+  D-184's 0.12 mm glottis, Re-gated noise murmur / vowel RMS (median [IQR]): /m/ 0.53 [0.11-0.91], /n/ 1.16 [1.01-1.25], /ng/ 1.18 [0.94-1.26]
+  Common Voice Korean (D-176, pooled): level -5.1, bands +5.0 / -3.1 / -3.0 / -4.2
+  as_is:
+    /m/ level +0.01, bands +3.47 / -3.84 / -0.40 / -2.17
+    /n/ level -2.18, bands -2.35 / -0.39 / +2.59 / +3.78
+    /ng/ level +1.06, bands -0.11 / -0.85 / +4.25 / -2.41
+  voiced_only:
+    /m/ level +0.06, bands +3.08 / -4.10 / -0.75 / -1.04
+    /n/ level -2.08, bands -2.32 / -0.28 / +2.52 / +4.40
+    /ng/ level +1.32, bands -0.43 / -1.08 / +4.03 / -1.31
+  mur0:
+    /m/ level -0.65, bands +4.25 / -3.08 / -0.13 / -4.78
+    /n/ level -2.76, bands -1.66 / +0.26 / +2.93 / +0.96
+    /ng/ level +0.08, bands +0.48 / +0.10 / +4.59 / -5.03
+  kl_flow:
+    /m/ level +0.48, bands +3.24 / -3.92 / +0.02 / -2.47
+    /n/ level -2.01, bands -2.40 / -0.39 / +2.60 / +3.79
+    /ng/ level +1.26, bands -0.12 / -1.01 / +4.32 / -2.20
+  bc_flow:
+    /m/ level -0.25, bands +3.80 / -3.50 / -0.32 / -2.83
+    /n/ level -2.08, bands -2.43 / -0.48 / +2.60 / +4.16
+    /ng/ level +1.19, bands -0.20 / -1.01 / +4.20 / -1.86
+  mean over places, level: as_is -0.37, voiced_only -0.24, mur0 -1.11, kl_flow -0.09, bc_flow -0.38
