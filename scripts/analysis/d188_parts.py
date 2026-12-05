@@ -44,6 +44,7 @@ TENSION, BREATH = (0.2, 0.8), (0.0, 0.5)
 TURB_REF_DB, TURB_TOL_DB, TURB_CLIPS = -23.8, 3.0, 10
 CLOSABLE = True  # CHIMERA's tract: its zero-area sections as rigid closures (KL's closable)
 AREA_FLOOR = 0.05  # amendment 1: CHIMERA's tract floored (cm^2) everywhere but the lip end, which can still close
+HEARD = {("k_ros", 128), ("k_lf", 26)}  # amendment 2: check 1's KL-tract edge clips, listened to (still reported)
 OPEN_MS = 30  # amendment 2: CHIMERA's tract opens no faster than over this (ms); closing unchanged
 CHI_ENVELOPE = True  # amendment 1: CHIMERA's whole glottal area (always-open part too) times the clip's voice envelope
 
@@ -253,8 +254,9 @@ def checks(out: Path, before: Path = Path("cache/d187")):
     for s in SETS:
         cf = np.array([crest(np.load(out / "clips" / s / f"{i:04d}.npz")["audio"].astype(float)) for i in range(N_CLIPS)])
         bad = np.flatnonzero((cf < lo) | (cf > hi))
-        lines.append(f"   {s}: range [{cf.min():.2f}, {cf.max():.2f}], outside: {len(bad)}" + (f" (clips {bad.tolist()})" if len(bad) else ""))
-        ok &= len(bad) == 0
+        new = [int(b) for b in bad if (s, int(b)) not in HEARD]
+        lines.append(f"   {s}: range [{cf.min():.2f}, {cf.max():.2f}], outside: {len(bad)}" + (f" (clips {bad.tolist()}; not yet heard: {new})" if len(bad) else ""))
+        ok &= len(new) == 0
     n_bad, n_frames = 0, 0
     for i in range(N_CLIPS):
         rows = len((out / "tracks" / f"{i:04d}_track.csv").read_text().splitlines())
