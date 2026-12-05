@@ -133,9 +133,18 @@ def check_labels() -> bool:
 
 
 def check_area() -> bool:
-    """On five fitting clips, the area in mid-closure samples is r_place times the unpatched draw's (within 1 %)."""
-    ok, lines = True, []
-    for i in range(5):
+    """On the first five fitting clips with voiced closure frames, the area in mid-closure samples is r_place times the
+    unpatched draw's (within 1 %). Clips with no voiced closure frame (an unvoiced clip: the area is zero) are skipped
+    and listed."""
+    ok, lines, done, i = True, [], 0, -1
+    z = np.load(D170 / "kl_train.npz")
+    while done < 5:
+        i += 1
+        a, b = z["f_off"][i], z["f_off"][i + 1]
+        if not (z["closure"][a:b] & z["voiced"][a:b]).any():
+            lines.append(f"area check clip {i}: skipped, no voiced closure frame")
+            continue
+        done += 1
         r = _clip(("train", i, True))[6]
         good = r is not None and r["n"] > 0 and abs(r["ratio"] / r["dose"] - 1.0) <= 0.01
         ok &= good
