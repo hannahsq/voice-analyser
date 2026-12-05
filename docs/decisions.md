@@ -6923,7 +6923,7 @@ Synthetic and training only; descriptive.
 
 ## D-184 (registered 2026-12-05, Hannah: "Yes please ❤️" to the draft; first asked: "Could we try Galindo's posterior gap next?", then asked for Galindo et al.'s noise source as a second, crossed factor; seen beforehand: D-180 to D-183 and their results; Galindo et al. (2017)'s appendix (A17-A34), Tables 1 and 3-5 and Figs. 2-4; the literature on the source during nasals (Chong et al. 2020 and its supplement, Bickley & Stevens 1986); Alzamendi et al. (2022)'s numerical-implementation section; nothing of any render with a gap): does a posterior glottal gap move KL's murmurs towards real ones?
 
-*Status*: **registered 2026-12-05**. A feasibility check, not a synthesis change. D-179's dose step stays parked (Hannah chose the gap first).
+*Status*: **done 2026-12-05: Step 1 passed (with amendment 1); the noise missed its gate (HNR 30.3 dB against 43 ± 10), so the noise arms didn't run; in Part A 0.48 mm failed (open quotient 0.79) and 0.12 mm decided: the gap "partly", moving KL's murmurs away from real ones, not towards them** (see Result). Registered 2026-12-05. A feasibility check, not a synthesis change. D-179's dose step stays parked (Hannah chose the gap first).
 
 - *Why*:
   - D-169 found KL's murmur resonances vowel-like: the lowest four poles have median bandwidths of 41-80 Hz. Real murmurs have heavily damped higher resonances (Fujimura 1962), and D-176 left KL's murmurs louder and brighter than Common Voice's against their vowels: level −1.4 against −5.1 dB, 1-3 kHz +1.3 against −3.0, 3-8 kHz +1.6 against −4.2.
@@ -6986,3 +6986,38 @@ Synthetic and training only; descriptive.
     - **The gate**: the vowel is rendered without noise, then twice more with its glottal area prescribed from that render (`area_internal`), without and with the noise. With the folds' motion identical, the difference is the noise as radiated. The harmonics-to-noise ratio over 0-5 kHz, last 0.5 s, must lie in 43 ± 10 dB. The kernel now applies the noise with a prescribed area too, taking the open length as the fold's whole length when the area is open (no earlier render uses that mode with noise).
     - **Reported, the folds' feedback on the noise**: the kernel's noise flow (a new output), RMS over the last 0.5 s, in the free-running render with noise against the prescribed one. If they differ by more than 1 dB, the feedback is significant, and the gate's figure corrected by that difference is reported beside it; the gate itself stays as above.
     - **Reported, the noise's whole effect on what Part B measures**: the vowel's D-170 level and four bands, with noise minus without, in the free-running renders (band levels, not a waveform difference, so the drift can't inflate them).
+- *Result (2026-12-05; `scripts/analysis/d184_gap.py`, `reports/analysis/d184/`: `d184_step1.txt`, `d184_summary.txt`, per-arm JSON, `d184_counterfactual.json`; audio in `runs/d184/`, not committed)*:
+  - **Step 1, passed** (amendment 1's wording):
+    - PGD 0 in the strip code reproduces D-183's three settings within 0.05 % (the largest difference 0.04 %, open quotient at 0.48 kPa).
+    - At 0.5° the posterior opening is 0.963 mm² (about 1).
+    - 32 strips against 128 at 0.48 mm: AC flow 0.3855 / 0.3855 l/s, MFDR 321.2 / 321.2.
+  - **The noise, gate failed: HNR 30.3 dB** against 43 ± 10 (central setting, 0.12 mm, folds' motion held fixed). The noise arms didn't run, and the bound wasn't rescaled. Reported:
+    - The cm³/s reading is the right order: the noise is 2.7 dB louder than the band's lower edge allows; in l/s it would be 60 dB louder still.
+    - The folds' feedback on the noise is negligible: noise flow 0.880 cm³/s free against 0.879 with the motion fixed (+0.01 dB), against an AC flow of 384 cm³/s.
+    - **The noise's effect on D-170's measures is large for its level**: the vowel with noise minus without, in the free renders, level +1.70 dB, bands −0.86 / +2.17 / +0.39 / −1.49 dB (40-300 / 300-1000 / 1000-3000 / 3000-8000 Hz). D-170's level is a mean of dB over VQT bins, so a noise 30 dB down that fills the valleys between harmonics raises it by far more than its power.
+  - **Part A**, medians over oscillating settings (Holmberg et al.'s ranges: AC 0.16-0.42 l/s, MFDR 139.5-470.1, OQ 0.46-0.77):
+
+    | PGD | oscillating | AC flow (l/s) | MFDR | OQ | f0 (Hz) | min flow (l/s) | peak area (cm²) | gate |
+    |---|---|---|---|---|---|---|---|---|
+    | 0 | 21 / 27 | 0.301 | 284 | 0.71 | 158 | 0.000 | 0.165 | pass |
+    | 0.12 mm | 26 / 27 | 0.326 | 299 | 0.71 | 153 | 0.000 | 0.177 | pass |
+    | 0.48 mm | 27 / 27 | 0.391 | 326 | 0.79 | 142 | 0.016 | 0.225 | **fail** (OQ) |
+    | 1.5 mm | 24 / 27 | 0.319 | 173 | 0.82 | 119 | 0.297 | 0.304 | fail (OQ) |
+
+    - 0.48 mm misses only on the open quotient (0.79 against 0.77), so 0.12 mm decided, as registered.
+    - Minimum flow stays below Perkell et al.'s 0.08 ± 0.05 l/s except at 1.5 mm: the gap opens little at rest in this model until it is large.
+  - **Part B, the gap (0.12 mm minus none, deciding): "partly"**, but by moving the wrong way. Murmur minus vowel, medians over 20 settings per place:
+    - /m/: level +7.34 dB, 1-3 kHz +0.81, 3-8 kHz +16.30.
+    - /n/: level +1.27, 1-3 kHz −0.28, 3-8 kHz +0.52.
+    - /ŋ/: level +1.43, 1-3 kHz −0.04, 3-8 kHz +1.30.
+
+    Real murmurs sit lower against their vowels than KL's (D-176: level −5.1 against −1.4 dB). The gap raises the murmur's level instead, for every place. For /m/, most of the rise is the gap tempering D-183's collapse: the folds' peak area falls from vowel to murmur 0.165 → 0.065 cm² with no gap, 0.177 → 0.092 at 0.12 mm and 0.225 → 0.167 at 0.48 mm.
+  - *Reported*:
+    - 0.48 mm (failed Part A) and 1.5 mm, both "partly" and again upward: level /m/ +10.37 and +14.61, /n/ +0.32 and +3.48, /ŋ/ +1.65 and +6.11 dB.
+    - The vowel's B1 widened by 51 Hz at 0.12 mm and 93 Hz at 1.5 mm, as a leak should, but narrowed by 48 Hz at 0.48 mm. The murmur pole's bandwidth moved −15 / −5 / +4 Hz at 0.12 mm, and the LPC's lowest murmur pole jumped by 100-470 Hz between arms at 0.48 and 1.5 mm. With f0 near 150 Hz and the murmur's first resonance near 300 Hz, the order-18 LPC picks different poles from arm to arm, so these bandwidths don't support a reading beyond the vowel's B1 at 0.12 and 1.5 mm.
+    - D-183's counterfactual at 0.48 mm: **"mechanical" at every pressure** (D-183: "unsettled"). (a) minus (b): /m/ level −7.46, 1-3 kHz −7.51; /n/ −2.21, −2.26; /ŋ/ −3.18, −3.32 dB. With the gap, the folds' own response darkens and quietens every murmur, consistently across pressures; the arm failed Part A, on the open quotient only.
+  - *Against the expectation*: Step 1 and Part A passed as expected at 0.12 mm, not at 0.48. The gap's "partly" was expected, but not its direction: the expectation had both vowel and murmur damped alike; instead the gap mainly relieves the murmur's collapse of vibration, raising its level.
+  - *What follows, by the registered branch* ("partly"):
+    - The murmurs' narrow resonances don't come from a closed glottis in this model; their bandwidths come from elsewhere (losses in the nose's walls and sinuses, or the closed oral cavity). considering.md records it.
+    - The gap and the noise stay in the body-cover kernel, off by default.
+    - Two things for Hannah, outside the registered branches: D-183's question is now "mechanical" with the gap, at an arm that only just failed Part A; and D-170's measures respond strongly to quiet aspiration (above), so whether KL's aspiration should follow the glottal flow through a murmur is open, and would need its own entry.
