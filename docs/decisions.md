@@ -6792,3 +6792,43 @@ Synthetic and training only; descriptive.
     - Choosing any of those now, after seeing Step 1, would fit the model to the figure: possible, but then it would be a tuned model, not the published one.
     - D-180 and D-181 together show that the self-oscillating route needs either an implementation from its authors or a fitting step, registered and checked on its own.
   - *What follows, by the registered branch*: the body-cover route is closed for this question. D-179's dose step goes ahead with Rd, its range from public measurements. `considering.md` records both attempts.
+
+## D-182 (registered 2026-12-05, Hannah: "would you be able to register and run it as-is?", after asking "Is there actually any harm in fitting to the figure?"; seen beforehand: D-180 and D-181 with their results, including D-181's Step 1 numbers for Titze's damping (0.1 throughout) and δ 1 × 10⁻⁵ cm; Titze & Story (2002)'s Figs. 2, 3 and 5; nothing of any other damping): D-181's bar-plate glottis with its damping fitted to Titze & Story's Fig. 3, checked on their Figs. 5 and 2, then D-180's question
+
+*Status*: **registered 2026-12-05**. A feasibility check, not a synthesis change. D-179's dose step keeps waiting for this result.
+
+- *Why*: D-181 found that the published equations and constants don't reproduce the published waveforms, with the code checked against the equations. The likeliest missing piece is the damping: the two papers give different values, and neither says which produced the figures. Fitting the damping to Fig. 3 is calibration, provided Fig. 3 is then not the check. The checks are held out: Fig. 5 (eight waveforms in another posture, from the same model and rules) and Fig. 2 (where the model oscillates). After those, D-180's Part A gate against Holmberg et al.'s human flows is independent of the papers.
+- *The model*: D-181's `synth/barplate.py` unchanged, except that three damping ratios are free: ζ_t (the cover's translation), ζ_r (its rotation) and ζ_b (the body). δ stays 1 × 10⁻⁵ cm, and the constants and rules stay D-181's. It is labelled "Titze & Story's bar-plate model with damping fitted to their Fig. 3".
+- *Step 1, the fit*:
+  - Grid: ζ_t, ζ_r, ζ_b ∈ {0.05, 0.1, 0.2, 0.3, 0.4, 0.6, 0.8, 1.0}, 512 combinations.
+  - Each combination runs D-181's Step 1 (Fig. 3's eight settings, no tract, 0.8 kPa, 200 ms; a setting matches with f0 within 15 % and peak area within 35 % of the figure's).
+  - Ranking: the most matches first, then the smallest sum over the eight settings of (log f0 ratio)² + (log peak ratio)². A setting with no f0 counts log 2 for its f0 term.
+  - **Acceptable**: at least six matches, Step 1's bar. **The fit**: the top-ranked combination.
+  - **Failed** if no combination is acceptable. The entry then stops, the body-cover route is closed for this question, and D-179's dose step goes ahead with Rd.
+- *Step 2, the held-out checks (the fit only)*:
+  - **Fig. 5**: its eight settings (0.8 kPa, a_LC 0.5, no tract) in the paper's "nearly rectangular" posture, taken as ξ₀₂ = 0 and ξ₀₁ = 0.0005 cm (their text), with the same tolerances and measures. The figure's values: (a) a_TA 0.25 with a_CT 0.05, 0.3, 0.6 and 0.9: 111 Hz / 0.165 cm², 128 / 0.15, 161 / 0.13, 362 / 0.035. (b) a_CT 0.25 with a_TA 0.05, 0.3, 0.6 and 0.9: 101 / 0.29, 132 / 0.14, 136 / 0.10, 117 / 0.085.
+  - **Fig. 2** (a_CT 0.2, 0.8 kPa, the convergence rule): ten points read where the map is clear, each judged as the paper judged them: oscillating if the last 100 ms of a 200 ms run gives an f0 and swings by at least 0.01 cm².
+    - Inside the region: (a_TA, a_LC) = (0.1, 0.5), (0.4, 0.5), (0.65, 0.5), (0.2, 0.525), (0.2, 0.475), (0.15, 0.45).
+    - Outside: (0.2, 0.6), (0.2, 0.3), (0.9, 0.5), (0.7, 0.45).
+  - **Passed** if at least six of Fig. 5's eight match and at least eight of Fig. 2's ten agree. **Failed** otherwise: the entry stops, as for Step 1.
+- *Part A*: D-180's, as amended (the grid, the operational definitions in `d180_bodycover.py`, Holmberg et al.'s ranges per pressure, the gate), with the fitted damping. If it fails, the entry stops, as above.
+- *Part B*: D-180's deciding test, now written in full.
+  - Each setting that oscillates in Part A, at its lung pressure, for /m n ŋ/.
+  - Utterance: Story's /ɑ/ 0-300 ms, a 50 ms transition (`interactive.blend_shapes`, linear in 10 ms frames), the murmur 350-600 ms, a 50 ms transition, /ɑ/ 650-950 ms.
+  - The murmur shape is `murmur.murmur_shape` at context weight 0 for Story's size, with KL's central nose and the port at `branches.port_position_cm`. The port is 0.3 cm² in the murmur and 0 in the vowels, following the transitions. Lung pressure has a 20 ms onset ramp.
+  - **(a)** the bar-plate folds throughout. **(b)** (a)'s detachment area over its last ten complete cycles before 300 ms, repeated from the start of those cycles to the end, through the same flow law: (b) is (a) until then, and its glottis no longer responds to the tract.
+  - Cores: the first vowel 50-250 ms, the murmur 400-550 ms (10 ms VQT frames, as D-170).
+  - (a) − (b), per setting: D-170's level (the median frame mean dB, murmur core minus vowel core) and its 1000-3000 Hz band (relative to the frame mean).
+  - The rule, on medians over settings, per place, is D-180's: **"mechanical"** if, for at least two places, level ≤ −1.0 dB and band ≤ −0.5 dB; **"not mechanical"** if every place has both within ±0.5 dB; **"partly"** otherwise.
+  - *Damping sensitivity*: Part B is also run at the acceptable combinations with the lowest and highest value of each of the three ratios (up to six more, ties broken by the ranking).
+    - If every one of them gives the fit's verdict, that verdict stands.
+    - If not, the result is **"unsettled by the fit"**, and it is treated as "partly" for what follows.
+  - *Reported, deciding nothing*: the 3000-8000 Hz band; per-cycle open quotient, peak area and f0 in the murmur against the vowel, in (a).
+- *Part C (reported, deciding nothing)*: at the fitted damping, an M1-like setting (a_TA 0.5, a_CT 0.1) against an M2-like one (a_TA 0.0, a_CT 0.5), at a_LC 0.5 and 1.0 kPa, in (a). Is M2's murmur brighter against its vowel above 3 kHz than M1's, the direction of D-177's Part B? Only the direction is compared.
+- *Expectation written beforehand*:
+  - **Step 1**: no firm prediction. D-181's swings were mostly too small, which more damping would not fix and less might.
+  - **Step 2**: no prediction.
+  - **Part B, if reached: "partly"**, as D-180 expected.
+- *What follows*: D-180's branches. "Mechanical": a registration proposing the fitted bar-plate glottis as KL's source. "Partly", "not mechanical" or "unsettled": D-179's dose step goes ahead, set as an adduction change in this model. Any failed step: D-179's dose step goes ahead with Rd, and considering.md records the attempt.
+- *Cost*: the fit is 512 × 8 decoupled runs of 200 ms (minutes); Parts A-C as D-180, times up to seven for the sensitivity (CPU only). Script `scripts/analysis/d182_fit.py`, report `reports/analysis/d182/`.
+
