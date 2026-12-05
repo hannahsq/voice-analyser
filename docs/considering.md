@@ -158,6 +158,11 @@ A reading of every entry below against the changed direction (D-091: the F1 leve
     - The forces were checked against direct integration and match exactly, and the constants match their Figs. 6-8. So the published equations and constants don't reproduce the published waveforms; something in the authors' simulations (likely the damping) isn't in the papers.
     - A third attempt would need the authors' implementation or a separately registered fitting step, and should only be revisited for a question that needs level-2 interaction. The kinematic route stays the cheaper way to realistic area shapes.
   - *The fitting step, D-182 (2026-12-05): failed.* Three damping ratios fitted to Titze & Story's Fig. 3 over a grid of 512: no combination reproduces more than two of the eight waveforms. At a_LC 0.5 (vocal processes just touching) the swing stays 3-5 times too small whatever the damping. So the gap lies elsewhere: rest posture, the aerodynamics near closure, or onset. The route now needs the authors' implementation.
+  - *Validated operating point found (2026-12-05, Hannah's pointer to Alzamendi et al. 2022 and Galindo et al. 2017)*:
+    - Galindo et al. (JSLHR 60, 2452-2471, doi:10.1044/2017_JSLHR-S-16-0412) use D-180's three-mass model and rules, with a posterior gap ("triangular body-cover model"), coupled to a tract. At a_TA 0.87, a_LC 0.458 and 578 Pa they match Perkell et al.'s normal male flows.
+    - D-180's code there gives AC flow 0.32 l/s, open quotient 0.58-0.63 and full closure; f0 is about 30 % high. D-180's grid simply sat elsewhere, and its MFDR wasn't filtered as Holmberg et al.'s was (D-180's note).
+    - Alzamendi et al. (JASA 151, 17-30, doi:10.1121/10.0009169) extend it to all five intrinsic muscles with a posture model. Its open quotients are 80-99 % when coupled to a tract.
+    - So a rerun of D-180's question with the grid centred on that region is the open next step for this route.
 
 ## Added 2026-11-30
 
