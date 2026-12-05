@@ -1,0 +1,25 @@
+D-191: the interactive tube's Nyquist oscillation and a roll-off of the loop's load (seed 5191, 160 clips, train_v2's synth config, p_tube 1, p_interactive 1)
+
+as is: 85 of 160 clips oscillate (share above 7.5 kHz >= -20 dB); 59 have more than half their energy above 7.5 kHz
+share above 7.5 kHz (dB, median [max]): asis -17.4 [-0.0]; r7 -29.3 [-8.9]; r6 -30.0 [-8.9]; unc -34.0 [-8.9]
+N_clean (99th percentile of as-is N over the 75 clean clips): +13.1 dB; bar +16.1 dB
+
+R7: 1. stable FAIL: N max +16.6 dB, clips above the bar 1 (worst [(63, 16.6), (156, 15.1), (108, 14.5), (121, 14.0), (128, 13.6)])
+    2. speech band PASS: clean clips with median |S| <= 0.5 and max |S| <= 1.5 dB: 0.960 of 75 (bar 0.95; 0 clean clips without voiced frames left out); median over clean clips of median |S| 0.065, of max |S| 0.256, largest max |S| 2.13 dB
+    reported: glottal flow change on clean clips, RMS(diff)/RMS: median 0.0288, max 0.3481; on oscillating clips, share above 7.5 kHz -27.1 dB (as is -0.4)
+
+R6: 1. stable PASS: N max +15.2 dB, clips above the bar 0 (worst [(63, 15.2), (108, 13.7), (121, 13.2), (156, 13.2), (128, 12.2)])
+    2. speech band FAIL: clean clips with median |S| <= 0.5 and max |S| <= 1.5 dB: 0.827 of 75 (bar 0.95; 0 clean clips without voiced frames left out); median over clean clips of median |S| 0.172, of max |S| 0.640, largest max |S| 3.81 dB
+    reported: glottal flow change on clean clips, RMS(diff)/RMS: median 0.0826, max 0.7875; on oscillating clips, share above 7.5 kHz -26.7 dB (as is -0.4)
+
+Decision: NEITHER (next: the loop at 32 kHz, its own entry)
+
+As is, voiced frames oscillating (energy above 7 kHz over below 3 kHz > 0 dB) by f0:
+  f0 0-200 Hz: 10736 frames, 0.14 oscillating
+  f0 200-350 Hz:  8418 frames, 0.32 oscillating
+  f0 350-500 Hz:  4611 frames, 0.33 oscillating
+  f0 500-700 Hz:  3678 frames, 0.33 oscillating
+  f0 700-1000 Hz:  3854 frames, 0.30 oscillating
+  f0 1000-2000 Hz:  3162 frames, 0.45 oscillating
+As is, oscillating clips by tract length: 10.1-13.5 cm 0.81 of 53; 13.5-15.8 cm 0.61 of 54; 15.8-19.9 cm 0.17 of 53
+Share above 7.5 kHz, other engines (D-059's clips, median [max]): kl -30.2 [-10.7]; cascade -50.3 [-18.5]
