@@ -6795,7 +6795,7 @@ Synthetic and training only; descriptive.
 
 ## D-182 (registered 2026-12-05, Hannah: "would you be able to register and run it as-is?", after asking "Is there actually any harm in fitting to the figure?"; seen beforehand: D-180 and D-181 with their results, including D-181's Step 1 numbers for Titze's damping (0.1 throughout) and δ 1 × 10⁻⁵ cm; Titze & Story (2002)'s Figs. 2, 3 and 5; nothing of any other damping): D-181's bar-plate glottis with its damping fitted to Titze & Story's Fig. 3, checked on their Figs. 5 and 2, then D-180's question
 
-*Status*: **registered 2026-12-05**. A feasibility check, not a synthesis change. D-179's dose step keeps waiting for this result.
+*Status*: **done 2026-12-05: Step 1 failed (no damping reproduces six of Fig. 3's eight waveforms; the best gets two), so nothing after it ran; the body-cover route is closed for this question** (see Result). Registered 2026-12-05. A feasibility check, not a synthesis change. By the registered branch, D-179's dose step goes ahead with Rd.
 
 - *Why*: D-181 found that the published equations and constants don't reproduce the published waveforms, with the code checked against the equations. The likeliest missing piece is the damping: the two papers give different values, and neither says which produced the figures. Fitting the damping to Fig. 3 is calibration, provided Fig. 3 is then not the check. The checks are held out: Fig. 5 (eight waveforms in another posture, from the same model and rules) and Fig. 2 (where the model oscillates). After those, D-180's Part A gate against Holmberg et al.'s human flows is independent of the papers.
 - *The model*: D-181's `synth/barplate.py` unchanged, except that three damping ratios are free: ζ_t (the cover's translation), ζ_r (its rotation) and ζ_b (the body). δ stays 1 × 10⁻⁵ cm, and the constants and rules stay D-181's. It is labelled "Titze & Story's bar-plate model with damping fitted to their Fig. 3".
@@ -6831,4 +6831,12 @@ Synthetic and training only; descriptive.
   - **Part B, if reached: "partly"**, as D-180 expected.
 - *What follows*: D-180's branches. "Mechanical": a registration proposing the fitted bar-plate glottis as KL's source. "Partly", "not mechanical" or "unsettled": D-179's dose step goes ahead, set as an adduction change in this model. Any failed step: D-179's dose step goes ahead with Rd, and considering.md records the attempt.
 - *Cost*: the fit is 512 × 8 decoupled runs of 200 ms (minutes); Parts A-C as D-180, times up to seven for the sensitivity (CPU only). Script `scripts/analysis/d182_fit.py`, report `reports/analysis/d182/`.
+- *Result (2026-12-05, `reports/analysis/d182/d182_step1.txt`)*: **Step 1 failed. Steps 2 and Parts A-C weren't run.**
+  - *The fit*: of the 512 damping combinations, none reproduces six of the eight Fig. 3 waveforms. 434 match none, 77 match one, and one matches two (ζ = 0.2 / 0.1 / 0.05: a_TA 0.7 and the a_LC 0.425 case).
+  - *What doesn't move*: at a_LC 0.5, every combination leaves the swing at 0.03-0.06 cm² where the figure has 0.10-0.19, with f0 too high (150-177 Hz against 121-131). At a_LC 0.525 the model doesn't oscillate at all. Damping changes the onset and the small differences, not the size of the oscillation at the adduction the paper mostly uses.
+  - *Reading*:
+    - What separates the published model from its waveforms isn't the damping. It acts where the vocal processes just touch (a_LC 0.5, ξ₀₂ = 0): something in the posture at rest, the aerodynamics near closure, or the onset, none of which either paper pins down.
+    - Fitting more of the model to one figure would take it further from "the published model" with each free value, and the held-out checks would have to carry more and more.
+    - Three attempts (D-180, D-181, D-182) agree that the self-oscillating route can't be set up from the papers alone for this question.
+  - *What follows, by the registered branch*: the body-cover route is closed for this question. D-179's dose step goes ahead with Rd, its range from public measurements. `considering.md` records this attempt with the others.
 

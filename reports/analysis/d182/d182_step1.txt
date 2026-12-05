@@ -1,0 +1,13 @@
+D-182 Step 1: damping grid 512 combinations on Titze & Story Fig. 3; acceptable (>= 6 of 8): 0
+Fit: zeta (translation, rotation, body) = [0.2, 0.1, 0.05], 2 of 8, error 139.028
+Distribution of matches: 0: 434, 1: 77, 2: 1, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0
+  3a a_TA 0.025 a_LC 0.500: 124.3 Hz 0.063 cm^2 (paper 111, 0.17) no
+  3a a_TA 0.300 a_LC 0.500: 174.9 Hz 0.040 cm^2 (paper 128, 0.15) no
+  3a a_TA 0.500 a_LC 0.500: 176.8 Hz 0.038 cm^2 (paper 131, 0.1) no
+  3a a_TA 0.700 a_LC 0.500: 137.5 Hz 0.098 cm^2 (paper 123, 0.08) yes
+  3b a_TA 0.250 a_LC 0.425: 129.4 Hz 0.195 cm^2 (paper 114, 0.25) yes
+  3b a_TA 0.250 a_LC 0.465: 132.9 Hz 0.100 cm^2 (paper 156, 0.29) no
+  3b a_TA 0.250 a_LC 0.500: 152.7 Hz 0.032 cm^2 (paper 121, 0.19) no
+  3b a_TA 0.250 a_LC 0.525: nan Hz 0.000 cm^2 (paper 113, 0.09) no
+Top ten: [0.2, 0.1, 0.05] 2 139.03; [0.2, 0.05, 0.6] 1 11.84; [0.3, 0.1, 0.8] 1 12.98; [0.6, 0.1, 0.6] 1 13.02; [0.1, 0.05, 0.05] 1 13.26; [0.2, 0.1, 0.4] 1 14.94; [0.1, 0.05, 0.1] 1 17.54; [0.1, 0.1, 0.05] 1 17.63; [0.05, 0.1, 0.05] 1 17.80; [0.05, 0.05, 0.1] 1 17.84
+Step 1: FAILED

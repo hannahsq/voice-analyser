@@ -157,6 +157,7 @@ A reading of every entry below against the changed direction (D-091: the F1 leve
     - Without a tract, only 1 of 8 of Titze & Story's Fig. 3 waveforms is reproduced: f0 is in range, but most swings are 3-5 times too small.
     - The forces were checked against direct integration and match exactly, and the constants match their Figs. 6-8. So the published equations and constants don't reproduce the published waveforms; something in the authors' simulations (likely the damping) isn't in the papers.
     - A third attempt would need the authors' implementation or a separately registered fitting step, and should only be revisited for a question that needs level-2 interaction. The kinematic route stays the cheaper way to realistic area shapes.
+  - *The fitting step, D-182 (2026-12-05): failed.* Three damping ratios fitted to Titze & Story's Fig. 3 over a grid of 512: no combination reproduces more than two of the eight waveforms. At a_LC 0.5 (vocal processes just touching) the swing stays 3-5 times too small whatever the damping. So the gap lies elsewhere: rest posture, the aerodynamics near closure, or onset. The route now needs the authors' implementation.
 
 ## Added 2026-11-30
 
