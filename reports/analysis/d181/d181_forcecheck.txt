@@ -1,0 +1,5 @@
+theta +0.02 xi 0.02 zd 0.307 (zn 0.133, T 0.307): closed F     456.9 T      6.65 | integral F     456.9 T      6.65
+theta -0.02 xi 0.02 zd 0.307 (zn 0.133, T 0.307): closed F    -298.9 T     -5.64 | integral F    -298.9 T     -5.64
+theta -0.05 xi 0.03 zd 0.288 (zn 0.133, T 0.307): closed F    -715.5 T    -18.55 | integral F    -715.5 T    -18.55
+theta -0.08 xi 0.05 zd 0.215 (zn 0.133, T 0.307): closed F    -534.5 T    -24.98 | integral F    -534.5 T    -24.98
+theta +0.05 xi 0.01 zd 0.307 (zn 0.133, T 0.307): closed F    1109.6 T     11.24 | integral F    1109.6 T     11.24

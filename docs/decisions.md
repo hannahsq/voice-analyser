@@ -6741,7 +6741,7 @@ Synthetic and training only; descriptive.
 
 ## D-181 (registered 2026-12-05, Hannah: "Yes please ❤️" to the draft; first asked: "Could we go with #2?", a second body-cover attempt with the model Titze & Story (2002)'s rules were built for; seen beforehand: D-180 and its result (Part A failed: AC flow 2-3 times Holmberg et al.'s, MFDR about 10 times, open quotient about 0.95, f0 150-240 Hz; Part B not run); Titze (2002)'s paper (its model, constants and Figs. 5-8); nothing of any bar-plate render): is the source change during a closure mechanical? Titze's bar-plate body-cover glottis in KL
 
-*Status*: **registered 2026-12-05**. A feasibility check, not a synthesis change. D-179's dose step keeps waiting for this result.
+*Status*: **done 2026-12-05: Step 1 failed (1 of 8 of Titze & Story's Fig. 3 settings reproduced), so Parts A-C weren't run; the body-cover route is closed for this question** (see Result). Registered 2026-12-05. A feasibility check, not a synthesis change. By the registered branch, D-179's dose step goes ahead with Rd.
 
 - *Why*: D-180's three-mass model combined Story & Titze (1995)'s dynamics and pressures with Titze & Story (2002)'s rules. Coupled to KL, it oscillated too wide and too leaky. Those rules were developed on, and illustrated with, the bar-plate version of the body-cover model, whose aerodynamics are in Titze (2002). Using the model the rules belong to removes the likeliest cause of D-180's mismatch. The question and the test stay D-180's.
 - *The model* (from the papers; nothing copied from existing implementations):
@@ -6777,3 +6777,18 @@ Synthetic and training only; descriptive.
   - If Part A fails again, the body-cover route is closed for this question; D-179's dose step goes ahead with Rd, and considering.md records both attempts.
   - If Step 1 fails, the same applies, with the mismatch reported.
 - *Cost*: implementation about a day; renders as D-180 (CPU only); script `scripts/analysis/d181_barplate.py`, report `reports/analysis/d181/`.
+- *Result (2026-12-05, `reports/analysis/d181/`; the model on voice-analyser-synth's local branch `d180-bodycover`, `synth/barplate.py`, not merged)*: **Step 1 failed. Parts A-C weren't run.**
+  - *Step 1* (no tract, 0.8 kPa, a_CT 0.2; f0 within 15 % and peak area within 35 % of Titze & Story's Fig. 3): **1 of 8** match (a_TA 0.25, a_LC 0.425: 129 Hz and 0.195 cm² against 114 and 0.25).
+    - f0 is in the figure's range (124-177 Hz against 111-156).
+    - The swings are mostly far too small: peak areas 0.03-0.06 cm² where the figure has 0.10-0.19, at a_LC 0.5, and only 0.005 cm² at a_LC 0.525. a_TA 0.7 swings too wide (0.12 against 0.08).
+  - *The code checked against the equations, as registered*:
+    - The closed-form forces and torque (A14-A21) agree to the last digit with direct integration of the paper's pressure profile (A10, with the jet pressure above detachment), in five convergent and divergent states (`d181_forcecheck.txt`).
+    - The equations of motion (A1-A3) are three lines and match the paper.
+    - The constants reproduce Titze & Story's mode frequencies (their Fig. 6a: mode 1 about 130 Hz at a_CT 0.2, a_TA 0.3), masses (Fig. 8) and stiffnesses (Fig. 7).
+    - No error was found, so nothing was corrected.
+    - The constants, damping and δ were not changed, as registered.
+  - *Reading*:
+    - The published equations and constants don't reproduce the published waveforms. Something in Titze & Story's own simulations isn't in either paper: most likely the damping they used for the bar-plate model (their text gives three-mass ratios of 0.1 / 0.6 / 0.1; Titze (2002) gives 0.1 throughout), or their minimum width δ, or their onset conditions.
+    - Choosing any of those now, after seeing Step 1, would fit the model to the figure: possible, but then it would be a tuned model, not the published one.
+    - D-180 and D-181 together show that the self-oscillating route needs either an implementation from its authors or a fitting step, registered and checked on its own.
+  - *What follows, by the registered branch*: the body-cover route is closed for this question. D-179's dose step goes ahead with Rd, its range from public measurements. `considering.md` records both attempts.

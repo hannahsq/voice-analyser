@@ -153,6 +153,10 @@ A reading of every entry below against the changed direction (D-091: the F1 leve
     - With KL's tract it oscillates (30 of 36), but too wide and too leaky: AC flow 2-3 times Holmberg et al.'s, MFDR about 10 times, open quotient about 0.95, f0 150-240 Hz for a male setting.
     - Also found: Table I's mucosa ε₂ must be −0.35 to reproduce the paper's Fig. 7.
     - A second attempt would start from what the 2002 rules were built for: the bar-plate model with Titze (2002)'s aerodynamics (JASA 111, 367-376; not in hand). Or it would take the kinematic route above, which keeps f0 and the area under control.
+  - *Tried again in D-181 (2026-12-05): failed its implementation check.* Titze (2002)'s bar-plate model and aerodynamics, with Titze & Story's rules (`synth/barplate.py` on the same branch).
+    - Without a tract, only 1 of 8 of Titze & Story's Fig. 3 waveforms is reproduced: f0 is in range, but most swings are 3-5 times too small.
+    - The forces were checked against direct integration and match exactly, and the constants match their Figs. 6-8. So the published equations and constants don't reproduce the published waveforms; something in the authors' simulations (likely the damping) isn't in the papers.
+    - A third attempt would need the authors' implementation or a separately registered fitting step, and should only be revisited for a question that needs level-2 interaction. The kinematic route stays the cheaper way to realistic area shapes.
 
 ## Added 2026-11-30
 
