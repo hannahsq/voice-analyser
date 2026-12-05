@@ -1,0 +1,11 @@
+D-185: transfer AUC (trunk, KL-fitted probe on Common Voice), per seed d040_5b_s1_b20k / d040_5b_s2_b20k
+Checks: labels identical to D-170's; area scaled by the dose in mid-closure (render step; cache/d185/area_check.txt)
+  A1: 0.592 [0.572, 0.611] / 0.439 [0.418, 0.471]; KL held-out 0.943 / 0.943; input transfer 0.556 / 0.555
+  S1: 0.729 [0.709, 0.748] / 0.646 [0.620, 0.685]; KL held-out 0.959 / 0.959; input transfer 0.631 / 0.630
+  M1: 0.662 [0.646, 0.680] / 0.553 [0.521, 0.605]; KL held-out 0.934 / 0.947; input transfer 0.599 / 0.598
+M1 - A1: +0.069, +0.114 -> unclear
+M1 - S1: -0.068, -0.093 -> unclear
+D-170's Q2 on M1 (reported): no
+/m/ (fitting clips; reported): A1 level -1.1 bands [2.0, -2.4, -0.8, 0.4] Fujimura [1.9, -1.9, 0.3]; S1 level -3.4 bands [4.0, -3.0, -2.1, -0.4] Fujimura [2.7, -2.2, -0.5]; M1 level -6.3 bands [2.2, -2.7, -2.1, 1.6] Fujimura [2.4, -1.7, -0.6]
+/n/ (fitting clips; reported): A1 level +0.1 bands [0.0, -1.3, 0.7, 0.5] Fujimura [0.6, -1.3, 0.8]; S1 level -3.3 bands [2.5, -2.1, -1.3, -0.6] Fujimura [2.0, -1.6, -0.2]; M1 level -1.0 bands [-0.1, -1.4, 0.6, 0.6] Fujimura [0.6, -1.3, 0.8]
+/ng/ (fitting clips; reported): A1 level +1.4 bands [-1.4, -0.9, 3.7, 0.0] Fujimura [-1.2, -1.3, 2.6]; S1 level -0.5 bands [0.1, -1.6, 2.1, -0.4] Fujimura [-0.3, -1.6, 2.1]; M1 level +0.3 bands [-1.4, -0.9, 3.5, 0.1] Fujimura [-1.1, -1.2, 2.4]

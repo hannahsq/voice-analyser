@@ -1,0 +1,15 @@
+== d040_5b_s1_b20k
+  trunk: KL held-out AUC 0.934 [0.915, 0.951] (null 95th 0.569); murmur vs nasalised vowel 0.899; place balanced accuracy 0.80 (chance 0.33)
+         CV Korean AUC 0.956 [0.946, 0.964] (null 95th 0.504); vowels not next to a nasal 0.963; m vs n 0.793
+         transfer KL -> CV AUC 0.662 [0.646, 0.680]; word-initial nasals scored above vowels 0.78 of pairs; n {'kl_train': 60000, 'kl_val': 22617, 'kl_val_closed': 8936, 'cv_nasal': 40000, 'cv_vowel': 40000, 'cv_speakers': 114, 'cv_initial': 3263}
+  input: KL held-out AUC 0.782 [0.745, 0.818] (null 95th 0.549); murmur vs nasalised vowel 0.781; place balanced accuracy 0.64 (chance 0.33)
+         CV Korean AUC 0.890 [0.868, 0.910] (null 95th 0.502); vowels not next to a nasal 0.886; m vs n 0.628
+         transfer KL -> CV AUC 0.599 [0.572, 0.639]; word-initial nasals scored above vowels 0.53 of pairs; n {'kl_train': 60000, 'kl_val': 22617, 'kl_val_closed': 8936, 'cv_nasal': 40000, 'cv_vowel': 40000, 'cv_speakers': 114, 'cv_initial': 3263}
+== d040_5b_s2_b20k
+  trunk: KL held-out AUC 0.947 [0.932, 0.960] (null 95th 0.566); murmur vs nasalised vowel 0.922; place balanced accuracy 0.80 (chance 0.33)
+         CV Korean AUC 0.962 [0.953, 0.968] (null 95th 0.502); vowels not next to a nasal 0.970; m vs n 0.778
+         transfer KL -> CV AUC 0.553 [0.521, 0.605]; word-initial nasals scored above vowels 0.58 of pairs; n {'kl_train': 60000, 'kl_val': 22617, 'kl_val_closed': 8936, 'cv_nasal': 40000, 'cv_vowel': 40000, 'cv_speakers': 114, 'cv_initial': 3164}
+  input: KL held-out AUC 0.782 [0.745, 0.818] (null 95th 0.549); murmur vs nasalised vowel 0.781; place balanced accuracy 0.64 (chance 0.33)
+         CV Korean AUC 0.887 [0.864, 0.908] (null 95th 0.500); vowels not next to a nasal 0.881; m vs n 0.637
+         transfer KL -> CV AUC 0.598 [0.571, 0.639]; word-initial nasals scored above vowels 0.54 of pairs; n {'kl_train': 60000, 'kl_val': 22617, 'kl_val_closed': 8936, 'cv_nasal': 40000, 'cv_vowel': 40000, 'cv_speakers': 114, 'cv_initial': 3164}
+Q1 (the trunk tells murmur frames from vowels): partly; Q2 (KL's murmurs look like real ones to it): no

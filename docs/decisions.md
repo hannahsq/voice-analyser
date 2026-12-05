@@ -7025,7 +7025,7 @@ Synthetic and training only; descriptive.
 
 ## D-185 (registered 2026-12-05, Hannah: "Yes please, it looks good to me" to the draft; first asked: "Yes please ❤️" to drafting a physically sized closure source after D-184 and its aspiration check; seen beforehand: D-170 to D-184 and their results, including D-179's S1 and S5; D-183's dated note; the aspiration check after D-184 (considering.md); the three-mass glottis's murmur/vowel source ratios below; nothing of any KL render with them): D-179's dose step, sized by the folds' own response to a closure
 
-*Status*: **registered 2026-12-05**. Controls, not a synthesis change: nothing here goes into KL or a training pool.
+*Status*: **done 2026-12-05: "unclear" on both rules (M1 − A1 +0.069, +0.114; M1 − S1 −0.068, −0.093)**: the physically sized closure source recovers about half of D-179's S1 gain (see Result). Registered 2026-12-05. Controls, not a synthesis change: nothing here goes into KL or a training pool.
 
 - *Why*:
   - D-179's closure source helped D-170's transfer (S1 − A1 +0.137, +0.207), but its size was a ceiling: Rd pushed to RD_MAX on every closure, with nothing measured behind it. D-179 said a positive result is followed by a dose step, its range from public measurements.
@@ -7055,3 +7055,22 @@ Synthetic and training only; descriptive.
   - **"Helps" but "loses S1's gain"**: the amplitude is part of what helped, and the rest comes from the pulse's shape. D-183 and D-184's model doesn't widen the open phase during a closure, so the next step is a check of why S1's shape helps (its damping of the tract, or its tilt) before any of it goes into KL.
   - **"It doesn't"**: S1's gain didn't come from the vibration's size. KL's source stays as it is, and the next murmur work is the losses in the nose's walls and sinuses (D-184's Result).
 - *Cost*: one CPU render of 480 clips (about 15 min with 8 workers); about 3 min of GPU for both trunk seeds; CPU probes. Script `scripts/analysis/d185_mech.py`, chain `scripts/analysis/chains/d185.sh`, report `reports/analysis/d185/`.
+- *Result (2026-12-05; `reports/analysis/d185/`: `d185.txt`, `d185_m1_probe.txt`, `d185_reverse.txt`)*:
+  - *Checks*: M1's voicing, closure and port labels are identical to D-170's on both splits. The area check first stopped the chain: fitting clip 4 is unvoiced (its area is zero throughout), so it has no mid-closure samples to compare. The check was changed to take the first five fitting clips with voiced closure frames, skipping and listing others (before any GPU step or result). On clips 0, 1, 2, 3 and 5 the area handed to KL in mid-closure is exactly the dose (0.5060, 0.8350, 0.8050, 0.5060, 0.8050).
+  - *Transfer AUC, trunk* (95 % intervals):
+
+    | Arm | Seed 1 | Seed 2 |
+    |---|---|---|
+    | A1 (current KL) | 0.592 [0.572, 0.611] | 0.439 [0.418, 0.471] |
+    | S1 (D-179's ceiling) | 0.729 [0.709, 0.748] | 0.646 [0.620, 0.685] |
+    | M1 (mechanical dose) | 0.662 [0.646, 0.680] | 0.553 [0.521, 0.605] |
+
+  - **M1 against A1: +0.069, +0.114 → "unclear"** (one seed past +0.10, the other between the margins).
+  - **M1 against S1: −0.068, −0.093 → "unclear"** (between "keeps" and "loses" on both seeds).
+  - *Reported*:
+    - KL held-out AUC 0.934 / 0.947 (A1 0.943, S1 0.959); input transfer 0.599 / 0.598 (A1 0.556, S1 0.631); reverse transfer 0.631 / 0.576; D-170's Q2 "no".
+    - D-170's level, murmur minus vowel, fitting clips (A1 → S1 → M1): /m/ −1.1 → −3.4 → −6.3 dB; /n/ +0.1 → −3.3 → −1.0; /ŋ/ +1.4 → −0.5 → +0.3. The dose moved the level as written beforehand for /m/ (about 6 dB down, to near Common Voice's pooled −5.1) and by a little less for /n/ and /ŋ/ (1.1 dB each against 1.6 and 1.9).
+    - D-170's four bands: M1 leaves /n/ and /ŋ/ within 0.2 dB of A1, and for /m/ darkens 1-3 kHz by 1.3 dB and brightens 3-8 kHz by 1.2. S1 darkened 1-3 kHz for every place (−1.3 to −2.0 dB) and lowered the level of /n/ by 3.4 dB, which M1 doesn't.
+  - *Against the expectation*: both "unclear", as written beforehand. M1 sits about halfway between A1 and S1 on both seeds.
+  - *Reading*: a physically sized drop in the vibration during a closure recovers about half of S1's gain, mostly through /m/'s level. The other half goes with what S1 changed and M1 doesn't: the darker 1-3 kHz band for every place, and /n/'s level, from Rd's shape (a longer open phase and a wider mean opening). D-183 and D-184's three-mass glottis doesn't widen the open phase during a closure (open quotient −0.02 to −0.04), so that part has no physical support from this model.
+  - *What follows*: "unclear" isn't a registered branch, so Hannah decides.
