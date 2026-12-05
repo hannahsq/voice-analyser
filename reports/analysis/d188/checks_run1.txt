@@ -1,0 +1,13 @@
+D-188 checks (before any scoring)
+
+1. peak / RMS within D-187's KL clips' range [3.25, 17.03]:
+   k_ros: range [3.20, 17.03], outside: 1 (clips [128])
+   k_lf: range [3.54, 17.11], outside: 1 (clips [26])
+   k_chi: range [3.58, 43.28], outside: 9 (clips [3, 23, 24, 28, 43, 80, 87, 104, 117])
+   c_ros: range [3.76, 126.19], outside: 45 (clips [4, 5, 11, 15, 21, 27, 33, 34, 36, 37, 39, 40, 42, 45, 49, 55, 56, 58, 59, 63, 69, 72, 73, 76, 78, 81, 92, 95, 97, 107, 108, 110, 114, 120, 122, 125, 128, 137, 139, 140, 146, 151, 153, 157, 158])
+   c_lf: range [4.00, 122.90], outside: 52 (clips [4, 5, 11, 15, 21, 27, 33, 34, 36, 37, 39, 40, 42, 45, 48, 49, 55, 56, 58, 59, 63, 69, 72, 73, 76, 78, 81, 83, 88, 92, 94, 95, 96, 97, 107, 110, 114, 120, 122, 125, 128, 132, 136, 137, 139, 140, 142, 146, 151, 153, 157, 158])
+   c_chi: range [3.19, 130.62], outside: 35 (clips [3, 12, 20, 21, 23, 24, 28, 30, 37, 39, 42, 43, 59, 67, 76, 80, 85, 87, 95, 97, 104, 108, 110, 113, 117, 118, 122, 125, 128, 131, 137, 140, 148, 152, 157])
+2. CHIMERA-tract frames with a closure at or below the velum port's junction: 0 of 48511
+3. c_chi turbulence minus voice, 1-5 kHz, voiced frames, 10 clips: median +nan dB (range -32.6 to -7.9); CHIMERA's own -23.8 +/- 3
+
+NOT PASSED: stop before scoring (registered)

@@ -3,6 +3,7 @@ CHIMERA's area functions and nose), on D-186's KL clip recipes, through D-186's 
 decisions.md D-188.
 
     python d188_parts.py tracks OUT       (CPU: CHIMERA's area functions per clip, $CHIMERA_DRIVER's ktrack mode)
+    python d188_parts.py calibrate OUT    (CPU: amendment 1's turbulence gain, calib.json)
     python d188_parts.py render OUT       (CPU: six arms x 160 clips)
     python d188_parts.py checks OUT       (CPU: the three registered checks; exit 1 if any fails)
     python d188_parts.py features OUT     (GPU in short bursts, then CPU: teacher v3's h and measures)
@@ -32,9 +33,18 @@ N_CLIPS = int(os.environ.get("D188_N", 160))
 SEED = 5059  # D-186's KL clips
 CH_SEED0, PAR_SEED0 = 5188000, 188000
 SETS = ("k_ros", "k_lf", "k_chi", "c_ros", "c_lf", "c_chi")
-NOISE_GAIN = 3.2e-6 * 10 ** (22.5 / 20)  # CHIMERA's gain raised 22.5 dB (registered calibration)
+NOISE_GAIN = 3.2e-6 * 10 ** (22.5 / 20)  # CHIMERA's gain raised 22.5 dB (registered); amendment 1 recalibrates it
+
+
+def noise_gain(out: Path) -> float:
+    """Amendment 1: the gain from `calibrate` (calib.json), else the registered one."""
+    p = out / "calib.json"
+    return json.loads(p.read_text(encoding="utf-8"))["gain"] if p.exists() else NOISE_GAIN
 TENSION, BREATH = (0.2, 0.8), (0.0, 0.5)
 TURB_REF_DB, TURB_TOL_DB, TURB_CLIPS = -23.8, 3.0, 10
+CLOSABLE = True  # CHIMERA's tract: its zero-area sections as rigid closures (KL's closable)
+AREA_FLOOR = 0.05  # amendment 1: CHIMERA's tract floored (cm^2) everywhere but the lip end, which can still close
+CHI_ENVELOPE = True  # amendment 1: CHIMERA's whole glottal area (always-open part too) times the clip's voice envelope
 
 
 def _cfg():
@@ -89,7 +99,10 @@ def chimera_tract(out: Path, i: int, n_frames: int):
     for r in rows:
         nph = int(r[4])
         ph, orl = np.array(r[5:5 + nph]), np.array(r[5 + nph:])
-        shapes.append(TubeShape(np.r_[ph, orl], np.r_[np.full(nph, ph_len / nph), np.full(len(orl), or_len / len(orl))], 1.4))
+        a_ = np.r_[ph, orl]
+        if AREA_FLOOR is not None:  # amendment 1: no closure inside the tract; the lip end (last section) may close
+            a_[:-1] = np.maximum(a_[:-1], AREA_FLOOR)
+        shapes.append(TubeShape(a_, np.r_[np.full(nph, ph_len / nph), np.full(len(orl), or_len / len(orl))], 1.4))
         port.append(r[3])
     shapes += [shapes[-1]] * max(0, n_frames - len(shapes))
     port = np.r_[port, [port[-1]] * max(0, n_frames - len(port))]
@@ -103,7 +116,7 @@ def chimera_tract(out: Path, i: int, n_frames: int):
 
 # ---------------------------------------------------------------- the arms
 
-def generate(arm: str, i: int, out: Path, noise: bool = True, keep_components: bool = False):
+def generate(arm: str, i: int, out: Path, noise: bool = True, keep_components: bool = False, gain: float | None = None):
     """Clip i in the given arm: `kl_set.generate` with the arm's swaps wrapped around the clip's own draws."""
     from voice_analyser_synth.synth import chimera_source as cs
     from voice_analyser_synth.synth import interactive, kl, kl_set
@@ -131,6 +144,8 @@ def generate(arm: str, i: int, out: Path, noise: bool = True, keep_components: b
         f0 = _per_sample(traj.f0)
         n = len(r["area"])
         r["area"] = cs.area_track(f0[:n], dp[:n], src, 16000.0, seed=PAR_SEED0 + i)["area"]
+        if CHI_ENVELOPE:  # as KL's own sources: the glottis closes with the voice envelope (pauses, whisper, onsets)
+            r["area"] = r["area"] * (va / (va.max() if va.max() > 0 else 1.0))[:n]
         r["shimmer"] = np.ones_like(r["shimmer"])  # CHIMERA's shimmer is in its area
         chi.update(tension=tension, breathiness=breath)
         return r
@@ -139,9 +154,9 @@ def generate(arm: str, i: int, out: Path, noise: bool = True, keep_components: b
         if tract == "c":
             nf = len(shapes)
             shapes, port, port_cm, nose = chimera_tract(out, i, nf)
-            kw.update(nasal=nose, port_cm=port_cm, port_cm2=port, n_sect=None, closable=True)
+            kw.update(nasal=nose, port_cm=port_cm, port_cm2=port, n_sect=None, closable=CLOSABLE)
         if source == "chi" and noise and kw.get("flow") is None:
-            kw["glottal_noise"] = (NOISE_GAIN, PAR_SEED0 + i)
+            kw["glottal_noise"] = (gain if gain is not None else noise_gain(out), PAR_SEED0 + i)
         return orig_render(shapes, ag, pressure, depth, length, **kw)
 
     def no_labels(*a, **kw):
@@ -179,6 +194,45 @@ def render(out: Path):
         (out / "chimera_params.json").write_text(json.dumps(params, indent=1), encoding="utf-8")
 
 
+# ---------------------------------------------------------------- turbulence calibration (amendment 1)
+
+def turbulence_ratio(out: Path, i: int, gain: float):
+    """c_chi's turbulence minus voice, 1-5 kHz, over clip i's voiced frames (dB); None if it has none."""
+    from scipy.signal import butter, sosfilt
+    sos = butter(4, [1000, 5000], "band", fs=16000, output="sos")
+    on, _ = generate("c_chi", i, out, noise=True, keep_components=True, gain=gain)
+    m = np.repeat(on.labels["voiced"], 160)
+    if not m.any():
+        return None
+    off, _ = generate("c_chi", i, out, noise=False, keep_components=True)
+    a, b = np.asarray(on.components["voiced"], float), np.asarray(off.components["voiced"], float)
+    m = np.pad(m[: len(a)], (0, max(0, len(a) - len(m))))
+    return float(10 * np.log10(np.sum(sosfilt(sos, a - b)[m > 0] ** 2) / np.sum(sosfilt(sos, b)[m > 0] ** 2)))
+
+
+def calibrate(out: Path):
+    """Amendment 1: scale the registered gain so the median ratio over the first 10 clips with voiced frames is
+    CHIMERA's own -23.8 dB (the turbulence is linear in the gain to first order: one rescale, then one verification
+    pass on the same clips, reported)."""
+    p = out / "calib.json"
+    if p.exists():
+        print(p.read_text(encoding="utf-8")); return
+    used, r0 = [], []
+    i = 0
+    while len(used) < TURB_CLIPS and i < N_CLIPS:
+        r = turbulence_ratio(out, i, NOISE_GAIN)
+        if r is not None:
+            used.append(i); r0.append(r)
+        i += 1
+    m0 = float(np.median(r0))
+    gain = NOISE_GAIN * 10 ** ((TURB_REF_DB - m0) / 20)
+    r1 = [turbulence_ratio(out, j, gain) for j in used]
+    rec = {"clips": used, "gain": gain, "gain_db_over_chimera": 20 * np.log10(gain / 3.2e-6), "median_at_registered": m0,
+           "ratios_at_registered": r0, "median_after": float(np.median(r1)), "ratios_after": r1, "next_clip": i}
+    p.write_text(json.dumps(rec, indent=1), encoding="utf-8")
+    print(json.dumps(rec, indent=1))
+
+
 # ---------------------------------------------------------------- registered checks
 
 def checks(out: Path, before: Path = Path("cache/d187")):
@@ -204,19 +258,16 @@ def checks(out: Path, before: Path = Path("cache/d187")):
         n_frames += len(closed_below)
     lines.append(f"2. CHIMERA-tract frames with a closure at or below the velum port's junction: {n_bad} of {n_frames}")
     ok &= n_bad == 0
-    from scipy.signal import butter, sosfilt
-    sos = butter(4, [1000, 5000], "band", fs=16000, output="sos")
-    ratios = []
-    for i in range(min(TURB_CLIPS, N_CLIPS)):
-        on, _ = generate("c_chi", i, out, noise=True, keep_components=True)
-        off, _ = generate("c_chi", i, out, noise=False, keep_components=True)
-        a, b = np.asarray(on.components["voiced"], float), np.asarray(off.components["voiced"], float)
-        m = np.repeat(on.labels["voiced"], 160)[: len(a)]
-        m = np.pad(m, (0, len(a) - len(m)))
-        d, v = sosfilt(sos, a - b)[m > 0], sosfilt(sos, b)[m > 0]
-        ratios.append(10 * np.log10(np.sum(d ** 2) / np.sum(v ** 2)))
+    cal = json.loads((out / "calib.json").read_text(encoding="utf-8"))
+    ratios, used, i = [], [], cal["next_clip"]
+    while len(ratios) < TURB_CLIPS and i < N_CLIPS:  # amendment 1: the next 10 clips with voiced frames
+        r = turbulence_ratio(out, i, cal["gain"])
+        if r is not None:
+            ratios.append(r); used.append(i)
+        i += 1
     med = float(np.median(ratios))
-    lines.append(f"3. c_chi turbulence minus voice, 1-5 kHz, voiced frames, {len(ratios)} clips: median {med:+.1f} dB "
+    lines.append(f"3. c_chi turbulence minus voice, 1-5 kHz, voiced frames, clips {used} (after the calibration clips "
+                 f"{cal['clips']}; gain {cal['gain_db_over_chimera']:+.1f} dB over CHIMERA's): median {med:+.1f} dB "
                  f"(range {min(ratios):+.1f} to {max(ratios):+.1f}); CHIMERA's own {TURB_REF_DB:+.1f} +/- {TURB_TOL_DB:.0f}")
     ok &= abs(med - TURB_REF_DB) <= TURB_TOL_DB
     lines += ["", "ALL PASSED" if ok else "NOT PASSED: stop before scoring (registered)"]
@@ -348,4 +399,4 @@ if __name__ == "__main__":
     cmd, out = sys.argv[1], Path(sys.argv[2])
     if cmd == "checks":
         sys.exit(0 if checks(out) else 1)
-    {"tracks": tracks, "render": render, "features": features, "score": score}[cmd](out)
+    {"tracks": tracks, "calibrate": calibrate, "render": render, "features": features, "score": score}[cmd](out)
