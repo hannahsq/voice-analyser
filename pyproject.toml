@@ -18,8 +18,8 @@ dependencies = [
     "pyyaml>=6",
     "soundfile>=0.12",
     "av>=14",  # in-process codecs for channel augmentation (synth/codecs.py)
-    "voice-analyser-synth @ git+https://github.com/hannahsq/voice-analyser-synth@v1.0.0",  # synthesisers, resynthesis render, back end (D-164)
-    "voice-analyser-bench @ git+https://github.com/hannahsq/voice-analyser-bench@v1.0.0",  # evaluation: loaders, tiers, metrics, probes, baselines (D-164)
+    "voice-analyser-synth @ git+https://github.com/hannahsq/voice-analyser-synth@v1.1.0",  # synthesisers, resynthesis render, back end (D-164)
+    "voice-analyser-bench @ git+https://github.com/hannahsq/voice-analyser-bench@v1.0.1",  # evaluation: loaders, tiers, metrics, probes, baselines (D-164)
 ]
 
 [project.optional-dependencies]
