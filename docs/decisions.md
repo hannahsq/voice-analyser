@@ -7022,3 +7022,36 @@ Synthetic and training only; descriptive.
     - The murmurs' narrow resonances don't come from a closed glottis in this model; their bandwidths come from elsewhere (losses in the nose's walls and sinuses, or the closed oral cavity). considering.md records it.
     - The gap and the noise stay in the body-cover kernel, off by default.
     - Two things for Hannah, outside the registered branches: D-183's question is now "mechanical" with the gap, at an arm that only just failed Part A; and D-170's measures respond strongly to quiet aspiration (above), so whether KL's aspiration should follow the glottal flow through a murmur is open, and would need its own entry.
+
+## D-185 (registered 2026-12-05, Hannah: "Yes please, it looks good to me" to the draft; first asked: "Yes please ❤️" to drafting a physically sized closure source after D-184 and its aspiration check; seen beforehand: D-170 to D-184 and their results, including D-179's S1 and S5; D-183's dated note; the aspiration check after D-184 (considering.md); the three-mass glottis's murmur/vowel source ratios below; nothing of any KL render with them): D-179's dose step, sized by the folds' own response to a closure
+
+*Status*: **registered 2026-12-05**. Controls, not a synthesis change: nothing here goes into KL or a training pool.
+
+- *Why*:
+  - D-179's closure source helped D-170's transfer (S1 − A1 +0.137, +0.207), but its size was a ceiling: Rd pushed to RD_MAX on every closure, with nothing measured behind it. D-179 said a positive result is followed by a dose step, its range from public measurements.
+  - The public measurements give a direction but no size (Chong et al. 2020's speaker-scaled contact quotients; Bickley & Stevens 1986, whose narrowest outlets move open time by 12-42 %, and outlets near 0.3 cm² by almost nothing). Both describe the change as passive.
+  - D-183 and D-184 measured the passive change in D-180's three-mass glottis: during a closure the folds vibrate with a smaller opening, while open quotient and f0 change little. KL's prescribed source doesn't respond at all (its flow's murmur / vowel RMS is 0.995-1.031; the aspiration check after D-184). Its size is the dose.
+  - The aspiration check after D-184 ruled out the aspiration as the source of KL's murmur level (under 1 dB even at its limit), leaving the vibration itself.
+- *The dose* (fixed before any render; from D-184's 0.12 mm arm, the posterior gap of Galindo et al.'s normal male voice, which passed D-184's Part A): the folds' peak glottal area in the murmur over that in the vowel (D-182's utterance, D-183's 26 oscillating settings, medians), per place:
+  - **/m/ 0.506**, **/n/ 0.835**, **/ŋ/ 0.805** (interquartile ranges 0.41-0.63, 0.79-0.92, 0.76-0.89).
+  - Reported, not used: open quotient −0.02, −0.02, −0.04; f0 × 0.93, 0.98, 0.98. Without the gap (D-183's renders): 0.440, 0.791, 0.775.
+  - Only the area's amplitude is scaled. The model's open quotient barely moves, so Rd (the pulse's shape) is left as drawn, and f0's small drop is left out (one change).
+- *The change*: during a closure, KL's glottal area is scaled: A′(t) = A(t) · (1 − c(t) · (1 − r_place)), with r_place the dose above and c(t) D-179's closure profile (the clip's closure label, interpolated to the control points, smoothed by a 21 ms moving average). It is applied to `interactive.glottal_area_track`'s area, through a patch in each render worker as D-179's was; voice-analyser-synth is unchanged.
+  - The aspiration's modulation (`pulse`) and envelope are left as they are, so only the vibration changes.
+  - *Check before any GPU*: M1's voicing, closure and port labels are identical to D-170's, frame for frame, and on five clips the area in mid-closure frames is r_place times A1's (within 1 %).
+- *Arms* (D-170's clips, seeds 1701 and 1702, and its probes, unchanged):
+  - **M1**: A1's clips with the mechanical closure source. One change from A1.
+  - No filtered arm: A5's filter sets each place's level to a target, which would absorb most of an amplitude change (D-179's S5 found nothing inside the bands).
+- *Measure and rule*: the trunk's transfer AUC per seed, D-176's margins.
+  - **M1 against A1**: **"the mechanical source helps"** (at least +0.10 on both seeds), **"it doesn't"** (under +0.05 on both, including any drop), **"unclear"** otherwise.
+  - **M1 against S1** (D-179's ceiling, its features reused): **"it keeps S1's gain"** if M1 is no more than 0.05 below S1 on both seeds, **"it loses it"** if at least 0.10 below on both, **"unclear"** otherwise.
+  - *Reported, deciding nothing*: D-170's level and four bands and Fujimura's bands on M1 against A1 and S1 (D-176's measure); KL held-out AUC; input transfer; reverse transfer; D-170's Q2.
+- *Expectation written beforehand*:
+  - The murmur level falls by about 20·log10(r): /m/ 6 dB, /n/ 1.6, /ŋ/ 1.9, which takes KL's −1.4 dB most of the way to Common Voice's −5.1 for /m/ and part of it for /n/ and /ŋ/.
+  - **M1 against A1: "unclear"**. Level matching added about 0.05 in D-177; S1 changed the pulse's shape and the tract's damping as well as the level.
+  - **M1 against S1: "unclear"**, leaning to "loses it".
+- *What follows*:
+  - **"Helps" and "keeps S1's gain"**: the mechanical closure source is proposed for KL (voice-analyser-synth), with this dose as its default and its spread (the interquartile ranges) as its sampling range; KL's golden cases are regenerated. A later entry checks it with D-178's nose.
+  - **"Helps" but "loses S1's gain"**: the amplitude is part of what helped, and the rest comes from the pulse's shape. D-183 and D-184's model doesn't widen the open phase during a closure, so the next step is a check of why S1's shape helps (its damping of the tract, or its tilt) before any of it goes into KL.
+  - **"It doesn't"**: S1's gain didn't come from the vibration's size. KL's source stays as it is, and the next murmur work is the losses in the nose's walls and sinuses (D-184's Result).
+- *Cost*: one CPU render of 480 clips (about 15 min with 8 workers); about 3 min of GPU for both trunk seeds; CPU probes. Script `scripts/analysis/d185_mech.py`, chain `scripts/analysis/chains/d185.sh`, report `reports/analysis/d185/`.
