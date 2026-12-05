@@ -1,0 +1,12 @@
+D-193: R7 (interactive_z_rolloff_hz 7000) on the interactive tube (seed 5193, 160 clips, train_v2's synth config, p_tube 1, p_interactive 1); residual = matched Nyquist windows
+
+asis: residual median 0.0000, 99th 0.8567, max 0.9793; clips above 0 68, above 1% 68
+r7: residual median 0.0000, 99th 0.0000, max 0.0632; clips above 0 1, above 1% 1
+
+1. stable nearly everywhere PASS: R7 clips with residual above 1%: 1 (allowed 4)
+   clip 6: residual 0.063 (as is 0.374), tract 10.1 cm, f0 median 1453 Hz
+2. speech band kept PASS: clips that don't oscillate as is (residual <= 1%): 92, with voiced frames 82; within 0.5 / 1.5 dB: 0.976 (bar 0.95); median of median |Δ| 0.062, largest |Δ| 4.34 dB
+
+Decision: R7 ACCEPTED
+
+As is, clips with residual above 1 % by tract length: 10.1-13.3 cm 0.81 of 53; 13.3-16.7 cm 0.41 of 54; 16.7-19.9 cm 0.06 of 53
