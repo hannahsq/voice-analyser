@@ -1,0 +1,13 @@
+Cross-corpus scoring: D-045's discriminators (synthetic train_v2 channel frames against one corpus's real frames, per sex; refitted as D-186) applied to the other corpus's real frames of the same sex.
+Median log-odds real (unweighted over frames); position: 0 = train_v2 (out-of-fold median), 1 = the discriminator's own real corpus (out-of-fold median). Own-corpus rows are out-of-fold; cross rows use the model fitted on all of its own data.
+
+D_h f, fitted on zeroth (CV AUC 1.000): train_v2 -19.89, zeroth real +10.47; so_adult real +5.23 (position 0.83; 85 % of frames on the real side; per speaker, median position 0.83, lowest 0.47, 72 speakers)
+D_h f, fitted on so_adult (CV AUC 0.999): train_v2 -15.73, so_adult real +9.75; zeroth real +8.48 (position 0.95; 100 % of frames on the real side; per speaker, median position 0.94, lowest 0.93, 6 speakers)
+D_h m, fitted on zeroth (CV AUC 1.000): train_v2 -15.77, zeroth real +7.28; so_adult real +5.60 (position 0.93; 90 % of frames on the real side; per speaker, median position 0.92, lowest 0.72, 56 speakers)
+D_h m, fitted on so_adult (CV AUC 0.999): train_v2 -22.16, so_adult real +15.43; zeroth real +14.30 (position 0.97; 100 % of frames on the real side; per speaker, median position 0.98, lowest 0.90, 4 speakers)
+
+D_a f, fitted on zeroth (CV AUC 0.854): train_v2 -1.76, zeroth real +0.92; so_adult real +0.97 (position 1.02; 77 % of frames on the real side; per speaker, median position 1.04, lowest 0.35, 72 speakers)
+D_a f, fitted on so_adult (CV AUC 0.863): train_v2 -1.59, so_adult real +1.13; zeroth real +0.73 (position 0.86; 75 % of frames on the real side; per speaker, median position 0.85, lowest 0.57, 6 speakers)
+D_a m, fitted on zeroth (CV AUC 0.647): train_v2 +0.04, zeroth real -0.07; so_adult real -0.22 (position 2.37; 40 % of frames on the real side; per speaker, median position 2.51, lowest -10.16, 56 speakers)
+D_a m, fitted on so_adult (CV AUC 0.803): train_v2 -0.92, so_adult real +0.70; zeroth real -0.54 (position 0.23; 32 % of frames on the real side; per speaker, median position 0.35, lowest -0.03, 4 speakers)
+
