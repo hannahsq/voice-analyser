@@ -6920,3 +6920,63 @@ Synthetic and training only; descriptive.
     - D-179's dose step goes ahead, set as an adduction change (a_LC) in this model at the validated region, its range from public measurements.
     - The mechanical response measured here is part of what that dose step must be compared against: the source change during a closure may be partly mechanical and partly the speaker's own adjustment.
     - Galindo et al.'s posterior gap is the next single change for this route; it may also temper /m/'s collapse, since a leak keeps the folds from loading so hard.
+
+## D-184 (registered 2026-12-05, Hannah: "Yes please ❤️" to the draft; first asked: "Could we try Galindo's posterior gap next?", then asked for Galindo et al.'s noise source as a second, crossed factor; seen beforehand: D-180 to D-183 and their results; Galindo et al. (2017)'s appendix (A17-A34), Tables 1 and 3-5 and Figs. 2-4; the literature on the source during nasals (Chong et al. 2020 and its supplement, Bickley & Stevens 1986); Alzamendi et al. (2022)'s numerical-implementation section; nothing of any render with a gap): does a posterior glottal gap move KL's murmurs towards real ones?
+
+*Status*: **registered 2026-12-05**. A feasibility check, not a synthesis change. D-179's dose step stays parked (Hannah chose the gap first).
+
+- *Why*:
+  - D-169 found KL's murmur resonances vowel-like: the lowest four poles have median bandwidths of 41-80 Hz. Real murmurs have heavily damped higher resonances (Fujimura 1962), and D-176 left KL's murmurs louder and brighter than Common Voice's against their vowels: level −1.4 against −5.1 dB, 1-3 kHz +1.3 against −3.0, 3-8 kHz +1.6 against −4.2.
+  - An incomplete closure is the main physical cause of wide low-frequency bandwidths: a leak damps the tract all through the cycle, and the closure is less abrupt (considering.md, *Incomplete closure and leakage*).
+  - Galindo et al. (2017), JSLHR 60, 2452-2471, doi:10.1044/2017_JSLHR-S-16-0412, add one to D-180's three-mass model, the one D-183 ran at their operating point. Their normal male voice has one: arytenoid rotation 0.2° (their Table 3, TBCM), and their BCM column, whose operating point D-183 used, itself carried a 0.5° rotation (a posterior opening of about 1 mm²). D-183 ran without one.
+- *Two changes, each tested alone and together*: Galindo et al.'s triangular glottis (the gap) and their turbulent noise source (the noise). A leak brings both in real voices, and the noise is bright, so leaving it out could hide the gap's effect in that direction (Hannah). With both factors crossed, each is judged with the other held fixed.
+- *The gap*: Galindo et al.'s triangular glottis, set by the posterior glottal distance (PGD), added to D-180's `synth/bodycover.py` (voice-analyser-synth branch `d180-bodycover`). Everything else is D-183's.
+  - **The membranous glottis** (A17-A30): each fold's medial edge is displaced by PGD/2 · z/L along its length (z = 0 at the anterior commissure). It is computed as 32 independent strips along z, as Galindo et al. describe ("consecutive infinitesimal independent flow channels"):
+    - each strip's lower and upper openings, and its pressures by D-180's Story & Titze rule;
+    - the forces on each mass, summed over the strips;
+    - collision per strip (D-180's collision spring per unit length), so contact spreads progressively along the fold; the collision damping is scaled by the closed fraction α (A21-A22);
+    - the glottal area: the sum over strips of the smaller opening.
+  - **The posterior opening** (A31-A32, arytenoid displacement 0): PGD = 2 L_a sin θ, PGO = γ L_a cos θ (PGD − γ L_a sin θ), with L_a 1.751 cm and γ 0.2 (their values). It doesn't vibrate. It is added to the membranous area in KL's flow law: one area for two parallel channels. That treats the opening's viscous loss as the membranous glottis's; the approximation is recorded, not corrected.
+  - **Not included**: Lucero & Schoentgen's flow solution (as D-183), and any muscle rule for the arytenoids (Galindo et al. hold them fixed too).
+  - At PGD 0 the model is D-183's exactly; Step 1 checks it.
+- *The noise* (their Eq. 1-2, after Titze & Alipour 2006): a flow source U_n = N_f (Re² − Re_c²) when Re > Re_c (1200), else 0, added to the glottal volume velocity inside the kernel each sample, so it travels through the tract and nose with the voiced flow.
+  - Re = U_g D_H ρ / (A_g μ), with U_g the total glottal flow (membranous plus posterior), A_g the total area and D_H the minimum glottal area's hydraulic diameter (4A / perimeter, the strips' open lengths giving the perimeter).
+  - N_f: uniform noise bounded by ±2 × 10⁻⁶, band-passed 300-3000 Hz (second-order Butterworth).
+    - *The rate*: a band-passed white noise's level depends on the rate it is drawn at, and Galindo et al. don't give theirs. Alzamendi et al. (2022), JASA 151(1), 17-30, doi:10.1121/10.0009169, from the same group with the same solver and noise source, used 44.1 kHz. So N_f is drawn and filtered at 44.1 kHz, as Galindo et al. most likely did (inferred, not stated), then interpolated to the kernel's 128 kHz, which leaves a band below 3 kHz unchanged.
+    - *The unit*: the paper gives the bound in l/s. At a normal peak flow (0.3 l/s, Re ≈ 2U / (L ν) ≈ 2300), Re² − Re_c² ≈ 3.9 × 10⁶, so in l/s the noise would be about 1-1.5 l/s RMS after the filter, several times the AC flow. In cm³/s it is about 1-1.5 cm³/s, about 0.5 % of the AC flow, near their 43 dB target. It is taken as cm³/s (these models work in cgs units; a misprint is inferred, not confirmed), which Step 1 checks.
+  - One noise draw (seed 1841) is shared by every arm, so arms differ only by the model.
+  - The band stops at 3 kHz as theirs does, so the noise reaches D-170's 1-3 kHz band but little of 3-8 kHz. KL's own aspiration (D-048's tilt) is broader; that difference is recorded, not corrected.
+- *Step 1, an implementation check*:
+  - At PGD 0, three of D-183's Part A settings reproduce D-183's AC flow, MFDR, open quotient and f0 to 3 significant figures.
+  - At rotation 0.5°, PGO is within 5 % of their "approximately 1 mm²" (by hand: 0.96 mm²).
+  - At PGD 0.48 mm, 32 strips against 128 agree on AC flow and MFDR within 1 %.
+  - **The noise's level**: at D-183's central setting (a_CT 0.22, a_TA 0.87, 0.58 kPa) and PGD 0.12 mm, the vowel's harmonics-to-noise ratio over 0-5 kHz, from the renders with and without noise (the difference taken as the noise), lies in Galindo et al.'s target band, 43 ± 10 dB (their Table 2). If it doesn't, the noise arms don't run and the gap arms go ahead alone; the bound is never rescaled to pass.
+  - **Failed**: the code is checked against the equations, and any error is corrected and recorded. The constants are never changed to pass. If it still fails, the entry stops there.
+- *Arms*: PGD **0** (D-183's renders, rerun with this code), **0.12 mm** (Galindo et al.'s normal male TBCM, 0.2°) and **0.48 mm** (their Table 5 default), each **without and with the noise**: six arms. Reported, deciding nothing: **1.5 mm** (half their range; a visibly breathy closure), with and without.
+- *Part A, the gate*: D-183's grid (a_CT {0.13, 0.22, 0.32}, a_TA {0.78, 0.87, 0.95}, a_LC 0.458, 0.48 / 0.58 / 0.68 kPa) on Story's /ɑ/, for each arm. D-183's measures (Holmberg et al.'s filtering) and pass rule, applied to the 0.48 mm arm. Also reported per arm: minimum flow against Perkell et al. (Galindo et al.'s Table 4: 0.08 ± 0.05 l/s).
+  - If 0.48 mm fails, 0.12 mm decides in its place, if it passes; if both fail, the entry stops there.
+- *Part B, the deciding test*: D-182's vowel-murmur-vowel utterance for /m n ŋ/ (D-183's renders, folds throughout), every setting oscillating in Part A, at its lung pressure.
+  - The measure: D-170's murmur minus vowel (level, 1-3 kHz band, 3-8 kHz band; D-182's frames), for one arm minus another, medians over settings, per place. Three comparisons, each with its own verdict:
+    - **the gap**: 0.48 mm minus PGD 0, both without noise;
+    - **the noise**: with minus without, both at 0.48 mm;
+    - **both**: 0.48 mm with noise minus PGD 0 without.
+  - **"Helps"**: for at least two places, the level falls by at least 1.0 dB and the 1-3 kHz band by at least 0.5 dB (the direction of real murmurs; D-180's thresholds).
+  - **"Doesn't"**: every place within ±0.5 dB on both.
+  - **"Partly"** otherwise.
+  - Decided on 0.48 mm; the same three comparisons at 0.12 mm and 1.5 mm reported, as is the noise at PGD 0.
+  - *Reported, deciding nothing*:
+    - the 3-8 kHz band;
+    - the bandwidths of the lowest murmur pole and of the vowel's F1, by covariance LPC (order 18 at 16 kHz) over the murmur and vowel windows, gap minus no gap. The method's bias is the same in both arms; the difference is what's reported. The vowel's B1 should widen (a sanity check on the leak);
+    - D-183's counterfactual rule ((a) folds throughout against (b) the vowel's area repeated) at 0.48 mm, to see whether the gap changes D-183's "unsettled";
+    - the noise's own murmur-minus-vowel level (from the with-minus-without difference): whether a flow-driven noise falls in the murmur, as KL's aspiration (scaled once per clip) doesn't;
+    - /m/'s peak area in the murmur against the vowel (D-183: 0.165 → 0.065 cm²), to see whether the leak tempers it.
+- *Expectation written beforehand*:
+  - **Step 1 and Part A pass.** A 0.48 mm gap adds a fixed posterior opening of about 1.5 mm², plus a membranous triangle of up to about 4 mm² (L · PGD / 2) where the folds would otherwise close, against peaks of 10-20 mm².
+  - **Step 1's noise level** passes with the bound in cm³/s.
+  - **Part B**: the gap "partly": the vowel's B1 widens, but the leak damps vowel and murmur alike, so murmur minus vowel moves less than a dB. The noise "partly" too: it is Re-gated, and if the murmur's flow falls the noise falls with it, dulling 1-3 kHz in the murmur, but by little at a normal HNR. Both together: "partly".
+- *What follows*:
+  - **The gap "helps"** (alone or with the noise): a registration adding a leak to KL's prescribed glottal area (`interactive.glottal_area_track`), with its size drawn from published ranges, scored with D-170's probe. The body-cover glottis isn't needed for that.
+  - **The noise "helps"**: a registration making KL's aspiration follow the glottal flow (Re-gated) instead of a level set once per clip, scored with D-170's probe.
+  - **Neither helps**: the murmurs' bandwidths come from somewhere other than the glottis (losses in the nose's walls and sinuses, or the closed oral cavity), and considering.md records it.
+  - Either way, the gap and the noise stay available in the body-cover kernel, off by default.
+- *Cost*: implementation about half a day. Renders: Step 1 a few; Part A 27 × 8 of 1 s; Part B up to 27 × 3 × 8 of 0.95 s, plus 27 × 3 for the counterfactual. CPU only, several hours. Script `scripts/analysis/d184_gap.py`, report `reports/analysis/d184/`.
