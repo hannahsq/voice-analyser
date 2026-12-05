@@ -6738,3 +6738,42 @@ Synthetic and training only; descriptive.
     - Without a tract, the same constants barely oscillate (amendment 3). So the tract's load drives this model into a large, leaky, high oscillation rather than a speech-like one. The mismatch probably lies in combining the 1995 three-mass dynamics and pressures with the 2002 rules, whose figures are the bar-plate model with Titze (2002)'s aerodynamics.
     - Nothing was retuned after the gate was seen: a damping, nonlinearity or aerodynamics change chosen now would be fitted to this failure.
   - *What follows, by the registered branch*: D-179's dose step goes ahead with Rd, with its range from public measurements. The body-cover glottis goes back to `considering.md` with what failed. A second attempt would need its own registration, with the model the 2002 rules were made for (the bar-plate model and Titze (2002)'s aerodynamics, a paper not yet in hand) or the kinematic middle ground already noted there.
+
+## D-181 (registered 2026-12-05, Hannah: "Yes please ❤️" to the draft; first asked: "Could we go with #2?", a second body-cover attempt with the model Titze & Story (2002)'s rules were built for; seen beforehand: D-180 and its result (Part A failed: AC flow 2-3 times Holmberg et al.'s, MFDR about 10 times, open quotient about 0.95, f0 150-240 Hz; Part B not run); Titze (2002)'s paper (its model, constants and Figs. 5-8); nothing of any bar-plate render): is the source change during a closure mechanical? Titze's bar-plate body-cover glottis in KL
+
+*Status*: **registered 2026-12-05**. A feasibility check, not a synthesis change. D-179's dose step keeps waiting for this result.
+
+- *Why*: D-180's three-mass model combined Story & Titze (1995)'s dynamics and pressures with Titze & Story (2002)'s rules. Coupled to KL, it oscillated too wide and too leaky. Those rules were developed on, and illustrated with, the bar-plate version of the body-cover model, whose aerodynamics are in Titze (2002). Using the model the rules belong to removes the likeliest cause of D-180's mismatch. The question and the test stay D-180's.
+- *The model* (from the papers; nothing copied from existing implementations):
+  - **Titze (2002)**, JASA 111(1), 367-376, doi:10.1121/1.1417526, Appendix:
+    - the bar-plate cover (rotation θ about the nodal point z_n, translation ξ) and the body (A1-A3), with linear springs;
+    - the glottal area along the medial surface, with entry and exit areas (A4-A6) and a minimum half-width δ;
+    - the intraglottal pressures, with flow detachment at min(a₂, 1.2 a₁) after Liljencrants and Pelorson (A7-A28);
+    - the forces and torque in the convergent and divergent cases and during contact, using the hydrostatic pressure (A29-A47);
+    - the flow from the arriving waves (A48-A54);
+    - the photoglottographic area max(0, min(a₁, a₂)) (A55).
+  - **Constants from muscle activation**: Titze & Story (2002)'s rules for the bar-plate version, for κ, k, m and the cover's moment of inertia I_c (their Eqs. 34 and 40-42), K and M (Eqs. 49-50), and the posture (Eqs. 55-63). The mucosa's ε₂ is −0.35, as D-180 amendment 3 found. The prephonatory half-width at the nodal point and the convergence angle follow from their ξ₀₁ and ξ₀₂: tan θ₀ = (ξ₀₁ − ξ₀₂) / T, ξ₀n = ξ₀₂ + (T − z_n) tan θ₀.
+  - **Damping**: 0.1 of critical for the body, the cover's translation and the cover's rotation, Titze (2002)'s values for this model.
+  - **δ** (not given in the paper): 1 × 10⁻⁵ cm.
+  - **Coupling to KL**:
+    - Titze's flow equation (A53) replaces KL's flow law. The arriving waves are KL's: the trachea's up-going wave and the first tract section's down-going wave.
+    - A_s is the trachea's first section, A_e the tract's first section (the epilarynx in Story's area functions).
+    - The departing waves follow A49 and A51, which is how KL's glottal junction already launches them.
+    - The folds are stepped by semi-implicit Euler at KL's internal rate (128 kHz).
+    - It is a separate kernel on voice-analyser-synth's branch `d180-bodycover`, beside D-180's. `kl._run` and every golden case are unchanged.
+- *Step 1, an implementation check (before Part A)*: with no tract (P_e = 0, k_e = 0, 0.8 kPa, a_CT 0.2, 200 ms), the eight settings of Titze & Story (2002)'s Fig. 3, which come from this model with these rules:
+  - (a) a_LC 0.5 with a_TA 0.025, 0.3, 0.5 and 0.7;
+  - (b) a_TA 0.25 with a_LC 0.425, 0.465, 0.5 and 0.525.
+  - **Passed** if at least six of the eight have f0 within 15 % and peak area within 35 % of the figure's (read from it: 111 / 0.17, 128 / 0.15, 131 / 0.10, 123 / 0.08 Hz / cm²; and 114 / 0.25, 156 / 0.29, 121 / 0.19, 113 / 0.09).
+  - **Failed**: the code is checked against the equations, and any error found is corrected and recorded. The constants, damping and δ are never changed to pass. If it still fails, the entry stops there and reports.
+  - Part A doesn't run until Step 1 passes.
+- *Part A, Part B and Part C*: as D-180 with its amendments 1 and 2, unchanged. The same grid (a_CT, a_TA ∈ {0.1, 0.3, 0.5}, a_LC ∈ {0.45, 0.5}, 0.8 and 1.2 kPa), the same operational definitions and Holmberg et al. ranges (D-180's script), the same rule for "mechanical", "partly" and "not mechanical", and the same sign check.
+- *Expectation written beforehand*:
+  - **Step 1 passes**.
+  - **Part A**: no firm prediction. Titze's own simulations with this model at 0.8 kPa give peak flows of 0.55-0.8 l/s at epilarynx areas of 0.5 cm² or more (his Fig. 8), so AC flow may sit at or above the top of Holmberg et al.'s normal range. The rules' cover stiffness is also several times his fixed constants (k ≈ 250 against 50 N/m).
+  - **Part B, if run: "partly"**, as D-180 expected.
+- *What follows*:
+  - As D-180.
+  - If Part A fails again, the body-cover route is closed for this question; D-179's dose step goes ahead with Rd, and considering.md records both attempts.
+  - If Step 1 fails, the same applies, with the mismatch reported.
+- *Cost*: implementation about a day; renders as D-180 (CPU only); script `scripts/analysis/d181_barplate.py`, report `reports/analysis/d181/`.
