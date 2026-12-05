@@ -6849,7 +6849,7 @@ Synthetic and training only; descriptive.
 
 ## D-183 (registered 2026-12-05, Hannah: "Yes please ❤️" to the draft; first asked: "would you be able to draft D-183?", after her pointer to Alzamendi et al. (2022) and Galindo et al. (2017); seen beforehand: D-180 to D-182 and their results; D-180's note of 2026-12-05, including the exploratory runs of D-180's code at Galindo et al.'s operating point through KL with Story's /E/ (AC flow 0.32 l/s, open quotient 0.58, full closure, f0 153 Hz, MFDR 632 l/s² unfiltered and 417 with a 1 kHz low-pass; 16 of 20 draws from their Table 3 oscillating, with AC flow 0.33, open quotient 0.63, f0 148); nothing on Story's /ɑ/ at these settings, and nothing of any vowel-murmur-vowel render): is the source change during a closure mechanical? D-180's question, in the region where its model gives a normal male voice
 
-*Status*: **registered 2026-12-05**. A feasibility check, not a synthesis change. D-179's dose step keeps waiting for this result.
+*Status*: **done 2026-12-05: Part A passed; Part B "unsettled by the operating point" (pooled "partly"; "mechanical" at 0.48 and 0.58 kPa, "partly" at 0.68), treated as "partly"** (see Result). Registered 2026-12-05. A feasibility check, not a synthesis change. By the registered branch, D-179's dose step goes ahead as an adduction change in this model.
 
 - *Why*: D-180's three-mass body-cover model failed Part A. Galindo et al. (2017), JSLHR 60, 2452-2471, doi:10.1044/2017_JSLHR-S-16-0412, use the same model and rules coupled to a wave-reflection tract. At a_CT 0.222, a_TA 0.867, a_LC 0.458 and 578 Pa they match Perkell et al.'s normal male flows. D-180's grid sat elsewhere (a_TA ≤ 0.5, 0.8-1.2 kPa), and its MFDR wasn't filtered as Holmberg et al.'s was (D-180's note). Centring the grid on the validated region, and measuring as Holmberg et al. did, tests D-180's question with the model where it works.
 - *The model*: D-180's `synth/bodycover.py` (voice-analyser-synth branch `d180-bodycover`), unchanged:
@@ -6890,3 +6890,33 @@ Synthetic and training only; descriptive.
   - **Part A fails**: D-179's dose step goes ahead with Rd, and considering.md records it.
   - Either way, a posterior gap (Galindo et al.'s triangular glottis) is the next single change for this route, tested on the murmur bandwidths.
 - *Cost*: Part A, 27 renders of 1 s; Part B, up to 27 × 3 × 2 renders of 0.95 s; Part C, two settings × three places. CPU only, under an hour. Script `scripts/analysis/d183_region.py`, report `reports/analysis/d183/`.
+- *Result (2026-12-05, `reports/analysis/d183/`)*:
+  - **Part A passed**: 21 of 27 settings oscillate (every a_TA 0.95 setting with a_CT 0.13 or 0.22 doesn't). Medians, with the flow filtered as Holmberg et al.'s: AC flow 0.302 l/s, MFDR 284 l/s², open quotient 0.71, all inside Table AI; f0 158 Hz, inside the gate's 80-250 but above the table's 93-135; peak area 0.165 cm².
+  - **Part B, "unsettled by the operating point"**:
+    - Medians of (a) − (b) over the 21 settings:
+
+      | | Level (dB) | 1-3 kHz band | 3-8 kHz band |
+      |---|---|---|---|
+      | /m/ | −16.6 | −3.11 | −30.0 |
+      | /n/ | −2.6 | −0.33 | −3.4 |
+      | /ŋ/ | −3.6 | −0.40 | −4.7 |
+
+    - Pooled verdict "partly": every place meets the level bar, but only /m/ meets the 1-3 kHz bar (/n/ and /ŋ/ fall just short of −0.5).
+    - Per pressure: "mechanical" at 0.48 and 0.58 kPa, "partly" at 0.68. The pressures disagree, so by the registered rule the result is "unsettled by the operating point", treated as "partly".
+  - *The folds in (a), murmur against vowel*:
+    - Peak area 0.165 → 0.065 cm² for /m/, 0.134 for /n/, 0.129 for /ŋ/.
+    - f0 158 → 142 / 152 / 153 Hz.
+    - Open quotient almost unchanged (0.65 → 0.60-0.64).
+    - In one /m/ setting the oscillation nearly stops (−73 dB).
+  - *Reported*: (a)'s murmur against its vowel is −23 / −5.6 / −6.4 dB for /m n ŋ/, and (b)'s −7.0 / −3.3 / −2.9.
+  - *Part C (sign check)*: the M2-like setting's murmur is brighter against its vowel above 3 kHz than the modal setting's, for every place (+29.3 / +5.1 / +4.5 dB). That is the direction of D-177's Part B in one voice; both settings oscillate.
+  - *Reading*:
+    - **The folds do respond to the closure, in the direction KL lacks.** With the muscles fixed, the murmur gets quieter and duller than with the vowel's source held, for every place and pressure. That is D-179's S1 direction (S1 moved the level by −1.9 to −3.4 dB), here produced by the mechanics rather than prescribed.
+    - The response is borderline on the registered bars for /n/ and /ŋ/: the level is clearly down, the 1-3 kHz band just short.
+    - **/m/'s response looks exaggerated.** A real /m/ murmur is about 5 dB below its vowel (D-174's Common Voice check). Here (a)'s /m/ is 23 dB below, with the folds' swing cut by 60 % and once almost stopped. The long closed oral cavity of /m/ loads the glottis much more in this model than /n/'s or /ŋ/'s shorter one. Whether real folds respond that strongly is a question this low-order model can't settle.
+    - Part C reproduces the register direction found in the private recordings, from mechanics alone. One voice and one model, so it ranks the explanation rather than settling it.
+    - f0 is still about 40 % above the validated point's (158 against 116 Hz); KL's flow law is the likeliest cause (D-180's note).
+  - *What follows, by the registered branch* ("unsettled", treated as "partly"):
+    - D-179's dose step goes ahead, set as an adduction change (a_LC) in this model at the validated region, its range from public measurements.
+    - The mechanical response measured here is part of what that dose step must be compared against: the source change during a closure may be partly mechanical and partly the speaker's own adjustment.
+    - Galindo et al.'s posterior gap is the next single change for this route; it may also temper /m/'s collapse, since a leak keeps the folds from loading so hard.

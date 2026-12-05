@@ -1,0 +1,30 @@
+D-183 Part A: 27 settings (a_LC 0.458) on Story's /A/ through KL; oscillating 21 (need 14)
+  medians (flow low-passed at 900 Hz): AC flow 0.302 l/s (0.16-0.42) ok; MFDR 284 l/s^2 (139.5-470.1) ok; OQ 0.71 (0.46-0.77) ok; f0 158 Hz (80-250; table 93-135) ok; peak area 0.165 cm^2
+Gate: PASSED
+  0.48 0.13 0.78: yes; 138 Hz, AC 0.276 l/s, MFDR 256 l/s^2, OQ 0.73
+  0.48 0.13 0.87: yes; 128 Hz, AC 0.267 l/s, MFDR 229 l/s^2, OQ 0.69
+  0.48 0.13 0.95: no (11 cycles)
+  0.48 0.22 0.78: yes; 153 Hz, AC 0.266 l/s, MFDR 244 l/s^2, OQ 0.71
+  0.48 0.22 0.87: yes; 155 Hz, AC 0.257 l/s, MFDR 238 l/s^2, OQ 0.72
+  0.48 0.22 0.95: no (33 cycles)
+  0.48 0.32 0.78: yes; 159 Hz, AC 0.248 l/s, MFDR 228 l/s^2, OQ 0.72
+  0.48 0.32 0.87: yes; 167 Hz, AC 0.227 l/s, MFDR 215 l/s^2, OQ 0.71
+  0.48 0.32 0.95: yes; 173 Hz, AC 0.215 l/s, MFDR 207 l/s^2, OQ 0.70
+  0.58 0.13 0.78: yes; 139 Hz, AC 0.316 l/s, MFDR 299 l/s^2, OQ 0.67
+  0.58 0.13 0.87: yes; 132 Hz, AC 0.319 l/s, MFDR 287 l/s^2, OQ 0.69
+  0.58 0.13 0.95: no (11 cycles)
+  0.58 0.22 0.78: yes; 155 Hz, AC 0.313 l/s, MFDR 291 l/s^2, OQ 0.71
+  0.58 0.22 0.87: yes; 156 Hz, AC 0.302 l/s, MFDR 284 l/s^2, OQ 0.71
+  0.58 0.22 0.95: no (53 cycles)
+  0.58 0.32 0.78: yes; 159 Hz, AC 0.300 l/s, MFDR 279 l/s^2, OQ 0.72
+  0.58 0.32 0.87: yes; 167 Hz, AC 0.277 l/s, MFDR 264 l/s^2, OQ 0.71
+  0.58 0.32 0.95: yes; 173 Hz, AC 0.263 l/s, MFDR 256 l/s^2, OQ 0.70
+  0.68 0.13 0.78: yes; 140 Hz, AC 0.354 l/s, MFDR 342 l/s^2, OQ 0.62
+  0.68 0.13 0.87: yes; 140 Hz, AC 0.346 l/s, MFDR 336 l/s^2, OQ 0.65
+  0.68 0.13 0.95: no (11 cycles)
+  0.68 0.22 0.78: yes; 160 Hz, AC 0.384 l/s, MFDR 371 l/s^2, OQ 0.72
+  0.68 0.22 0.87: yes; 158 Hz, AC 0.340 l/s, MFDR 326 l/s^2, OQ 0.70
+  0.68 0.22 0.95: no (96 cycles)
+  0.68 0.32 0.78: yes; 171 Hz, AC 0.354 l/s, MFDR 352 l/s^2, OQ 0.70
+  0.68 0.32 0.87: yes; 167 Hz, AC 0.327 l/s, MFDR 315 l/s^2, OQ 0.71
+  0.68 0.32 0.95: yes; 173 Hz, AC 0.310 l/s, MFDR 303 l/s^2, OQ 0.70
