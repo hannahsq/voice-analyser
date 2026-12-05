@@ -6648,3 +6648,44 @@ Synthetic and training only; descriptive.
   - *What follows, by the registered branches*:
     - "Helps": a closure-dependent source goes into KL, in voice-analyser-synth. Its size is a dose step registered then, with the range from public measurements, never from the private recordings; KL's golden cases are regenerated.
     - The in-band gap is the next murmur question, and losses at the closed oral cavity and the nasal walls are the open candidates (D-174: no candidate gave /n/'s zero Fujimura's 450-600 Hz bandwidth).
+
+## D-180 (registered 2026-12-05, Hannah: "Yes please ❤️" to the draft; first asked: "Would it make more sense to add a Story-titze glottis so that we don't have to work it out ourselves?"; seen beforehand: D-169 to D-179's results; considering.md's note on a kinematic or self-oscillating glottis (2026-11-27); nothing of any body-cover render): is the source change during a closure mechanical? A Story-Titze body-cover glottis in KL, as a feasibility check
+
+*Status*: **registered 2026-12-05**. A feasibility check, not a synthesis change. D-179's registered next step (a dose step, then a closure source in KL) waits for this result.
+
+- *Why*: D-179 found that moving KL's Rd to its ceiling during closures takes the transfer from 0.59 / 0.44 to 0.73 / 0.65, about what A5's fitted filters reach. But that change is prescribed, and no measurement says how far a real source moves during a nasal. In a self-oscillating glottis the folds respond to the pressures on them, including the tract's sound pressure. If the change during a closure is mechanical, the model produces it with the muscle settings held fixed, and nothing has to be prescribed. If it isn't, the change is the speaker's own adjustment, and a dose step has to set it. Either way, M1 and M2 become settings of the model rather than labels.
+- *The model* (written from the papers; nothing copied from existing implementations, which are GPL or of unclear licence):
+  - Story & Titze (1995)'s three-mass body-cover model: two cover masses and a body mass per fold, coupled to KL's waveguide through the per-sample glottal pressures. KL already solves the flow each sample against the tract and subglottal loads, so the folds take its intraglottal pressure.
+  - Fold parameters from Titze & Story (2002)'s rules for muscle activation: cricothyroid a_CT, thyroarytenoid a_TA, lateral cricoarytenoid a_LC (adduction), and lung pressure. Male parameters, on Story's tract size, the only size checked here.
+  - It is built opt-in in voice-analyser-synth on a branch (`d180-bodycover`): `kl.render` takes a body-cover glottis in place of the prescribed area. Every golden case must stay identical, checked before any merge. Nothing merges on this entry's result alone.
+- *Part A, the validation gate* (before Part B is run):
+  - Grid: a_CT ∈ {0.1, 0.3, 0.5}, a_TA ∈ {0.1, 0.3, 0.5}, a_LC ∈ {0.3, 0.6}, lung pressure ∈ {0.8, 1.2} kPa: 36 settings, each held for 1 s on Story's /ɑ/.
+  - A setting *oscillates* if from 200 ms on every cycle closes or comes within its closed-phase gap, and cycle-to-cycle f0 varies by under 2 % (median absolute change).
+  - **Passed** if at least half the settings oscillate, and the oscillating settings' medians lie within Holmberg, Hillman & Perkell (1988)'s ranges for men in normal voice for AC flow, maximum flow declination rate and open quotient, with f0 within 80-250 Hz.
+  - The ranges are read from Holmberg et al.'s tables and written in by an amendment before any render. The open quotients (0.57 / 0.60 / 0.73, loud / normal / soft) are already in `coupling.py`.
+  - **Failed**: Part B isn't run, and the entry reports what fell outside.
+- *Part B, the deciding test* (the settings that pass Part A's oscillation test, each muscle setting and lung pressure fixed through the utterance):
+  - Utterances: /ɑ/ 300 ms, a 50 ms transition, a murmur 250 ms, a transition, /ɑ/ 300 ms. Murmurs use D-169's anchors (`murmur.murmur_shape`, context weight 0) for /m n ŋ/, with KL's central nose, a port of 0.3 cm² in the murmur and 0 in the vowels, following the transitions.
+  - Two renders per setting and place:
+    - **(a)** the body-cover glottis throughout;
+    - **(b)** the vowel's source kept: the glottal area of (a)'s steady vowel cycles (the last ten before the transition, repeated) prescribed through the murmur and the second vowel, as KL does today.
+  - (a) − (b) is then the source's mechanical response to the closure, in the radiated sound. It is measured as D-176 and D-170 measure KL (murmur core against the first vowel's core, the cores without 50 ms at each end): D-170's level, and the 1000-3000 Hz band.
+  - Rule, on medians over the settings, per place:
+    - **"Mechanical"**: for at least two of the three places, the level of (a) − (b) is at most −1.0 dB and the 1000-3000 Hz band at most −0.5 dB. That is about half of S1's change (level −1.9 to −3.4 dB, 1000-3000 Hz −0.8 to −1.6 dB).
+    - **"Not mechanical"**: for every place, both are within ±0.5 dB.
+    - **"Partly"** otherwise.
+  - *Reported, deciding nothing*:
+    - the glottal area and flow per cycle in the murmur against the vowel (open quotient, speed quotient, peak area, MFDR, f0);
+    - the 3000-8000 Hz band;
+    - the same rule split by lung pressure.
+- *Part C, a sign check (reported, deciding nothing)*: an M1-like setting (a_TA 0.5, a_CT 0.1) against an M2-like one (a_TA 0.0, a_CT 0.5), at a_LC 0.6 and 1.0 kPa, on (a)'s 3000-8000 Hz band. Is M2's murmur brighter against its vowel than M1's, as D-177's Part B found in one voice? Only the direction is compared; nothing from the private recordings is fitted or read.
+- *Expectation written beforehand*: **"partly"**. With the nose open, little pressure builds behind the closure, so the folds' driving pressure changes little. The tract's load at the glottis does change (a low first resonance with the oral cavity closed), which can shift the closing phase. I expect some of D-179's level drop, but not half of it in two places. Part C: no prediction.
+- *What follows*:
+  - **"Mechanical"**: the body-cover glottis is proposed as KL's source, in its own registration, covering female parameters, sampling of the settings, an f0 controller and D-170's probe on the new KL. D-179's dose step is dropped. KL's golden cases would then be regenerated; cascade and tube don't change.
+  - **"Partly"** or **"not mechanical"**: the rest is the speaker's own adjustment. D-179's dose step goes ahead, set as an adduction change (a_LC) in the body-cover model if Part A passed, otherwise as Rd. Its range comes from public measurements, never from the private recordings.
+  - **Part A fails**: D-179's dose step goes ahead with Rd. The body-cover glottis goes back to considering.md with what failed.
+- *Cost*:
+  - Implementation: a few days, mostly the coupled per-sample solve in numba and checking it against the papers' own example waveforms.
+  - Renders: 36 settings for Part A, plus up to 216 for Part B (36 × 3 places × 2), each about 1 s of audio. CPU only, no GPU.
+  - Script `scripts/analysis/d180_bodycover.py`, report `reports/analysis/d180/`.
+  - Papers needed: Story & Titze (1995), JASA 97(2), 1249-1260; Titze & Story (2002), JASA 112(3), 1064-1076; Holmberg, Hillman & Perkell (1988), JASA 84(2), 511-529. Cited by DOI in the entry.
