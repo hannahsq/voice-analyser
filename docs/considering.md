@@ -148,6 +148,11 @@ A reading of every entry below against the changed direction (D-091: the F1 leve
       3. a self-oscillating model (Ishizaka-Flanagan, Story-Titze), with a controller for f0.
     - For formants and bandwidths, most of the effect is level 1 plus a realistic area shape. Level 2 matters mainly for f0 phenomena and heavy loading (singers near formant tuning, unstable or post-surgery voices). Option 1 is the cheap test of whether level 2 moves the readings at all.
   - *Order*: after the cascade's bandwidth arm (the D-160 draft), which fills the gap directly. This is the principled way to get realistic bandwidth-source combinations later, and it bears on the outcomes aim (closure and leakage change with voice surgery).
+  - *Tried in D-180 (2026-12-05), as a feasibility check: failed Part A's gate.* Story & Titze (1995)'s three-mass dynamics and pressures with Titze & Story (2002)'s rules, coupled to KL. The model is on voice-analyser-synth's local branch `d180-bodycover`, not merged.
+    - Without a tract it barely oscillates (7 of 36 grid settings).
+    - With KL's tract it oscillates (30 of 36), but too wide and too leaky: AC flow 2-3 times Holmberg et al.'s, MFDR about 10 times, open quotient about 0.95, f0 150-240 Hz for a male setting.
+    - Also found: Table I's mucosa ε₂ must be −0.35 to reproduce the paper's Fig. 7.
+    - A second attempt would start from what the 2002 rules were built for: the bar-plate model with Titze (2002)'s aerodynamics (JASA 111, 367-376; not in hand). Or it would take the kinematic route above, which keeps f0 and the area under control.
 
 ## Added 2026-11-30
 

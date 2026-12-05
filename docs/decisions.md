@@ -6651,7 +6651,7 @@ Synthetic and training only; descriptive.
 
 ## D-180 (registered 2026-12-05, Hannah: "Yes please ❤️" to the draft; first asked: "Would it make more sense to add a Story-titze glottis so that we don't have to work it out ourselves?"; seen beforehand: D-169 to D-179's results; considering.md's note on a kinematic or self-oscillating glottis (2026-11-27); nothing of any body-cover render): is the source change during a closure mechanical? A Story-Titze body-cover glottis in KL, as a feasibility check
 
-*Status*: **registered 2026-12-05**. A feasibility check, not a synthesis change. D-179's registered next step (a dose step, then a closure source in KL) waits for this result.
+*Status*: **done 2026-12-05: Part A's gate failed, so Part B wasn't run**: the folds oscillate in 30 of 36 settings, but with 2-3 times Holmberg et al.'s AC flow, about 10 times the MFDR, an open quotient near 0.95 and f0 of 150-240 Hz (see Result). Registered 2026-12-05. A feasibility check, not a synthesis change. By the registered branch, D-179's dose step goes ahead with Rd.
 
 - *Why*: D-179 found that moving KL's Rd to its ceiling during closures takes the transfer from 0.59 / 0.44 to 0.73 / 0.65, about what A5's fitted filters reach. But that change is prescribed, and no measurement says how far a real source moves during a nasal. In a self-oscillating glottis the folds respond to the pressures on them, including the tract's sound pressure. If the change during a closure is mechanical, the model produces it with the muscle settings held fixed, and nothing has to be prescribed. If it isn't, the change is the speaker's own adjustment, and a dose step has to set it. Either way, M1 and M2 become settings of the model rather than labels.
 - *The model* (written from the papers; nothing copied from existing implementations, which are GPL or of unclear licence):
@@ -6718,3 +6718,23 @@ Synthetic and training only; descriptive.
     - Each sample, the glottal area is the smaller of the folds' two openings. KL's own flow law solves the flow (its kinetic coefficient and viscous term) against the arriving waves, as for a prescribed area.
     - The folds are then driven by Story & Titze's pressures, with P_s the pressure just below the glottis (the trachea's waves) and P_i the pressure just above (the first section's).
     - The folds are stepped at KL's internal rate (128 kHz), by semi-implicit Euler.
+- *Result (2026-12-05, `reports/analysis/d180/d180_parta.txt`; the model on voice-analyser-synth's local branch `d180-bodycover`, not merged)*: **Part A's gate failed. Part B and Part C weren't run.**
+  - *Operational definitions*, fixed in the script before the grid was rendered: cycles are the area's upward crossings of its mean after 200 ms. A setting oscillates with at least 40 cycles, every cycle's swing at least 0.02 cm², every cycle's minimum within 10 % of the median swing of the median minimum, and a median cycle-to-cycle period change under 2 %. Flow measures are medians over the last 500 ms. The open quotient is the share of the period with flow above its minimum plus 10 % of the AC flow.
+  - *Oscillation*: 30 of 36 settings, which passes the "at least half" part. The six that don't are every a_TA 0.5, a_LC 0.5 setting, at the edge of Titze & Story's own region (their Fig. 2).
+  - *Against Holmberg et al. (medians of the oscillating settings)*:
+
+    | | 0.8 kPa (15 settings) | Table AI (normal) | 1.2 kPa (15 settings) | Table AIII (loud) |
+    |---|---|---|---|---|
+    | AC flow (l/s) | 0.723 | 0.16-0.42 | 1.114 | 0.21-0.59 |
+    | MFDR (l/s²) | 3831 | 139.5-470.1 | 6614 | 247.5-894.1 |
+    | Open quotient | 0.95 | 0.46-0.77 | 0.95 | 0.47-0.75 |
+    | f0 (Hz) | 174 | 93-135 (gate 80-250) | 205 | 98-152 (gate 80-250) |
+    | Peak area (cm²) | 0.40 | | 0.51 | |
+
+    AC flow, MFDR and open quotient fall outside in both groups; f0 passes the registered 80-250 Hz but lies above both tables' ranges.
+  - *Reading*:
+    - Coupled to the tract, the folds swing about twice as wide as in Titze & Story's decoupled figures (peak areas 0.05-0.3 cm²), and in most settings they don't close (open quotient about 0.95; 9 of 30 settings are below 0.8).
+    - The wide swing likely also raises f0: at 0.1 cm displacements, Story & Titze's cubic spring term (η = 100 cm⁻²) doubles the springs' stiffness. Their η was set for their own, smaller amplitudes, and Titze & Story's rules don't revisit it.
+    - Without a tract, the same constants barely oscillate (amendment 3). So the tract's load drives this model into a large, leaky, high oscillation rather than a speech-like one. The mismatch probably lies in combining the 1995 three-mass dynamics and pressures with the 2002 rules, whose figures are the bar-plate model with Titze (2002)'s aerodynamics.
+    - Nothing was retuned after the gate was seen: a damping, nonlinearity or aerodynamics change chosen now would be fitted to this failure.
+  - *What follows, by the registered branch*: D-179's dose step goes ahead with Rd, with its range from public measurements. The body-cover glottis goes back to `considering.md` with what failed. A second attempt would need its own registration, with the model the 2002 rules were made for (the bar-plate model and Titze (2002)'s aerodynamics, a paper not yet in hand) or the kinematic middle ground already noted there.

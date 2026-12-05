@@ -1,0 +1,41 @@
+D-180 Part A: 36 settings on Story's /A/ through KL (1 s each); oscillating 30
+  0.8 kPa (Holmberg Table AI (normal)), 15 oscillating: AC flow 0.723 l/s (0.16-0.42) OUT; MFDR 3831 l/s^2 (139.5-470.1) OUT; OQ 0.95 (0.46-0.77) OUT; f0 174 Hz (80-250; table 93-135) ok; peak area 0.403 cm^2
+  1.2 kPa (Holmberg Table AIII (loud)), 15 oscillating: AC flow 1.114 l/s (0.21-0.59) OUT; MFDR 6614 l/s^2 (247.5-894.1) OUT; OQ 0.95 (0.47-0.75) OUT; f0 205 Hz (80-250; table 98-152) ok; peak area 0.507 cm^2
+Gate: FAILED (at least half oscillate: 30 of 36; each pressure group's medians in range)
+Per setting (p kPa, a_CT, a_TA, a_LC): oscillates; f0, AC, MFDR, OQ
+  0.8 0.1 0.1 0.45: yes; 170 Hz, 0.839 l/s, 5262 l/s^2, OQ 0.73
+  0.8 0.1 0.1 0.5: yes; 173 Hz, 0.723 l/s, 4190 l/s^2, OQ 0.97
+  0.8 0.1 0.3 0.45: yes; 156 Hz, 0.768 l/s, 3871 l/s^2, OQ 0.97
+  0.8 0.1 0.3 0.5: yes; 174 Hz, 0.686 l/s, 3663 l/s^2, OQ 0.97
+  0.8 0.1 0.5 0.45: yes; 149 Hz, 0.679 l/s, 2938 l/s^2, OQ 0.68
+  0.8 0.1 0.5 0.5: no (0 cycles)
+  0.8 0.3 0.1 0.45: yes; 192 Hz, 0.874 l/s, 5553 l/s^2, OQ 0.97
+  0.8 0.3 0.1 0.5: yes; 207 Hz, 0.842 l/s, 5093 l/s^2, OQ 0.96
+  0.8 0.3 0.3 0.45: yes; 173 Hz, 0.744 l/s, 3831 l/s^2, OQ 0.74
+  0.8 0.3 0.3 0.5: yes; 191 Hz, 0.497 l/s, 3385 l/s^2, OQ 0.67
+  0.8 0.3 0.5 0.45: yes; 164 Hz, 0.706 l/s, 2616 l/s^2, OQ 0.97
+  0.8 0.3 0.5 0.5: no (0 cycles)
+  0.8 0.5 0.1 0.45: yes; 166 Hz, 0.820 l/s, 3433 l/s^2, OQ 0.94
+  0.8 0.5 0.1 0.5: yes; 232 Hz, 0.714 l/s, 4007 l/s^2, OQ 0.95
+  0.8 0.5 0.3 0.45: yes; 197 Hz, 0.737 l/s, 4458 l/s^2, OQ 0.95
+  0.8 0.5 0.3 0.5: yes; 214 Hz, 0.582 l/s, 2834 l/s^2, OQ 0.69
+  0.8 0.5 0.5 0.45: yes; 186 Hz, 0.683 l/s, 3406 l/s^2, OQ 0.74
+  0.8 0.5 0.5 0.5: no (0 cycles)
+  1.2 0.1 0.1 0.45: yes; 192 Hz, 1.328 l/s, 10767 l/s^2, OQ 0.98
+  1.2 0.1 0.1 0.5: yes; 205 Hz, 1.288 l/s, 9350 l/s^2, OQ 0.97
+  1.2 0.1 0.3 0.45: yes; 169 Hz, 1.145 l/s, 5726 l/s^2, OQ 0.97
+  1.2 0.1 0.3 0.5: yes; 183 Hz, 0.966 l/s, 4994 l/s^2, OQ 0.97
+  1.2 0.1 0.5 0.45: yes; 165 Hz, 1.073 l/s, 4934 l/s^2, OQ 0.97
+  1.2 0.1 0.5 0.5: no (0 cycles)
+  1.2 0.3 0.1 0.45: yes; 208 Hz, 1.213 l/s, 7922 l/s^2, OQ 0.94
+  1.2 0.3 0.1 0.5: yes; 213 Hz, 1.157 l/s, 7143 l/s^2, OQ 0.94
+  1.2 0.3 0.3 0.45: yes; 195 Hz, 1.153 l/s, 9307 l/s^2, OQ 0.97
+  1.2 0.3 0.3 0.5: yes; 207 Hz, 1.034 l/s, 6614 l/s^2, OQ 0.70
+  1.2 0.3 0.5 0.45: yes; 176 Hz, 0.908 l/s, 5279 l/s^2, OQ 0.69
+  1.2 0.3 0.5 0.5: no (0 cycles)
+  1.2 0.5 0.1 0.45: yes; 210 Hz, 1.136 l/s, 6009 l/s^2, OQ 0.74
+  1.2 0.5 0.1 0.5: yes; 237 Hz, 1.041 l/s, 5580 l/s^2, OQ 0.95
+  1.2 0.5 0.3 0.45: yes; 208 Hz, 1.114 l/s, 6102 l/s^2, OQ 0.93
+  1.2 0.5 0.3 0.5: yes; 231 Hz, 1.055 l/s, 6712 l/s^2, OQ 0.95
+  1.2 0.5 0.5 0.45: yes; 201 Hz, 1.091 l/s, 7148 l/s^2, OQ 0.96
+  1.2 0.5 0.5 0.5: no (0 cycles)
