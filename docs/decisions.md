@@ -7077,7 +7077,7 @@ Synthetic and training only; descriptive.
 
 ## D-186 (registered 2026-12-05, Hannah: "Listening to them all, CHIMERA's sounds the most realistic and it's not even close. I recall we trained a realness discriminator at some stage, could you compare the tube, KL renderer, and CHIMERA synthesisers on that probe?"; seen beforehand: D-059's result (2026-11-01: KL the least synthetic-looking of its sets, all far on the synthetic side); the listening clips of 2026-12-05 (/ɑ/-nasal-/ɑ/ in KL, the tube, the three-mass glottis and CHIMERA, `runs/listen_d185/`); nothing of any set below through the discriminators): how real do KL, the interactive tube and CHIMERA look to D-045's discriminators?
 
-*Status*: **registered 2026-12-05**. Descriptive, with one flag; no model is trained. (D-186's number was not used by the level/shape split drafted earlier the same day, which wasn't registered: Hannah chose M1 on realism grounds.)
+*Status*: **done 2026-12-05: "CHIMERA closer to real" raised for women, not for men** (see Result). Registered 2026-12-05. Descriptive, with one flag; no model is trained. (D-186's number was not used by the level/shape split drafted earlier the same day, which wasn't registered: Hannah chose M1 on realism grounds.)
 
 - *Why*: listening, CHIMERA's /ɑ/-nasal-/ɑ/ sounds far more real than KL's or the tube's (Hannah). D-059 scored KL and the tube (with the cascade) with D-045's discriminators; CHIMERA wasn't scored. D-135 already uses CHIMERA as a label source (MIT, Rust, local fork and driver).
 - *Sets* (`scripts/analysis/d186_realness.py`; 160 clips each):
@@ -7090,3 +7090,24 @@ Synthetic and training only; descriptive.
 - *Caveats*: as D-059, every synthetic set will probably stay on the synthetic side; only shifts between sets are informative. The sets differ in content as well as engine: KL and the tube follow train_v2's phrasing (onsets, pauses, loudness, aspiration and jitter draws), CHIMERA's clips are continuous voicing over random postures. So a difference is the engine plus its clip recipe, not the engine alone.
 - *What follows*: raised (for either sex): CHIMERA as a training synthesiser becomes a candidate, in its own entry (labels from its linearised airway, as D-135; its shape family, sizes and nasals checked first). Not raised: reported.
 - *Cost*: CPU renders (minutes); teacher v3 features on the GPU in short bursts (about 10 min); CPU scoring. Report `reports/analysis/d186/`.
+- *Result (2026-12-05; `reports/analysis/d186/d186.txt`; clips and features in `cache/d186`, not committed)*:
+  - *D_h, channel sets* (log-odds real; real out-of-fold +7 to +15, train_v2 −17 to −23):
+
+    | | Zeroth women | speechocean762 women | Zeroth men | speechocean762 men |
+    |---|---|---|---|---|
+    | KL | −16.9 | −8.7 | −13.0 | −11.9 |
+    | Interactive tube | −17.3 | −12.8 | −14.9 | −18.5 |
+    | CHIMERA | −11.5 | −4.2 | −12.6 | −7.9 |
+
+  - **Women: "CHIMERA closer to real", raised.** CHIMERA minus KL +5.39 [+3.20, +7.69] (Zeroth) and +4.56 [+3.09, +6.09] (speechocean762); minus the tube +5.80 [+3.37, +9.02] and +8.46 [+4.93, +12.24].
+  - **Men: not raised.** Minus KL +0.44 [−3.51, +4.05] and +3.91 [−0.66, +10.05]; minus the tube +2.30 [−1.32, +7.87] and +10.38 [+3.70, +15.79]. KL's men's intervals are wide (a few clips far towards real).
+  - Every synthetic set stays on the synthetic side, as the caveat expected: CHIMERA's best fit, speechocean762 women, sits at −4.2 against real +9.8.
+  - *D_a* (interpretable measures, CV AUC 0.65-0.86): CHIMERA nearest real for women in both corpora (clean); for men it sits below KL and the tube in both (Zeroth men −1.55 against −0.87 / −0.86, channel).
+  - *Measures* (median; real Zeroth / speechocean762 first):
+    - tilt −7.2 / −6.7 dB/oct: CHIMERA −8.1 (clean), KL −2.4, tube −1.1;
+    - HF −35 / −28 dB: CHIMERA −28.6, KL −16.7, tube −10.1;
+    - H1-H2 +1.1 / −0.5 dB: CHIMERA −1.2 (clean), KL +6.8, tube +6.7;
+    - B1 67 / 73 Hz: CHIMERA 76, KL 97, tube 88; B2 86 / 90: CHIMERA 70, KL 97, tube 84; B3 169 / 157: CHIMERA 82, KL 119, tube 92;
+    - HNR 13.9 / 14.6 dB: CHIMERA 24.6 (too clean), KL 14.3, tube 10.5; jitter and shimmer: CHIMERA 0.00 and 0.04 against real 0.01 and 0.09-0.12 (KL and the tube near real, from train_v2's draws).
+  - *Reading*: CHIMERA's spectrum (tilt, high-frequency level, H1-H2) is close to real voices', where KL's and the tube's are far too flat, as D-059 found for them; that is what the encoder's realness follows for women. CHIMERA is too clean and too regular (HNR, jitter, shimmer) and its B2 and B3 too narrow, and its clips are continuous voicing over random postures, so part of the gap left is its recipe. For men the encoder doesn't separate CHIMERA from KL reliably.
+  - *What follows, by the registered branch* (raised, for women): CHIMERA as a training synthesiser becomes a candidate, in its own entry: labels from its linearised airway (as D-135); its shape family, sizes and nasals checked first; its recipe given train_v2's phrasing, aspiration and jitter, where its own are too clean.
