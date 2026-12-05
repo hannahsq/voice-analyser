@@ -1,0 +1,17 @@
+D-192: the interactive tube's coupled loop at 32 kHz (seed 5192, 160 clips, train_v2's synth config, p_tube 1, p_interactive 1)
+
+share of voiced frames oscillating per clip (median [max]; clips above 1 %): asis 0.000 [1.000; 75]; o2 0.000 [0.345; 11]; r7 0.000 [0.394; 17]; unc 0.000 [0.325; 19]
+share above 7.5 kHz (dB, median [max]): asis -22.2 [-0.0]; o2 -32.7 [-10.3]; r7 -29.7 [-10.3]; unc -32.5 [-10.3]
+render time per clip (s, median): asis 1.10; o2 2.19; r7 1.09; unc 1.05
+
+1. stable FAIL: O2 clips with more than 1 % of voiced frames oscillating: 11 (worst [(138, 0.345), (62, 0.329), (154, 0.157), (105, 0.13), (151, 0.115)]); clips without voiced frames 6
+2. clean at its own Nyquist FAIL: O2 flow above 12 kHz median -76.7, max -1.6 dB (bar -40); clips above 10; without flow 6
+3. converged FAIL: O2 against O4 on 20 clips: within 0.5 / 1.5 dB on 16 (bar 19); median |Δ| median 0.313, max |Δ| median 0.864, largest 1.39 dB
+   O4 itself: oscillating frames max 0.062; flow above 24 kHz max -43.1 dB; render time median 4.6 s
+
+Decision: O2 NOT ACCEPTED
+
+Reported: as is - O2 band levels on the 85 clips that don't oscillate as is (the 16 kHz loop's discretisation): median |Δ| 0.315 dB, per band median 99:+0.19 125:+0.17 157:+0.14 198:+0.19 250:+0.20 315:+0.19 397:+0.15 500:+0.14 630:+0.07 794:+0.07 1000:-0.03 1260:-0.02 1587:-0.10 2000:-0.05 2520:-0.22 3175:-0.36 4000:-0.53 5040:-0.80
+Reported: R7 - O2 on all clips: median |Δ| median 0.506, max |Δ| median 1.400, largest 17.56 dB; within 0.5 / 1.5 dB on 60 of 154; R7 clips with > 1 % oscillating frames 17
+As is, oscillating voiced frames by f0: 0-200 Hz 0.21; 200-350 Hz 0.33; 350-500 Hz 0.44; 500-700 Hz 0.25; 700-1000 Hz 0.32; 1000-2000 Hz 0.43
+As is, clips with > 1 % oscillating frames by tract length: 10.3-13.8 cm 0.70 of 53; 13.8-16.0 cm 0.59 of 54; 16.0-20.0 cm 0.11 of 53
