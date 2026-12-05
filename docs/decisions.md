@@ -6689,3 +6689,18 @@ Synthetic and training only; descriptive.
   - Renders: 36 settings for Part A, plus up to 216 for Part B (36 × 3 places × 2), each about 1 s of audio. CPU only, no GPU.
   - Script `scripts/analysis/d180_bodycover.py`, report `reports/analysis/d180/`.
   - Papers needed: Story & Titze (1995), JASA 97(2), 1249-1260; Titze & Story (2002), JASA 112(3), 1064-1076; Holmberg, Hillman & Perkell (1988), JASA 84(2), 511-529. Cited by DOI in the entry.
+- *Amendment 1 (2026-12-05, before anything was built or rendered; seen: Holmberg et al.'s Tables AI and AIII and the 1989 erratum, JASA 85(4), 1787, which only adds the missing table for women in soft voice)*: **the gate's ranges, with each lung pressure checked against the loudness it falls in.**
+  - *The ranges* (men; values averaged over four cycles of the inverse-filtered token; mean and the range across speakers):
+
+    | | Normal (Table AI) | Loud (Table AIII) |
+    |---|---|---|
+    | Pressure (cm H₂O) | 6.4 (4.3-9.7) | 9.2 (6.2-16.4) |
+    | AC flow (l/s) | 0.26 (0.16-0.42) | 0.38 (0.21-0.59) |
+    | MFDR (l/s²) | 279.6 (139.5-470.1) | 481.1 (247.5-894.1) |
+    | Open quotient | 0.60 (0.46-0.77) | 0.57 (0.47-0.75) |
+    | f0 (Hz, over 15 syllables) | 116 (93-135) | 126 (98-152) |
+
+  - *Why the change*: the registered grid's lung pressures are 0.8 kPa (8.2 cm H₂O, inside the normal range) and 1.2 kPa (12.2 cm H₂O, above it, inside the loud range). One set of normal-voice ranges for both would hold the loud settings to the wrong norm. So the 0.8 kPa settings are gated against Table AI and the 1.2 kPa settings against Table AIII, each group on its own medians.
+  - **Passed** now means: at least half of all settings oscillate, and in each pressure group the oscillating settings' medians of AC flow, MFDR and open quotient lie within that table's ranges. f0 stays at 80-250 Hz, as registered; the tables' f0 ranges are reported.
+  - Flows are compared in the model's cm³/s (0.26 l/s = 260 cm³/s). The registered 2 % f0-stability limit and the rest of the entry are unchanged.
+  - Papers: Story & Titze (1995), doi:10.1121/1.412234; Titze & Story (2002), doi:10.1121/1.1496080; Holmberg, Hillman & Perkell (1988), doi:10.1121/1.396829; erratum, JASA 85(4), 1787 (1989).
