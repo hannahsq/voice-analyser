@@ -1,0 +1,103 @@
+D-189: KL clips (kl_set, seed 5189, train_v2's synth config) as they are (a) and with CHIMERA's pulse (b), through D-045's discriminators refitted as D-186 (log-odds real, > 0 = real side)
+per arm: f0-weighted median over frames [95 % bootstrap over clips]; position: 0 = train_v2, 1 = real (out-of-fold medians); b - a paired over clips (one resample shared by both arms, 1000).
+
+D_h so_adult f (CV AUC 0.999): real +9.75, train_v2 -16.82
+  a_channel      -9.08 [-10.99, -7.03]  position 0.29
+  b_channel      -2.90 [-4.08, -1.70]  position 0.52
+  b - a  +6.18 [+4.31, +7.96]  holds
+  reference D-188 k_lf (D-186's clips, all LF)_channel     -8.43  position 0.32
+  reference D-188 k_chi (D-186's clips)_channel            -4.68  position 0.46
+  reference D-186 chimera (own recipe)_channel             -4.18  position 0.48
+  a_clean       -11.50 [-13.51, -9.60]  position 0.20
+  b_clean        -4.48 [-5.64, -3.43]  position 0.46
+  b - a  +7.03 [+5.05, +9.30]  holds
+
+D_h so_adult m (CV AUC 0.999): real +15.43, train_v2 -23.24
+  a_channel     -13.35 [-18.27, -9.71]  position 0.26
+  b_channel      -5.97 [-7.51, -4.24]  position 0.45
+  b - a  +7.38 [+4.11, +12.17]  holds
+  reference D-188 k_lf (D-186's clips, all LF)_channel    -14.01  position 0.24
+  reference D-188 k_chi (D-186's clips)_channel            -5.88  position 0.45
+  reference D-186 chimera (own recipe)_channel             -7.92  position 0.40
+  a_clean       -18.02 [-23.25, -11.83]  position 0.13
+  b_clean        -7.31 [-8.85, -5.60]  position 0.41
+  b - a +10.71 [+4.81, +15.71]  holds
+
+D_h zeroth f (CV AUC 1.000): real +10.47, train_v2 -20.95
+  a_channel     -15.49 [-17.57, -13.49]  position 0.17
+  b_channel     -12.20 [-13.60, -10.46]  position 0.28
+  b - a  +3.29 [+1.69, +4.97]  holds
+  reference D-188 k_lf (D-186's clips, all LF)_channel    -15.38  position 0.18
+  reference D-188 k_chi (D-186's clips)_channel           -14.54  position 0.20
+  reference D-186 chimera (own recipe)_channel            -11.45  position 0.30
+  a_clean       -19.45 [-21.20, -17.75]  position 0.05
+  b_clean       -14.85 [-15.88, -13.43]  position 0.19
+  b - a  +4.61 [+2.95, +6.36]  holds
+
+D_h zeroth m (CV AUC 1.000): real +7.28, train_v2 -18.84
+  a_channel     -13.45 [-16.58, -10.19]  position 0.21
+  b_channel      -9.88 [-11.78, -8.29]  position 0.34
+  b - a  +3.57 [+0.59, +6.38]  holds
+  reference D-188 k_lf (D-186's clips, all LF)_channel    -14.26  position 0.18
+  reference D-188 k_chi (D-186's clips)_channel           -10.76  position 0.31
+  reference D-186 chimera (own recipe)_channel            -12.60  position 0.24
+  a_clean       -16.58 [-19.95, -12.88]  position 0.09
+  b_clean       -11.76 [-13.23, -10.08]  position 0.27
+  b - a  +4.82 [+1.10, +8.51]  holds
+
+D_a so_adult f (CV AUC 0.863): real +1.13, train_v2 -1.33
+  a_channel      -0.57 [-1.01, -0.17]  position 0.31
+  b_channel      +0.06 [-0.37, +0.50]  position 0.57
+  b - a  +0.63 [+0.27, +1.09]
+  reference D-188 k_lf (D-186's clips, all LF)_channel     -0.14  position 0.49
+  reference D-188 k_chi (D-186's clips)_channel            +0.54  position 0.76
+  reference D-186 chimera (own recipe)_channel             -0.21  position 0.46
+  a_clean        +0.23 [-0.06, +0.51]  position 0.63
+  b_clean        +1.10 [+0.87, +1.39]  position 0.99
+  b - a  +0.87 [+0.55, +1.20]
+
+D_a so_adult m (CV AUC 0.803): real +0.70, train_v2 -0.75
+  a_channel      +0.31 [-0.03, +0.56]  position 0.73
+  b_channel      +0.18 [-0.09, +0.49]  position 0.64
+  b - a  -0.13 [-0.35, +0.13]
+  reference D-188 k_lf (D-186's clips, all LF)_channel     +0.31  position 0.73
+  reference D-188 k_chi (D-186's clips)_channel            +0.44  position 0.82
+  reference D-186 chimera (own recipe)_channel             -0.22  position 0.37
+  a_clean        +0.70 [+0.53, +0.90]  position 1.00
+  b_clean        +0.61 [+0.37, +0.93]  position 0.94
+  b - a  -0.09 [-0.33, +0.20]
+
+D_a zeroth f (CV AUC 0.854): real +0.92, train_v2 -1.56
+  a_channel      -1.75 [-2.06, -1.45]  position -0.08
+  b_channel      -0.95 [-1.29, -0.66]  position 0.25
+  b - a  +0.80 [+0.52, +1.08]
+  reference D-188 k_lf (D-186's clips, all LF)_channel     -1.27  position 0.12
+  reference D-188 k_chi (D-186's clips)_channel            -0.72  position 0.34
+  reference D-186 chimera (own recipe)_channel             -0.99  position 0.23
+  a_clean        -1.38 [-1.65, -1.02]  position 0.08
+  b_clean        -0.48 [-0.70, -0.21]  position 0.44
+  b - a  +0.90 [+0.54, +1.23]
+
+D_a zeroth m (CV AUC 0.647): real -0.07, train_v2 -0.61
+  a_channel      -0.79 [-1.02, -0.54]  position -0.32
+  b_channel      -0.60 [-0.83, -0.33]  position 0.02
+  b - a  +0.18 [-0.08, +0.48]
+  reference D-188 k_lf (D-186's clips, all LF)_channel     -0.77  position -0.28
+  reference D-188 k_chi (D-186's clips)_channel            -0.85  position -0.42
+  reference D-186 chimera (own recipe)_channel             -1.55  position -1.71
+  a_clean        -0.83 [-1.21, -0.57]  position -0.39
+  b_clean        -0.75 [-0.97, -0.47]  position -0.25
+  b - a  +0.07 [-0.27, +0.51]
+
+Decision (speechocean762 adults, D_h channel; b - a >= +1 log-odds with its 95 % interval above 0, both sexes): CONFIRMED (women: holds; men: holds)
+
+Measures (median over frames, unweighted): H1-H2  H1-A1  CPP  HNR  tilt  HF  jitter  shimmer  B1  B2  B3
+  real so_adult                                  -0.45    -1.58    21.79    14.62    -6.68   -28.46     0.01     0.09    73.04    90.08   156.56
+  real zeroth                                     1.12    -1.25    19.70    13.89    -7.21   -35.16     0.01     0.12    66.76    86.43   168.62
+  a_channel                                       4.61     0.00    20.65    11.97    -3.71   -18.12     0.01     0.10    95.90    93.07   109.22
+  b_channel                                       0.20    -0.12    22.68    16.96    -3.97   -23.74     0.00     0.06    97.57    97.22   125.64
+  D-188 k_lf (D-186's clips, all LF)_channel      5.86     0.00    20.53    12.93    -3.25   -19.51     0.01     0.11    95.17    94.66   116.81
+  D-188 k_chi (D-186's clips)_channel             0.08     0.00    23.59    17.64    -3.06   -22.37     0.00     0.07    98.38   101.13   131.28
+  D-186 chimera (own recipe)_channel             -3.27    -7.03    24.20    20.26    -6.99   -28.30     0.00     0.06    80.10    72.68    82.76
+
+Arm a pulses: 35 LF, 125 Rosenberg. Arm b CHIMERA draws: tension 0.20-0.78 (median 0.45), breathiness 0.01-0.50 (median 0.22)

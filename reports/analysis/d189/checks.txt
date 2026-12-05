@@ -1,0 +1,9 @@
+D-189 checks (D-188's, before any scoring)
+
+1. peak / RMS within D-187's KL clips' range [3.25, 17.03] (outside: reported and listened to):
+   a: range [2.68, 13.74], outside: 3 (clips [7, 9, 86])
+   b: range [3.51, 14.91], outside: 0
+2. closures at or below the velum port: nothing to check (KL's tract never closes there; D-189)
+3. b turbulence minus voice, 1-5 kHz, voiced frames, clips [0, 1, 2, 3, 4, 5, 7, 8, 9, 10] (gain +18.4 dB over CHIMERA's): median -37.9 dB (range -55.0 to +8.0); D-188's k_chi (KL's tract, amendment 2) -36.5 +/- 3
+
+ALL PASSED; check 1's clips: [('a', 7), ('a', 9), ('a', 86)], not yet heard: []

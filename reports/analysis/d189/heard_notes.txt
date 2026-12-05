@@ -1,0 +1,4 @@
+Check 1's clips, heard by Hannah 2026-12-05 (runs/d189/listen/): all three judged fine. a 7 has a minor click
+(not egregious): a 5 ms broadband burst at 0.91 s in the voiced component, where a tract constriction releases (F1 412 ->
+562 Hz within ~20 ms); arm b has it too, weaker (+6.6 against +15.4 dB above the clip's median level above 2 kHz).
+It comes from KL's tract recipe, shared by both arms, not from D-189's change.

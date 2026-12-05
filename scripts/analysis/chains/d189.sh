@@ -24,5 +24,5 @@ say "d189: GPU features (teacher v3)"
 MIOPEN_FIND_MODE=FAST VA_DEVICE=cuda $PY -u $S features $O > runs/d189/features.log 2>&1 || fail "features (runs/d189/features.log)"
 say "d189: GPU free; score (CPU)"
 $PY -u $S score $O > runs/d189/score.log 2>&1 || fail "score (runs/d189/score.log)"
-mkdir -p reports/analysis/d189 && cp $O/d189.txt $O/checks.txt $O/turb_ref.json $O/synth_commit.txt reports/analysis/d189/
+mkdir -p reports/analysis/d189 && cp $O/d189.txt $O/checks.txt $O/heard_notes.txt $O/turb_ref.json $O/synth_commit.txt reports/analysis/d189/
 say "d189: done"

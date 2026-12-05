@@ -35,7 +35,8 @@ def _cfg(arm: str):
     import d059_realness as d9
     from voice_analyser_synth.synth import kl_set
     cfg = replace(kl_set.KLSetConfig(), synth=replace(d9.synth_config(), p_tube=1.0))
-    return replace(cfg, p_chimera_pulse=1.0) if arm == "b" else cfg
+    # arm a pins the pre-D-189 mix (CHIMERA's pulse became kl_set's default after this entry confirmed it)
+    return replace(cfg, p_chimera_pulse=1.0 if arm == "b" else 0.0)
 
 
 def _d059():
