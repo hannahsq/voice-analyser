@@ -44,6 +44,7 @@ TENSION, BREATH = (0.2, 0.8), (0.0, 0.5)
 TURB_REF_DB, TURB_TOL_DB, TURB_CLIPS = -23.8, 3.0, 10
 CLOSABLE = True  # CHIMERA's tract: its zero-area sections as rigid closures (KL's closable)
 AREA_FLOOR = 0.05  # amendment 1: CHIMERA's tract floored (cm^2) everywhere but the lip end, which can still close
+OPEN_MS = 30  # amendment 2: CHIMERA's tract opens no faster than over this (ms); closing unchanged
 CHI_ENVELOPE = True  # amendment 1: CHIMERA's whole glottal area (always-open part too) times the clip's voice envelope
 
 
@@ -104,6 +105,13 @@ def chimera_tract(out: Path, i: int, n_frames: int):
             a_[:-1] = np.maximum(a_[:-1], AREA_FLOOR)
         shapes.append(TubeShape(a_, np.r_[np.full(nph, ph_len / nph), np.full(len(orl), or_len / len(orl))], 1.4))
         port.append(r[3])
+    if OPEN_MS:  # amendment 2: per 10 ms frame a section grows by at most 1/steps of the area it opens to
+        steps = max(1, int(round(OPEN_MS / 10)))
+        A = np.array([x.areas for x in shapes])
+        for t in range(1, len(A)):
+            cap = A[t - 1] + np.maximum(A[t], 0.02) / steps
+            A[t] = np.where(A[t] > A[t - 1], np.minimum(A[t], cap), A[t])
+        shapes = [TubeShape(a, x.lengths, x.perimeter_factor) for a, x in zip(A, shapes)]
     shapes += [shapes[-1]] * max(0, n_frames - len(shapes))
     port = np.r_[port, [port[-1]] * max(0, n_frames - len(port))]
     k, dx = meta["scale"], kl.section_length()
