@@ -6846,3 +6846,47 @@ Synthetic and training only; descriptive.
     - Three attempts (D-180, D-181, D-182) agree that the self-oscillating route can't be set up from the papers alone for this question.
   - *What follows, by the registered branch*: the body-cover route is closed for this question. D-179's dose step goes ahead with Rd, its range from public measurements. `considering.md` records this attempt with the others.
 
+
+## D-183 (registered 2026-12-05, Hannah: "Yes please ❤️" to the draft; first asked: "would you be able to draft D-183?", after her pointer to Alzamendi et al. (2022) and Galindo et al. (2017); seen beforehand: D-180 to D-182 and their results; D-180's note of 2026-12-05, including the exploratory runs of D-180's code at Galindo et al.'s operating point through KL with Story's /E/ (AC flow 0.32 l/s, open quotient 0.58, full closure, f0 153 Hz, MFDR 632 l/s² unfiltered and 417 with a 1 kHz low-pass; 16 of 20 draws from their Table 3 oscillating, with AC flow 0.33, open quotient 0.63, f0 148); nothing on Story's /ɑ/ at these settings, and nothing of any vowel-murmur-vowel render): is the source change during a closure mechanical? D-180's question, in the region where its model gives a normal male voice
+
+*Status*: **registered 2026-12-05**. A feasibility check, not a synthesis change. D-179's dose step keeps waiting for this result.
+
+- *Why*: D-180's three-mass body-cover model failed Part A. Galindo et al. (2017), JSLHR 60, 2452-2471, doi:10.1044/2017_JSLHR-S-16-0412, use the same model and rules coupled to a wave-reflection tract. At a_CT 0.222, a_TA 0.867, a_LC 0.458 and 578 Pa they match Perkell et al.'s normal male flows. D-180's grid sat elsewhere (a_TA ≤ 0.5, 0.8-1.2 kPa), and its MFDR wasn't filtered as Holmberg et al.'s was (D-180's note). Centring the grid on the validated region, and measuring as Holmberg et al. did, tests D-180's question with the model where it works.
+- *The model*: D-180's `synth/bodycover.py` (voice-analyser-synth branch `d180-bodycover`), unchanged:
+  - Story & Titze (1995)'s three masses and pressures;
+  - Titze & Story (2002)'s rules (the mucosa's ε₂ −0.35, D-180 amendment 3);
+  - damping 0.1 / 0.6 / 0.1, plus 0.4 during collision;
+  - KL's flow law and waveguide.
+
+  Galindo et al.'s own flow solution (Titze 1984 with Lucero & Schoentgen 2015's correction) is not used; the difference is reported, not corrected.
+- *Part A, the gate* (D-180's operational definitions, settling time, cycle tests and Story's /ɑ/ through KL, 1 s per setting):
+  - Grid: about one standard deviation either side of Galindo et al.'s Table 3:
+    - a_CT ∈ {0.13, 0.22, 0.32}
+    - a_TA ∈ {0.78, 0.87, 0.95}
+    - a_LC = 0.458
+    - lung pressure ∈ {0.48, 0.58, 0.68} kPa (4.9-6.9 cm H₂O, inside Holmberg et al.'s normal range)
+
+    27 settings.
+  - **Flow measures as Holmberg et al. made them**: AC flow, MFDR and open quotient come from the glottal flow low-pass filtered at 900 Hz by an eight-pole Bessel filter (`scipy.signal.bessel`, phase-normalised), applied twice in the forward direction. f0 and peak area come from the area, as in D-180.
+  - **Passed** if at least 14 of the 27 oscillate, and the oscillating settings' medians of AC flow, MFDR and open quotient lie within Holmberg et al.'s Table AI (men, normal: 0.16-0.42 l/s, 139.5-470.1 l/s², 0.46-0.77), with f0 within 80-250 Hz.
+  - Having seen the exploratory runs, Part A is expected to pass. Here it is a check that the region carries over to /ɑ/, not a test of the model.
+- *Part B, the deciding test*: D-182's written version, unchanged except for the glottis and the settings.
+  - Every setting that oscillates in Part A, at its lung pressure, for /m n ŋ/: /ɑ/ 0-300 ms, a 50 ms transition, the murmur 350-600 ms, a transition, /ɑ/ 650-950 ms. The murmur shapes, nose, port (0.3 cm² in the murmur), cores and measures are D-182's.
+  - **(a)** the three-mass folds throughout. **(b)** (a)'s glottal area over its last ten complete cycles before 300 ms, repeated from the start of those cycles to the end, through the same flow law.
+  - The rule, on (a) − (b), with medians over settings, per place, is D-180's:
+    - **"mechanical"** if, for at least two places, D-170's level is at most −1.0 dB and the 1000-3000 Hz band at most −0.5 dB;
+    - **"not mechanical"** if every place has both within ±0.5 dB;
+    - **"partly"** otherwise.
+  - *Robustness*: the rule is also applied within each lung pressure. If the three pressures don't all give the pooled verdict, the result is **"unsettled by the operating point"**, treated as "partly" for what follows.
+  - *Reported, deciding nothing*: the 3000-8000 Hz band; f0, open quotient and peak area in the murmur against the vowel, in (a); Galindo et al.'s mean point on /ɑ/, against their Table 4.
+- *Part C (reported, deciding nothing)*: at a_LC 0.458 and 0.58 kPa, the validated modal setting (a_CT 0.22, a_TA 0.87) against an M2-like one (a_CT 0.5, a_TA 0.1), in (a). Is the M2-like murmur brighter against its vowel above 3 kHz, the direction of D-177's Part B? If the M2-like setting doesn't oscillate, Part C reports that.
+- *Expectation written beforehand*:
+  - **Part A passes.**
+  - **Part B: "partly"**, as D-180 expected. With the nose open, little pressure builds behind the closure, but the tract's load at the glottis changes.
+  - **The robustness check agrees.**
+- *What follows*: D-180's branches.
+  - **"Mechanical"**: a registration proposing the three-mass glottis as KL's source: female parameters, sampling the settings, an f0 controller, and D-170's probe on the new KL. D-179's dose step is dropped.
+  - **"Partly", "not mechanical" or "unsettled"**: D-179's dose step goes ahead, set as an adduction change (a_LC) in this model at the validated region, its range from public measurements.
+  - **Part A fails**: D-179's dose step goes ahead with Rd, and considering.md records it.
+  - Either way, a posterior gap (Galindo et al.'s triangular glottis) is the next single change for this route, tested on the murmur bandwidths.
+- *Cost*: Part A, 27 renders of 1 s; Part B, up to 27 × 3 × 2 renders of 0.95 s; Part C, two settings × three places. CPU only, under an hour. Script `scripts/analysis/d183_region.py`, report `reports/analysis/d183/`.
