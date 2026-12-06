@@ -7538,3 +7538,55 @@ Synthetic and training only; descriptive.
     - **Tube poles**: B1 86, B2 82, **B3 92 Hz** (real 73, 90, 157), and **HF −21 to −31 dB**, 7-16 dB brighter than the cascade formants; tilt flatter above 180 Hz (−4.6, −3.6 against real −6.9, −5.2). Cascade formants have B3 197, too wide.
   - *Reading*: the cascade's source was not its realness problem at speech f0s. LF already gives near-real tilt and HF there, and H1-H2 in the real range on this seed, so CHIMERA's pulse has little to fix and overshoots H1-H2. The D-059 contrast that prompted the entry was pooled over f0 and from another seed. The tube poles are less real to D_h mainly through narrow upper bandwidths and a bright upper spectrum, not their F1-F3 pattern alone: the tube's B3 is too narrow by as much as the cascade's is too wide.
   - *What follows* (as registered): the option stays off and the result is reported. The formants flag isn't raised; the narrow tube bandwidths and its HF are a lead on why train_v2's tube clips (60 % of it) look less real than its cascade clips, not a registered finding.
+
+## D-196 (registered 2026-12-06, Hannah: "That seems like the most sensible way of handling it, please go ahead and amend the draft with the concatenated layers and register it."; to drafting it: "Yes please ❤️ The labels=False option seems like the best option for now."; first asked: "Hold off on registering D-196 for now, maybe even push it back to D-197 so that we can work on the parakeet discriminator", then the factorial: "Would it make sense to render a set of clips which is the full set of solver x source x tract x noise, and then train discriminators ad hoc on partitions defined by what we want to test (and thus exclude)?", and on the buggy solver: "it can just be in every recipe since we're never going to measure anything like it again"; seen beforehand: D-045 to D-195 and their results, D-033's Parakeet probe, the KL profile of 2026-12-06 below; nothing of Parakeet's features on any set; on the layers, Hannah: "if parakeet might have issues with only layer 5 would it make sense to allow expanding the list of layers that could be regressed against to any combination of the first 5 layers?", settled as below: "That seems like the most sensible way of handling it"): realness discriminators that don't share train_v2's biases: Parakeet's trunk, and a factorial of synthetic negatives
+
+*Status*: registered 2026-12-06; nothing run. D-197 (the turbulence-like aspiration on train_v2's non-interactive clips, drafted 2026-12-06) is not yet registered; stage 2 waits for it.
+
+- *Why*: every realness result since D-059 uses D-045's discriminators, which separate real voices from train_v2 in teacher v3's encoder. Both halves lean towards train_v2:
+  - **the trunk**: teacher v3 was trained on train_v2, so its features are tuned to train_v2's quirks;
+  - **the negatives**: every train_v2 clip carries the same aspiration, recipe and sources, so "has train_v2's noise" can stand in for "synthetic".
+  - So a change that only makes clips less like train_v2 can look "more real". D-189's and D-194's large gains (+6 to +14 log-odds) came from swapping exactly such a part (the noise), with D_a, the interpretable measures, barely moving. This entry builds discriminators without each bias and re-scores every set we have. It is descriptive: it changes no synthesiser and no default.
+- *Stage 1: the trunk alone* (one change).
+  - **D_p**: as D-186's D_h refit (same real corpora: Zeroth test and speechocean762 adults; same negatives: D-045's 747 train_v2 clips; same model, folds, f0 weighting and per-sex fits), with features from **Parakeet TDT 0.6B v3** (the local weights, D-033), **layers 0-5 concatenated** (the subsampling output and blocks 1-5, each standardised, 6144 features per frame), in place of teacher v3's encoder. The regularised fit (its strength chosen by cross-validation, as D-045's) weights the layers, so no combination is chosen by hand.
+  - *Why not one layer, or a chosen combination*: D-033 found formant information peaks at layers 4-5 and that combining layers barely helps a linear probe, but realness may rest on other cues (the noise's character) that sit shallower, even in layer 0. Every discriminator here separates real from synthetic almost perfectly (cross-validated AUC 0.999-1.000), so AUC can't select among combinations, and selecting by the flags would decide them.
+  - *Reported, deciding nothing*: layer 5 alone (D-033's), each of layers 0-6 alone, and all 63 non-empty combinations of layers 0-5 (AUC and the flags' comparisons under each).
+  - *Frames*: Parakeet's are 80 ms. A frame counts if at least half of its eight 10 ms frames are voiced sonorant frames by the set's own labels (real corpora: as D-045); its f0 is their median. The cap is 60 frames per clip, as D-045 (in practice every frame).
+  - *Channel*: each clip's channel condition is the same draw D_h's features used (teacher v3's channel augmentation, fixed per clip); clean is reported too.
+  - *Scored*: every set with saved audio: D-059 (kl, tube, cascade), D-186 (kl, tube, chimera), D-187 (kl), D-188 (six arms), D-189 (a, b), D-190 (a, b), D-194 (a, b, c), D-195 (a-d).
+- *Stage 2: a factorial of synthetic negatives*.
+  - **The grid**, all at train_v2's synth config and recipe, **seed 5196, recipe indices 0-99 in every cell** (each recipe rendered in every cell, so cells differ only in their parts):
+    - *solver*: cascade; interactive tube, coupled (D-193's load; no later option); interactive tube, uncoupled; KL;
+    - *source*: LF (on the cascade LF's table; on the tube and KL the LF-derived area, D-187's converged solve); Rosenberg's area pulse (on the cascade its comb, `source_comb.rosenberg_comb` with phase, through D-195's per-frame coefficients); CHIMERA's pulse (on the cascade D-195's option; on the tube D-190's; on KL D-189's);
+    - *noise*: the old aspiration; turbulence (on the cascade D-197's model without the loop; on the tube D-194's; on KL D-189's), each at its own engine's calibrated gain (the cascade's calibrated as D-197 registers it, before this grid renders);
+    - *tract shapes*: Story's (train_v2's tube targets) in every solver; also, on the cascade only, train_v2's sampled formants; on KL only, CHIMERA's area functions (D-188's port with amendments 1-2; its closures and nose have no equivalent in the cascade's or the tube's tract without new work, so the tract is asked within KL).
+    - That is 4 × 3 × 2 = 24 Story cells, 6 sampled-formant cells and 6 CHIMERA-tract cells: **36 cells, 3600 clips**.
+  - **Always in** (every stage 2 discriminator, never scored): KL with the pre-D-187 LF area solve (Hannah: "super, super unrealistic"; reconstructed as an option, `lf_area_pulse(..., legacy=True)`, from the synth repo's history); CHIMERA's own renders (D-186's driver, its own recipe, seeds 5196000 + i); the cascade with D-023's coupling (train_v2c's config). 100 clips each.
+  - **The discriminator** (`D_p2` on Parakeet's layers 0-5 concatenated, as stage 1; `D_h2` on teacher v3): real voices against every cell and always-in set, **each weighted equally** (within each, f0-weighted as D-045). Folds are grouped by recipe index across cells, so no recipe is on both sides of a fold.
+  - **Why every level is in, not left out**: leaving out the tested level (what was discussed first) is unfair to the comparison. The other level stays among the negatives, so its sets are penalised for their specific features while the left-out level is judged only on generic ones. That reproduces the bias this entry removes, in the other direction. With both levels in equal weight, neither level marks "synthetic", and the scored sets (the experiments' own seeds) are held out as clips. Leave-level-out discriminators are reported as a sensitivity check (below).
+- *Flags* (pre-registered; descriptive, changing no default). For each past comparison, B − A on speechocean762 adults, channel, paired over clips as registered, with the same rule (at least +1 with its 95 % interval above 0, both sexes): D-189 b − a, D-190 b − a, D-194 b − a, D-195 b − a and c − a.
+  - **Stage 1, "the trunk changes the answer"**: raised for a comparison whose verdict under D_p differs from D_h's.
+  - **Stage 2, "the negatives change the answer"**: the same, under D_p2 against D_p.
+  - Reported beside them: Zeroth; clean; D_h2 (teacher v3 trunk, factorial negatives); every set's position between its discriminator's synthetic and real medians; each discriminator's cross-validated AUC.
+- *Reported, deciding nothing*:
+  - **Leave-level-out**: for noise, source and solver, a discriminator per level trained without that level's cells, scoring the comparisons that test it.
+  - **The factorial's own out-of-fold realness** per cell, and each part's main effect (the mean over cells with a level minus without), from D_p2's folds: which parts the discriminator finds most synthetic.
+- *The changes to code*:
+  - `kl_set.generate(..., labels=False)` and `sampler.generate(..., labels=False)` skip the pole searches; the label arrays are NaN. Audio is unchanged, checked against the golden cases' audio hashes.
+  - `lf_area_pulse(..., legacy=True)`: the pre-D-187 solve, for the always-in set only.
+  - The flags that separate the turbulence from CHIMERA's pulse (tube and KL), and Rosenberg's comb on the cascade.
+  - Parakeet feature extraction at 80 ms with D-045's frame rule.
+  - Each change is off by default, with golden cases where it renders audio.
+- *Caveats*:
+  - Every grid cell uses train_v2's recipe (phrasing, f0 mix, 45 % of frames at ≥ 350 Hz), so "synthetic recipe" isn't separable from "synthetic sound"; CHIMERA's own renders, the only other recipe, are always in.
+  - Parakeet was trained on real speech for recognition. Its layer 5 may be blind to some acoustic differences that matter (D-033: its F2-F4 are 3-5× worse than teacher v3's), so D_p agreeing with D_h isn't proof, and D_p can miss what D_h sees.
+  - A discriminator still only says "unlike these negatives, like these real corpora". Listening stays the check that matters for what a set sounds like.
+- *The KL profile* (2026-12-06, scratchpad: 8 clips, 26 s of audio): 1.84 s per second of audio with labels, 0.74 without (labels are 60 % of the time, nearly all in `tube.chain_matrix`'s 268,000 small calls). For comparison, CHIMERA's driver takes 0.15-0.16 s per second of audio.
+- *Cost*:
+  - code (about half a day);
+  - stage 2's renders (3900 clips, CPU, about an hour);
+  - Parakeet features for stage 1's sets and stage 2's grid (GPU in short bursts, about 40 min, vtl-mri warned);
+  - teacher v3 features for the grid (about 20 min);
+  - discriminators and scoring (CPU).
+  - Scripts `scripts/analysis/d196_parakeet_realness.py` (stage 1) and `d196_factorial.py` (stage 2), chain `d196.sh`, report `reports/analysis/d196/`.
+  - D-197 (the cascade's turbulence) is registered before stage 2 renders, since the grid uses its model; stage 1 doesn't wait for it.
