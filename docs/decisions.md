@@ -7895,3 +7895,21 @@ Synthetic and training only; descriptive.
   - One recipe family (the tube with CHIMERA's pulse), and one noise model stepped in level. The noise's shape is fixed.
   - "Hears" means the score moves. Which direction is more real isn't decided here.
 - *Cost*: 480 tube renders plus 60 uncoupled ones (CPU, about 30 min); features (GPU, about 10 min, vtl-mri warned); scoring (minutes). Script `scripts/analysis/d201_noise_sensitivity.py`, chain `d201.sh`, report `reports/analysis/d201/`.
+- *Result (2026-12-06; `reports/analysis/d201/d201.txt`; 59 recipes, 1 dropped for residual oscillation): **D_p hears the noise; D_h is noise-blind at this resolution** (women flat, men yes).*
+  - **D_p** (speechocean762 adults, channel): the score falls steadily as the turbulence rises.
+    - Women: off −13.6, 0 dB −14.4, +10 dB −16.9. +10 − off −3.32 [−5.03, −1.57]; 0 − off −0.80 [−2.64, −0.11].
+    - Men: 0 − off −1.08 [−1.97, −0.11]; +10 − off −1.29 [−2.97, −0.31].
+    - The classic aspiration scores like the turbulence near 0 dB: classic − 0 is −0.12 [−1.39, +1.50] for women and +0.16 for men.
+  - **D_h**:
+    - Women: flat across the turbulence levels; +10 − off −1.08 [−2.23, +1.04].
+    - Men: rising with the turbulence; +10 − off +5.26 [+2.18, +8.86].
+    - Both sexes: the classic aspiration far below every turbulence level (classic − 0: −5.75 [−9.50, −3.72] and −10.78 [−18.50, −4.38]).
+  - **Measures**:
+    - Median HNR falls from 16.2 dB (off) through 14.2 (0 dB) to 11.4 (+10 dB); the classic arm is 12.7.
+    - Real speechocean762 adults: 16.3 (women) and 13.1 (men); Zeroth: 16.1 and 11.6.
+    - With the turbulence off, CHIMERA's pulse (its jitter and shimmer) already gives women's HNR.
+  - *Reading*:
+    - D_p's null on D-194 b − a was a judgement, not blindness. It hears the noise's level and prefers less of it. Turbulence and classic aspiration at similar HNR read alike to it.
+    - D_h's large D-194 gain wasn't about the level at all. It marks the classic aspiration specifically (its character, the train_v2 aspiration D_h's negatives carry), and is otherwise flat for women. That is D-196's circularity, shown directly.
+    - Hannah's listening agrees with D_p: the turbulence sounds less healthy.
+  - **What follows (as registered)**: stage 2 runs as registered; D_p2 judges its noise cells too.
