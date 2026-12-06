@@ -7457,7 +7457,7 @@ Synthetic and training only; descriptive.
 
 ## D-195 (registered 2026-12-06, Hannah: "Both look good to me, would you be able to start on them?"; first asked: "I mean given the cascade is for coverage, having the Chimera source as an option could be helpful. Could you draft it beside D-194?", after asking whether the cascade's formants were random or drawn from a joint distribution, "Because that could be a source of unrealness"; seen beforehand: D-059's cascade row and measures, D-186 to D-190 and their results, D-194's draft and precheck, the LF-to-CHIMERA comb fit of 2026-12-06 below; nothing of any clip below): CHIMERA's source as an option on the cascade, crossed with where the formants come from
 
-*Status*: registered 2026-12-06; nothing run.
+*Status*: **done 2026-12-06: NOT CONFIRMED**; the formant flag not raised (result below). Registered 2026-12-06.
 
 - *Why*:
   - The cascade is the only synthesiser any released model trains on. D-059 scored it the least real of its sets (D_h channel: Zeroth women −19.6, speechocean762 women −13.7, Zeroth men −18.6, speechocean762 men −17.1), behind KL (D-059's flag: KL minus cascade +2.8 and +5.0 for women).
@@ -7501,3 +7501,26 @@ Synthetic and training only; descriptive.
   - The discriminators' D_h reads teacher v3's encoder, trained on train_v2 (cascade and tube clips). A source it never saw (CHIMERA's) may move D_h for reasons other than realness; D_a, from interpretable measures, is the cross-check.
   - About 45 % of frames at this config are at f0 ≥ 350 Hz, with no real frames there; the discriminators are f0-weighted, and pooled measures mislead.
 - *Cost*: the option, comb with phases and tests (about 2 hours); renders, 4 × 160 clips (CPU, about 10 min); teacher v3 features on the GPU in short bursts (about 10 min, vtl-mri warned); CPU scoring. Script `scripts/analysis/d195_cascade_source.py`, chain `scripts/analysis/chains/d195.sh`, report `reports/analysis/d195/`.
+- *Result (2026-12-06; `reports/analysis/d195/`, synth f462d8e): **NOT CONFIRMED** (neither sex); the formant flag **not raised**: tube poles look less real, not more.*
+  - *Checks*: both passed. Check 1: every clip within D-059's cascade range. Check 2: aspiration minus voice a −17.8, b −16.3, c −16.9, d −14.7 dB; paired b − a +1.2, d − c +0.8.
+  - *D_h, speechocean762 adults, channel*:
+
+    | | women | men |
+    |---|---|---|
+    | a cascade formants + LF | −12.20 | −15.34 |
+    | b cascade formants + CHIMERA | −11.40 | −16.04 |
+    | c tube poles + LF | −15.99 | −22.43 |
+    | d tube poles + CHIMERA | −14.96 | −22.23 |
+    | **b − a (decision)** | **+0.80 [−0.09, +1.36]** | **−0.70 [−2.16, +0.35]** |
+    | d − c | +1.04 [+0.22, +1.52] | +0.21 [−0.95, +1.42] |
+    | **c − a (flag)** | **−3.79 [−5.68, −2.02]** | **−7.09 [−10.49, −4.53]** |
+    | interaction (d − c) − (b − a) | +0.23 [−0.78, +1.21] | +0.91 [−0.14, +2.41] |
+
+  - *Reported, deciding nothing*: Zeroth agrees: b − a +0.59 (women) and −0.41 (men), both intervals spanning 0; c − a −3.90 and −1.51. D_a: b − a +0.07 (speechocean762 women) and +0.23 [+0.05, +0.38] (men); c − a −0.08 (women) and +0.54 [+0.23, +0.80] (men). So D_a, the interpretable measures, mildly prefers CHIMERA and, for men, the tube poles, where D_h doesn't.
+  - *Measures per f0 bin below 350 Hz* (speechocean762 real first):
+    - **H1-H2**: real −3.1, −0.6, +1.0, +2.0 dB; a −4.4, −4.4, +1.9, 0.0; b −6.3, −2.1, −3.7, −5.7. On these clips LF already lands in the real range (D-059's cascade clips, another seed, were higher: +2.5 to +8.3), and CHIMERA's pulse puts H1-H2 on the pressed side, 4-8 dB below real above 180 Hz. D-188's note saw the same in KL.
+    - **Tilt**: a −7.4 to −5.1 dB/oct, b −7.8 to −5.6; real −6.8 to −5.2. Both are near real.
+    - **HF**: a −38.3 to −35.6 dB, b −37.8 to −37.1; real −27 to −29 (speechocean762) and −29 to −39 (Zeroth). Both are near Zeroth's, darker than speechocean762's.
+    - **Tube poles**: B1 86, B2 82, **B3 92 Hz** (real 73, 90, 157), and **HF −21 to −31 dB**, 7-16 dB brighter than the cascade formants; tilt flatter above 180 Hz (−4.6, −3.6 against real −6.9, −5.2). Cascade formants have B3 197, too wide.
+  - *Reading*: the cascade's source was not its realness problem at speech f0s. LF already gives near-real tilt and HF there, and H1-H2 in the real range on this seed, so CHIMERA's pulse has little to fix and overshoots H1-H2. The D-059 contrast that prompted the entry was pooled over f0 and from another seed. The tube poles are less real to D_h mainly through narrow upper bandwidths and a bright upper spectrum, not their F1-F3 pattern alone: the tube's B3 is too narrow by as much as the cascade's is too wide.
+  - *What follows* (as registered): the option stays off and the result is reported. The formants flag isn't raised; the narrow tube bandwidths and its HF are a lead on why train_v2's tube clips (60 % of it) look less real than its cascade clips, not a registered finding.

@@ -1,0 +1,12 @@
+D-195 checks (before any scoring)
+
+1. peak / RMS within D-059's cascade clips' range [2.55, 33.75] (160 clips; outside: listened to):
+   a: range [3.05, 25.30], outside: 0
+   b: range [3.43, 24.73], outside: 0
+   c: range [2.82, 17.93], outside: 0
+   d: range [2.90, 13.11], outside: 0
+2. aspiration minus voice, 1-5 kHz, voiced frames, clips [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 18, 19, 20, 21]: a -17.8, b -16.3, c -16.9, d -14.7 dB
+   paired median b - a +1.2 dB (looked at before scoring if beyond +/- 3)
+   paired median d - c +0.8 dB (looked at before scoring if beyond +/- 3)
+
+ALL PASSED
