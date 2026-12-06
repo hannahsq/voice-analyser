@@ -7785,3 +7785,17 @@ Synthetic and training only; descriptive.
      - **Model**, on the held-out reference clips themselves (each source's last quarter): (1) shape, the fitted filter against their combined median, within 3 dB per band from 300 Hz to 6.3 kHz. (2) Timing, per clip, the model's profile at the clip's own parameters against its measured one: median r ≥ 0.9, and the median distance between the two peaks' phases ≤ 0.05. (3b) Level as registered.
      - **Implementation**, on cascade renders (indices 0-39, seed 6199, train_v2's config, `p_interactive` 0, the fitted model; LF clips with `p_ra_offline` 0.5 so the Ra term is exercised, and CHIMERA clips with `p_chimera_cascade` 1). Shape: its aspiration source within 3 dB of the fitted filter. Timing: its profile against the model's prediction for the same clip, median r ≥ 0.9. (3a) Level as registered (within 0.5 dB).
      - Rosenberg has no cascade source, so it gets the model checks only.
+- *Part 2 result (2026-12-06; `reports/analysis/d199/fit.txt`, `check_model.txt`): LF NOT ACCEPTED (timing), so part 3 doesn't run, as registered. Rosenberg and CHIMERA pass every model check.*
+  - **Fits** (first 75 % of each source's clips):
+    - **Shape**: one filter per source, since no parameter group moves it by more than 2.4 dB (rule: 3). High-pass 1726-1835 Hz, low-pass 6.6-7.6 kHz, tilt −5.5 to −6.0 dB/oct; rms error 0.56-0.61 dB.
+    - **Timing** (per-clip medians): LF floor 0.37, k 0.60; Rosenberg 0.05 and 1.55; CHIMERA 0.04 and 1.32.
+    - **Level**: as part 1, on fewer clips. In LF's interactions, Rd × Rg is −13.9 [−24.0, −3.9]; the others' intervals cross 0. In CHIMERA, tension × breathiness is +49.3 [+12.4, +86.2].
+  - **Held-out model checks** (amendment 1; last 25 %):
+    - **LF**: shape 1.61 dB, PASS. Timing median r 0.753 (bar 0.9) and median peak distance 0.094 (bar 0.05), **FAIL**. Level law median −1.30 dB, SD 9.24 against 9.12, PASS.
+    - **Rosenberg**: shape 1.41, timing r 0.952 / 0.031, level +0.56 / 9.83 against 8.97: all PASS.
+    - **CHIMERA**: shape 1.55, timing r 0.935 / 0.031, level −1.48 / 6.15 against 7.01: all PASS.
+  - The implementation checks weren't run. LF failed, and the cascade side of the CHIMERA fit isn't built yet (only D-196's stage 2 would use it).
+  - *Post hoc, deciding nothing* (`scripts/analysis/d199_lf_timing_diag.py`): LF's timing g was the cascade's uncoupled LF flow table (amendment 1); Rosenberg's and CHIMERA's was the references' measured flow.
+    - The references' flow from the LF-derived area peaks later than LF's own flow: median 0.578 against 0.516 of the cycle (the shapes correlate at r 0.93). The gap is 0.031 below Rd 1 and 0.062 above. The tract load skews the flow this area passes, which is D-026's caveat about LF in the interactive models. The noise follows the flow it actually gets (peak 0.61).
+    - With g the measured flow, as for the other sources, LF's held-out timing gives r 0.957 and peak distance 0.031, which would pass.
+    - So what fails is the mapping from LF's flow to the flow the turbulence sees, not "follow the flow". The fix is the stretch Hannah suggested: a phase warp of LF's flow, fitted per Rd and factor. That would be a new entry.

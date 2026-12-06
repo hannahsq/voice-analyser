@@ -1,0 +1,35 @@
+{
+ "lf": {
+  "shape": true,
+  "timing": false,
+  "level_law": true,
+  "shape_max_db": 1.6079924697004717,
+  "timing_r_median": 0.7533921415194691,
+  "peak_dist_median": 0.09375,
+  "level_median": -1.3003447022009862,
+  "level_sd": 9.243978679603629,
+  "sd_fit": 9.116586143571798
+ },
+ "rosenberg": {
+  "shape": true,
+  "timing": true,
+  "level_law": true,
+  "shape_max_db": 1.4078006913007979,
+  "timing_r_median": 0.9515667021955205,
+  "peak_dist_median": 0.03125,
+  "level_median": 0.5642692662906477,
+  "level_sd": 9.83289311912967,
+  "sd_fit": 8.97440389078143
+ },
+ "chimera": {
+  "shape": true,
+  "timing": true,
+  "level_law": true,
+  "shape_max_db": 1.5497706804301448,
+  "timing_r_median": 0.9348692704282464,
+  "peak_dist_median": 0.03125,
+  "level_median": -1.4805993873154248,
+  "level_sd": 6.149647432350866,
+  "sd_fit": 7.008259489450825
+ }
+}

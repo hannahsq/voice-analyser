@@ -376,6 +376,213 @@ def part1_report(out: Path) -> None:
     (out / "part1.json").write_text(json.dumps(js, indent=1), encoding="utf-8")
 
 
+
+# ---------------------------------------------------------------- part 2: fits per source, and the model checks
+
+FIT_FRAC = 0.75  # registered: each source's last quarter is held out
+CHECK_BANDS = (CENTRES >= 300) & (CENTRES <= 6400)
+FLOORS, KS = np.arange(0.0, 0.501, 0.01), np.arange(0.25, 8.001, 0.05)
+
+
+def _cut(source: str) -> int:
+    return int(N_BY_SOURCE[source] * FIT_FRAC)
+
+
+def _split(rows: list[dict], source: str, held: bool) -> list[dict]:
+    return [r for r in rows if (r["i"] >= _cut(source)) == held]
+
+
+def model_flow(source: str, r: dict) -> np.ndarray:
+    """Timing's g per phase bin (peak 1), amendment 1: LF the cascade's uncoupled flow at the clip's Rd and factors;
+    Rosenberg and CHIMERA the clip's measured flow profile (turbulence off)."""
+    if source != "lf":
+        return np.asarray(r["flow_profile"], float) / np.max(r["flow_profile"])
+    from voice_analyser_synth.synth import interactive as it
+    f = (r["ra_f"], r["rg_f"], r["rk_f"])
+    grid, tab = it.lf_flow_table() if all(x == 1.0 for x in f) else it.lf_flow_table_free(f)
+    j = int(np.clip(np.round((r["rd"] - grid[0]) / 0.05), 0, len(grid) - 1))
+    g = tab[j].reshape(N_PHASE, -1).mean(1)
+    return g / g.max()
+
+
+def timing_profile(g: np.ndarray, floor: float, k: float) -> np.ndarray:
+    m2 = (floor + (1 - floor) * np.clip(g, 0, 1) ** k) ** 2
+    return m2 / m2.mean()
+
+
+def _fit_timing_clip(g: np.ndarray, prof: np.ndarray) -> tuple[float, float]:
+    gg = np.clip(g, 1e-9, 1)[None, None, :]
+    fl = FLOORS[:, None, None]
+    m2 = (fl + (1 - fl) * gg ** KS[None, :, None]) ** 2
+    m2 = m2 / m2.mean(-1, keepdims=True)
+    e = np.mean((m2 - prof[None, None, :]) ** 2, -1)
+    a, b = np.unravel_index(np.argmin(e), e.shape)
+    return float(FLOORS[a]), float(KS[b])
+
+
+def _groups(source: str, rows: list[dict]) -> dict:
+    """Three groups per source parameter for the shape rule: terciles, or for an off-line factor below 1 / on the line /
+    above 1 (half the clips sit at 1)."""
+    out = {}
+    for nm in {"lf": ("rd", "ra_f", "rg_f", "rk_f"), "rosenberg": ("rd", "sq"), "chimera": ("tension", "breathiness")}[source]:
+        v = np.array([r[nm] for r in rows])
+        if nm.endswith("_f"):
+            idx = [v < 1.0, v == 1.0, v > 1.0]
+        else:
+            q = np.quantile(v, [1 / 3, 2 / 3])
+            idx = [v <= q[0], (v > q[0]) & (v <= q[1]), v > q[1]]
+        out[nm] = idx
+    return out
+
+
+def _combined_shape(rows_by_engine: dict) -> np.ndarray:
+    k, t = _summ(rows_by_engine["kl"])["shape_db"], _summ(rows_by_engine["tube"])["shape_db"]
+    sh = 0.5 * (k + t)
+    sh[d198.HI_BANDS] = k[d198.HI_BANDS]
+    return sh
+
+
+def _fit_shape(target: np.ndarray) -> tuple[float, float, float, float]:
+    band = (CENTRES >= 99) & (CENTRES <= 6400)
+    best = None
+    for hp in np.geomspace(80, 3000, 60):
+        for lp in np.geomspace(800, 12000, 60):
+            if lp <= hp:
+                continue
+            for tilt in np.arange(-12, 12.01, 0.5):
+                e = np.mean((d198.model_shape_db(hp, lp, tilt)[band] - target[band]) ** 2)
+                if best is None or e < best[0]:
+                    best = (e, hp, lp, tilt)
+    return float(best[1]), float(best[2]), float(best[3]), float(np.sqrt(best[0]))
+
+
+def _terms(source: str, r: dict) -> np.ndarray:
+    """The source's linear terms (centred as the level law's)."""
+    if source == "lf":
+        return np.array([r["rd"] - 1.5, np.log2(r["ra_f"]), np.log2(r["rg_f"]), np.log2(r["rk_f"])])
+    if source == "rosenberg":
+        return np.array([r["rd"] - 1.5, r["sq"] - 1.45])
+    return np.array([r["tension"] - 0.5, r["breathiness"] - 0.25])
+
+
+def _law_predict(law: dict, source: str, r: dict) -> float:
+    c = [v["coef"] for v in law["terms"].values()]
+    x = np.r_[1.0, np.log2(r["f0"] / 200.0), np.log2(r["length"] / 17.5), _terms(source, r), 0.0]  # engine term at its mean
+    return float(np.dot(c, x))
+
+
+def fit(out: Path) -> dict:
+    offsets = json.loads((out / "gains.json").read_text(encoding="utf-8"))
+    res, lines = {}, [f"D-199 part 2 fits (each source's first {int(FIT_FRAC * 100)} % of clips; amendment 1's timing flows)"]
+    for s in SOURCES:
+        data = {e: _split(_load(out, e, s), s, False) for e in ENGINES}
+        target = _combined_shape(data)
+        hp, lp, tilt, rms = _fit_shape(target)
+        # the shape rule: the combined shape per group of each source parameter; > 3 dB between groups in a band
+        # 300 Hz-6.3 kHz makes the shape a function of that parameter
+        spread = {}
+        allrows = [(e, r) for e in ENGINES for r in data[e]]
+        for nm, idx in _groups(s, [r for _, r in allrows]).items():
+            shapes = []
+            for m in idx:
+                sub = {e: [r for (ee, r), mm in zip(allrows, m) if mm and ee == e] for e in ENGINES}
+                if min(len(v) for v in sub.values()) >= 5:
+                    shapes.append(_combined_shape(sub))
+            spread[nm] = float(np.nanmax(np.ptp(np.array(shapes)[:, CHECK_BANDS], 0))) if len(shapes) >= 2 else float("nan")
+        # timing: floor and k per clip, then linear in the source's terms
+        fk, X = [], []
+        for _, r in allrows:
+            fk.append(_fit_timing_clip(model_flow(s, r), np.asarray(r["timing"], float)))
+            X.append(np.r_[1.0, _terms(s, r)])
+        fk, X = np.array(fk), np.array(X)
+        cf, *_ = np.linalg.lstsq(X, fk[:, 0], rcond=None)
+        ck, *_ = np.linalg.lstsq(X, fk[:, 1], rcond=None)
+        law = level_law(s, data, offsets)
+        # interactions (caveat: not fitted; their sizes reported): the law refitted with each pairwise product added
+        inter = {}
+        names, S = _source_terms(s, [r for _, r in allrows])
+        lv = np.array([r["level"] + offsets[e]["offset_db"] for e, r in allrows])
+        base = np.column_stack([np.ones(len(allrows)), np.log2([r["f0"] / 200.0 for _, r in allrows]),
+                                np.log2([r["length"] / 17.5 for _, r in allrows]), S, [0.5 if e == "kl" else -0.5 for e, _ in allrows]])
+        for a_ in range(S.shape[1]):
+            for b_ in range(a_ + 1, S.shape[1]):
+                Xi = np.column_stack([base, S[:, a_] * S[:, b_]])
+                ci, *_ = np.linalg.lstsq(Xi, lv, rcond=None)
+                r_ = lv - Xi @ ci
+                sd_i = np.sqrt(r_ @ r_ / (len(lv) - Xi.shape[1]))
+                se = sd_i * np.sqrt(np.linalg.pinv(Xi.T @ Xi)[-1, -1])
+                inter[f"{names[a_]} x {names[b_]}"] = [float(ci[-1]), float(ci[-1] - 1.96 * se), float(ci[-1] + 1.96 * se)]
+        res[s] = {"shape": [hp, lp, tilt], "shape_rms_db": rms, "target_shape_db": target.tolist(), "shape_group_spread_db": spread,
+                  "floor": cf.tolist(), "k": ck.tolist(), "level": law, "interactions": inter, "n": {e: len(data[e]) for e in ENGINES}}
+        tn = ["1"] + _source_terms(s, [r for _, r in allrows])[0]
+        lines += ["", f"{s} (n KL {len(data['kl'])}, tube {len(data['tube'])})",
+                  f"  shape: high-pass {hp:.0f} Hz, low-pass {lp:.0f} Hz, tilt {tilt:+.1f} dB/oct; rms {rms:.2f} dB",
+                  "    centre Hz " + " ".join(f"{c:6.0f}" for c in CENTRES),
+                  "    target    " + " ".join(f"{x:+6.1f}" for x in target),
+                  "    model     " + " ".join(f"{x:+6.1f}" for x in d198.model_shape_db(hp, lp, tilt)),
+                  "  shape spread between parameter groups, max over 300 Hz-6.3 kHz (rule: > 3 dB makes it a function): "
+                  + ", ".join(f"{k} {v:.1f} dB" for k, v in spread.items()),
+                  "  timing floor = " + " ".join(f"{c:+.3f}·{t}" for c, t in zip(cf, tn)),
+                  "  timing k     = " + " ".join(f"{c:+.3f}·{t}" for c, t in zip(ck, tn)),
+                  f"    per-clip floor median {np.median(fk[:, 0]):.2f}, k median {np.median(fk[:, 1]):.2f}",
+                  f"  level law (n {law['n']}), residual SD {law['sd']:.2f} dB:"]
+        lines += [f"    {nm:20s} {v['coef']:+7.2f}  [{v['ci'][0]:+.2f}, {v['ci'][1]:+.2f}]" for nm, v in law["terms"].items()]
+        lines += [f"    interaction {nm:24s} {v[0]:+7.2f}  [{v[1]:+.2f}, {v[2]:+.2f}]" for nm, v in inter.items()]
+    text = "\n".join(lines)
+    print(text)
+    (out / "fit.txt").write_text(text + "\n", encoding="utf-8")
+    (out / "fit.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
+    return res
+
+
+def _circ(a: float, b: float) -> float:
+    d = abs(a - b) % 1.0
+    return min(d, 1.0 - d)
+
+
+def check_model(out: Path) -> dict:
+    """Amendment 1's model checks on each source's held-out reference clips."""
+    offsets = json.loads((out / "gains.json").read_text(encoding="utf-8"))
+    fits = json.loads((out / "fit.json").read_text(encoding="utf-8"))
+    res, lines = {}, ["D-199 part 2 held-out check, the model on each source's held-out reference clips (amendment 1)"]
+    for s in SOURCES:
+        f = fits[s]
+        data = {e: _split(_load(out, e, s), s, True) for e in ENGINES}
+        sh = _combined_shape(data)
+        d_sh = np.abs(sh - d198.model_shape_db(*f["shape"]))
+        c1 = bool(np.nanmax(d_sh[CHECK_BANDS]) <= 3.0)
+        rs, dp = [], []
+        for e in ENGINES:
+            for r in data[e]:
+                x = np.r_[1.0, _terms(s, r)]
+                fl = float(np.clip(np.dot(f["floor"], x), 0.0, 0.99))
+                k = float(max(np.dot(f["k"], x), 0.1))
+                m = timing_profile(model_flow(s, r), fl, k)
+                t = np.asarray(r["timing"], float)
+                rs.append(float(np.corrcoef(m, t)[0, 1]))
+                dp.append(_circ(_peak_phase(m), _peak_phase(t)))
+        c2 = bool(np.median(rs) >= 0.9 and np.median(dp) <= 0.05)
+        resid = np.array([r["level"] + offsets[e]["offset_db"] - _law_predict(f["level"], s, r) for e in ENGINES for r in data[e]])
+        sd_t = f["level"]["sd"]
+        c3 = bool(abs(np.median(resid)) <= 3.0 and abs(resid.std(ddof=1) - sd_t) <= 0.3 * sd_t)
+        res[s] = {"shape": c1, "timing": c2, "level_law": c3, "shape_max_db": float(np.nanmax(d_sh[CHECK_BANDS])),
+                  "timing_r_median": float(np.median(rs)), "peak_dist_median": float(np.median(dp)),
+                  "level_median": float(np.median(resid)), "level_sd": float(resid.std(ddof=1)), "sd_fit": sd_t}
+        lines += ["", f"{s} (held out: KL {len(data['kl'])}, tube {len(data['tube'])})",
+                  "    centre Hz " + " ".join(f"{c:6.0f}" for c in CENTRES),
+                  "    held out  " + " ".join(f"{x:+6.1f}" for x in sh),
+                  "    model     " + " ".join(f"{x:+6.1f}" for x in d198.model_shape_db(*f["shape"])),
+                  f"  1. shape within 3 dB per band 300 Hz-6.3 kHz: max {res[s]['shape_max_db']:.2f} dB: {'PASS' if c1 else 'FAIL'}",
+                  f"  2. timing per clip: median r {res[s]['timing_r_median']:.3f} (bar 0.9), median peak distance "
+                  f"{res[s]['peak_dist_median']:.3f} (bar 0.05): {'PASS' if c2 else 'FAIL'}",
+                  f"  3b. level law: median residual {res[s]['level_median']:+.2f} dB (bar 3), SD {res[s]['level_sd']:.2f} against "
+                  f"{sd_t:.2f} (bar 30 %): {'PASS' if c3 else 'FAIL'}"]
+    text = "\n".join(lines)
+    print(text)
+    (out / "check_model.txt").write_text(text + "\n", encoding="utf-8")
+    (out / "check_model.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
+    return res
+
 if __name__ == "__main__":
     cmd, out = sys.argv[1], Path(sys.argv[2])
     out.mkdir(parents=True, exist_ok=True)
@@ -383,5 +590,9 @@ if __name__ == "__main__":
         part1(out)
     elif cmd == "part1-report":
         part1_report(out)
+    elif cmd == "fit":
+        fit(out)
+    elif cmd == "check-model":
+        check_model(out)
     else:
         raise SystemExit(f"unknown command {cmd}")

@@ -1,0 +1,62 @@
+D-199 part 2 fits (each source's first 75 % of clips; amendment 1's timing flows)
+
+lf (n KL 167, tube 166)
+  shape: high-pass 1726 Hz, low-pass 6918 Hz, tilt -5.5 dB/oct; rms 0.61 dB
+    centre Hz     99    125    157    198    250    315    397    500    630    794   1000   1260   1587   2000   2520   3175   4000   5040   6350
+    target     -23.3  -20.9  -18.2  -15.2  -13.2  -11.2   -9.6   -8.5   -6.5   -3.8   -0.8   +0.1   +0.6   +0.7   -0.1   -1.7   -3.0   -6.0   -8.1
+    model      -22.7  -20.5  -18.3  -16.1  -14.0  -11.8   -9.6   -7.4   -5.3   -3.2   -1.3   +0.2   +1.1   +1.2   +0.3   -1.1   -3.0   -5.4   -8.4
+  shape spread between parameter groups, max over 300 Hz-6.3 kHz (rule: > 3 dB makes it a function): rd 2.2 dB, ra_f 1.3 dB, rg_f 2.3 dB, rk_f 2.4 dB
+  timing floor = +0.342·1 +0.044·Rd-1.5 -0.009·log2 Ra_f +0.050·log2 Rg_f +0.044·log2 Rk_f
+  timing k     = +0.816·1 -0.384·Rd-1.5 -0.314·log2 Ra_f -0.451·log2 Rg_f -0.058·log2 Rk_f
+    per-clip floor median 0.37, k median 0.60
+  level law (n 333), residual SD 9.12 dB:
+    a                      -5.09  [-6.49, -3.69]
+    b log2(f0/200)         -9.31  [-10.13, -8.50]
+    c log2(L/17.5)        +14.43  [+10.43, +18.42]
+    Rd-1.5                +12.57  [+11.04, +14.10]
+    log2 Ra_f              +1.58  [-0.64, +3.80]
+    log2 Rg_f              +1.60  [-6.27, +9.47]
+    log2 Rk_f              +4.99  [+0.03, +9.94]
+    engine (KL - tube)     -0.25  [-2.21, +1.70]
+    interaction Rd-1.5 x log2 Ra_f         +2.27  [-1.36, +5.90]
+    interaction Rd-1.5 x log2 Rg_f        -13.93  [-23.98, -3.88]
+    interaction Rd-1.5 x log2 Rk_f         -1.79  [-9.26, +5.68]
+    interaction log2 Ra_f x log2 Rg_f      +3.93  [-14.04, +21.91]
+    interaction log2 Ra_f x log2 Rk_f      -4.42  [-14.60, +5.77]
+    interaction log2 Rg_f x log2 Rk_f     +37.72  [-8.93, +84.37]
+
+rosenberg (n KL 110, tube 110)
+  shape: high-pass 1726 Hz, low-pass 7583 Hz, tilt -5.5 dB/oct; rms 0.56 dB
+    centre Hz     99    125    157    198    250    315    397    500    630    794   1000   1260   1587   2000   2520   3175   4000   5040   6350
+    target     -22.9  -20.6  -18.1  -15.3  -13.1  -11.1   -9.6   -8.5   -6.4   -3.5   -0.9   +0.0   +0.8   +0.9   +0.2   -1.2   -3.1   -6.0   -7.4
+    model      -22.7  -20.5  -18.3  -16.1  -14.0  -11.8   -9.6   -7.4   -5.3   -3.2   -1.3   +0.2   +1.1   +1.2   +0.4   -1.1   -2.9   -5.1   -7.8
+  shape spread between parameter groups, max over 300 Hz-6.3 kHz (rule: > 3 dB makes it a function): rd 2.1 dB, sq 2.1 dB
+  timing floor = +0.092·1 +0.024·Rd-1.5 +0.048·sq-1.45
+  timing k     = +1.568·1 +0.234·Rd-1.5 +0.361·sq-1.45
+    per-clip floor median 0.05, k median 1.55
+  level law (n 220), residual SD 8.97 dB:
+    a                      -8.48  [-10.19, -6.77]
+    b log2(f0/200)        -10.02  [-11.02, -9.03]
+    c log2(L/17.5)        +13.65  [+8.89, +18.41]
+    Rd-1.5                +10.20  [+8.41, +11.99]
+    sq-1.45                -3.63  [-7.58, +0.32]
+    engine (KL - tube)     -0.31  [-2.68, +2.06]
+    interaction Rd-1.5 x sq-1.45           +0.64  [-5.20, +6.47]
+
+chimera (n KL 110, tube 110)
+  shape: high-pass 1835 Hz, low-pass 6608 Hz, tilt -6.0 dB/oct; rms 0.60 dB
+    centre Hz     99    125    157    198    250    315    397    500    630    794   1000   1260   1587   2000   2520   3175   4000   5040   6350
+    target     -21.6  -19.7  -17.3  -14.7  -12.8  -11.0   -9.4   -8.4   -6.3   -3.4   -0.8   +0.0   +0.7   +0.7   -0.1   -1.6   -3.0   -6.5   -8.7
+    model      -21.1  -19.1  -17.1  -15.0  -13.0  -11.0   -9.0   -7.0   -5.0   -3.1   -1.3   +0.2   +1.1   +1.2   +0.4   -1.1   -3.1   -5.7   -9.1
+  shape spread between parameter groups, max over 300 Hz-6.3 kHz (rule: > 3 dB makes it a function): tension 1.5 dB, breathiness 2.0 dB
+  timing floor = +0.068·1 +0.024·tension-0.5 +0.164·breath-0.25
+  timing k     = +1.368·1 +0.317·tension-0.5 +0.399·breath-0.25
+    per-clip floor median 0.04, k median 1.32
+  level law (n 220), residual SD 7.01 dB:
+    a                     -11.26  [-12.56, -9.95]
+    b log2(f0/200)        -11.47  [-12.23, -10.70]
+    c log2(L/17.5)         +3.66  [+0.03, +7.29]
+    tension-0.5           -19.63  [-24.82, -14.44]
+    breath-0.25           +24.58  [+17.96, +31.20]
+    engine (KL - tube)     -1.07  [-2.96, +0.81]
+    interaction tension-0.5 x breath-0.25  +49.29  [+12.36, +86.22]
