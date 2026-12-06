@@ -1,0 +1,282 @@
+[
+ {
+  "engine": "kl",
+  "source": "chimera",
+  "i": 0,
+  "predicted": -23.24971473616709,
+  "measured": -23.24676014570973
+ },
+ {
+  "engine": "kl",
+  "source": "chimera",
+  "i": 1,
+  "predicted": -14.366933057190248,
+  "measured": -14.367071533710432
+ },
+ {
+  "engine": "kl",
+  "source": "chimera",
+  "i": 3,
+  "predicted": -21.295179942779196,
+  "measured": -21.285625533516907
+ },
+ {
+  "engine": "kl",
+  "source": "chimera",
+  "i": 4,
+  "predicted": 27.54303372691175,
+  "measured": 27.552154280060602
+ },
+ {
+  "engine": "kl",
+  "source": "chimera",
+  "i": 5,
+  "predicted": -26.16146348955075,
+  "measured": -26.160077997284322
+ },
+ {
+  "engine": "kl",
+  "source": "chimera",
+  "i": 7,
+  "predicted": -32.405690286859155,
+  "measured": -32.39170362967781
+ },
+ {
+  "engine": "kl",
+  "source": "chimera",
+  "i": 8,
+  "predicted": -27.43784265620287,
+  "measured": -27.440001200364428
+ },
+ {
+  "engine": "kl",
+  "source": "chimera",
+  "i": 9,
+  "predicted": -36.18197704735306,
+  "measured": -36.170377686359274
+ },
+ {
+  "engine": "kl",
+  "source": "chimera",
+  "i": 11,
+  "predicted": -20.13809233565865,
+  "measured": -20.14405369387513
+ },
+ {
+  "engine": "kl",
+  "source": "chimera",
+  "i": 12,
+  "predicted": -27.66746868338704,
+  "measured": -27.66310772900441
+ },
+ {
+  "engine": "kl",
+  "source": "lf",
+  "i": 0,
+  "predicted": -1.4280127803195128,
+  "measured": -1.4236036791817486
+ },
+ {
+  "engine": "kl",
+  "source": "lf",
+  "i": 1,
+  "predicted": -22.410010785588142,
+  "measured": -22.39519716490993
+ },
+ {
+  "engine": "kl",
+  "source": "lf",
+  "i": 3,
+  "predicted": -23.787209946553862,
+  "measured": -23.77802351381273
+ },
+ {
+  "engine": "kl",
+  "source": "lf",
+  "i": 4,
+  "predicted": 16.5732287326852,
+  "measured": 16.57603710628464
+ },
+ {
+  "engine": "kl",
+  "source": "lf",
+  "i": 5,
+  "predicted": -15.663470966922233,
+  "measured": -15.660896849788779
+ },
+ {
+  "engine": "kl",
+  "source": "lf",
+  "i": 7,
+  "predicted": -21.295566171527636,
+  "measured": -21.292607655169967
+ },
+ {
+  "engine": "kl",
+  "source": "lf",
+  "i": 8,
+  "predicted": -0.4559690004870589,
+  "measured": -0.45274338622020177
+ },
+ {
+  "engine": "kl",
+  "source": "lf",
+  "i": 9,
+  "predicted": -18.585118468259672,
+  "measured": -18.576183166477797
+ },
+ {
+  "engine": "kl",
+  "source": "lf",
+  "i": 11,
+  "predicted": -13.275978220690273,
+  "measured": -13.265943305620771
+ },
+ {
+  "engine": "kl",
+  "source": "lf",
+  "i": 12,
+  "predicted": -32.648798179011365,
+  "measured": -32.66777561177566
+ },
+ {
+  "engine": "tube",
+  "source": "chimera",
+  "i": 0,
+  "predicted": -25.276233982166364,
+  "measured": -25.27622636970362
+ },
+ {
+  "engine": "tube",
+  "source": "chimera",
+  "i": 1,
+  "predicted": -18.305742430383468,
+  "measured": -18.305600800071595
+ },
+ {
+  "engine": "tube",
+  "source": "chimera",
+  "i": 3,
+  "predicted": -34.96908049845706,
+  "measured": -34.96903838015087
+ },
+ {
+  "engine": "tube",
+  "source": "chimera",
+  "i": 4,
+  "predicted": 13.616176826066134,
+  "measured": 13.61614220058719
+ },
+ {
+  "engine": "tube",
+  "source": "chimera",
+  "i": 5,
+  "predicted": -33.73819063692535,
+  "measured": -33.740486420417334
+ },
+ {
+  "engine": "tube",
+  "source": "chimera",
+  "i": 7,
+  "predicted": -32.902389816777855,
+  "measured": -32.902327316093874
+ },
+ {
+  "engine": "tube",
+  "source": "chimera",
+  "i": 8,
+  "predicted": -17.1397922739836,
+  "measured": -17.13958431183354
+ },
+ {
+  "engine": "tube",
+  "source": "chimera",
+  "i": 9,
+  "predicted": -21.433675828996723,
+  "measured": -21.433543315972553
+ },
+ {
+  "engine": "tube",
+  "source": "chimera",
+  "i": 11,
+  "predicted": -26.296932990201338,
+  "measured": -26.296892951959755
+ },
+ {
+  "engine": "tube",
+  "source": "chimera",
+  "i": 12,
+  "predicted": -24.099048950561862,
+  "measured": -24.09922282418057
+ },
+ {
+  "engine": "tube",
+  "source": "lf",
+  "i": 0,
+  "predicted": 1.2319482033465825,
+  "measured": 1.2320349708183107
+ },
+ {
+  "engine": "tube",
+  "source": "lf",
+  "i": 1,
+  "predicted": -14.845564613647772,
+  "measured": -14.845438543387807
+ },
+ {
+  "engine": "tube",
+  "source": "lf",
+  "i": 3,
+  "predicted": -17.186095607907944,
+  "measured": -17.186019481644127
+ },
+ {
+  "engine": "tube",
+  "source": "lf",
+  "i": 4,
+  "predicted": 19.131489420337278,
+  "measured": 19.131503534899654
+ },
+ {
+  "engine": "tube",
+  "source": "lf",
+  "i": 5,
+  "predicted": -22.053044500142246,
+  "measured": -22.052846433562443
+ },
+ {
+  "engine": "tube",
+  "source": "lf",
+  "i": 7,
+  "predicted": -24.01638331733894,
+  "measured": -24.016354204753412
+ },
+ {
+  "engine": "tube",
+  "source": "lf",
+  "i": 8,
+  "predicted": -27.08347515513965,
+  "measured": -27.083687273923246
+ },
+ {
+  "engine": "tube",
+  "source": "lf",
+  "i": 9,
+  "predicted": -9.965752747164666,
+  "measured": -9.965771304529683
+ },
+ {
+  "engine": "tube",
+  "source": "lf",
+  "i": 11,
+  "predicted": -4.457914323777655,
+  "measured": -4.457877464792538
+ },
+ {
+  "engine": "tube",
+  "source": "lf",
+  "i": 12,
+  "predicted": -32.76535091078577,
+  "measured": -32.76552659500147
+ }
+]

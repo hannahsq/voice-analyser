@@ -191,9 +191,19 @@ def _load(out: Path, engine: str, source: str) -> list[dict]:
     rows = []
     for i in range(N_BY_SOURCE[source]):
         z = dict(np.load(out / "part1" / engine / source / f"{i:04d}.npz"))
-        if bool(z["has_voice"]) and float(z.get("residual", 0.0)) <= 0.01:
+        # a clip whose flow never passes the Reynolds gate has no turbulence at all (noise exactly 0: level -inf, no
+        # shape or timing); counted by `_n_silent`, left out of the measures (noted in the log, not registered)
+        if bool(z["has_voice"]) and float(z.get("residual", 0.0)) <= 0.01 and np.isfinite(float(z["level"])):
             rows.append({"i": i, **{k: (v if v.ndim else v.item()) for k, v in z.items()}})
     return rows
+
+
+def _n_silent(out: Path, engine: str, source: str) -> int:
+    n = 0
+    for i in range(N_BY_SOURCE[source]):
+        z = np.load(out / "part1" / engine / source / f"{i:04d}.npz")
+        n += int(bool(z["has_voice"]) and not np.isfinite(float(z["level"])))
+    return n
 
 
 def _n_dropped(out: Path, source: str) -> int:
@@ -299,7 +309,8 @@ def part1_report(out: Path) -> None:
     data = {s: {e: _load(out, e, s) for e in ENGINES} for s in SOURCES}
     lines.append("clips with voiced frames (tube clips with residual oscillation above 1 % dropped):")
     for s in SOURCES:
-        lines.append(f"   {s:9s} of {N_BY_SOURCE[s]}: KL {len(data[s]['kl'])}, tube {len(data[s]['tube'])} (dropped {_n_dropped(out, s)})")
+        lines.append(f"   {s:9s} of {N_BY_SOURCE[s]}: KL {len(data[s]['kl'])}, tube {len(data[s]['tube'])} (dropped {_n_dropped(out, s)}; "
+                     f"voiced but no turbulence at all, left out: KL {_n_silent(out, 'kl', s)}, tube {_n_silent(out, 'tube', s)})")
     lines += ["", "Gain, one per engine, rescaled so the median over its CHIMERA clips is -23.8 dB (linear in the gain; a level offset):"]
     for e in ENGINES:
         o = offsets[e]
