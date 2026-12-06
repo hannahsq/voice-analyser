@@ -135,7 +135,8 @@ def read16(path) -> np.ndarray:
     return resample_poly(x, FS, sr) if sr != FS else x
 
 
-def _real_corpus(F: Feat, files_by_spk: dict, meta: dict, rng, extra_fn=None, h_rows=None, per_rec=PER_FILE) -> dict:
+def _real_corpus(F: Feat, files_by_spk: dict, meta: dict, rng, extra_fn=None, h_rows=None, per_rec=PER_FILE,
+                 budget: int | None = None) -> dict:
     """Per sex, BUDGET Parakeet frames spread equally over speakers (D-045's real_source, at 80 ms): files in a random
     order per speaker until its share, up to per_rec frames each. h_rows: also D-045's 10 ms rows (h, measures) for
     D_h (VocalSet), up to 60 per recording, the same budget in 10 ms frames."""
@@ -144,7 +145,7 @@ def _real_corpus(F: Feat, files_by_spk: dict, meta: dict, rng, extra_fn=None, h_
         spk = [s for s in files_by_spk if meta[s]["sex"] == sx]
         if not spk:
             continue
-        share = max(1, BUDGET // len(spk))
+        share = max(1, (BUDGET if budget is None else budget) // len(spk))
         for s in spk:
             got = 0
             for f in rng.permutation(files_by_spk[s]):
@@ -200,17 +201,14 @@ def real(out: Path):
         def technique(f):
             p = Path(f)
             return {"technique": p.parent.name, "context": p.parent.parent.name}
-        h_rows = [] if split == "train" else None
+        h_rows = []  # D-045's 10 ms rows too: D_h is fitted on train and scores val (amendment 1)
         # val is scored only (per technique): every recording, up to 20 frames each, no budget
         if split == "val":
-            global BUDGET
-            keep_budget, BUDGET = BUDGET, 10 ** 9
-            d = _real_corpus(F, files, meta, rng, technique, per_rec=20)
-            BUDGET = keep_budget
+            d = _real_corpus(F, files, meta, rng, technique, h_rows, per_rec=20, budget=10 ** 9)
         else:
             d = _real_corpus(F, files, meta, rng, technique, h_rows)
-            np.savez(out / "vocalset_train_h.npz", **D.stack(h_rows))
-            log(f"vocalset train (D_h rows): {sum(len(r['f0']) for r in h_rows)} frames")
+        np.savez(out / f"vocalset_{split}_h.npz", **D.stack(h_rows))
+        log(f"vocalset {split} (D_h rows): {sum(len(r['f0']) for r in h_rows)} frames")
         np.savez(out / f"vocalset_{split}.npz", **d)
         log(f"vocalset {split}: {len(d['f0'])} frames, {len(np.unique(d['speaker']))} singers")
 
