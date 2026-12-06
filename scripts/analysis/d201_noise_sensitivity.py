@@ -75,6 +75,17 @@ def dropped(out: Path) -> set:
     return {i for i in range(N_CLIPS) if float(np.load(out / "clips" / "0" / f"{i:04d}.npz")["residual"]) > 0.01}
 
 
+def _score(fd, kind: str, arm: str, cond: str, out: Path):
+    """fd.score, with D_h's clip index parsed past the arm's name (d059 names rows f"{arm}{i}", and arms such as "p10"
+    end in digits)."""
+    import d196_parakeet_realness as d196
+    d = d196._set(out, kind, "D-201", arm, cond)
+    v, w, c = fd.score(d)
+    if kind == "h":
+        c = np.array([int(str(s_)[len(arm):]) for s_ in d["speaker"]])
+    return v, w, c
+
+
 def score(out: Path):
     import torch
     import d196_parakeet_realness as d196
@@ -95,7 +106,7 @@ def score(out: Path):
                 fd = d196.Fitted(kind, neg[kind], real, dev=dev)
                 key = f"{kind}|{corpus}|{sx}"
                 for cond in ("channel", "clean"):
-                    sc = {a: fd.score(d196._set(out, kind, "D-201", a, cond)) for a in ARMS}
+                    sc = {a: _score(fd, kind, a, cond, out) for a in ARMS}
                     meds = {a: d196.wmed(v[0], v[1]) for a, v in sc.items()}
                     lines.append(f"D_{kind} {corpus} {sx} {cond} (real {fd.real_med:+.2f}, train_v2 {fd.syn_med:+.2f}): "
                                  + "  ".join(f"{a} {m:+.2f}" for a, m in meds.items()))
