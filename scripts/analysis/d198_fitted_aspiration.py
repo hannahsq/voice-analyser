@@ -233,6 +233,171 @@ def part1_report(out: Path) -> bool:
     return ok
 
 
+# ---------------------------------------------------------------- part 2: the fit (amendment 1's combined target)
+
+FIT_CLIPS = range(0, 120)  # registered: the fit uses clips 0-119; 120-159 are held out
+HI_BANDS = CENTRES >= 3990  # amendment 1: KL's shape alone at 4, 5 and 6.3 kHz
+TARGET_DB = -23.8
+
+
+def _bw_pow(f, fc, order, kind):
+    r = (f / fc) ** (2 * order)
+    return r / (1 + r) if kind == "hp" else 1 / (1 + r)
+
+
+def model_shape_db(hp_hz: float, lp_hz: float, tilt: float) -> np.ndarray:
+    """The fitted noise filter's level per third-octave centre (dB re its 1-2 kHz mean): second-order Butterworth
+    high-pass and low-pass, times (f / 1 kHz)^tilt in dB per octave."""
+    p = _bw_pow(CENTRES, hp_hz, 2, "hp") * _bw_pow(CENTRES, lp_hz, 2, "lp") * (CENTRES / 1000.0) ** (tilt / (10 * np.log10(2)))
+    db = 10 * np.log10(p)
+    return db - db[REF_BANDS].mean()
+
+
+def _target(out: Path, rows_by_engine: dict | None = None) -> dict:
+    data = rows_by_engine or {e: [r for r in _load(out, e) if r["i"] in FIT_CLIPS] for e in ENGINES}
+    s = {e: _summ(data[e]) for e in ENGINES}
+    shape = 0.5 * (s["kl"]["shape_db"] + s["tube"]["shape_db"])
+    shape[HI_BANDS] = s["kl"]["shape_db"][HI_BANDS]
+    timing = 0.5 * (s["kl"]["timing"] + s["tube"]["timing"])
+    flow = 0.5 * (s["kl"]["flow_profile"] + s["tube"]["flow_profile"])
+    fits = []
+    for e in ENGINES:
+        rows = data[e]
+        lv = np.array([float(r["level"]) for r in rows])
+        X = np.column_stack([np.ones(len(rows)), np.log2([float(r["f0"]) / 200.0 for r in rows]),
+                             np.log2([float(r["length"]) / 17.5 for r in rows])])
+        coef, *_ = np.linalg.lstsq(X, lv, rcond=None)
+        fits.append((coef, float((lv - X @ coef).std(ddof=3)), X))
+    b, c = float(np.mean([f[0][1] for f in fits])), float(np.mean([f[0][2] for f in fits]))
+    sd = float(np.mean([f[1] for f in fits]))
+    Xall = np.vstack([f[2] for f in fits])
+    a = TARGET_DB - float(np.median(Xall[:, 1] * b + Xall[:, 2] * c))  # the law's median over the reference clips: -23.8
+    return {"shape_db": shape, "timing": timing, "flow_profile": flow, "level": {"a": a, "b": b, "c": c, "sd": sd},
+            "n": {e: len(data[e]) for e in ENGINES}}
+
+
+def fit(out: Path) -> dict:
+    t = _target(out)
+    band = (CENTRES >= 99) & (CENTRES <= 6400)
+    best = None
+    for hp in np.geomspace(80, 3000, 60):
+        for lp in np.geomspace(800, 12000, 60):
+            if lp <= hp:
+                continue
+            for tilt in np.arange(-12, 12.01, 0.5):
+                e = np.mean((model_shape_db(hp, lp, tilt)[band] - t["shape_db"][band]) ** 2)
+                if best is None or e < best[0]:
+                    best = (e, hp, lp, tilt)
+    _, hp, lp, tilt = best
+    # timing: the noise amplitude follows floor + (1 - floor) g^k, g the flow (peak 1); its power is that squared
+    g = t["flow_profile"] / t["flow_profile"].max()
+    bt = None
+    for fl in np.arange(0.0, 0.51, 0.01):
+        for k in np.arange(0.25, 8.01, 0.05):
+            m2 = (fl + (1 - fl) * g ** k) ** 2
+            m2 = m2 / m2.mean()
+            e = np.mean((m2 - t["timing"]) ** 2)
+            if bt is None or e < bt[0]:
+                bt = (e, fl, k)
+    _, fl, k = bt
+    m2 = (fl + (1 - fl) * g ** k) ** 2
+    res = {"hp_hz": float(hp), "lp_hz": float(lp), "tilt_db_oct": float(tilt), "floor": float(fl), "k": float(k),
+           "level": t["level"], "target": {kk: (v.tolist() if isinstance(v, np.ndarray) else v) for kk, v in t.items()},
+           "shape_rms_db": float(np.sqrt(best[0])), "timing_r": float(np.corrcoef(m2, t["timing"])[0, 1])}
+    (out / "fit.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
+    lines = [f"D-198 part 2 fit (reference clips 0-119; amendment 1's combined target): n {t['n']}",
+             f"shape: high-pass {hp:.0f} Hz, low-pass {lp:.0f} Hz (2nd order each), tilt {tilt:+.1f} dB/oct; rms error {res['shape_rms_db']:.2f} dB",
+             "   centre Hz " + " ".join(f"{c_:6.0f}" for c_ in CENTRES),
+             "   target    " + " ".join(f"{x:+6.1f}" for x in t["shape_db"]),
+             "   model     " + " ".join(f"{x:+6.1f}" for x in model_shape_db(hp, lp, tilt)),
+             f"timing: amplitude floor {fl:.2f} + (1 - floor) g^{k:.2f} (g the flow, peak 1); power profile r {res['timing_r']:.3f} with the target",
+             f"level (dB, noise minus voice, 1-5 kHz): {t['level']['a']:+.2f} {t['level']['b']:+.2f} log2(f0/200) {t['level']['c']:+.2f} log2(L/17.5), "
+             f"+ N(0, {t['level']['sd']:.2f})"]
+    print("\n".join(lines))
+    (out / "fit.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return res
+
+
+HELD_OUT = range(120, 160)
+CHECK_BANDS = (CENTRES >= 300) & (CENTRES <= 6400)
+
+
+def _cfg_fitted():
+    import d059_realness as d9
+    return replace(d9.synth_config(), p_interactive=0.0, aspiration_model="fitted")
+
+
+def _check_one(args):
+    """A held-out recipe through the cascade's fitted model: the aspiration's source (before the tract), its glottal
+    phase, the level against the voice and the law's prediction."""
+    i, out = args
+    from voice_analyser_synth.synth import sampler, voice
+    got = {}
+    orig = voice._fitted_aspiration
+
+    def wrap(traj, cycles, va, voiced, white, fit_, asp_tract, fs):
+        got["src"] = orig(traj, cycles, va, voiced, white, fit_, lambda x: x, fs)
+        got["pred"] = fit_["a"] + fit_["b"] * np.log2(float(np.median(traj.f0[traj.voice_amp > 0.5 * traj.voice_amp.max()])) / 200.0) \
+            + fit_["c"] * np.log2(fit_["length_cm"] / 17.5)
+        return orig(traj, cycles, va, voiced, white, fit_, asp_tract, fs)
+
+    try:
+        voice._fitted_aspiration = wrap
+        c = sampler.generate(i, _cfg_fitted(), REF_SEED, keep_components=True, labels=False)
+    finally:
+        voice._fitted_aspiration = orig
+    v = c.labels["voiced"]
+    if not v.any() or "src" not in got:
+        return i, None
+    src, cyc = got["src"], np.asarray(c.components["cycles"])
+    n = min(len(src), len(cyc))
+    m = np.repeat(v, 160)
+    m = np.pad(m[:n], (0, max(0, n - len(m))))[:n] > 0
+    ph = np.minimum((cyc[:n] % 1.0 * N_PHASE).astype(int), N_PHASE - 1)
+    pw = np.bincount(ph[m], src[:n][m] ** 2, N_PHASE) / np.maximum(np.bincount(ph[m], None, N_PHASE), 1)
+    asp, vo = np.asarray(c.components["aspiration"], float), np.asarray(c.components["voiced"], float)
+    k = min(len(asp), len(vo))
+    mv = np.repeat(v, 160)
+    mv = np.pad(mv[:k], (0, max(0, k - len(mv))))[:k] > 0
+    return i, {"shape": _third_octaves(src[:n], m), "timing": pw / pw.mean(), "level": _ratio_db(asp[:k], vo[:k], mv),
+               "pred": float(got["pred"]), "e": float(c.meta["fitted_aspiration"]["e_db"]), "tract": c.meta["tract"]}
+
+
+def check(out: Path) -> bool:
+    t = json.loads((out / "fit.json").read_text(encoding="utf-8"))
+    tgt = t["target"]
+    with ProcessPoolExecutor(int(os.environ.get("D198_WORKERS", "10"))) as ex:
+        rows = [r for _, r in ex.map(_check_one, [(i, out) for i in HELD_OUT]) if r is not None]
+    sh = np.nanmedian([10 * np.log10(r["shape"] / np.nanmean(r["shape"][REF_BANDS])) for r in rows], 0)
+    d_sh = np.abs(sh - np.array(tgt["shape_db"]))
+    tm = np.median([r["timing"] for r in rows], 0)
+    rt = float(np.corrcoef(tm, tgt["timing"])[0, 1])
+    res = np.array([r["level"] - r["pred"] for r in rows])
+    sd_t = float(tgt["level"]["sd"])
+    c1 = bool(np.nanmax(d_sh[CHECK_BANDS]) <= 3.0)
+    c2 = rt >= 0.9
+    c3 = bool(abs(np.median(res)) <= 3.0 and abs(res.std(ddof=1) - sd_t) <= 0.3 * sd_t)
+    ok = c1 and c2 and c3
+    lines = [f"D-198 part 2 held-out check: reference recipes {HELD_OUT.start}-{HELD_OUT.stop - 1} (seed {REF_SEED}) through the cascade's "
+             f"fitted model (train_v2's synth config, p_interactive 0); {len(rows)} with voiced frames "
+             f"({sum(r['tract'] == 'tube' for r in rows)} tube-pole, {sum(r['tract'] == 'cascade' for r in rows)} cascade-formant)",
+             "   centre Hz " + " ".join(f"{c_:6.0f}" for c_ in CENTRES),
+             "   target    " + " ".join(f"{x:+6.1f}" for x in tgt["shape_db"]),
+             "   held out  " + " ".join(f"{x:+6.1f}" for x in sh),
+             f"1. shape within 3 dB per band 300 Hz - 6.3 kHz: max |diff| {np.nanmax(d_sh[CHECK_BANDS]):.2f} dB: {'PASS' if c1 else 'FAIL'}",
+             f"2. timing r {rt:.3f} (bar 0.9): {'PASS' if c2 else 'FAIL'}",
+             "   target    " + " ".join(f"{x:4.2f}" for x in tgt["timing"]),
+             "   held out  " + " ".join(f"{x:4.2f}" for x in tm),
+             f"3. level, measured minus the law (without the drawn deviation): median {np.median(res):+.2f} dB (bar 3), SD {res.std(ddof=1):.2f} "
+             f"against the target's {sd_t:.2f} (bar 30 %): {'PASS' if c3 else 'FAIL'}; measured minus law with the deviation: median "
+             f"{np.median([r['level'] - r['pred'] - r['e'] for r in rows]):+.2f}, SD {np.std([r['level'] - r['pred'] - r['e'] for r in rows], ddof=1):.2f}",
+             "", f"Decision: the fit is {'ACCEPTED' if ok else 'NOT ACCEPTED (part 3 does not run)'}"]
+    text = "\n".join(lines)
+    print(text)
+    (out / "check.txt").write_text(text + "\n", encoding="utf-8")
+    return ok
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     cmd, out = sys.argv[1], Path(sys.argv[2])
@@ -240,3 +405,7 @@ if __name__ == "__main__":
         part1(out)
     elif cmd == "part1-report":
         sys.exit(0 if part1_report(out) else 1)
+    elif cmd == "fit":
+        fit(out)
+    elif cmd == "check":
+        sys.exit(0 if check(out) else 1)

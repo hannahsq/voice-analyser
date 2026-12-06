@@ -7642,7 +7642,7 @@ Synthetic and training only; descriptive.
 
 ## D-198 (registered 2026-12-06, Hannah: "Looks good, could you go ahead and register it and make a start?"; first asked: "Is there a way of using the turbulence model to calibrating the range of noise shapes and levels against the more realistic options rather than just shoe-horning it in?", then "Yes please ❤️" to drafting it; seen beforehand: D-186 to D-196 and their results; D-197's withdrawal and its precheck (seed 9197); nothing of any clip below): the cascade's aspiration fitted to the turbulence in KL and the tube
 
-*Status*: registered 2026-12-06; **part 1 done: the engines disagree (above 4 kHz and by a 10 dB level offset), stopped as registered**; amended (1: Hannah's choice of reference, the combined target) before part 2.
+*Status*: registered 2026-12-06; **part 1 done: the engines disagree (above 4 kHz and by a 10 dB level offset), stopped as registered**; amended (1: Hannah's choice of reference, the combined target) before part 2; **part 2 done: the fit NOT ACCEPTED by its held-out check (timing and level; both, post hoc, artefacts of the check), so part 3 not run**.
 
 - *Why*:
   - Swapping the aspiration for CHIMERA's turbulence made KL (D-189) and the interactive tube (D-194) look far more real (speechocean762 D_h +6 to +14 log-odds), with little change in the 11 interpretable measures. The noise's character mattered.
@@ -7706,3 +7706,17 @@ Synthetic and training only; descriptive.
     - *A likely mechanism*: the pulses (CHIMERA's, LF's, Rosenberg's) are shaped in fractions of the period, so at low f0 the closure is slower in time and the voice's 1-5 kHz excitation weaker. The turbulence follows the flow's Reynolds number, not the period.
     - **Real voices go the same way**, less steeply on the whole band. Median HNR by f0 band (70-100, 100-130, 130-180, 180-250, 250-350 Hz, D-045's measures): speechocean762 adults 8.0, 12.3, 14.2, 16.6, 17.2 dB; Zeroth 10.3, 11.7, 11.7, 16.2, 17.3. The tube with turbulence (D-194 b) gives 7.8, 12.6, 13.7, 14.6, 17.6, and KL's (D-189 b) 12.2 to 18.5. train_v2's cascade (D-195 a, classic aspiration: HNR drawn independently of f0) gives 9.5, 9.6, 11.1, 14.6, 11.9.
     - So the f0 slope in the level law is kept. The 1-5 kHz ratio exaggerates the dependence against whole-band HNR, since the noise sits in that band while the voice falls there.
+- *Part 2 result (2026-12-06; `reports/analysis/d198/fit.txt`, `check.txt`; voice-analyser-synth 64cc913): **the fit is NOT ACCEPTED** by the registered held-out check, so part 3 doesn't run.*
+  - *The fit* (reference clips 0-119, amendment 1's target; now `aspiration_model "fitted"`'s defaults, off by default):
+    - shape: a second-order high-pass at 1726 Hz and low-pass at 9539 Hz with a −6.0 dB/oct tilt, within 0.62 dB rms of the target;
+    - timing: amplitude 0.21 + 0.79 g^1.50 on the cascade's own LF flow g, whose power profile correlates 0.988 with the target on the references' flow;
+    - level: −14.12 − 10.73 log2(f0/200) + 8.68 log2(L/17.5) + N(0, 8.05) dB.
+  - *The check* (recipes 120-159 through the cascade's model, train_v2's synth config; 40 clips):
+    1. shape PASS: 2.59 dB at most from 300 Hz to 6.3 kHz;
+    2. timing **FAIL**: r 0.725 (bar 0.9);
+    3. level **FAIL**: measured minus the law without its drawn deviation, median +3.19 dB (bar 3), SD 6.74 against 8.05 (within 30 %).
+  - *Post hoc, deciding nothing*: both failures measure the check, not the model.
+    - **Timing**: in the references the noise peaks exactly with the glottal flow (both at phase 0.42 of the cycle), so the target is "follow the flow", and the model's noise follows the cascade's LF flow. But LF's flow at train_v2's Rd peaks later than CHIMERA's (0.48-0.54 for Rd 1-2.5, against 0.42) and stays open longer (to 0.78-0.95 of the cycle, against about 0.6). A profile compared by absolute phase measures the two pulses' difference, not whether the noise follows its flow.
+    - **Level**: the implementation meets the law exactly (measured minus the law plus each clip's drawn deviation: median 0.00 dB, SD 0.38). The check left the deviations out, and the median of 40 draws from N(0, 8.05) lies beyond 3 dB about one time in 18 (5.6 %); here it was +3.19.
+    - Below 300 Hz (outside the check's range) the held-out shape is flatter than the target (−12.8 against −21.5 dB at 100 Hz), likely the cycle modulation's low-frequency sidebands on the LF pulse; not examined.
+  - *What follows*: the registered branch (part 3 doesn't run). Whether to test the fitted model's realness in a new entry, with an implementation check defined relative to the flow, is Hannah's call.

@@ -1,0 +1,7 @@
+D-198 part 2 fit (reference clips 0-119; amendment 1's combined target): n {'kl': 111, 'tube': 108}
+shape: high-pass 1726 Hz, low-pass 9539 Hz (2nd order each), tilt -6.0 dB/oct; rms error 0.62 dB
+   centre Hz     99    125    157    198    250    315    397    500    630    794   1000   1260   1587   2000   2520   3175   4000   5040   6350
+   target     -21.5  -19.4  -17.3  -14.6  -12.8  -10.9   -9.3   -8.5   -6.2   -2.7   -0.7   -0.1   +0.7   +0.5   -0.3   -1.5   -3.6   -6.3   -7.7
+   model      -20.9  -18.8  -16.8  -14.8  -12.8  -10.8   -8.8   -6.8   -4.8   -2.9   -1.2   +0.2   +1.0   +0.8   -0.1   -1.7   -3.5   -5.6   -8.0
+timing: amplitude floor 0.21 + (1 - floor) g^1.50 (g the flow, peak 1); power profile r 0.988 with the target
+level (dB, noise minus voice, 1-5 kHz): -14.12 -10.73 log2(f0/200) +8.68 log2(L/17.5), + N(0, 8.05)
