@@ -7642,7 +7642,10 @@ Synthetic and training only; descriptive.
       - The speech discriminators put real singing near the boundary under D_p (−1.2 / −0.3, speechocean762) but "spoken" far to the real side (+14.3 / +9.8). Parakeet's speech discriminators treat singing as unlike speech, not as synthetic.
       - D_p fitted on VocalSet scores its held-out singers +29 / +31 in every technique.
       - D_h on speechocean762 scores men's vocal fry at −3.2, the only technique below 0.
-  - The layer and combination report (reported, deciding nothing) follows when its run ends.
+  - *Layers and combinations (reported, deciding nothing; `reports/analysis/d196/layers.txt`, 64 fits on speechocean762 adults, channel)*:
+    - Across every single layer 0-6 and every combination of layers 0-5, D-194 b − a, D-195 b − a and D-195 c − a never hold for both sexes. D-189 b − a holds in 57 of 64 and D-190 b − a in 55.
+    - The exceptions are the shallowest layers: layers 0 and 1, alone or together, support neither. Their inner AUC is 0.990-0.9998; every other choice reaches 1.0000.
+    - So the flags don't hinge on the concatenation: the pulse effect and the absent turbulence effect hold from layer 2 up.
 
 ## D-197 (registered 2026-12-06, Hannah: "I only held off on D-197 since we were intially planning on testing it against the stage 2 discriminator. Now that we're not doing that there's no point holding off."; drafted as D-196, renumbered when D-196 went to the discriminators; first asked: "Could you draft the noise entry first since that's the one we know has the biggest effect on the discriminator test (as it's posed with the current trunk and training sets anyway)?", after asking about "the non-interactive tube that made up part of the mix that teacher v3.1 trained on"; seen beforehand: D-186 to D-195 and their results; D-196 registered with its amendment 1, nothing of it run; nothing of any clip below): turbulence-like aspiration on train_v2's non-interactive clips
 
