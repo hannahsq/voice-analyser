@@ -1,0 +1,197 @@
+D-196 stage 2: D_p2 (Parakeet layers 0-5) and D_h2 (teacher v3's h) against the factorial (36 cells and 3 always-in sets, recipes 0-99, seed 5196, each set weighted equally), refitted per real corpus and sex; log-odds real, > 0 = real side; comparisons as stage 1
+
+D_p2 so_adult f: CV AUC 1.0000; real +21.86, factorial negatives -21.36
+   main effect, noise: asp -0.36, turb +0.36
+   main effect, source: lf -0.79, ros -0.15, chi +0.95
+   main effect, solver: cascade +1.29, tube_c -0.94, tube_u +0.24, kl -0.85
+   D-189 b - a: +1.71 [+0.91, +2.65] -> holds
+   D-190 b - a: +2.12 [+1.38, +2.81] -> holds
+   D-194 b - a: -0.04 [-0.68, +0.91] -> does not hold
+   D-195 b - a: +0.01 [-0.42, +0.90] -> does not hold
+   D-195 c - a: +0.16 [-1.20, +2.24] -> does not hold
+   sets: D-059 kl -23.2, D-059 tube -22.6, D-059 cascade -22.4, D-186 kl -23.2, D-186 tube -22.6, D-186 chimera -23.4, D-187 kl -23.4, D-188 k_ros -23.2, D-188 k_lf -23.6, D-188 k_chi -23.6, D-188 c_ros -23.3, D-188 c_lf -23.6, D-188 c_chi -22.8, D-189 a -21.9, D-189 b -20.2, D-190 a -22.5, D-190 b -20.4, D-194 a -19.9, D-194 b -19.9, D-194 c -22.2, D-195 a -21.2, D-195 b -21.2, D-195 c -21.0, D-195 d -20.4
+
+D_p2 so_adult m: CV AUC 1.0000; real +21.09, factorial negatives -21.88
+   main effect, noise: asp +0.08, turb -0.08
+   main effect, source: lf -0.20, ros -0.59, chi +0.80
+   main effect, solver: cascade -0.01, tube_c -0.91, tube_u +0.71, kl +0.13
+   D-189 b - a: +0.82 [-0.27, +1.86] -> does not hold
+   D-190 b - a: +1.33 [+0.49, +2.24] -> holds
+   D-194 b - a: -0.50 [-1.22, +0.27] -> does not hold
+   D-195 b - a: +0.62 [-0.13, +1.43] -> does not hold
+   D-195 c - a: -0.69 [-1.96, +0.80] -> does not hold
+   sets: D-059 kl -23.9, D-059 tube -23.6, D-059 cascade -22.5, D-186 kl -23.9, D-186 tube -23.6, D-186 chimera -23.7, D-187 kl -24.4, D-188 k_ros -24.5, D-188 k_lf -24.7, D-188 k_chi -23.6, D-188 c_ros -23.3, D-188 c_lf -23.7, D-188 c_chi -22.2, D-189 a -22.0, D-189 b -21.2, D-190 a -23.0, D-190 b -21.6, D-194 a -21.2, D-194 b -21.7, D-194 c -22.3, D-195 a -21.7, D-195 b -21.1, D-195 c -22.4, D-195 d -22.1
+
+D_p2 zeroth f: CV AUC 1.0000; real +11.98, factorial negatives -13.25
+   main effect, noise: asp -0.24, turb +0.24
+   main effect, source: lf -0.29, ros -0.13, chi +0.42
+   main effect, solver: cascade +0.91, tube_c -0.53, tube_u -0.04, kl -0.55
+   D-189 b - a: +0.85 [+0.32, +1.33] -> does not hold
+   D-190 b - a: +0.99 [+0.62, +1.25] -> does not hold
+   D-194 b - a: +0.21 [-0.10, +0.45] -> does not hold
+   D-195 b - a: +0.29 [-0.02, +0.55] -> does not hold
+   D-195 c - a: +0.53 [-0.25, +1.18] -> does not hold
+   sets: D-059 kl -13.7, D-059 tube -13.8, D-059 cascade -13.3, D-186 kl -13.7, D-186 tube -13.8, D-186 chimera -14.3, D-187 kl -13.9, D-188 k_ros -13.9, D-188 k_lf -14.0, D-188 k_chi -13.6, D-188 c_ros -14.1, D-188 c_lf -14.3, D-188 c_chi -13.8, D-189 a -13.1, D-189 b -12.3, D-190 a -13.8, D-190 b -12.8, D-194 a -12.6, D-194 b -12.4, D-194 c -13.4, D-195 a -13.0, D-195 b -12.7, D-195 c -12.5, D-195 d -12.2
+
+D_p2 zeroth m: CV AUC 1.0000; real +4.01, factorial negatives -5.63
+   main effect, noise: asp -0.17, turb +0.17
+   main effect, source: lf +0.12, ros -0.08, chi -0.04
+   main effect, solver: cascade +0.20, tube_c -0.13, tube_u +0.11, kl -0.19
+   D-189 b - a: -0.00 [-0.15, +0.26] -> does not hold
+   D-190 b - a: +0.21 [+0.04, +0.44] -> does not hold
+   D-194 b - a: -0.22 [-0.35, -0.06] -> does not hold
+   D-195 b - a: +0.03 [-0.09, +0.19] -> does not hold
+   D-195 c - a: -0.34 [-0.56, +0.00] -> does not hold
+   sets: D-059 kl -4.6, D-059 tube -4.7, D-059 cascade -4.4, D-186 kl -4.6, D-186 tube -4.7, D-186 chimera -5.1, D-187 kl -4.9, D-188 k_ros -4.9, D-188 k_lf -4.9, D-188 k_chi -4.9, D-188 c_ros -4.9, D-188 c_lf -4.9, D-188 c_chi -4.8, D-189 a -4.7, D-189 b -4.7, D-190 a -4.9, D-190 b -4.6, D-194 a -4.7, D-194 b -4.9, D-194 c -5.1, D-195 a -4.3, D-195 b -4.3, D-195 c -4.7, D-195 d -4.7
+
+D_p2 vocalset f: CV AUC 1.0000; real +22.09, factorial negatives -25.20
+   main effect, noise: asp -0.60, turb +0.60
+   main effect, source: lf -1.82, ros -2.09, chi +3.91
+   main effect, solver: cascade -3.17, tube_c +0.74, tube_u -1.08, kl +3.38
+   D-189 b - a: +5.73 [+4.35, +7.23] -> holds
+   D-190 b - a: +4.06 [+2.66, +5.09] -> holds
+   D-194 b - a: +0.29 [-0.43, +0.80] -> does not hold
+   D-195 b - a: -0.23 [-1.13, +0.56] -> does not hold
+   D-195 c - a: +0.75 [-1.06, +2.59] -> does not hold
+   sets: D-059 kl -30.9, D-059 tube -29.7, D-059 cascade -31.1, D-186 kl -30.9, D-186 tube -29.7, D-186 chimera -22.5, D-187 kl -30.7, D-188 k_ros -30.6, D-188 k_lf -30.4, D-188 k_chi -24.3, D-188 c_ros -28.3, D-188 c_lf -28.2, D-188 c_chi -24.3, D-189 a -27.8, D-189 b -22.1, D-190 a -29.4, D-190 b -25.4, D-194 a -22.5, D-194 b -22.2, D-194 c -27.4, D-195 a -30.8, D-195 b -31.1, D-195 c -30.1, D-195 d -29.7
+
+D_p2 vocalset m: CV AUC 1.0000; real +25.76, factorial negatives -27.16
+   main effect, noise: asp +1.10, turb -1.10
+   main effect, source: lf -1.46, ros -1.73, chi +3.19
+   main effect, solver: cascade -4.18, tube_c +0.88, tube_u +0.62, kl +3.25
+   D-189 b - a: +3.03 [+2.11, +3.95] -> holds
+   D-190 b - a: +3.96 [+3.00, +5.10] -> holds
+   D-194 b - a: -2.14 [-3.00, -1.14] -> does not hold
+   D-195 b - a: +0.54 [+0.01, +1.08] -> does not hold
+   D-195 c - a: +2.54 [+1.08, +3.98] -> holds
+   sets: D-059 kl -30.4, D-059 tube -30.9, D-059 cascade -34.8, D-186 kl -30.4, D-186 tube -30.9, D-186 chimera -26.5, D-187 kl -30.7, D-188 k_ros -30.6, D-188 k_lf -30.6, D-188 k_chi -27.4, D-188 c_ros -30.0, D-188 c_lf -30.0, D-188 c_chi -27.0, D-189 a -29.5, D-189 b -26.5, D-190 a -29.3, D-190 b -25.3, D-194 a -26.2, D-194 b -28.4, D-194 c -30.5, D-195 a -34.9, D-195 b -34.3, D-195 c -32.3, D-195 d -32.2
+
+D_h2 so_adult f: CV AUC 0.9973; real +7.91, factorial negatives -14.64
+   main effect, noise: asp -1.24, turb +1.24
+   main effect, source: lf +0.05, ros -1.20, chi +1.16
+   main effect, solver: cascade -3.86, tube_c +2.62, tube_u -7.90, kl +7.16
+   D-189 b - a: +6.40 [+4.74, +7.93] -> holds
+   D-190 b - a: +0.76 [-0.42, +2.00] -> does not hold
+   D-194 b - a: +5.62 [+3.54, +8.09] -> holds
+   D-195 b - a: +0.75 [-0.10, +1.66] -> does not hold
+   D-195 c - a: -5.92 [-8.67, -2.74] -> does not hold
+   sets: D-059 kl -15.1, D-059 tube -17.2, D-059 cascade -16.1, D-186 kl -15.1, D-186 tube -17.2, D-186 chimera -10.8, D-187 kl -15.4, D-188 k_ros -15.5, D-188 k_lf -14.3, D-188 k_chi -10.6, D-188 c_ros -13.5, D-188 c_lf -12.3, D-188 c_chi -8.8, D-189 a -14.4, D-189 b -8.0, D-190 a -14.3, D-190 b -13.5, D-194 a -14.3, D-194 b -8.7, D-194 c -14.6, D-195 a -13.3, D-195 b -12.5, D-195 c -19.2, D-195 d -18.1
+
+D_h2 so_adult m: CV AUC 0.9949; real +4.89, factorial negatives -7.44
+   main effect, noise: asp -1.25, turb +1.25
+   main effect, source: lf -0.15, ros -0.19, chi +0.34
+   main effect, solver: cascade -1.47, tube_c +0.87, tube_u -3.06, kl +2.84
+   D-189 b - a: +1.84 [+1.05, +2.64] -> holds
+   D-190 b - a: -0.20 [-0.75, +0.43] -> does not hold
+   D-194 b - a: +1.89 [+1.29, +2.61] -> holds
+   D-195 b - a: +0.22 [-0.36, +0.75] -> does not hold
+   D-195 c - a: -2.41 [-3.34, -1.33] -> does not hold
+   sets: D-059 kl -6.3, D-059 tube -6.5, D-059 cascade -6.7, D-186 kl -6.3, D-186 tube -6.5, D-186 chimera -5.2, D-187 kl -6.7, D-188 k_ros -6.8, D-188 k_lf -6.7, D-188 k_chi -4.8, D-188 c_ros -6.1, D-188 c_lf -5.2, D-188 c_chi -3.7, D-189 a -6.2, D-189 b -4.4, D-190 a -6.5, D-190 b -6.7, D-194 a -5.8, D-194 b -3.9, D-194 c -6.2, D-195 a -5.2, D-195 b -5.0, D-195 c -7.6, D-195 d -7.2
+
+D_h2 zeroth f: CV AUC 0.9998; real +6.34, factorial negatives -14.59
+   main effect, noise: asp -0.96, turb +0.96
+   main effect, source: lf +0.55, ros -0.54, chi -0.00
+   main effect, solver: cascade -2.14, tube_c +1.26, tube_u -5.33, kl +4.68
+   D-189 b - a: +2.96 [+1.81, +4.02] -> holds
+   D-190 b - a: -0.04 [-1.03, +0.91] -> does not hold
+   D-194 b - a: +2.06 [+0.82, +3.70] -> holds
+   D-195 b - a: +0.34 [-0.27, +0.82] -> does not hold
+   D-195 c - a: -4.84 [-7.16, -2.91] -> does not hold
+   sets: D-059 kl -15.0, D-059 tube -15.2, D-059 cascade -13.0, D-186 kl -15.0, D-186 tube -15.2, D-186 chimera -14.0, D-187 kl -15.2, D-188 k_ros -15.3, D-188 k_lf -14.3, D-188 k_chi -13.6, D-188 c_ros -15.9, D-188 c_lf -14.1, D-188 c_chi -10.4, D-189 a -14.4, D-189 b -11.4, D-190 a -14.8, D-190 b -14.8, D-194 a -13.2, D-194 b -11.2, D-194 c -13.6, D-195 a -12.4, D-195 b -12.1, D-195 c -17.3, D-195 d -17.3
+
+D_h2 zeroth m: CV AUC 0.9998; real +6.66, factorial negatives -13.50
+   main effect, noise: asp -1.04, turb +1.04
+   main effect, source: lf +0.25, ros -0.08, chi -0.17
+   main effect, solver: cascade -1.97, tube_c +1.25, tube_u -2.46, kl +2.72
+   D-189 b - a: +1.38 [+0.27, +2.45] -> holds
+   D-190 b - a: -0.77 [-1.82, +0.43] -> does not hold
+   D-194 b - a: +2.17 [+1.28, +2.91] -> holds
+   D-195 b - a: +0.28 [-0.64, +1.22] -> does not hold
+   D-195 c - a: -1.17 [-2.55, +0.33] -> does not hold
+   sets: D-059 kl -10.7, D-059 tube -12.1, D-059 cascade -14.0, D-186 kl -10.7, D-186 tube -12.1, D-186 chimera -9.8, D-187 kl -11.1, D-188 k_ros -11.5, D-188 k_lf -10.9, D-188 k_chi -10.2, D-188 c_ros -11.5, D-188 c_lf -10.2, D-188 c_chi -10.1, D-189 a -11.5, D-189 b -10.1, D-190 a -10.9, D-190 b -11.7, D-194 a -11.6, D-194 b -9.4, D-194 c -11.9, D-195 a -12.2, D-195 b -11.9, D-195 c -13.4, D-195 d -12.7
+
+D_h2 vocalset f: CV AUC 0.9987; real +9.79, factorial negatives -10.36
+   main effect, noise: asp -0.59, turb +0.59
+   main effect, source: lf -0.16, ros -0.22, chi +0.39
+   main effect, solver: cascade +0.08, tube_c +0.57, tube_u -2.22, kl +0.95
+   D-189 b - a: +1.05 [+0.53, +1.66] -> holds
+   D-190 b - a: +0.16 [-0.15, +0.45] -> does not hold
+   D-194 b - a: +0.06 [-0.27, +0.38] -> does not hold
+   D-195 b - a: -0.50 [-0.75, -0.31] -> does not hold
+   D-195 c - a: -2.93 [-3.49, -2.43] -> does not hold
+   sets: D-059 kl -7.9, D-059 tube -7.5, D-059 cascade -6.0, D-186 kl -7.9, D-186 tube -7.5, D-186 chimera -6.4, D-187 kl -8.0, D-188 k_ros -7.9, D-188 k_lf -8.0, D-188 k_chi -7.3, D-188 c_ros -7.6, D-188 c_lf -7.2, D-188 c_chi -4.1, D-189 a -8.3, D-189 b -7.2, D-190 a -7.6, D-190 b -7.5, D-194 a -7.8, D-194 b -7.7, D-194 c -8.0, D-195 a -6.0, D-195 b -6.5, D-195 c -8.9, D-195 d -9.1
+
+D_h2 vocalset m: CV AUC 0.9994; real +7.58, factorial negatives -9.52
+   main effect, noise: asp -0.40, turb +0.40
+   main effect, source: lf -0.05, ros -0.09, chi +0.14
+   main effect, solver: cascade -0.32, tube_c -0.88, tube_u -0.39, kl +1.12
+   D-189 b - a: +0.57 [+0.02, +1.17] -> does not hold
+   D-190 b - a: +0.17 [-0.29, +0.54] -> does not hold
+   D-194 b - a: +0.14 [-0.43, +0.55] -> does not hold
+   D-195 b - a: +0.09 [-0.10, +0.32] -> does not hold
+   D-195 c - a: -3.45 [-4.14, -2.75] -> does not hold
+   sets: D-059 kl -8.7, D-059 tube -9.0, D-059 cascade -7.7, D-186 kl -8.7, D-186 tube -9.0, D-186 chimera -7.6, D-187 kl -8.9, D-188 k_ros -9.1, D-188 k_lf -8.7, D-188 k_chi -8.6, D-188 c_ros -8.7, D-188 c_lf -7.4, D-188 c_chi -6.5, D-189 a -9.0, D-189 b -8.4, D-190 a -8.5, D-190 b -8.3, D-194 a -9.1, D-194 b -8.9, D-194 c -9.4, D-195 a -6.7, D-195 b -6.6, D-195 c -10.2, D-195 d -10.0
+
+Stage 2 flags, 'the negatives change the answer' (D_p2 against D_p; speechocean762 adults, channel; both sexes):
+   D-189 b - a: D_p confirmed, D_p2 not confirmed -> RAISED
+      reported: D_h2 confirmed
+   D-190 b - a: D_p confirmed, D_p2 confirmed -> not raised
+      reported: D_h2 not confirmed
+   D-194 b - a: D_p not confirmed, D_p2 not confirmed -> not raised
+      reported: D_h2 confirmed
+   D-195 b - a: D_p not confirmed, D_p2 not confirmed -> not raised
+      reported: D_h2 not confirmed
+   D-195 c - a: D_p not confirmed, D_p2 not confirmed -> not raised
+      reported: D_h2 not confirmed
+
+Leave-level-out (reported; D_p2 without that level's cells, speechocean762 adults; b - a women / men, Y: holds for both)
+   without noise asp     : D-189 b-a +1.21/+0.66 n; D-190 b-a +1.72/+1.52 Y; D-194 b-a -0.09/-0.84 n; D-195 b-a +0.15/+0.60 n; D-195 c-a +0.27/-0.74 n
+   without noise turb    : D-189 b-a +1.94/+0.01 n; D-190 b-a +1.95/+0.13 n; D-194 b-a +0.40/+0.19 n; D-195 b-a -0.13/+0.14 n; D-195 c-a +0.10/-0.42 n
+   without source lf      : D-189 b-a +1.30/+0.72 n; D-190 b-a +1.44/+1.12 Y; D-194 b-a +0.16/-0.36 n; D-195 b-a -0.02/+0.58 n; D-195 c-a -0.09/-0.81 n
+   without source ros     : D-189 b-a +1.58/+0.49 n; D-190 b-a +1.83/+0.95 n; D-194 b-a -0.04/-0.56 n; D-195 b-a +0.13/+0.47 n; D-195 c-a +0.18/-0.60 n
+   without source chi     : D-189 b-a +2.03/+1.73 Y; D-190 b-a +2.38/+2.24 Y; D-194 b-a +0.09/+0.10 n; D-195 b-a +0.24/+1.19 n; D-195 c-a +0.38/-0.78 n
+   without solver cascade : D-189 b-a +2.06/+0.91 n; D-190 b-a +2.12/+1.27 Y; D-194 b-a +0.11/-0.55 n; D-195 b-a +0.24/+0.46 n; D-195 c-a -1.91/-2.72 n
+   without solver tube_c  : D-189 b-a +1.64/+0.72 n; D-190 b-a +2.07/+1.21 Y; D-194 b-a +0.01/-0.22 n; D-195 b-a -0.01/+0.61 n; D-195 c-a +0.29/-0.54 n
+   without solver tube_u  : D-189 b-a +1.45/+0.74 n; D-190 b-a +1.83/+1.23 Y; D-194 b-a +0.00/-0.31 n; D-195 b-a +0.04/+0.54 n; D-195 c-a +0.30/-0.54 n
+   without solver kl      : D-189 b-a +1.80/+1.14 n; D-190 b-a +1.90/+1.21 Y; D-194 b-a +0.25/-0.27 n; D-195 b-a +0.23/+0.61 n; D-195 c-a +0.39/-0.90 n
+
+Out-of-fold realness per cell (D_p2 / D_h2, speechocean762 adults, women / men):
+   cascade.lf.asp.story         D_p2 -20.4/-21.6  D_h2 -20.2/-9.5
+   cascade.lf.turb.story        D_p2 -19.4/-21.6  D_h2 -20.3/-9.1
+   cascade.ros.asp.story        D_p2 -21.4/-21.9  D_h2 -20.1/-9.1
+   cascade.ros.turb.story       D_p2 -21.7/-21.3  D_h2 -21.2/-8.8
+   cascade.chi.asp.story        D_p2 -20.9/-21.1  D_h2 -19.3/-8.8
+   cascade.chi.turb.story       D_p2 -20.7/-21.3  D_h2 -18.6/-8.7
+   tube_c.lf.asp.story          D_p2 -24.3/-22.8  D_h2 -12.6/-7.8
+   tube_c.lf.turb.story         D_p2 -22.7/-23.4  D_h2 -11.9/-5.9
+   tube_c.ros.asp.story         D_p2 -22.5/-23.0  D_h2 -14.4/-8.2
+   tube_c.ros.turb.story        D_p2 -21.6/-22.7  D_h2 -12.6/-5.8
+   tube_c.chi.asp.story         D_p2 -20.6/-21.4  D_h2 -13.4/-7.4
+   tube_c.chi.turb.story        D_p2 -21.6/-22.3  D_h2 -10.6/-5.0
+   tube_u.lf.asp.story          D_p2 -23.2/-22.3  D_h2 -20.9/-10.0
+   tube_u.lf.turb.story         D_p2 -21.4/-21.2  D_h2 -22.3/-9.9
+   tube_u.ros.asp.story         D_p2 -21.4/-22.0  D_h2 -21.3/-10.1
+   tube_u.ros.turb.story        D_p2 -20.6/-21.6  D_h2 -22.2/-10.0
+   tube_u.chi.asp.story         D_p2 -20.6/-20.2  D_h2 -20.1/-9.8
+   tube_u.chi.turb.story        D_p2 -20.3/-20.2  D_h2 -21.4/-9.9
+   kl.lf.asp.story              D_p2 -23.1/-22.1  D_h2 -11.5/-6.9
+   kl.lf.turb.story             D_p2 -22.0/-21.3  D_h2 -10.6/-5.2
+   kl.ros.asp.story             D_p2 -21.2/-21.8  D_h2 -14.0/-7.4
+   kl.ros.turb.story            D_p2 -20.5/-21.8  D_h2 -11.5/-5.3
+   kl.chi.asp.story             D_p2 -20.5/-20.7  D_h2 -13.9/-7.5
+   kl.chi.turb.story            D_p2 -21.0/-21.3  D_h2 -7.6/-4.8
+   cascade.lf.asp.formants      D_p2 -20.4/-22.2  D_h2 -15.2/-8.1
+   cascade.lf.turb.formants     D_p2 -19.7/-21.6  D_h2 -14.8/-8.3
+   cascade.ros.asp.formants     D_p2 -20.5/-22.4  D_h2 -15.7/-7.7
+   cascade.ros.turb.formants    D_p2 -21.3/-22.9  D_h2 -15.6/-7.9
+   cascade.chi.asp.formants     D_p2 -20.4/-22.1  D_h2 -14.0/-7.1
+   cascade.chi.turb.formants    D_p2 -20.2/-22.2  D_h2 -13.4/-7.4
+   kl.lf.asp.chimera            D_p2 -23.5/-21.6  D_h2 -9.2/-6.1
+   kl.lf.turb.chimera           D_p2 -23.5/-22.1  D_h2 -7.6/-3.3
+   kl.ros.asp.chimera           D_p2 -22.9/-22.3  D_h2 -10.7/-6.4
+   kl.ros.turb.chimera          D_p2 -22.8/-23.1  D_h2 -7.7/-3.7
+   kl.chi.asp.chimera           D_p2 -21.5/-20.8  D_h2 -10.7/-6.9
+   kl.chi.turb.chimera          D_p2 -21.5/-22.1  D_h2 -5.1/-2.9
+   always.kl_legacy             D_p2 -21.4/-21.8  D_h2 -8.1/-4.2
+   always.chimera_own           D_p2 -22.1/-22.8  D_h2 -11.2/-5.5
+   always.cascade_coupled       D_p2 -20.0/-22.3  D_h2 -18.4/-8.6

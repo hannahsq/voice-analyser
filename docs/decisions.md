@@ -7664,6 +7664,32 @@ Synthetic and training only; descriptive.
   6. **Reported parts**:
      - Leave-level-out discriminators: D_p2 only, speechocean762 adults, inner cross-validation (no outer folds), scoring all five comparisons.
      - The factorial's own realness per cell, and each part's main effect: D_p2's and D_h2's out-of-fold scores.
+- *Stage 2 result (2026-12-06; `reports/analysis/d196/stage2.txt`; synth 5bf8112): **flag RAISED for D-189 b − a** (D_p confirmed, D_p2 not: women +1.71 [+0.91, +2.65], men +0.82 [−0.27, +1.86]); not raised for D-190, D-194, D-195 b − a or D-195 c − a.*
+  - **D_p2** (speechocean762 adults, channel; CV AUC 1.0000; real +21.9 / +21.1, the factorial −21.4 / −21.9):
+
+    | Comparison | D_p2 (women / men) | Verdict |
+    |---|---|---|
+    | D-189 b − a (KL: CHIMERA's pulse and turbulence) | +1.71 / +0.82 [−0.27, +1.86] | not confirmed (RAISED) |
+    | D-190 b − a (tube: CHIMERA's pulse) | +2.12 [+1.38, +2.81] / +1.33 [+0.49, +2.24] | confirmed, as D_p |
+    | D-194 b − a (tube: turbulence against aspiration) | −0.04 / −0.50 | not confirmed, as D_p |
+    | D-195 b − a | +0.01 / +0.62 | not confirmed |
+    | D-195 c − a | +0.16 / −0.69 | not confirmed |
+
+  - **Leave-level-out** (reported): D-190 b − a holds in 7 of 9 discriminators. It misses only without the classic-aspiration cells (men +0.13) and without the Rosenberg cells (men +0.95, just under the bar). D-194 b − a holds in none, D-189 b − a in one (without the CHIMERA-pulse cells).
+  - **Main effects** (D_p2's out-of-fold realness, speechocean762 adults, women / men):
+    - CHIMERA's pulse +0.95 / +0.80 (LF −0.79 / −0.20, Rosenberg −0.15 / −0.59).
+    - The noise ±0.36 / ±0.08, turbulence above.
+    - The coupled tube is least real (−0.94 / −0.91).
+    - Against VocalSet the parts weigh more: CHIMERA's pulse +3.9 / +3.2, KL +3.4 / +3.3, the cascade −3.2 / −4.2, the noise ±0.6 / ±1.1 with no consistent sign.
+    - Every cell sits between −19 and −24 against real speech's +21 to +22: to Parakeet the whole factorial is about equally synthetic.
+  - **D_h2** (reported: teacher v3's trunk against the same negatives):
+    - It confirms D-189 (+6.40 / +1.84) and D-194 (+5.62 / +1.89), but not D-190 (+0.76 / −0.20).
+    - Its main effects: turbulence +1.24 / +1.25, KL +7.2 / +2.8, the uncoupled tube −7.9 / −3.1.
+    - So teacher v3's trunk still finds the turbulence more real when the negatives hold both noises equally. Its preference survives the fairer negatives, so it comes from the trunk itself, which was trained only on the classic aspiration. That fits D-201, where it marked the classic aspiration down at every turbulence level.
+  - *Reading*:
+    - **CHIMERA's pulse is the robust gain.** It holds under Parakeet's trunk with either set of negatives (D_p, D_p2), in most leave-level-out fits, in its main effect, and against VocalSet.
+    - **The turbulence gain is the trunk's.** Teacher v3's trunk finds it however the negatives are built; Parakeet's never does.
+    - D-189 (pulse and noise together, in KL) loses its confirmation for men once the negatives are balanced. Its women's half and its sign stay.
 
 ## D-197 (registered 2026-12-06, Hannah: "I only held off on D-197 since we were intially planning on testing it against the stage 2 discriminator. Now that we're not doing that there's no point holding off."; drafted as D-196, renumbered when D-196 went to the discriminators; first asked: "Could you draft the noise entry first since that's the one we know has the biggest effect on the discriminator test (as it's posed with the current trunk and training sets anyway)?", after asking about "the non-interactive tube that made up part of the mix that teacher v3.1 trained on"; seen beforehand: D-186 to D-195 and their results; D-196 registered with its amendment 1, nothing of it run; nothing of any clip below): turbulence-like aspiration on train_v2's non-interactive clips
 
