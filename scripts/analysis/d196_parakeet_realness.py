@@ -374,8 +374,266 @@ def check_solver(out: Path):
     (out / "solver_check.txt").write_text(text + "\n", encoding="utf-8")
 
 
+
+# ---------------------------------------------------------------- scoring
+
+CORPORA = ("so_adult", "zeroth", "vocalset")
+MAIN = (0, 1, 2, 3, 4, 5)
+F0_BINS = [(50, 130), (130, 180), (180, 250), (250, 350), (350, 500), (500, 700), (700, 1000), (1000, 2000)]
+
+
+def _ld(p) -> dict:
+    return {k: v for k, v in np.load(p, allow_pickle=True).items()}
+
+
+def _xp(d: dict, layers) -> np.ndarray:
+    return d["P"][:, list(layers), :].reshape(len(d["f0"]), -1).astype(np.float32)
+
+
+def wmed(v, w) -> float:
+    o = np.argsort(v)
+    c = np.cumsum(w[o])
+    return float(v[o][np.searchsorted(c, 0.5 * c[-1])])
+
+
+def _clip_of(d) -> np.ndarray:
+    if "clip" in d:
+        return d["clip"].astype(int)
+    return np.array([int(re.search(r"(\d+)$", str(s)).group(1)) for s in d["speaker"]])
+
+
+def _dropped(exp: str) -> set:
+    """Each experiment's own paired exclusions: D-190's and D-194's clips with residual oscillation above 1 % in any arm."""
+    if exp not in ("D-190", "D-194"):
+        return set()
+    out = set()
+    for (e, s), (cdir, name) in SETS.items():
+        if e != exp:
+            continue
+        for f in (Path(cdir) / "clips" / name).glob("[0-9][0-9][0-9][0-9].npz"):
+            z = np.load(f)
+            if "residual" in z and float(z["residual"]) > 0.01:
+                out.add(int(f.stem))
+    return out
+
+
+class Fitted:
+    """One discriminator: kind "p" (Parakeet layers, torch) or "h" (teacher v3's h, D-045's sklearn), for one corpus and
+    sex; with out-of-fold scores for its own rows when outer is set."""
+
+    def __init__(self, kind, neg, real, layers=MAIN, outer=True, dev=None):
+        from sklearn.model_selection import GroupKFold
+        from sklearn.metrics import roc_auc_score
+        self.kind, self.layers = kind, layers
+        D = d045()
+        self.D = D
+        ws = D.f0_weights(neg["f0"], real["f0"])
+        X = np.vstack([self.design(neg), self.design(real)])
+        y = np.r_[np.zeros(len(neg["f0"])), np.ones(len(real["f0"]))]
+        w = np.r_[ws, np.ones(len(real["f0"]))]
+        g = np.r_[neg["speaker"].astype(str), real["speaker"].astype(str)]
+        self.m = self._fit(X, y, w, dev)
+        self.inner_auc = getattr(self.m, "cv_auc", np.nan)
+        self.real_f0 = real["f0"]
+        self.oof = None
+        if outer:
+            oof = np.zeros(len(y))
+            for tr, te in GroupKFold(5).split(X, y, g):
+                oof[te] = self._fit(X[tr], y[tr], w[tr], dev).decision_function(X[te])
+            self.auc = float(roc_auc_score(y, oof, sample_weight=w))
+            self.real_med = wmed(oof[y == 1], np.ones(int(y.sum())))
+            self.syn_med = wmed(oof[y == 0], ws)
+            self.oof = (oof, y, w, g)
+        else:
+            self.auc = self.inner_auc
+
+    def design(self, d):
+        return _xp(d, self.layers) if self.kind == "p" else self.D.design(d, "h")
+
+    def _fit(self, X, y, w, dev):
+        if self.kind == "p":
+            return LR(dev).fit(X, y, w)
+        from sklearn.impute import SimpleImputer
+        from sklearn.linear_model import LogisticRegressionCV
+        from sklearn.pipeline import make_pipeline
+        from sklearn.preprocessing import StandardScaler
+        m = make_pipeline(SimpleImputer(strategy="median"), StandardScaler(),
+                          LogisticRegressionCV(Cs=8, cv=3, max_iter=2000, scoring="roc_auc"))
+        return m.fit(X, y, logisticregressioncv__sample_weight=w)
+
+    def score(self, d) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        """(decision, f0 weights to the real sex, clip index) for a scored set."""
+        return self.m.decision_function(self.design(d)), self.D.f0_weights(d["f0"], self.real_f0), _clip_of(d)
+
+
+def paired(vb, va, drop: set, rng, n=1000):
+    """b - a, f0-weighted medians, paired over the clips both arms have (one resample of clips for both)."""
+    keep = sorted((set(vb[2]) & set(va[2])) - drop)
+    bb = {c: np.flatnonzero(vb[2] == c) for c in keep}
+    ba = {c: np.flatnonzero(va[2] == c) for c in keep}
+    kb, ka = np.concatenate([bb[c] for c in keep]), np.concatenate([ba[c] for c in keep])
+    e = wmed(vb[0][kb], vb[1][kb]) - wmed(va[0][ka], va[1][ka])
+    bs = []
+    for _ in range(n):
+        pick = rng.choice(keep, len(keep))
+        ib, ia = np.concatenate([bb[c] for c in pick]), np.concatenate([ba[c] for c in pick])
+        bs.append(wmed(vb[0][ib], vb[1][ib]) - wmed(va[0][ia], va[1][ia]))
+    lo, hi = np.percentile(bs, [2.5, 97.5])
+    return float(e), float(lo), float(hi), bool(e >= 1.0 and lo > 0), len(keep)
+
+
+def _real(out: Path, kind: str, corpus: str) -> dict:
+    if kind == "p":
+        return _ld(out / ("vocalset_train.npz" if corpus == "vocalset" else f"{corpus}.npz"))
+    if corpus == "vocalset":
+        return _ld(out / "vocalset_train_h.npz")
+    if corpus == "zeroth":
+        return _ld(D045_CACHE / "zeroth.npz")
+    so = _ld(D045_CACHE / "so.npz")
+    return {k: v[so["group"] == "adult"] for k, v in so.items()}
+
+
+def _set(out: Path, kind: str, exp: str, s: str, cond: str) -> dict:
+    if kind == "p":
+        return _ld(out / "sets" / f"{exp}_{s}_{cond}.npz")
+    cdir, name = SETS[exp, s]
+    return _ld(Path(cdir) / f"{name}_{cond}.npz")
+
+
+def score(out: Path):
+    import torch
+    dev = torch.device(os.environ.get("VA_DEVICE", "cuda"))
+    neg = {"p": _ld(out / "train_v2.npz"), "h": _ld(D045_CACHE / "synth.npz")}
+    res = {"sets": {}, "cmp": {}, "disc": {}}
+    lines = ["D-196 stage 1: realness under D_p (Parakeet layers 0-5 concatenated, torch fit) and D_h (teacher v3, D-045's "
+             "sklearn fit), each refitted per real corpus and sex against D-045's train_v2 crops (log-odds real, > 0 = real side)",
+             "set rows: f0-weighted median over frames; position 0 = train_v2, 1 = real (out-of-fold medians); comparisons b - a "
+             "paired over clips [95 % bootstrap, 1000], each experiment's own exclusions; verdict: >= +1 with the interval above 0", ""]
+    sets_cache = {}
+    for kind in os.environ.get("D196_KINDS", "h,p").split(","):
+        for corpus in CORPORA:
+            real_all = _real(out, kind, corpus)
+            for sx in "fm":
+                real = {k: v[real_all["sex"] == sx] for k, v in real_all.items()}
+                key = f"{kind}|{corpus}|{sx}"
+                if len(real["f0"]) < 50 or len(np.unique(real["speaker"])) < 2:  # D-045's guard
+                    lines += [f"D_{kind} {corpus} {sx}: too few frames or speakers ({len(real['f0'])}); skipped", ""]
+                    continue
+                log(f"fitting D_{kind} {corpus} {sx}")
+                fd = Fitted(kind, neg[kind], real, dev=dev)
+                res["disc"][key] = {"auc": fd.auc, "real": fd.real_med, "train_v2": fd.syn_med}
+                lines.append(f"D_{kind} {corpus} {sx}: CV AUC {fd.auc:.4f}; real {fd.real_med:+.2f}, train_v2 {fd.syn_med:+.2f} "
+                             f"({len(real['f0'])} real frames)")
+                pos = lambda v: (v - fd.syn_med) / (fd.real_med - fd.syn_med)  # noqa: E731
+                scored = {}
+                for (exp, s) in SETS:
+                    for cond in ("channel", "clean"):
+                        k = (kind, exp, s, cond)
+                        if k not in sets_cache:
+                            sets_cache[k] = _set(out, kind, exp, s, cond)
+                        scored[exp, s, cond] = fd.score(sets_cache[k])
+                        v, w, _ = scored[exp, s, cond]
+                        m = wmed(v, w)
+                        res["sets"][f"{key}|{exp}|{s}|{cond}"] = m
+                        if cond == "channel":
+                            lines.append(f"   {exp} {s:6s} {m:+7.2f}  position {pos(m):+.2f}")
+                for exp, b, a in COMPARISONS:
+                    for cond in ("channel", "clean"):
+                        rng = np.random.default_rng([SEED, len(exp), ord(b), ord(a), cond == "channel"])
+                        r_ = paired(scored[exp, b, cond], scored[exp, a, cond], _dropped(exp), rng)
+                        res["cmp"][f"{key}|{exp}|{b}-{a}|{cond}"] = r_
+                        lines.append(f"   {exp} {b} - {a} ({cond}): {r_[0]:+.2f} [{r_[1]:+.2f}, {r_[2]:+.2f}] over {r_[4]} clips"
+                                     f" -> {'holds' if r_[3] else 'does not hold'}")
+                if corpus == "vocalset":
+                    lines.append("   realness by f0 band (channel), against VocalSet: " + "  ".join(f"{lo_}-{hi_}" for lo_, hi_ in F0_BINS))
+                    for (exp, s) in SETS:
+                        v, w, _ = scored[exp, s, "channel"]
+                        f0 = sets_cache[kind, exp, s, "channel"]["f0"]
+                        cells = []
+                        for lo_, hi_ in F0_BINS:
+                            mk = (f0 >= lo_) & (f0 < hi_)
+                            cells.append(f"{np.median(v[mk]):+6.1f}" if mk.sum() >= 20 else "     .")
+                        lines.append(f"      {exp} {s:6s} " + "  ".join(cells))
+                    # VocalSet's held-out singers, per technique (amendment 1)
+                vt = _ld(out / ("vocalset_val.npz" if kind == "p" else "vocalset_val_h.npz"))
+                vt = {k: v[vt["sex"] == sx] for k, v in vt.items()}
+                if len(vt["f0"]):
+                    sc = fd.m.decision_function(fd.design(vt))
+                    parts = [f"{t} {np.median(sc[vt['technique'] == t]):+.1f}" for t in sorted(set(vt["technique"]))]
+                    res["sets"][f"{key}|vocalset_val"] = float(np.median(sc))
+                    lines.append(f"   VocalSet held-out singers ({sx}): all {np.median(sc):+.2f}; by technique: " + ", ".join(parts))
+                lines.append("")
+                del fd
+                torch.cuda.empty_cache()
+    # the registered flags: speechocean762 adults, channel, both sexes
+    lines.append("Stage 1 flags, 'the trunk changes the answer' (speechocean762 adults, channel; a verdict holds if it holds for both sexes):")
+    flags = {}
+    for exp, b, a in COMPARISONS:
+        if not all(f"{kind}|so_adult|{sx}|{exp}|{b}-{a}|channel" in res["cmp"] for kind in ("h", "p") for sx in "fm"):
+            lines.append(f"   {exp} {b} - {a}: not every discriminator fitted (a partial run)")
+            continue
+        v = {kind: all(res["cmp"][f"{kind}|so_adult|{sx}|{exp}|{b}-{a}|channel"][3] for sx in "fm") for kind in ("h", "p")}
+        flags[f"{exp} {b}-{a}"] = v["h"] != v["p"]
+        lines.append(f"   {exp} {b} - {a}: D_h {'confirmed' if v['h'] else 'not confirmed'}, D_p {'confirmed' if v['p'] else 'not confirmed'}"
+                     f" -> {'RAISED' if v['h'] != v['p'] else 'not raised'}")
+    res["flags"] = flags
+    text = "\n".join(lines)
+    print(text)
+    (out / "stage1.txt").write_text(text + "\n", encoding="utf-8")
+    (out / "stage1.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
+
+
+def layers_report(out: Path):
+    """Reported, deciding nothing (amendment 5): each of layers 0-6 alone, and the 63 combinations of 0-5, fitted on
+    speechocean762 adults only (inner cross-validated AUC), with the flags' comparisons under each."""
+    import itertools
+    import torch
+    dev = torch.device(os.environ.get("VA_DEVICE", "cuda"))
+    neg = _ld(out / "train_v2.npz")
+    so = _ld(out / "so_adult.npz")
+    combos = [(k,) for k in range(7)] + [c for r_ in range(2, 7) for c in itertools.combinations(range(6), r_)]
+    done = {}
+    p = out / "layers.json"
+    if p.exists():
+        done = json.loads(p.read_text(encoding="utf-8"))
+    sets_cache = {}
+    for combo in combos:
+        name = "+".join(map(str, combo))
+        if name in done:
+            continue
+        row = {}
+        for sx in "fm":
+            real = {k: v[so["sex"] == sx] for k, v in so.items()}
+            fd = Fitted("p", neg, real, layers=combo, outer=False, dev=dev)
+            row[f"auc_{sx}"] = fd.auc
+            for exp, b, a in COMPARISONS:
+                for s in (a, b):
+                    if (exp, s) not in sets_cache:
+                        sets_cache[exp, s] = _set(out, "p", exp, s, "channel")
+                rng = np.random.default_rng([SEED, len(exp), ord(b), ord(a), 1])
+                row[f"{exp} {b}-{a} {sx}"] = paired(fd.score(sets_cache[exp, b]), fd.score(sets_cache[exp, a]), _dropped(exp), rng)
+            del fd
+            torch.cuda.empty_cache()
+        done[name] = row
+        p.write_text(json.dumps(done, indent=1), encoding="utf-8")
+        log(f"layers {name}: AUC f {row['auc_f']:.4f} m {row['auc_m']:.4f}")
+    lines = ["D-196 stage 1, reported (deciding nothing): D_p on single layers and every combination of layers 0-5, "
+             "speechocean762 adults, channel; inner CV AUC per sex; per comparison, b - a for women / men and the verdict "
+             "(Y: holds for both sexes)",
+             "layers        AUC f   AUC m   " + "  ".join(f"{e} {b}-{a}".ljust(26) for e, b, a in COMPARISONS)]
+    for name, row in done.items():
+        cells = []
+        for e, b, a in COMPARISONS:
+            f_, m_ = row[f"{e} {b}-{a} f"], row[f"{e} {b}-{a} m"]
+            cells.append(f"{f_[0]:+6.2f}/{m_[0]:+6.2f} {'Y' if f_[3] and m_[3] else 'n'}".ljust(26))
+        lines.append(f"{name:13s} {row['auc_f']:.4f}  {row['auc_m']:.4f}  " + "  ".join(cells))
+    text = "\n".join(lines)
+    print(text)
+    (out / "layers.txt").write_text(text + "\n", encoding="utf-8")
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     cmd, o = sys.argv[1], Path(sys.argv[2])
     o.mkdir(parents=True, exist_ok=True)
-    {"real": real, "negatives": negatives, "sets": sets, "check-solver": check_solver}[cmd](o)
+    {"real": real, "negatives": negatives, "sets": sets, "check-solver": check_solver, "score": score,
+     "layers": layers_report}[cmd](o)

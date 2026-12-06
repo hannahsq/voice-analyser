@@ -18,3 +18,10 @@ for step in negatives sets real; do
   $PY -u $S $step $O > runs/d196/$step.log 2>&1 || fail "$step (runs/d196/$step.log)"
 done
 say "d196: features done"
+say "d196: stage 1 scoring (GPU in short bursts, then CPU)"
+$PY -u $S score $O > runs/d196/score.log 2>&1 || fail "score (runs/d196/score.log)"
+mkdir -p reports/analysis/d196 && cp $O/stage1.txt $O/stage1.json $O/synth_commit.txt reports/analysis/d196/
+say "d196: stage 1 layers and combinations (GPU in short bursts; reported)"
+$PY -u $S layers $O > runs/d196/layers.log 2>&1 || fail "layers (runs/d196/layers.log)"
+cp $O/layers.txt $O/layers.json reports/analysis/d196/
+say "d196: stage 1 done"
