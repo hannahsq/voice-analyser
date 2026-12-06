@@ -7599,3 +7599,38 @@ Synthetic and training only; descriptive.
     - every set's realness against VocalSet, and the flags' comparisons under it, with the measures per f0 bin up to 2 kHz;
     - VocalSet's held-out singers (the `val` split: 5 singers, 2.4 h), scored by every discriminator (the speech corpora's and VocalSet's), per technique (breathy, vocal fry, belt, straight, vibrato and the rest): how the discriminators read real voices of each phonation type.
   - Decisions and flags stay on speechocean762 adults as registered. Cost: teacher v3 and Parakeet features for VocalSet (about 15 min of GPU in short bursts).
+
+## D-197 (registered 2026-12-06, Hannah: "I only held off on D-197 since we were intially planning on testing it against the stage 2 discriminator. Now that we're not doing that there's no point holding off."; drafted as D-196, renumbered when D-196 went to the discriminators; first asked: "Could you draft the noise entry first since that's the one we know has the biggest effect on the discriminator test (as it's posed with the current trunk and training sets anyway)?", after asking about "the non-interactive tube that made up part of the mix that teacher v3.1 trained on"; seen beforehand: D-186 to D-195 and their results; D-196 registered with its amendment 1, nothing of it run; nothing of any clip below): turbulence-like aspiration on train_v2's non-interactive clips
+
+*Status*: registered 2026-12-06; nothing run.
+
+- *Why*:
+  - D-194 confirmed CHIMERA's turbulence in the interactive tube by a wide margin (speechocean762 D_h b − a +6.1 women, +13.6 men). It didn't darken the upper spectrum, and D_a, from 11 interpretable measures, barely moved. What changed was the noise's character: train_v2's aspiration (white noise, first-differenced, modulated by the open phase, scaled to a drawn HNR) became band-limited flow noise gated by the glottal flow's Reynolds number.
+  - D-195 found CHIMERA's pulse does little on the cascade (LF is already near real at speech f0s), and the tube-pole clips, 60 % of train_v2, look less real than its cascade-formant clips (−3.8 women, −7.1 men).
+  - Every training set uses the old aspiration, on both of train_v2's tract kinds. This entry tests the noise alone on train_v2's own mix, the data teacher v3 and v3.1 trained on.
+- *The change* (voice-analyser-synth, main; an option, off by default, every existing golden case unchanged):
+  - `SynthConfig.p_turbulence_aspiration` (0.0): per non-interactive clip, the chance its aspiration is turbulence-like. It is drawn in its own generator `[seed, index, 197]`, with the noise seed and a glottis (`coupling.sample_glottis`: peak area, gap, pressure, depth and length) from the same generator. The clip's HNR draw is still made and unused, so every other draw stays.
+  - The cascade has no glottal area or flow, so they are built for the noise only:
+    - **Area per sample**: the LF-derived area pulse (`interactive.lf_area_pulse`, D-187's converged solve) at each sample's Rd on the cascade's own glottal phase (`cycles`, jitter included), with the closed-phase gap from the open quotient (`gap_from_open_quotient`), times the voice envelope. On clips with D-195's CHIMERA pulse, CHIMERA's area on the same phase.
+    - **Flow**: the static flow law at the glottis's pressure (`source_comb.flow_from_area`). There is no tract load, so the flow is the source's own.
+  - **The noise** (the model of D-189 and D-194, without their loop): white noise through CHIMERA's first-order 300 Hz high-pass and two-pole 3.5 kHz low-pass at 16 kHz. It is gated per sample by (Re² − Re_c²) / (1 + (Re² − Re_c²) / sat) above Re_c 1800 (sat as KL's), with Re from that flow and area. Treated as flow noise, it is first-differenced (radiation, as the cascade's voiced source carries it) and goes through the clip's tract (`tract_filter`, the aspiration's route), replacing the aspiration component.
+  - **Level**: one gain for every clip, calibrated as D-194 (below); the per-clip level then follows the flow, not an HNR draw.
+  - Whisper and frication are unchanged, as are labels (no label depends on the aspiration). Meta gains `turbulence_aspiration` (the glottis and gain) on such clips.
+  - Tests: off, unchanged; on, the noise is zero where the area is zero and below Re_c, is linear in the gain and changes only the aspiration component. New golden cases on cascade and tube-pole clips.
+- *Calibration* (before any score, as D-194): on arm B's first 10 clips with voiced frames, the gain is scaled once so the median turbulence-to-voice ratio (B's aspiration component against its voiced component, 1-5 kHz, voiced frames) is CHIMERA's −23.8 dB. It is verified on the next 10 such clips, within ± 3 dB; if not, the run stops and the result is reported.
+- *Arms* (D-190's pipeline and discriminators, **fresh seed 5197**, 160 clips, train_v2's synth config as it is: `p_tube` 0.6, `p_interactive` 0):
+  - **A**: train_v2's config as it is (the old aspiration).
+  - **B**: `p_turbulence_aspiration` 1.
+  - Paired over clips (the same recipes; the noise's draws in their own generator).
+- *Checks before scoring*: (1) peak / RMS within the range of D-195's arms a and c (train_v2's config, both tract kinds); clips outside are listened to. (2) The calibration. (3) B's turbulence-to-voice ratio per clip: if more than a tenth of clips have it above 0 dB, a few are listened to before scoring (as D-194).
+- *Decision rule* (speechocean762 adults, D_h channel, per sex): **confirmed** if B − A is at least +1 log-odds with its 95 % interval above 0 for both women and men. Reported and deciding nothing: Zeroth; D_a; B − A within each tract kind (cascade formants and tube poles, about 64 and 96 clips); D-059's measures per f0 bin; HNR's distribution in A and B (the old aspiration spans HNR 5-40 dB by draw, the turbulence by flow).
+- *What follows*:
+  - **Confirmed**: the option stays available, off by default. A training set with it (and whether a teacher retrained on it reads real voices differently) is its own entry.
+  - **Not confirmed**: the option stays off and the result is reported. The difference from D-194 (no loop, the cascade's source) would then be the question.
+- *Caveats*:
+  - **Circularity**: D_h's discriminator separates real voices from train_v2 in teacher v3's encoder, which was trained on train_v2. Every train_v2 clip carries the old aspiration, so removing it can look "more real" partly because it looks less like train_v2. D-189's and D-194's gains share this. D_a and listening are the cross-checks here. D-196's discriminators (Parakeet's trunk; factorial negatives, which include this model's cells at equal weight), once built, re-score both arms: reported, deciding nothing.
+  - Without the loop the noise doesn't feed back into the flow, as it does in KL and the tube; the gating, band and level carry over.
+  - The flow comes from a static law with no tract load, so it lacks the interaction's skew. The area pulse is LF-derived but the cascade's voiced source is LF's own flow derivative: they agree in timing without the closed-phase gap (D-187), not exactly with it.
+  - The old aspiration's HNR range (5-40 dB) gave train_v2 breathy-to-clean coverage; the turbulence's level varies with flow instead and may cover less. Reported, and a matter for a training-set entry.
+  - About 45 % of frames at this config are at f0 ≥ 350 Hz; the discriminators are f0-weighted.
+- *Cost*: the option and tests (about 2 hours); calibration and renders, 2 × 160 clips (CPU, about 10 min); teacher v3 features on the GPU in short bursts (about 5 min, vtl-mri warned); CPU scoring. Script `scripts/analysis/d197_turbulence_aspiration.py`, chain `scripts/analysis/chains/d197.sh`, report `reports/analysis/d197/`.
