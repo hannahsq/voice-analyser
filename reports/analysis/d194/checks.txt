@@ -1,0 +1,11 @@
+D-194 checks (before any scoring)
+
+0. residual oscillation (D-190 amendment 1): clips above 1 % in any arm, dropped from all: 0 []
+1. peak / RMS within D-193's clean R7 clips' range [3.03, 21.67] (159 clips; outside: listened to):
+   a: range [3.21, 16.63], outside: 0
+   b: range [3.45, 16.60], outside: 0
+   c: range [2.94, 20.10], outside: 1 (clips [100])
+2. calibration: median at KL's gain -15.6 dB (clips [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]); gain -8.2 dB re KL's (1.037e-05); verification median -26.6 dB (clips [10, 11, 12, 13, 14, 15, 16, 17, 18, 19], range -36.1 to +12.6): PASS
+3. b's turbulence minus voice, 1-5 kHz, voiced frames, per kept clip (151 with voiced frames): median -22.2 dB, 10th-90th -36.0 to +6.9, range -49.6 to +31.7; above 0 dB: 25 (16.6%) [3, 8, 16, 23, 39, 43, 44, 45, 57, 62, 71, 72, 76, 83, 90, 93, 98, 101, 105, 108, 112, 113, 118, 125, 144]; more than 10%: a few listened to before scoring
+
+ALL PASSED; check 1's clips: [('c', 100)], not yet heard: []
