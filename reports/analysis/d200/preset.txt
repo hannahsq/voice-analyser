@@ -1,0 +1,7 @@
+D-200: the cascade's fitted aspiration as adopted (LF; CHIMERA anchor)
+CHIMERA anchor: shift -7.52 dB (gaps at CHIMERA's five points: +4.4, +5.8, +8.8, +8.3, +10.3)
+asp_fit_shape: 1726, 6918, -5.5
+asp_fit_timing: 0.08912, 1.449
+asp_fit_timing_slopes: 0.02559, -0.042, 0.2327, -0.137
+asp_fit_level: -12.62, -9.314, 14.43, 9.117
+asp_fit_level_slopes: 12.57, 1.581
