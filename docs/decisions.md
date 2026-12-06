@@ -7639,3 +7639,52 @@ Synthetic and training only; descriptive.
   - *Seen beforehand* (seed 9197, not registered): a smoke test of the script (8 clips) and a precheck on 58 clips of arm B's config. B's turbulence-to-voice ratio (1-5 kHz, voiced frames) spans 41 dB between its 10th and 90th percentiles (71 dB overall). That is about as wide as D-194's tube (43 dB) and wider than KL's (30 dB). It follows f0 (correlation −0.72 with log f0) and the glottis's peak area (+0.53): low-pitched clips with a wide glottis get turbulence well above the voice.
   - *Why withdrawn*: with that spread, the registered verification (the next 10 clips' median within ± 3 dB of the calibrated −23.8) fails about two times in three (resampling the precheck: 67 % at 10 clips, 19 % at 80), so the run would have stopped on a statistic, not a result. More to the point, porting the turbulence's physics into an engine without a flow loop is the wrong shape of fix. D-198 instead measures the turbulence in the engines that carry it physically (KL, the tube) and fits the cascade's own aspiration model to it.
   - The port stays in voice-analyser-synth (9df568f: `p_turbulence_aspiration`, `turbulence`), off by default, as a reference. The script `scripts/analysis/d197_turbulence_aspiration.py` and chain `chains/d197.sh` are committed as written, for the record; neither ran on seed 5197.
+
+## D-198 (registered 2026-12-06, Hannah: "Looks good, could you go ahead and register it and make a start?"; first asked: "Is there a way of using the turbulence model to calibrating the range of noise shapes and levels against the more realistic options rather than just shoe-horning it in?", then "Yes please ❤️" to drafting it; seen beforehand: D-186 to D-196 and their results; D-197's withdrawal and its precheck (seed 9197); nothing of any clip below): the cascade's aspiration fitted to the turbulence in KL and the tube
+
+*Status*: registered 2026-12-06; nothing run.
+
+- *Why*:
+  - Swapping the aspiration for CHIMERA's turbulence made KL (D-189) and the interactive tube (D-194) look far more real (speechocean762 D_h +6 to +14 log-odds), with little change in the 11 interpretable measures. The noise's character mattered.
+  - The cascade carries every training set and has no glottal flow loop to put the turbulence in. D-197's port was withdrawn.
+  - Instead, this entry treats KL and the tube, where the turbulence sits in the physics, as **references**. It measures what their noise looks like, fits the cascade's own aspiration model to it, and then tests the fitted model for realness on train_v2's mix.
+  - The references are synthetic, so no synthesis prior is fitted to real voices. Real corpora only check the result (HNR, CPP, realness).
+- **Part 1, measurement** (descriptive).
+  - *References*, fresh seed 6198, 160 clips each, train_v2's synth config, labels off (D-196's option):
+    - **KL** as `kl_set`'s defaults (CHIMERA's pulse and turbulence, D-189);
+    - **the tube** as D-194's arm b (CHIMERA's pulse, turbulence at 1.037e-5, D-193's load).
+    - Each clip is rendered twice with the same draws, turbulence on and off. The noise is the difference.
+  - *Measures*, per clip over voiced frames, then per f0 band (< 130, 130-180, 180-250, 250-350, ≥ 350 Hz):
+    1. **Shape**: the spectrum of the noise in the glottal flow (KL's `ug`, the tube's `flow`: on minus off), differentiated (the cascade's aspiration is a radiated source), in third-octave bands from 100 Hz to 7.5 kHz, relative to its 1-2 kHz level. The tract is left out, since the cascade adds its own.
+    2. **Timing within the cycle**: the noise power in the glottal flow by glottal phase (32 bins, from the pulse's own phase), averaged over voiced cycles, normalised to a mean of 1. The voiced flow's own profile is measured on the same bins, so the timing can be expressed relative to it.
+    3. **Level**: D-188's ratio (the radiated noise against the voiced component, 1-5 kHz, voiced frames) per clip, with the clip's f0 median, tract length and the glottis's draws (peak area, pressure).
+  - KL and the tube are reported separately. Where they agree (shape within 3 dB per band, timing correlation ≥ 0.9, level medians within 3 dB), the fit uses both, weighted equally. Where they don't, the entry stops after part 1 and reports, and which reference to follow is Hannah's call.
+- **Part 2, the fitted model** (voice-analyser-synth: `SynthConfig.aspiration_model`, `"classic"` by default (every set so far) or `"fitted"`; an option, so every golden case stays unchanged):
+  - **Shape**: white noise through a fixed filter fitted to measure 1: a second-order high-pass and a second-order low-pass (corner frequencies fitted) and a first-order tilt, by least squares on the third-octave levels. One filter, unless measure 1 differs between f0 bands by more than 3 dB in some band, in which case it is fitted per band and interpolated in log f0.
+  - **Timing**: the modulation `0.25 + 0.75 sin²` over the open phase is replaced by floor + (1 − floor) × g(t)^k, where g is the cascade's own LF flow pulse at the frame's Rd (peak 1). Floor and k are fitted to measure 2. The turbulence is gated by the flow, so this is the closest shape the cascade can make without one.
+  - **Level**: the HNR draw (5-40 dB, uniform) is replaced by a level law. The noise-to-voice ratio in dB is a + b log2(f0 / 200 Hz) + c log2(length / 17.5 cm) + e, with e drawn per clip from N(0, σ), σ the references' residual SD, so the spread is kept. Fitted by least squares on measure 3, using only predictors the cascade has: f0 and tract length. The glottis's area and pressure don't exist on cascade clips.
+  - *Draws*: the aspiration's noise and e come from the clip's own aspiration draw and its generator `[seed, index, 198]`, so every other draw stays.
+  - *Held-out check* (fixed now): the fit uses clips 0-119 of each reference and is checked on clips 120-159 rendered through the cascade's model on the same recipes. It is **accepted** if, on those 40 clips per reference:
+    - the median shape is within 3 dB of the reference's in every third-octave band from 300 Hz to 6 kHz;
+    - the timing profile correlates ≥ 0.9 with the reference's;
+    - the level law's median residual is within 3 dB and its residual SD within 30 % of the reference's.
+  - Not accepted: reported, and part 3 doesn't run.
+- **Part 3, realness** (as D-197 registered it, with the fitted model; **fresh seed 5198**, 160 clips, train_v2's synth config, `p_interactive` 0):
+  - **A**: train_v2's config as it is (the classic aspiration); **B**: `aspiration_model "fitted"`. Paired over clips.
+  - *Checks before scoring*: (1) peak / RMS within D-195's arms a and c; clips outside are listened to. (2) If more than a tenth of B's clips have the aspiration above the voice (1-5 kHz, voiced frames), a few are listened to before scoring.
+  - *Decision rule* (speechocean762 adults, D_h channel, per sex): **confirmed** if B − A is at least +1 log-odds with its 95 % interval above 0, for both women and men.
+  - *Reported, deciding nothing*: Zeroth; D_a; B − A within each tract kind; the measures per f0 bin, HNR and CPP against the real corpora's; D-196's discriminators once they exist; B's level against D-194's and D-189's turbulence arms.
+- *What follows*:
+  - **Confirmed**: `aspiration_model "fitted"` stays available, off by default (the cascade's defaults are a frozen contract). A training set using it is its own entry, along with whether its level law's ranges should be widened for coverage. D-196's stage 2 uses it for the cascade's turbulence cells (D-196 amendment 2).
+  - **Not confirmed**: the option stays off, and the result is reported. D-196's stage 2 still uses the fitted model as the cascade's turbulence level.
+- *Caveats*:
+  - The references' turbulence is itself calibrated (to CHIMERA's −23.8 dB), not derived. The fit inherits that level.
+  - Both references use CHIMERA's pulse. Their noise timing follows its flow, and the fitted timing applies it to LF's flow by the shape g(t)^k, an approximation.
+  - The model reproduces the noise's statistics, not its interaction with the flow (in KL and the tube the noise feeds back into the flow).
+  - The level law can't see the glottis's area and pressure, which explained part of the references' spread (D-197's precheck: area +0.53). σ keeps the spread, but not what causes it.
+  - The circularity of D_h (D-196's *Why*) applies, and D-196's discriminators are the cross-check.
+- *Cost*:
+  - part 1, 2 × 160 clips rendered twice (CPU, about 20 min with labels off), and the measures (CPU);
+  - part 2, the option, the fit and the check (about half a day);
+  - part 3, as D-197 (CPU renders, about 5 min of GPU, vtl-mri warned).
+  - Script `scripts/analysis/d198_fitted_aspiration.py` (parts 1-3), chain `d198.sh`, report `reports/analysis/d198/`.
