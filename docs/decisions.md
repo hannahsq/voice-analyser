@@ -7617,6 +7617,32 @@ Synthetic and training only; descriptive.
      - D_h stays on sklearn, as recorded; D_p (and stage 2's discriminators) use the torch fit.
   4. **Reported layers and combinations** (each of layers 0-6, layer 5, the 63 combinations of 0-5): fitted on speechocean762 adults only, where the flags are, with the inner cross-validated AUC (no outer folds). The registered D_p (layers 0-5) is fitted for all three corpora with outer folds as D_h.
   5. **The flags' comparisons**: each experiment's own clip exclusions (D-190's and D-194's residual-oscillation drops). D_h's verdicts are recomputed with the same scoring code, and checked against the registered reports' numbers.
+- *Stage 1 result (2026-12-06; `reports/analysis/d196/stage1.txt`): **flags RAISED for D-190 b − a and D-194 b − a**; not raised for D-189 b − a, D-195 b − a or D-195 c − a.*
+  - **D_h reproduced**: the recomputed D_h verdicts match the registered reports. For example D-194 b − a is +6.09 / +13.58 and D-195 b − a is +0.80 / −0.70; only the bootstrap intervals differ slightly.
+  - **D_p** (speechocean762 adults, channel; CV AUC 1.0000 both sexes; real +20.9 / +14.5, train_v2 −19.7 / −13.7 for women / men):
+
+    | Comparison | D_h (women / men) | D_p (women / men) | Flag |
+    |---|---|---|---|
+    | D-189 b − a (KL: CHIMERA's pulse and turbulence, against KL's) | +6.18 / +7.38, confirmed | +2.19 / +1.45, confirmed | not raised |
+    | D-190 b − a (tube: CHIMERA's pulse with the aspiration, against the tube's own) | −0.11 / −2.92, not confirmed | +2.44 [+1.76, +3.22] / +1.71 [+1.35, +2.05], confirmed | **RAISED** |
+    | D-194 b − a (tube, CHIMERA's pulse: turbulence against the aspiration) | +6.09 / +13.58, confirmed | +0.46 [−0.25, +1.09] / −0.11 [−0.62, +0.25], not confirmed | **RAISED** |
+    | D-195 b − a (cascade: CHIMERA's source against LF) | +0.80 / −0.70 | +0.13 / +0.28 | not raised |
+    | D-195 c − a (cascade source on tube poles) | −3.79 / −7.09 | +1.54 / −0.10 | not raised |
+
+  - *Reading*: under Parakeet's trunk the two tube effects swap.
+    - CHIMERA's pulse makes the tube more real: D-190's b over a, and D-194's a over c by about +2 log-odds.
+    - Swapping the aspiration for the turbulence does nothing (D-194 b − a about 0).
+    - Under teacher v3 it was the other way round: the turbulence was the large gain (+6 to +14) and the pulse nothing.
+    - That fits D-196's hypothesis: D_h rewarded "unlike train_v2's aspiration", which its own trunk and negatives were trained on. KL's comparison (D-189), which changes the pulse and the noise together, holds under both trunks.
+    - Every synthetic set sits near train_v2 under D_p (positions 0.08-0.25 of the way to real), so Parakeet sees all our synthesisers as about equally synthetic, with small differences.
+  - *Reported*:
+    - Zeroth: D_p's verdicts agree with speechocean762's for women. For men every difference is within ±0.25, and Zeroth men separate least (real +3.75, train_v2 −5.90).
+    - VocalSet: D_p agrees with speechocean762's on D-190 and D-194, and also confirms D-195 c − a for men (+2.41).
+    - VocalSet's held-out singers:
+      - The speech discriminators put real singing near the boundary under D_p (−1.2 / −0.3, speechocean762) but "spoken" far to the real side (+14.3 / +9.8). Parakeet's speech discriminators treat singing as unlike speech, not as synthetic.
+      - D_p fitted on VocalSet scores its held-out singers +29 / +31 in every technique.
+      - D_h on speechocean762 scores men's vocal fry at −3.2, the only technique below 0.
+  - The layer and combination report (reported, deciding nothing) follows when its run ends.
 
 ## D-197 (registered 2026-12-06, Hannah: "I only held off on D-197 since we were intially planning on testing it against the stage 2 discriminator. Now that we're not doing that there's no point holding off."; drafted as D-196, renumbered when D-196 went to the discriminators; first asked: "Could you draft the noise entry first since that's the one we know has the biggest effect on the discriminator test (as it's posed with the current trunk and training sets anyway)?", after asking about "the non-interactive tube that made up part of the mix that teacher v3.1 trained on"; seen beforehand: D-186 to D-195 and their results; D-196 registered with its amendment 1, nothing of it run; nothing of any clip below): turbulence-like aspiration on train_v2's non-interactive clips
 
