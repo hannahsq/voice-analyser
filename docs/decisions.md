@@ -7642,7 +7642,7 @@ Synthetic and training only; descriptive.
 
 ## D-198 (registered 2026-12-06, Hannah: "Looks good, could you go ahead and register it and make a start?"; first asked: "Is there a way of using the turbulence model to calibrating the range of noise shapes and levels against the more realistic options rather than just shoe-horning it in?", then "Yes please ❤️" to drafting it; seen beforehand: D-186 to D-196 and their results; D-197's withdrawal and its precheck (seed 9197); nothing of any clip below): the cascade's aspiration fitted to the turbulence in KL and the tube
 
-*Status*: registered 2026-12-06; nothing run.
+*Status*: registered 2026-12-06; **part 1 done: the engines disagree (above 4 kHz and by a 10 dB level offset), stopped as registered**; Hannah to choose the reference.
 
 - *Why*:
   - Swapping the aspiration for CHIMERA's turbulence made KL (D-189) and the interactive tube (D-194) look far more real (speechocean762 D_h +6 to +14 log-odds), with little change in the 11 interpretable measures. The noise's character mattered.
@@ -7688,3 +7688,10 @@ Synthetic and training only; descriptive.
   - part 2, the option, the fit and the check (about half a day);
   - part 3, as D-197 (CPU renders, about 5 min of GPU, vtl-mri warned).
   - Script `scripts/analysis/d198_fitted_aspiration.py` (parts 1-3), chain `d198.sh`, report `reports/analysis/d198/`.
+- *Part 1 result (2026-12-06; `reports/analysis/d198/part1.txt`, synth abd1869; seen beforehand: a smoke test on seed 9198, 6 clips per engine)*: **the engines disagree, so the entry stops after part 1 as registered**; which reference to follow is Hannah's call. The disagreement is narrow:
+  - *Clips*: KL 151 and the tube 148 with voiced frames (3 tube clips dropped for residual oscillation).
+  - **Timing agrees** (r 0.98). In both, the noise power follows the glottal flow and peaks with it at about 3× the cycle's mean; it is near zero in the closed phase.
+  - **Shape agrees below 4 kHz** (within 2.6 dB per third octave from 100 Hz to 4 kHz), rising about 13 dB from 100 Hz to 1 kHz, flat to 2 kHz, falling above. It **differs above 4 kHz**: the tube is 3.5 dB higher at 5 kHz and 6.2 dB at 6.3 kHz (the registered bar is 3 dB in every band). Both are about the same in every f0 band.
+  - **Level differs by an offset**: median −34.0 dB in KL and −24.0 in the tube, about 10 dB apart in every f0 band. Both fall with f0 at the same rate (law slopes b −11.4 and −10.9 dB per octave) and scatter alike (residual SD 7.9 and 7.6 dB). The length term differs (c +4.6 against +10.2). Low f0 makes the noise loud: below 130 Hz the medians are −5.2 (KL) and +6.5 (tube), above 350 Hz −41.2 and −31.3.
+  - *Reading*: the offset comes from calibration, not physics. The tube's gain was calibrated (D-194) on this very recipe to CHIMERA's −23.8 dB, and it lands there (−24.0). KL's gain was calibrated in D-188 on CHIMERA's tract (arm c_chi), and in KL's own Story tract it is about 10 dB lower, as D-190 noted for D-189's clips (about −37 dB). Both arms scored about equally real (D-189 b −2.9 / −6.0, D-194 b −2.7 / −5.2 on speechocean762), so the realness gain didn't hinge on this 10 dB. The shape difference above 4 kHz has no cause found; the tube's load is rolled off from 7 kHz (D-193), and KL's isn't.
+  - *Seen, not decided*: the f0 dependence is steep in both engines (about 37 dB from the lowest band to the highest), which the classic aspiration's HNR draw doesn't have.
