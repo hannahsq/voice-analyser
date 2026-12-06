@@ -7541,7 +7541,7 @@ Synthetic and training only; descriptive.
 
 ## D-196 (registered 2026-12-06, Hannah: "That seems like the most sensible way of handling it, please go ahead and amend the draft with the concatenated layers and register it."; to drafting it: "Yes please ❤️ The labels=False option seems like the best option for now."; first asked: "Hold off on registering D-196 for now, maybe even push it back to D-197 so that we can work on the parakeet discriminator", then the factorial: "Would it make sense to render a set of clips which is the full set of solver x source x tract x noise, and then train discriminators ad hoc on partitions defined by what we want to test (and thus exclude)?", and on the buggy solver: "it can just be in every recipe since we're never going to measure anything like it again"; seen beforehand: D-045 to D-195 and their results, D-033's Parakeet probe, the KL profile of 2026-12-06 below; nothing of Parakeet's features on any set; on the layers, Hannah: "if parakeet might have issues with only layer 5 would it make sense to allow expanding the list of layers that could be regressed against to any combination of the first 5 layers?", settled as below: "That seems like the most sensible way of handling it"): realness discriminators that don't share train_v2's biases: Parakeet's trunk, and a factorial of synthetic negatives
 
-*Status*: registered 2026-12-06; nothing run. D-197 (the turbulence-like aspiration on train_v2's non-interactive clips, drafted 2026-12-06) is not yet registered; stage 2 waits for it.
+*Status*: registered 2026-12-06, amended (1) before anything ran; nothing run. D-197 (the turbulence-like aspiration on train_v2's non-interactive clips, drafted 2026-12-06) is not yet registered; stage 2 waits for it.
 
 - *Why*: every realness result since D-059 uses D-045's discriminators, which separate real voices from train_v2 in teacher v3's encoder. Both halves lean towards train_v2:
   - **the trunk**: teacher v3 was trained on train_v2, so its features are tuned to train_v2's quirks;
@@ -7590,3 +7590,12 @@ Synthetic and training only; descriptive.
   - discriminators and scoring (CPU).
   - Scripts `scripts/analysis/d196_parakeet_realness.py` (stage 1) and `d196_factorial.py` (stage 2), chain `d196.sh`, report `reports/analysis/d196/`.
   - D-197 (the cascade's turbulence) is registered before stage 2 renders, since the grid uses its model; stage 1 doesn't wait for it.
+- *Amendment 1 (2026-12-06, Hannah, after registration: "should we broaden the pool of real voice samples? E.g. adding VocalSet to the mix would probably help a lot on higher f0 samples."; nothing of this entry run or seen)*:
+  - **VocalSet as a third real corpus**, beside Zeroth and speechocean762, fitted on its own per sex as D-045 fits each corpus. It is not pooled into the others, so stage 1 still changes one thing and the past numbers stay comparable.
+    - *Data*: VocalSet v1.1's training singers (15: 7 women, 8 men by the manifest's folder names; 6.4 h), every technique except `lip_trill` and `inhaled` (no vowel-like tract; `va resynth` skips them too). Raw recordings, resampled to 16 kHz. Teacher v3 trained only on resynthesised renders of VocalSet, never on its audio.
+    - *Frames and f0*: as D-045's real corpora: voiced sonorant frames and f0 from teacher v3's own tracking, up to 60 frames per recording.
+    - *Fitted for*: D_h, D_p, D_h2 and D_p2. Synthetic frames are weighted to VocalSet's f0 distribution per sex, so frames at f0 ≥ 350 Hz (about 45 % of the synthetic frames, with almost no weight against the speech corpora) count.
+  - **Reported, deciding nothing**:
+    - every set's realness against VocalSet, and the flags' comparisons under it, with the measures per f0 bin up to 2 kHz;
+    - VocalSet's held-out singers (the `val` split: 5 singers, 2.4 h), scored by every discriminator (the speech corpora's and VocalSet's), per technique (breathy, vocal fry, belt, straight, vibrato and the rest): how the discriminators read real voices of each phonation type.
+  - Decisions and flags stay on speechocean762 adults as registered. Cost: teacher v3 and Parakeet features for VocalSet (about 15 min of GPU in short bursts).
