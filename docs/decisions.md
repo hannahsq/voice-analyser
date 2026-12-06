@@ -7799,3 +7799,11 @@ Synthetic and training only; descriptive.
     - The references' flow from the LF-derived area peaks later than LF's own flow: median 0.578 against 0.516 of the cycle (the shapes correlate at r 0.93). The gap is 0.031 below Rd 1 and 0.062 above. The tract load skews the flow this area passes, which is D-026's caveat about LF in the interactive models. The noise follows the flow it actually gets (peak 0.61).
     - With g the measured flow, as for the other sources, LF's held-out timing gives r 0.957 and peak distance 0.031, which would pass.
     - So what fails is the mapping from LF's flow to the flow the turbulence sees, not "follow the flow". The fix is the stretch Hannah suggested: a phase warp of LF's flow, fitted per Rd and factor. That would be a new entry.
+- *Note (2026-12-06, exploratory listening, not registered, deciding nothing)*: Hannah listened blind to 6 cascade clips (seed 4199; f0 92-217 Hz), each in 5 versions coded separately per clip. The versions were:
+  - D-199's LF fit as it is (floor 0.34, k 0.82);
+  - the same fit shifted 0.06 of a cycle earlier;
+  - the same fit shifted 0.06 later;
+  - the depth fitted against the references' measured flow (floor 0.09, k 1.45);
+  - the classic aspiration.
+
+  The four fitted versions share D-199's LF filter and level law. In every clip, the only version she singled out was the classic aspiration: "harsher" in two clips; in four, less noise, so the other artefacts show more and the voice sounds "a little more metallic". She told none of the four fitted versions apart. That includes the two low-f0 clips, where the fitted noise dominates the voice (the level anchor in part 1's reading). So, to one listener on 6 clips, neither the noise's phase against the flow nor its modulation depth is audible, while its level and spectrum are. The script is in the scratchpad (local); the renders and key are in `runs/d199_listen/` (not committed).
