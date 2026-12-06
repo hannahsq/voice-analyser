@@ -7870,3 +7870,28 @@ Synthetic and training only; descriptive.
   - The anchor is a constant shift, while CHIMERA's own level falls faster with f0 than the law. Relative to CHIMERA, the model is about 3 dB too quiet near 70 Hz and about 3 dB too loud near 400 Hz.
   - Only LF is adopted here. Rosenberg's and CHIMERA's fits passed D-199's model checks; for D-196 they take the same shift (D-196 amendment 4). The cascade side of the CHIMERA fit isn't built yet.
 - *What follows*: off by default (the cascade's defaults are a frozen contract). A training set with it is its own entry. D-196's stage 2 uses it (amendment 4).
+
+## D-201 (registered 2026-12-06, Hannah: "May as well for completeness sake, though I think once it's run I think we should move on to the stage 2", to a noise-sensitivity probe; before that, on D-194's arms a, b and c (`runs/d194_listen/`): "I think that the noise is definitely less healthy sounding and I'd personally rate it as less realistic but it could also happen in a pathological voice or a voice with the right type of gap? It does make me a little sus that the D_p model basically doesn't see the improvement."; seen beforehand: D-196 stage 1's result and its layer report; nothing of any clip below): can D_h and D_p hear the glottal noise at all?
+
+*Status*: registered 2026-12-06.
+
+- *Why*:
+  - D-196 stage 1 found D_p scores D-194's turbulence and classic-aspiration arms alike (b − a +0.46 / −0.11), where D_h scored b far above a (+6 / +14). Hannah hears a clear difference, and would rate b less realistic.
+  - A discriminator that is blind to the noise would score these alike whatever they sound like. Speech recognisers are trained to ignore voice quality, so Parakeet may be one. There's a hint in VocalSet's held-out singers: D_h (speechocean762) puts breathy singing well above straight, D_p hardly at all.
+  - This probe asks whether each discriminator's score moves with the noise level at all, before stage 2 relies on either for its noise cells.
+- **Clips** (fresh seed 5201, 60 recipes, train_v2's synth config, the interactive tube with D-193's load and CHIMERA's pulse, as D-194's arm b; paired: every arm on the same recipes):
+  - the turbulence at **off** (gain 1e-15), **−20, −10, −5, 0, +5 and +10 dB** re D-194's calibrated gain (1.037e-5);
+  - **classic**: CHIMERA's pulse with the classic aspiration (D-194's arm a), for reference.
+  - Residual oscillation is checked once per recipe, on the 0 dB arm (the noise doesn't change the loop's stability). A recipe above 1 % is dropped from every arm.
+- **Scoring**: D_h and D_p as D-196 stage 1 fitted them (speechocean762 adults, per sex; through teacher v3's channel augmentation, D_h's channel draw). The f0-weighted median log-odds per arm. Arms are compared paired over recipes, with bootstrap 95 % intervals (1000).
+- **Measures**: per arm, the median HNR and CPP (D-045's measures, voiced frames), against speechocean762 adults' and Zeroth's, so the level at which each arm sounds like real voices can be read off.
+- **Decision rule**, per discriminator (speechocean762 adults, channel): it **hears the noise** if, for both sexes, either +10 dB − off or 0 dB − off differs from 0 by at least 1 log-odds with its 95 % interval excluding 0. Otherwise it is **noise-blind** at this resolution.
+- *Reported, deciding nothing*: every arm's score; the shape of each curve (where it peaks, and whether that is near the real corpora's HNR); classic against 0 dB; Zeroth and VocalSet; clean.
+- *What follows*:
+  - **D_p noise-blind**: D-196's stage 2 reads its turbulence comparisons from D_h2 (teacher v3's trunk, factorial negatives), with D_p2's reported but deciding nothing. The pulse comparisons stay with D_p2 as registered. That is an amendment to D-196 made after this result, recorded as such.
+  - **D_p hears it**: stage 2 as registered. D-194's null under D_p is then a judgement, not blindness.
+  - Either way D_h's verdict is reported. Hearing the noise doesn't make it unbiased (D-196's circularity).
+- *Caveats*:
+  - One recipe family (the tube with CHIMERA's pulse), and one noise model stepped in level. The noise's shape is fixed.
+  - "Hears" means the score moves. Which direction is more real isn't decided here.
+- *Cost*: 480 tube renders plus 60 uncoupled ones (CPU, about 30 min); features (GPU, about 10 min, vtl-mri warned); scoring (minutes). Script `scripts/analysis/d201_noise_sensitivity.py`, chain `d201.sh`, report `reports/analysis/d201/`.
