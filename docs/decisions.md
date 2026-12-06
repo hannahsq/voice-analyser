@@ -7424,3 +7424,80 @@ Synthetic and training only; descriptive.
   - *1. Stable nearly everywhere*: **passes**: 1 clip with residual above 1 % (clip 6: 6.3 %, as is 37 %; 10.1 cm tract, f0 median 1,453 Hz), allowed 4. As is: 68 of 160 clips above 1 % (up to 98 %); by tract length 81 % of clips at 10.1-13.3 cm, 41 % at 13.3-16.7, 6 % at 16.7-19.9.
   - *2. Speech band kept*: **passes**: 0.976 of the 82 clips that don't oscillate as is (with voiced frames) within 0.5 / 1.5 dB (bar 0.95); median of the median |Δ| 0.06 dB; largest single band change 4.3 dB.
   - *Done as registered* (voice-analyser-synth): `interactive_z_rolloff_hz` 7000 is the default; the six interactive tube golden cases' audio regenerated (reason "D-193"; labels unchanged; `tube_whisper_clip`, with no voicing, unchanged); None reproduces D-026's sets; `interactive.residual_oscillation` (this entry's measure) with a test that finds an oscillating short-tract clip under the old load and checks the default clears it. `interactive_oversample` stays 1 (D-192). D-190's amendment and the dated notes follow.
+
+## D-194 (registered 2026-12-06, Hannah: "Both look good to me, would you be able to start on them?"; first asked: "Would you be able to try implementing Chimera's turbulence model in the interactive tube synth?", after D-190's result; seen beforehand: D-186 to D-193 and their results; the precheck of 2026-12-06 below (seed 7194, 24 clips: turbulence and aspiration levels and residual oscillation only, no discriminator)): CHIMERA's glottal turbulence in the interactive tube, replacing its aspiration
+
+*Status*: registered 2026-12-06; nothing run.
+
+- *Why*: D-190 put CHIMERA's area pulse in the interactive tube and wasn't confirmed (speechocean762 D_h b − a −0.1 women, −2.9 men). Post hoc, the pulse fixed H1-H2 and tilt below 180 Hz in the tube as in KL, but HF stayed bright (−21 to −25 dB against KL with the pulse −25 to −29 and real −27 to −39). The one difference from D-189 is the noise: D-189 replaced KL's aspiration with CHIMERA's turbulence, while D-190 kept the tube's aspiration. This entry makes that change and nothing else.
+- *The change* (voice-analyser-synth e5ad87a, main; an option, off by default, every existing golden case unchanged):
+  - `interactive.render(..., glottal_noise=(gain, seed))`: `kl.render`'s turbulence model (Reynolds-gated above Re 1800, saturating at 12000, white noise through a 300 Hz high-pass and a two-pole 3.5 kHz low-pass, CHIMERA's rate normalisation, sign following the flow). KL applies it as a pressure jump across its first junction. The loop has no junctions (the tract is an impedance), so it enters as a pressure source in series between the glottis and the tract: it adds to the pressure driving the flow, Re from the previous sample's flow and this sample's area.
+  - `SynthConfig.interactive_chimera_noise_gain` (None): on CHIMERA-pulse interactive clips, the turbulence at this gain, and the tube's aspiration set to zero (its noise draw still made, so later draws stay), as `kl_set` does since D-189. The noise seed is the D-190 generator's next draw, after the pulse's, so D-190's clips reproduce.
+  - Tests: off, the render is unchanged; the noise is linear in the gain (twice the gain, +6.0 dB) and absent with the glottis shut; the option changes neither the labels nor the pulse. New golden case `tube_chimera_turb`.
+- *The precheck* (seed 7194, not registered; CHIMERA pulse clips at train_v2's synth config, 23 with voiced frames):
+  - At KL's gain (2.67e-5), the turbulence minus voice (D-188's measure: 1-5 kHz, voiced frames) has median −10.5 dB, range −36.5 to +20.2. In KL, D-188 found −25.8 (−37.7 to −7.6) at the same gain. The tube's aspiration on the same clips: median −22.5 dB.
+  - So KL's gain doesn't carry over: the tube is about 13 dB louder at the median, and its spread is wider (57 dB against 30). Part of the gap is the loop's rate: the noise normalisation (CHIMERA's sqrt(96000 / fs)) keeps the noise's per-sample amplitude, not its band power. KL runs at 128 kHz, the tube at 16 kHz, and the tube's 32 kHz loop (D-192) is 2.4-4.8 dB quieter on 4 clips. The rest isn't explained. The loudest clips are long tracts, low f0 and a wide glottis (peak area 0.16-0.21 cm², 9-10 cmH₂O), where the flow's Re saturates.
+  - No clip has residual oscillation above 1 % with the turbulence on (the uncoupled render carries the same noise).
+- *Calibration* (before any score, as D-188's amendment 1): on arm B's first 10 clips with voiced frames, the gain is scaled from KL's so their median turbulence-to-voice ratio is CHIMERA's own −23.8 dB (one rescale: it is linear). It is verified on the next 10 such clips, within ± 3 dB. If verification fails, the run stops and the result is reported.
+- *Arms* (D-190's pipeline and discriminators, **fresh seed 5194**, 160 clips, train_v2's synth config with `p_tube` 1, `p_interactive` 1, `p_chimera_pulse` 1; D-193's load, the default):
+  - **A**: CHIMERA's pulse with the tube's aspiration (D-190's B).
+  - **B**: CHIMERA's pulse with its turbulence at the calibrated gain (`interactive_chimera_noise_gain`).
+  - **C** (reported only): the tube as it is (`p_chimera_pulse` 0; D-190's A), so B − C, the pulse and the noise together, is on record.
+  - Paired over clips. Each clip is also rendered uncoupled; clips with residual oscillation above 1 % in any arm are dropped from all (D-190 amendment 1).
+- *Checks before scoring*: (1) peak / RMS within D-193's clean range, as D-190; clips outside are listened to. (2) The calibration above. (3) The per-clip turbulence-to-voice ratio in B, reported with the clips above 0 dB (turbulence louder than the voice in 1-5 kHz) counted. If they are more than a tenth of the clips, a few are listened to before scoring (the precheck suggests about one in six at the calibrated gain).
+- *Decision rule* (speechocean762 adults, D_h channel, per sex): **confirmed** if B − A is at least +1 log-odds with its 95 % interval above 0, for both women and men. Zeroth, D_a, B − C, B against D-189's KL with the pulse and turbulence (not paired: different recipes), and D-059's measures per f0 bin (below and above 350 Hz) are reported and decide nothing.
+- *What follows*:
+  - **Confirmed**: the option stays available, off by default (the tube's defaults are a frozen contract). A training set is its own entry, heeding D-026 as D-190 noted.
+  - **Not confirmed**: the option stays off and the result is reported. If HF is still bright with the turbulence at CHIMERA's level, the tube's tract or coupling would be the remaining difference from KL.
+- *Caveats*:
+  - The turbulence is calibrated, not derived, in both KL and the tube. The rate dependence above is a lead on D-188's unexplained gain, not a fix; making the normalisation power-invariant would change KL's defaults and is not part of this entry.
+  - The spread between clips is wider in the tube than in KL, and this entry doesn't change it. Calibrating the median leaves some clips noisier than the voice; check 3 reports them and realness is reported separately for them.
+  - Measures pooled over f0 mislead at this config (about 45 % of frames at ≥ 350 Hz); the discriminators are f0-weighted.
+- *Cost*: renders, 3 arms × 160 clips plus uncoupled renders (CPU, about 20 min); calibration (CPU, a few minutes); teacher v3 features on the GPU in short bursts (about 7 min, vtl-mri warned); CPU scoring. Script `scripts/analysis/d194_tube_turbulence.py` (from D-190's), chain `scripts/analysis/chains/d194.sh`, report `reports/analysis/d194/`.
+
+## D-195 (registered 2026-12-06, Hannah: "Both look good to me, would you be able to start on them?"; first asked: "I mean given the cascade is for coverage, having the Chimera source as an option could be helpful. Could you draft it beside D-194?", after asking whether the cascade's formants were random or drawn from a joint distribution, "Because that could be a source of unrealness"; seen beforehand: D-059's cascade row and measures, D-186 to D-190 and their results, D-194's draft and precheck, the LF-to-CHIMERA comb fit of 2026-12-06 below; nothing of any clip below): CHIMERA's source as an option on the cascade, crossed with where the formants come from
+
+*Status*: registered 2026-12-06; nothing run.
+
+- *Why*:
+  - The cascade is the only synthesiser any released model trains on. D-059 scored it the least real of its sets (D_h channel: Zeroth women −19.6, speechocean762 women −13.7, Zeroth men −18.6, speechocean762 men −17.1), behind KL (D-059's flag: KL minus cascade +2.8 and +5.0 for women).
+  - Pooled over f0, its spectrum is already near real voices' (tilt −4.6 dB/oct, HF −34.0 dB against −7.2 / −6.7 and −35 / −28). Its H1-H2 is not (6.3 dB against 1.1 / −0.5), and that is what CHIMERA's pulse fixed in KL (D-189) and in the tube (D-190, post hoc).
+  - **LF can't reach CHIMERA's spectrum.** Over our tension (0.2-0.8), breathiness (0-0.5) and pressure (4-12 cmH₂O) ranges, the best Rd with D-160's return-phase factor misses CHIMERA's harmonics 1-40 by 3.7 dB RMS at the median and 7.5 dB at worst (single harmonics up to 32 dB). CHIMERA falls 11-17 dB/oct over H2-H8 and 6-10 above H8 when breathy; LF's two slopes move together. So this is the source on its own terms, not a re-tuning of LF.
+  - **The cascade's formants are only loosely real.** On cascade clips (`tract.sample_formants`), 70 % of targets interpolate between two of Peterson & Barney's men's vowels (picked uniformly) with ±8 % independent jitter per formant. 30 % are log-uniform F1-F3 constrained only by order. F4-F8 are a uniform tube's, 10 % get a singer's cluster, 30 % of targets at 150-350 Hz have F1 forced to 1.5-4.5 × f0, half the clips draw tract length regardless of f0, and bandwidths are Hawks & Miller × 0.6-1.6 independently (B3 203 Hz against real 157-169). train_v2's tube clips (60 % of it) take formants and bandwidths from Story's area functions through the same cascade and LF source. Crossing the two answers Hannah's question at the cost of two more arms.
+- *The change* (voice-analyser-synth, main; an option, off by default, so every cascade and tube default case is unchanged: the frozen contract):
+  - `SynthConfig.p_chimera_cascade` (0.0): per **non-interactive** clip (cascade-formant and tube-pole clips), the chance its source is CHIMERA's.
+    - Drawn in its own generator `[seed, index, 195]`, only when > 0, so the clip's other draws stay: tension and breathiness uniform in `chimera_tension` and `chimera_breathiness` (D-190's fields, shared), and a glottis (`coupling.sample_glottis`: pressure, depth and length for the flow law; cascade clips have none of their own).
+    - Body scale from the clip's tract length (`kl_set.chimera_body_scale`).
+  - **The harmonic coefficients**: `source_comb` gains the complex comb (magnitude and phase) of CHIMERA's steady pulse, by D-189's rule (one period of its area through the static flow law, differentiated, main excitation scaled to −1), to the cascade's harmonic count (up to 256).
+    - It varies with effort as CHIMERA's does with pressure. The comb is tabulated at the clip's pressure times 8 envelope levels (0.125 to 1). Each frame takes the comb at its normalised voice envelope (log magnitude and unwrapped phase interpolated linearly), so a frame's source changes with loudness as CHIMERA's area track does. The voice envelope still scales the amplitude as it does now.
+    - It replaces `_coefs`' LF table in both the harmonic path and the coupled path (`_voiced_coupled`; untested here, since train_v2 has `p_coupling` 0).
+    - Rd is still drawn (the draws stay) and unused for the source.
+  - **Kept from the cascade**: jitter and shimmer (train_v2's draws, which D-186 found near real; CHIMERA's own are in its area track, which the cascade doesn't use), the aspiration and its HNR rule, whisper and frication. The aspiration's open-phase modulation uses CHIMERA's open quotient for the frame in place of LF's te.
+  - **Labels**: `source_h_db` and `source_h_db40` are the frame's CHIMERA comb (its first 8 and 40 harmonics); `rd` is NaN, as on D-190's clips. Formant, bandwidth, f0 and voicing labels are unchanged.
+  - Tests:
+    - option off, unchanged;
+    - on, a clip's rendered source matches its comb (the harmonic path with the tract removed, as LF's tests check);
+    - the comb's magnitude matches `chimera_comb` at full envelope;
+    - only the source and its labels change.
+    - New golden cases `cascade_chimera` and `tube_chimera_cascade`.
+- *Arms* (D-190's pipeline and discriminators, **fresh seed 5195**, 160 clips each, train_v2's synth config, `p_interactive` 0):
+  - **A**: cascade formants, LF (`p_tube` 0): the cascade as D-059 scored it.
+  - **B**: cascade formants, CHIMERA (`p_tube` 0, `p_chimera_cascade` 1).
+  - **C**: tube formants, LF (`p_tube` 1): train_v2's tube clips.
+  - **D**: tube formants, CHIMERA (`p_tube` 1, `p_chimera_cascade` 1).
+  - A-B and C-D are paired over clips: the same recipes, the source in its own generator. A-C share each clip's f0, tract length and phrasing (drawn before the tube choice), and nothing after it. They are compared by clip index all the same and called partly paired.
+- *Checks before scoring*: (1) every clip's peak / RMS within the range of D-059's cascade clips (`cache/d059/clips/cascade`); clips outside are listened to. (2) The aspiration-to-voice ratio (1-5 kHz, voiced frames) per arm, reported; a difference of more than 3 dB between paired arms is looked at before scoring (the HNR rule sets it, so a gap would mean the modulation misbehaves on CHIMERA's open quotient).
+- *Decision rule* (speechocean762 adults, D_h channel, per sex):
+  - **Source, confirmed** if B − A is at least +1 log-odds with its 95 % interval above 0, for both women and men. D − C is reported beside it, and is the same question on tube formants.
+  - **Formants, flag "tube formants more real"** raised if C − A is at least +1 with its interval above 0, for both sexes; reported, and it changes no default.
+  - Zeroth, D_a, the interaction (D − C) − (B − A), and D-059's measures per f0 bin (below and above 350 Hz) are reported and decide nothing.
+- *What follows*:
+  - **Source confirmed**: the option stays available, off by default. A training set that uses it is its own entry. It would need to keep LF clips too, so the analyser doesn't learn "CHIMERA source → some label shift", heeding D-026's lesson, and its source labels would mix two rules.
+  - **Source not confirmed**: the option stays off and the result is reported.
+  - **Formant flag raised**: the cascade's formant sampler is a candidate for its own entry (e.g. more weight on real vowel patterns and coupled bandwidths), weighed against coverage, which is why it is broad. Not raised: formants aren't what the encoder separates on.
+- *Caveats*:
+  - The cascade has no source-tract interaction, so B and D are CHIMERA's pulse without the ripple and skew KL and the tube add; that is what makes it fast.
+  - CHIMERA's turbulence isn't included: the cascade's aspiration stays. Unlike the tube's, the cascade's upper spectrum isn't too bright pooled (HF −34 dB), so the D-190 masking is less likely; per-bin HF is reported to check.
+  - The discriminators' D_h reads teacher v3's encoder, trained on train_v2 (cascade and tube clips). A source it never saw (CHIMERA's) may move D_h for reasons other than realness; D_a, from interpretable measures, is the cross-check.
+  - About 45 % of frames at this config are at f0 ≥ 350 Hz, with no real frames there; the discriminators are f0-weighted, and pooled measures mislead.
+- *Cost*: the option, comb with phases and tests (about 2 hours); renders, 4 × 160 clips (CPU, about 10 min); teacher v3 features on the GPU in short bursts (about 10 min, vtl-mri warned); CPU scoring. Script `scripts/analysis/d195_cascade_source.py`, chain `scripts/analysis/chains/d195.sh`, report `reports/analysis/d195/`.
