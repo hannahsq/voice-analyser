@@ -7646,6 +7646,24 @@ Synthetic and training only; descriptive.
     - Across every single layer 0-6 and every combination of layers 0-5, D-194 b − a, D-195 b − a and D-195 c − a never hold for both sexes. D-189 b − a holds in 57 of 64 and D-190 b − a in 55.
     - The exceptions are the shallowest layers: layers 0 and 1, alone or together, support neither. Their inner AUC is 0.990-0.9998; every other choice reaches 1.0000.
     - So the flags don't hinge on the concatenation: the pulse effect and the absent turbulence effect hold from layer 2 up.
+- *Amendment 6 (2026-12-06, before stage 2's runs; seen: stage 1's result, D-201's result, and a smoke run of stage 2 on 2 recipes (seed 77; frame counts only, no scores read)): **stage 2's implementation*** (`scripts/analysis/d196_factorial.py`; synth 5bf8112).
+  1. **The cells** (train_v2's synth config throughout; seed 5196, recipes 0-99; labels off, voiced labels kept for the channel's mask):
+     - **Cascade**: Story's tract is tube targets through the cascade (`p_tube` 1, non-interactive, D-195's "tube poles"); sampled formants is `p_tube` 0.
+       - Sources: LF as is; Rosenberg's area pulse through the new `p_rosenberg_cascade` (its comb per frame, D-195's route, the speed quotient uniform in 0.9-2.0); CHIMERA's through `p_chimera_cascade`.
+       - Turbulence: the fitted aspiration (amendment 4): D-200's for LF; D-199's Rosenberg and CHIMERA fits at the CHIMERA anchor, timed on the source's own flow period (`asp_fit_source_presets`).
+     - **The tube**, coupled and uncoupled (`interactive_coupled`): LF (`p_lf_pulse` 1), Rosenberg (0), CHIMERA's pulse (`p_chimera_pulse` 1). Turbulence at D-194's gain on every pulse (`interactive_turbulence_any_pulse`); the classic arm has no turbulence gain.
+     - **KL**: the same three pulses. Turbulence at D-189's gain on every pulse (`turbulence_any_pulse`); the classic arm gives CHIMERA's pulse KL's classic aspiration (the new `chimera_turbulence` False).
+     - **KL on CHIMERA's tract**: D-188's port with its amendments 1-2 (area floor, opening limit, CHIMERA's nose). Its tracks come from the driver's `ktrack` (seeds 5196500 + i). KL's own sources and noises as above.
+  2. **Always in**:
+     - KL with the pre-D-187 LF solve: LF pulse only, the classic aspiration, the new `lf_legacy` option.
+     - CHIMERA's own renders: D-186's driver `clip` mode, 2.85 s, seeds 5196000 + i.
+     - The cascade with D-023's coupling: train_v2c's config (`docs/synth_sets/train_v2c2.index.json` without `coupling_full_poles`), with `p_tube` 1, since the coupling only acts on tube clips.
+  3. **Channel**: every clip through teacher v3's channel augmentation, one draw per recipe shared by every cell (`default_rng([5196, i])`), so cells differ only in their parts.
+  4. **Frames**: up to 15 Parakeet frames and 20 teacher frames per clip, against stage 1's 60, to keep 3900 clips in memory for the fits. One pass per clip gives both trunks' rows (teacher v3's voicing, sonorance and h, and Parakeet's states).
+  5. **Weights and folds**: each of the 39 sets carries equal total weight, f0-weighted to the real sex within it; all negatives together weigh as much as the real frames. Folds are grouped by recipe index across cells, and real frames by speaker.
+  6. **Reported parts**:
+     - Leave-level-out discriminators: D_p2 only, speechocean762 adults, inner cross-validation (no outer folds), scoring all five comparisons.
+     - The factorial's own realness per cell, and each part's main effect: D_p2's and D_h2's out-of-fold scores.
 
 ## D-197 (registered 2026-12-06, Hannah: "I only held off on D-197 since we were intially planning on testing it against the stage 2 discriminator. Now that we're not doing that there's no point holding off."; drafted as D-196, renumbered when D-196 went to the discriminators; first asked: "Could you draft the noise entry first since that's the one we know has the biggest effect on the discriminator test (as it's posed with the current trunk and training sets anyway)?", after asking about "the non-interactive tube that made up part of the mix that teacher v3.1 trained on"; seen beforehand: D-186 to D-195 and their results; D-196 registered with its amendment 1, nothing of it run; nothing of any clip below): turbulence-like aspiration on train_v2's non-interactive clips
 
