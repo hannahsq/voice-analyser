@@ -8302,3 +8302,46 @@ Synthetic and training only; descriptive.
   - **Measures**: harmonic levels by `backend.harmonics.harmonic_amplitudes` at the clip's nominal f0 on frames 10 to n-10 (the steady part), the median per harmonic. ΔH1-H2 is signed (recovered minus `source_h_db`); the rule uses its absolute value. The level error compares H2-H8 levels re H1 below 4 kHz. β and ripple are `render.source_qc` with the true F1-F4, medians over the steady frames.
   - **Ties**: when the best good-enough method isn't the current one and the current one is also good enough, the bootstrap (2000, over vowels) is of the difference in median level error; the new method wins only if the 95 % interval lies wholly below 0.
   - **Real voices**: D-202's 200 picks per material (seed 5202), the tracker's stored analyses; IAIF, QCP-FB (SEDREAMS from the recording's median voiced f0) and the tracks method on the whole recording; per recording and f0 band (below 250, 250-350, 350 Hz and up, at least 5 frames), the median |β| and ripple over voiced frames, then the median over recordings.
+
+## D-206 (registered 2026-12-07, Hannah: "That seems like a good approach, would you be able to register it and start implementation while we wait for D-205?"; the length comparison is hers, added before registration: "It might be interesting to compare whether using the model's reported length would perform better/differently"; drafted the same day at "As for D-204, it makes sense that it's not completely static given that it's in a dynamic system. Would you be able to draft the follow-up as D-206?"; seen beforehand (D-205's results not yet): D-204's result (speaker-average dips 2.6-3.6 dB deep, moving 170-240 Hz between front and back vowels, 102-133 Hz between F2 halves), D-202's example spectra): does the piriform zero move predictably within a speaker, so that a dynamic prior can describe it?
+
+- *Why*:
+  - D-204 found a dip in 3.5-6.5 kHz in real voices beyond its null, but not a fixed one: it moves between front and back vowels by more than its 150 Hz bar. A speaker average blurs a moving zero into a shallow dip, and lets another valley win.
+  - The fossae change shape with larynx height and pharynx width, which change with the vowel and with pitch, so a zero that moves is expected. The question for the synthesiser becomes whether it moves **predictably**: a speaker's centre plus a dependence on the vowel (F1, F2) and on f0, with a small remainder. That is a prior a synthesiser can draw from, and a target a model can learn.
+- **Material**: as D-204 (training speakers for the prior, validation speakers as the replicate), with its cached labels (Zeroth's MFA phones, VocalSet's file vowels) and its noise gate.
+- **The unit: a speaker's vowel at a pitch.** Per speaker, frames are grouped into cells:
+  - **vowel**: Zeroth's MFA vowel phones (/i e ɛ ɐ ʌ o u ɨ/, the middle half of each vowel interval, at least 50 ms long); VocalSet's file vowel (a e i o u);
+  - **f0 band**: the speaker's f0 terciles (from their kept frames). VocalSet's many pitches make this a real covariate; Zeroth's narrower range makes it a weak one.
+  - Each cell's spectrum is D-204's (gated frames, normalised, power-averaged) and needs at least 150 kept frames. Averaging within a cell still spreads the harmonic comb across the cell's own pitch range.
+- **The notch, tracked through a speaker's cells**:
+  - in each cell, up to three candidate dips in 3.5-6.5 kHz (local minima of the residual against the ±400 Hz running median, each at least 1 dB deep, at least 300 Hz apart);
+  - the speaker's track: one candidate per cell, chosen to minimise the spread around the speaker's fitted model below (iteratively: start from the deepest candidate per cell, fit, re-pick the candidate nearest the fit, refit; at most 10 rounds). This lets a weaker zero beat a deeper valley that moves differently;
+  - per cell, the chosen notch's frequency, depth and width, and the cell's median tracked F1, F2 and f0.
+- **The model** (per material and sex, over training speakers' cells): notch frequency = speaker intercept + b1 log F1 + b2 log F2 + b3 log f0 + remainder, a mixed model with a random intercept per speaker (the covariates centred within speaker, so the slopes are within-speaker effects).
+  - **Remainder**: its SD, estimated by leaving one vowel out per speaker (predict that vowel's cells from the others).
+  - **Between-speaker spread**: the SD of the intercepts.
+- **Noise floor and recovery** (D-204's renders, extended):
+  - *Null*: D-204's null renders, measured per cell the same way, tracking included (the tracking can make a track out of noise; the null says how tight that track can look by chance). A real cell's notch **counts** if its depth exceeds the 95th percentile of the null cells' chosen depths for that material and sex.
+  - *Recovery*: renders with a moving zero of known behaviour: per frame, zero frequency = a per-speaker centre (D-204's draw) + known slopes on the frame's tracked log F1, log F2 and log f0 (drawn per speaker from ±300 Hz per octave) + no remainder; bandwidth as D-204's draw; the pole 300 Hz above. It goes through `synth.filters.filter_tv` with a time-varying zero row, since `refilter`'s extras are constant.
+- *Decision rule* (training speakers with at least 4 counting cells, per material and sex):
+  - **Dynamic prior** if all hold:
+    1. at least half the speakers' cells count;
+    2. the left-out-vowel remainder SD is at most 150 Hz (D-204's bar, now after the vowel and f0 dependence is removed);
+    3. on the recovery renders, each slope is recovered within ±30 % or ±50 Hz per octave (whichever is wider), and the remainder SD is at most 100 Hz.
+  - Then the prior is: the intercepts' distribution, the slopes with their intervals (speaker bootstrap, 2000), and the remainder SD, per material and sex, in a synthesiser entry of its own.
+  - **Not measurable** otherwise: the synthesiser entry keeps the literature's values (D-204's outcome), and this result is reported beside it.
+  - A slope whose interval includes 0 is still part of a passing prior; it says the zero doesn't follow that covariate.
+- **Channel check**: as D-204, per cell group (the pause spectrum), plus: if the speaker intercepts' interquartile range is under 50 Hz, the recording chain is suspect.
+- *Reported, deciding nothing*:
+  - the slopes compared between VocalSet and Zeroth, and between men and women;
+  - per vowel, the mean offset from the speaker's intercept (the shape of the movement), against the F1-F2 plane;
+  - the share of cells where the tracked candidate isn't the deepest one (how often another valley would have won);
+  - for men (f0 up to 160 Hz, harmonics at most 160 Hz apart), the same track measured on single steady stretches (at least 100 ms, f0 within a semitone), the view Hannah's examples gave: does the per-stretch notch follow the cell model?
+  - the replicate: the validation speakers' remainders and intercepts against the training model.
+  - **Length instead of the vowel (Hannah)**: the same tracking and model with b1 log F1 + b2 log F2 replaced by b_L log L, where L is the cell's median length from (a) teacher v3.1's joint VTL head (seed 2, `d040_5b_s2_b20k`; trained as anatomical length, but probe 10 shows it follows larynx height and lip protrusion with slopes near 1, so within a speaker it moves with articulation), and (b) the uniform tube's apparent length from the tracked F1-F4 (D-202's `apparent_length`). Also (c) both, F1, F2 and v3.1's L. Each is compared with the main model by the left-out-vowel remainder SD, paired by speaker (bootstrap over speakers, 2000), and on the null cells. Neither length has ground truth on real voices; this says only which description the notch follows more tightly. The recovery renders' zero follows F1, F2 and f0, so they don't check the length models' slope recovery.
+- *Caveats*:
+  - The tracking chooses among candidates using the model it fits, so a track can be made out of noise. The null renders go through the same tracking, and rule 1's threshold and rule 2's bar are read against them.
+  - Larynx height isn't measured; f0 and the vowel stand in for it. Singers' larynx strategies differ by technique (VocalSet), which may show as a speaker-by-technique remainder.
+  - Two fossae can give two close zeros; at this resolution they may read as one wider notch, or as two candidates the tracker switches between.
+  - Zeroth's MFA labels come from a model with its own errors; vowels shorter than 50 ms are left out.
+- *Cost*: CPU, plus a GPU pass of teacher v3.1 over D-204's recordings for its length (after any running chain). D-204's recordings measured again into cells, plus the moving-zero recovery renders (about an hour, as D-204). Script `scripts/analysis/d206_piriform_dynamic.py`, report `reports/analysis/d206/`.
