@@ -1,0 +1,23 @@
+D-209: the area pulse's ambiguity given the audio and the true tract. Seed 5209, 400 clips; 77 failed the exactness check (relative error >= 1e-06; max among the rest 9.6e-07). Grid: level x0.4-x2.5 (25), lung pressure 3500-12000 dyn/cm^2 (9).
+
+Valid members per clip: median 106 of 225 (5th-95th pct 60-156); inversion failed on 26.8 % of members, peak out of range on 26.0 %; 40 truths outside the peak range themselves.
+
+Measure      label SD   median ambiguity (ratio)   within +-3 dB of the true level (ratio)
+  oq            0.167      0.062 (0.37)                   0.048 (0.29)
+  sq            0.362      0.570 (1.57)                   0.448 (1.24)
+  gap           0.175      0.194 (1.11)                   0.137 (0.78)
+  close        50.120      1.072 (0.02)                   0.810 (0.02)
+  shape             -      0.137 (shape RMS, no SD)          0.105
+
+Median ambiguity / label SD by group (oq, gap, close; shape RMS)
+  family rosenberg n 100: oq 0.31  gap 1.24  close 0.03  shape 0.126
+  family lf      n 115: oq 0.50  gap 1.23  close 0.02  shape 0.133
+  family chimera n 108: oq 0.34  gap 0.86  close 0.02  shape 0.148
+  f0 < 180       n 122: oq 0.30  gap 0.95  close 0.02  shape 0.112
+  f0 180-350     n 121: oq 0.43  gap 1.17  close 0.02  shape 0.147
+  f0 >= 350      n  80: oq 0.49  gap 1.30  close 0.03  shape 0.166
+  length short   n 112: oq 0.37  gap 1.19  close 0.02  shape 0.139
+  length mid     n 104: oq 0.40  gap 1.14  close 0.02  shape 0.151
+  length long    n 107: oq 0.33  gap 1.08  close 0.02  shape 0.128
+
+Decision rule: median ambiguity / label SD under 0.5 for oq, gap, close: oq 0.37, gap 1.11, close 0.02 -> not identifiable enough: the labels need a convention; A2/A3 judged on re-rendered audio
