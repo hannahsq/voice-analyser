@@ -8126,3 +8126,30 @@ Synthetic and training only; descriptive.
 - *Saved per clip* (Hannah, for plots against length, f0 and the like): both families' best fits and errors (LF's Rd; CHIMERA's tension and breathiness at the clip's body scale), the winner, the clip's tracked median f0 and formants, its length estimate, its noise-to-voice ratio, the drawn jitter and shimmer, and C's drawn contour parameters. In the cache and in `reports/analysis/d202/fits.csv` (no audio, nothing per speaker beyond the store's own ids).
 - *Aside* (Hannah, 2026-12-07): a teacher trained on source-interactive clips (roadmap item 12) would let this comparison use a coupled renderer instead of the cascade. Worth revisiting then.
 - *Cost*: 400 recordings × 5 arms, CPU (the fit grid is small); features for 2000 clips (GPU, about 10 min, vtl-mri warned); scoring with stored discriminators refitted as D-196's code does (about 30 min GPU, mostly D_h). Script `scripts/analysis/d202_resynth_source.py`, chain `d202.sh`, report `reports/analysis/d202/`.
+- **Amendment 1** (2026-12-07, the implementation; seen: a smoke test on the unregistered seed 9202, 3 recordings per material, which ran every step; nothing of seed 5202):
+  - **Correction, Zeroth's material**: the draft said D_p's Zeroth discriminator was fitted on different speakers. It wasn't. `zeroth_korean_val_d16k` is built from `test_data_01`, the same 10 speakers and recordings D-045's and D-196's Zeroth real rows come from.
+    - The discriminators against Zeroth (reported only) score resynthesised copies of their own real class, so their rows on the Zeroth material are in-sample, and the report marks them so.
+    - The deciding discriminator (speechocean762 adults) never saw Zeroth, so the rule is unaffected. VocalSet's discriminator was fitted on the training singers, so the VocalSet material is held out as registered.
+  - *Recordings*: 200 per store, from `default_rng([5202, material])` over the store's sorted file list (the store's file index). A is re-rendered from the store's analysis cache (teacher v2's, `data/resynth/analysis/<corpus>/bd90516ef923d592`) with the store's own config and variant-0 generator `[0, file index, 0]`. On the smoke clips it reproduces the stored audio (correlation 0.99999999; the store is int16).
+  - *Every arm shares the cuts and the QC*: a clip is kept only where every arm kept it. The real ceiling is the recording cut at the same points, scaled as the store scales clips (peak 0.9).
+  - *Fit*:
+    - The recovered source's harmonic levels re H1 (`backend.harmonics`, 40 harmonics) on the clip's voiced sonorant frames (at most 150, evenly spaced), harmonics 2 and up below 4 kHz, mean squared dB error over every (frame, harmonic).
+    - CHIMERA's candidates are its steady comb at level 1 (steady, as registered), with a nominal glottis for the clip's length: the middle of `sample_glottis`'s ranges, scaled with the length. They are tabulated per 1 cm length bin from 10 to 20 cm.
+    - The clip's length is its formants' apparent length: median tracked F1-F4 against the uniform tube's spacing, least squares through the origin, clipped to 10-20 cm. It also sets CHIMERA's body scale and is saved for plotting.
+    - A clip with nothing to fit gets LF at Rd 1, counted as winner "none".
+  - *B's source*:
+    - The cascade's harmonic path with no poles, on the tracker's f0 (gaps interpolated) and voicing (5 ms smoothing), with jitter and shimmer drawn from `[5202, material, file, clip, 1]`.
+    - The aspiration is D-200's fitted model for LF winners and D-196's CHIMERA preset (its D-200-anchored form) for CHIMERA winners, with no level draw; only its shape and timing matter.
+    - *The noise level*: the aspiration's gain is set so that the source's 1-5 kHz inter-harmonic to harmonic energy ratio (2048-point Hann frames on the tracker's f0) equals the recovered source's. The measure reads f0 movement and jitter as noise too, but it does so on both sides of the match, since B shares the recording's f0 track. Where B's voiced part alone already reads noisier, the gain is 0 (counted).
+    - *The level*: then matched per 10 ms frame to the recovered source (median of 5 frames). The synthetic source replaces the recovered one on voiced frames only, through the stores' 20 ms ramp, so sonorant but unvoiced frames keep the recovered source.
+  - *C*:
+    - **C keeps B's aspiration gain** rather than re-matching its own. On a drawn f0 contour the measure's f0-movement term differs from the recording's, so re-matching would move the noise level between B and C. Keeping the gain changes only the contours.
+    - The drawn f0 is `_f0_contour` alone (no register steps).
+    - The drawn tracks cover the whole clip. Outside the sonorant stretches the cross-fade restores the recording, as registered.
+    - Draws are from `[5202, material, file, clip, 3]`; the synthesis generator `[..., 2]` is shared by B and C, so their jitter, shimmer and noise draws are identical.
+  - *Scoring*:
+    - Every clip is scored by each sex's discriminator (D-196's convention, f0-weighted to the discriminator's real corpus); that is the deciding form. Each sex's own clips alone are reported as "matched sex".
+    - Discriminators are refitted without the outer folds (scoring only).
+    - Parakeet rows follow D-196 stage 1's rule (up to 60 per clip), teacher rows D-045's (up to 60), through the channel draw `[5059, clip id]`.
+    - Clip ids are material × 10⁶ + file × 100 + clip.
+  - *Saved per clip*: `fits.csv` (the fits, length, f0, formants, noise-to-voice ratio, aspiration gain, jitter and shimmer, IAIF share, C's draws) goes to `reports/analysis/d202/` with the report.
