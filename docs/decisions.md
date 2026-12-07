@@ -8035,3 +8035,11 @@ Synthetic and training only; descriptive.
   - *Non-uniqueness pairs* exclude pairs from the same speaker draw. The F1-F5 variant uses the clips with an F5 below 7600 Hz, compared with F1-F4 on the same clips.
   - *The shuffle null* runs on the deciding targets, for probe 1 and for 2a and 2b on C with seed 2's checkpoint.
   - *Parakeet*: clip means of layers 0-5 over D-196's frames (teacher v3's voicing), all of them (no cap).
+- **Amendment 2** (2026-12-07, Hannah: "Could you add the amendment please? It doesn't change the registered rules and it's the first thing we'd run if the results was flagged anyway."; seen: the smoke test of amendment 1 (seed 9203, 60 clips), in which the 2b flag fired on every deciding target for both checkpoints and v3.1's F1 sat 70-220 cents from the closed poles on C against 14-36 on U; nothing of seed 5203): the tube's own acoustic formants, reported beside 2b. The decision rule is unchanged.
+  - *Why*: the coupling moves the acoustic formants away from the closed tube's poles, so part of 2b's fall on C may not be a misreading. Replacing v3.1's readings with the tube's true acoustic formants separates the two.
+  - *Labels*: C's acoustic formants are the tract's poles with the glottis open at the clip's mean glottal area over its voiced frames (`coupling.open_poles`, continued from the closed poles; F1-F5 move). That is D-078's cycle-mean label, taken at the mean area rather than linearised. The area is captured from the coupled render itself, so the audio is unchanged (checked bit for bit on the smoke clips). U's acoustic formants are the closed poles, since it has no feedback. A clip whose continuation fails for any of F1-F4 is left out of this comparison only.
+  - *Reported*:
+    - 2b\*: the same ridge on the acoustic F1-F4 and B1-B4, per arm.
+    - share\* = (2a − 2b\*) on C − (2a − 2b\*) on U, per checkpoint, with the 95 % bootstrap over speaker draws.
+    - C's acoustic shift from the closed poles in cents, and v3.1's readings against the acoustic formants by f0 band.
+  - *How to read it*: if 2b\* holds up on C where 2b falls, the flag is v3.1's reading. If share\* agrees with the registered share, the flag doesn't change the verdict.

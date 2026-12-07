@@ -95,6 +95,27 @@ def _labels(held: dict, c) -> dict:
             "f0": float(np.median(f0[v])) if v.any() else np.nan}
 
 
+def _acoustic(held: dict, seen: dict, c) -> dict:
+    """Amendment 2: the coupled tube's acoustic formants, as the poles of the tract with the glottis open at the clip's
+    mean glottal area over its voiced frames (`coupling.open_poles`, continued from the closed poles; F1-F5 move, the
+    rest as closed). U's acoustic formants are the closed poles (no feedback). D-078's cycle-mean label, taken at the
+    mean area rather than linearised."""
+    from voice_analyser_synth.synth import coupling, sampler
+    freqs, bws, info = held["v"]
+    spk = held["spk"]
+    Fa, Ba = freqs.copy(), bws / spk.bw_scale
+    area = seen["area"]
+    v = np.repeat(c.labels["voiced"], 160)[: len(area)]
+    a_mean = float(area[: len(v)][v].mean()) if v.any() else np.nan
+    if np.isfinite(a_mean) and a_mean > 0:
+        shape = sampler._target_shape(spk, info)
+        fo, bo = coupling.open_poles(shape, a_mean, seen["glottis"], freqs, bws / spk.bw_scale)
+        Fa[: len(fo)], Ba[: len(bo)] = fo, bo  # a pole whose continuation fails is NaN (the clip drops from 2b*)
+    else:
+        Fa[:], Ba[:] = np.nan, np.nan
+    return {"Fa": Fa, "Ba": Ba, "area_mean": a_mean}
+
+
 def _one(args):
     k, t, out = args
     j = TARGETS_PER * k + t
@@ -105,9 +126,19 @@ def _one(args):
     from voice_analyser_synth.synth import interactive, sampler
     cfgs = _cfgs()
     clips = {}
+    seen: dict = {}
+    orig_render = interactive.render
+
+    def render_wrap(area_cm2, responses, block_target, block_w, glottis, *a, **kw):  # amendment 2: C's glottal area
+        seen["area"], seen["glottis"] = np.asarray(area_cm2), glottis
+        return orig_render(area_cm2, responses, block_target, block_w, glottis, *a, **kw)
     with _steady(k, t) as held:
         for a in arms:
-            clips[a] = sampler.generate(k, cfgs[a], SEED, labels=False)
+            interactive.render = render_wrap if a == "C" else orig_render
+            try:
+                clips[a] = sampler.generate(k, cfgs[a], SEED, labels=False)
+            finally:
+                interactive.render = orig_render
     for a in ("C", "U"):  # the clip's own tract, held throughout
         tg = clips[a].meta["tube"]["targets"]
         assert all(abs(d["q1"] - held["v"][2]["q1"]) < 1e-12 for d in tg), "target not steady"
@@ -116,6 +147,7 @@ def _one(args):
         ok = np.isfinite(fk[:, 0])
         assert np.allclose(fk[ok, :4], held["v"][0][None, :4], rtol=1e-6), "cascade poles differ from the steady target"
     d = _labels(held, clips["C"])
+    d.update(_acoustic(held, seen, clips["C"]))
     d["residual"] = float(interactive.residual_oscillation(clips["C"].audio, clips["U"].audio))
     for a, c in clips.items():
         np.savez(out / "clips" / a / f"{j:05d}.npz", audio=c.audio.astype(np.float32), voiced=c.labels["voiced"])
@@ -480,6 +512,34 @@ def probe(out: Path):
     res["verdict"] = {"ceiling": ceiling, "ceil": ceil, "interaction": inter_ck, "mixed": mixed, "text": verdict,
                       "flag_2b": flag}
 
+    # ---- amendment 2: the tube's own acoustic formants in place of v3.1's readings (reported, deciding nothing)
+    Fa, Ba = lab["Fa"][keep, :4], lab["Ba"][keep, :4]
+    fin = np.all(np.isfinite(Fa) & np.isfinite(Ba), 1)
+    sub, gs = np.flatnonzero(fin), g[fin]
+    lines += ["", f"Amendment 2: the tube's acoustic formants (C: the poles at the clip's mean voiced glottal area; U: the "
+              f"closed poles) in place of v3.1's readings; {int(fin.sum())} of {len(keep)} clips with all four "
+              "(R^2 of 2b*, ridge on the same features; share* = (2a - 2b*) on C - (2a - 2b*) on U [95 % bootstrap])"]
+    lines.append("   C's acoustic formants against the closed poles, median |shift| in cents: "
+                 + "  ".join(f"F{i + 1} {np.median(1200 * np.abs(np.log2(Fa[fin, i] / F[fin, i]))):.0f}" for i in range(4)))
+    Xstar = {"C": design(Fa[fin], Ba[fin]), "U": design(F[fin, :4], B[fin, :4])}
+    bsub = list(_speaker_boot(gs, np.random.default_rng([SEED, 4])))
+    for t in TARGETS:
+        y = Y[t][fin]
+        pstar = {a: oof(Xstar[a], y, gs) for a in ("C", "U")}
+        res[f"a2|2bstar|{t}"] = [_r2(y, pstar["C"]), _r2(y, pstar["U"])]
+        row = [f"2b* C {_r2(y, pstar['C']):.3f} U {_r2(y, pstar['U']):.3f}"]
+        for ck in CKPTS:
+            ca, ua = preds[(ck, "C", t)][0][fin], preds[(ck, "U", t)][0][fin]
+
+            def stat(ix):
+                yy = y[ix]
+                return (_r2(yy, ca[ix]) - _r2(yy, pstar["C"][ix])) - (_r2(yy, ua[ix]) - _r2(yy, pstar["U"][ix]))
+            e = stat(np.arange(len(y)))
+            lo, hi = np.percentile([stat(ix) for ix in bsub], [2.5, 97.5])
+            res[f"a2|share|{ck}|{t}"] = [e, lo, hi]
+            row.append(f"{ck} share* {e:+.3f} [{lo:+.3f}, {hi:+.3f}]")
+        lines.append(f"   {t:5s}: " + "  ".join(row))
+
     # ---- reported
     lines += ["", "Reported, deciding nothing", "R^2 by f0 band (probe 1 F1-F4; s2 2a/2b on C and U)"]
     f0 = lab["f0"][keep]
@@ -526,14 +586,18 @@ def probe(out: Path):
             f = feats[("s2", a)]
             row.append(f"s2 {a} h {roc_auc_score(con, cross_val_predict(clf, f['h'][keep], con, groups=g, cv=GroupKFold(5), method='predict_proba')[:, 1]):.3f}")
         lines.append("   " + "  ".join(row))
-    lines.append("v3.1 (s2) readings against the closed tube's poles: median |log ratio| in cents, F1-F4, by f0 band")
+    lines.append("v3.1 (s2) readings against the closed tube's poles (and, for C, against its acoustic formants, "
+                 "amendment 2): median |log ratio| in cents, F1-F4, by f0 band")
     for a in ("C", "U"):
         Fr = feats[("s2", a)]["F"][keep]
         cents = 1200 * np.abs(np.log2(Fr / F[:, :4]))
+        cents_a = 1200 * np.abs(np.log2(Fr / Fa))
         for lo_, hi_ in F0_BANDS:
             m = (f0 >= lo_) & (f0 < hi_)
             if m.sum():
-                lines.append(f"   {a} f0 {lo_}-{hi_}: " + "  ".join(f"F{i + 1} {np.median(cents[m, i]):.0f}" for i in range(4)))
+                extra = ("   (acoustic: " + "  ".join(f"F{i + 1} {np.nanmedian(cents_a[m & fin, i]):.0f}" for i in range(4)) + ")"
+                         if a == "C" and (m & fin).any() else "")
+                lines.append(f"   {a} f0 {lo_}-{hi_}: " + "  ".join(f"F{i + 1} {np.median(cents[m, i]):.0f}" for i in range(4)) + extra)
     text = "\n".join(lines)
     print(text)
     (out / "d203.txt").write_text(text + "\n", encoding="utf-8")
