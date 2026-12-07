@@ -8026,3 +8026,12 @@ Synthetic and training only; descriptive.
   - Steady clips have no articulation, so dynamic cues (formant transitions) aren't tested.
   - h is 128-dimensional, pooled per clip. A frame-level probe might find more; the clip mean is the cheap first look.
 - *Cost*: 2 × 5000 interactive renders plus 1000 cascade (CPU, about an hour); teacher features for 11000 clips (GPU, about 10 min, vtl-mri warned); Parakeet features for C and U (GPU, about 15 min); probes (CPU, minutes). Script `scripts/analysis/d203_tract_probe.py`, chain `d203.sh`, report `reports/analysis/d203/`.
+- **Amendment 1** (2026-12-07, the implementation; seen: a smoke test on the unregistered seed 9203, 60 clips, which ran every step; nothing of seed 5203):
+  - *Steady clips*: `sampler.generate(k, ...)` for speaker draw k, with `tube.sample_target` replaced for the clip by one target drawn from `default_rng([5203, k, 203, t])` (larynx and lip changes drawn, not imposed; no glottis), so all three arms hold the same tract. Clip j = 2k + t. 1.5 s (`duration_s` (1.5, 1.5)).
+  - *No nose*: `p_nasal` 0 in every arm, as the entry says the clips have none. The cascade arm keeps train_v2's subglottal pair.
+  - *Configurations*: D-196 stage 2's cells `tube_c.chi.turb.story` (C), `tube_u.chi.turb.story` (U) and `cascade.lf.asp.story` (K).
+  - *Labels*: probe 1's bandwidths are the closed tube's own (before the speaker's `bw_scale`, which only the cascade applies). The epilarynx area is the mean area of sections 1-6 (about 2.4 cm at Story's size). Clip f0 is the median of the clip's voiced f0.
+  - *Probe 2*: teacher v3.1's `ckpt_020000.pt` (seeds 2 and 1). Frames are those v3.1 itself calls voiced and sonorant. 2b's ridge uses probe 1's features (log F, log B, the pairwise log ratios of F) built from v3.1's readings.
+  - *Non-uniqueness pairs* exclude pairs from the same speaker draw. The F1-F5 variant uses the clips with an F5 below 7600 Hz, compared with F1-F4 on the same clips.
+  - *The shuffle null* runs on the deciding targets, for probe 1 and for 2a and 2b on C with seed 2's checkpoint.
+  - *Parakeet*: clip means of layers 0-5 over D-196's frames (teacher v3's voicing), all of them (no cap).
