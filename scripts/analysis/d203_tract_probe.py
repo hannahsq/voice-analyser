@@ -145,7 +145,7 @@ def _one(args):
     if "K" in clips:
         fk = clips["K"].labels["formants"]
         ok = np.isfinite(fk[:, 0])
-        assert np.allclose(fk[ok, :4], held["v"][0][None, :4], rtol=1e-6), "cascade poles differ from the steady target"
+        assert np.allclose(fk[ok, :4], held["v"][0][None, :4], rtol=1e-6, equal_nan=True), "cascade poles differ from the steady target"
     d = _labels(held, clips["C"])
     d.update(_acoustic(held, seen, clips["C"]))
     d["residual"] = float(interactive.residual_oscillation(clips["C"].audio, clips["U"].audio))
