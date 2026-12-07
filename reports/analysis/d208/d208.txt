@@ -1,0 +1,95 @@
+D-208: inverting a Story tube shape from F1-F4. D-203's 4619 kept clips (seed 5203); grid 25 x 25 x 14 (pharynx ratio 0.65-1.30). Intervals: 95 % bootstrap over speaker draws (1000). Errors: inversion minus today's uniform-tube shortcut (negative = inversion better).
+
+Arm (a) closed poles: 4619 of 4619 fitted; F1-F4 fit error median 19.0 cents RMS
+   shape R^2: q1 0.824  q2 0.811  phar 0.725  oral 0.290  L 0.965   epilarynx |log ratio| median 0.166 (relative to mean area 0.167)
+   F5-F8 median |cents| (inversion / uniform): F5 34 / 100  F6 38 / 147  F7 49 / 124  F8 62 / 109; clip mean 54 / 123, diff -69.3 [-71.3, -67.2] (n 4529; 0 clips where the fitted shape has no pole below 9000 Hz for a true one, counted at that limit)
+   transfer function RMS dB (inversion / cascade): median 2.00 / 4.84, mean 2.54 / 5.27, diff -2.73 [-2.83, -2.63]
+   second solution within 10 cents: 83.0 % of clips (median normalised q distance 0.00)
+     f0 0-180        n 1499: F5-F8 diff   -69.2 cents, TF diff -2.47 dB, q1 R^2 0.821, fit 14.6 cents
+     f0 180-350      n 1116: F5-F8 diff   -67.8 cents, TF diff -2.75 dB, q1 R^2 0.824, fit 20.3 cents
+     f0 350-10000    n 2004: F5-F8 diff   -70.3 cents, TF diff -2.91 dB, q1 R^2 0.826, fit 20.5 cents
+     length short    n 1528: F5-F8 diff   -64.9 cents, TF diff -4.47 dB, q1 R^2 0.811, fit 28.1 cents
+     length mid      n 1534: F5-F8 diff   -79.2 cents, TF diff -0.94 dB, q1 R^2 0.838, fit 15.8 cents
+     length long     n 1557: F5-F8 diff   -63.7 cents, TF diff -2.78 dB, q1 R^2 0.823, fit 10.6 cents
+     constriction    n  662: F5-F8 diff   -26.9 cents, TF diff -1.01 dB, q1 R^2 0.716, fit 32.3 cents
+     pg or pm        n 2356: F5-F8 diff   -67.4 cents, TF diff -2.67 dB, q1 R^2 0.820, fit 19.3 cents
+     none of those   n 1954: F5-F8 diff   -79.5 cents, TF diff -3.10 dB, q1 R^2 0.848, fit 17.5 cents
+   cascade with the true closed B1-B4: TF median 4.93 dB; inversion minus it -2.67 [-2.79, -2.56]
+
+Arm (b) acoustic (coupled): 4616 of 4619 fitted; F1-F4 fit error median 22.3 cents RMS
+   shape R^2: q1 0.704  q2 0.757  phar 0.566  oral 0.272  L 0.808   epilarynx |log ratio| median 0.185 (relative to mean area 0.186)
+   F5-F8 median |cents| (inversion / uniform): F5 130 / 207  F6 135 / 261  F7 123 / 243  F8 126 / 225; clip mean 137 / 229, diff -92.1 [-93.7, -90.2] (n 4527; 12 clips where the fitted shape has no pole below 9000 Hz for a true one, counted at that limit)
+   transfer function RMS dB (inversion / cascade): median 6.08 / 6.09, mean 6.11 / 6.43, diff -0.32 [-0.40, -0.24]
+   second solution within 10 cents: 86.0 % of clips (median normalised q distance 0.00)
+     f0 0-180        n 1497: F5-F8 diff   -96.3 cents, TF diff -0.35 dB, q1 R^2 0.720, fit 17.8 cents
+     f0 180-350      n 1116: F5-F8 diff   -90.8 cents, TF diff -0.62 dB, q1 R^2 0.702, fit 22.8 cents
+     f0 350-10000    n 2003: F5-F8 diff   -89.6 cents, TF diff -0.13 dB, q1 R^2 0.692, fit 24.3 cents
+     length short    n 1527: F5-F8 diff   -77.2 cents, TF diff -1.92 dB, q1 R^2 0.632, fit 30.0 cents
+     length mid      n 1533: F5-F8 diff  -100.8 cents, TF diff +0.96 dB, q1 R^2 0.727, fit 19.0 cents
+     length long     n 1556: F5-F8 diff   -97.2 cents, TF diff -0.00 dB, q1 R^2 0.749, fit 11.9 cents
+     constriction    n  661: F5-F8 diff   -70.2 cents, TF diff +0.08 dB, q1 R^2 0.595, fit 35.5 cents
+     pg or pm        n 2354: F5-F8 diff   -92.0 cents, TF diff -0.36 dB, q1 R^2 0.699, fit 21.9 cents
+     none of those   n 1953: F5-F8 diff   -96.1 cents, TF diff -0.34 dB, q1 R^2 0.726, fit 21.9 cents
+
+Arm (c) v3.1 s2 on U: 4619 of 4619 fitted; F1-F4 fit error median 18.5 cents RMS
+   shape R^2: q1 0.791  q2 0.784  phar 0.692  oral 0.272  L 0.939   epilarynx |log ratio| median 0.170 (relative to mean area 0.166)
+   F5-F8 median |cents| (inversion / uniform): F5 35 / 101  F6 39 / 145  F7 52 / 124  F8 64 / 108; clip mean 60 / 127, diff -67.1 [-69.3, -65.0] (n 4529; 7 clips where the fitted shape has no pole below 9000 Hz for a true one, counted at that limit)
+   transfer function RMS dB (inversion / cascade): median 2.23 / 4.97, mean 2.83 / 5.40, diff -2.58 [-2.67, -2.48]
+   second solution within 10 cents: 82.9 % of clips (median normalised q distance 0.00)
+     f0 0-180        n 1499: F5-F8 diff   -68.4 cents, TF diff -2.47 dB, q1 R^2 0.812, fit 13.8 cents
+     f0 180-350      n 1116: F5-F8 diff   -65.0 cents, TF diff -2.64 dB, q1 R^2 0.796, fit 19.7 cents
+     f0 350-10000    n 2004: F5-F8 diff   -67.3 cents, TF diff -2.62 dB, q1 R^2 0.772, fit 20.2 cents
+     length short    n 1528: F5-F8 diff   -60.5 cents, TF diff -4.21 dB, q1 R^2 0.770, fit 27.3 cents
+     length mid      n 1534: F5-F8 diff   -77.2 cents, TF diff -0.83 dB, q1 R^2 0.814, fit 15.4 cents
+     length long     n 1557: F5-F8 diff   -63.2 cents, TF diff -2.70 dB, q1 R^2 0.788, fit 10.4 cents
+     constriction    n  662: F5-F8 diff   -27.3 cents, TF diff -0.96 dB, q1 R^2 0.649, fit 30.0 cents
+     pg or pm        n 2356: F5-F8 diff   -65.4 cents, TF diff -2.54 dB, q1 R^2 0.796, fit 18.6 cents
+     none of those   n 1954: F5-F8 diff   -76.5 cents, TF diff -2.92 dB, q1 R^2 0.809, fit 17.0 cents
+
+Arm (d) v3.1 s2 on C: 4614 of 4619 fitted; F1-F4 fit error median 22.6 cents RMS
+   shape R^2: q1 0.582  q2 0.632  phar 0.452  oral 0.107  L 0.710   epilarynx |log ratio| median 0.199 (relative to mean area 0.202)
+   F5-F8 median |cents| (inversion / uniform): F5 106 / 179  F6 118 / 237  F7 113 / 227  F8 125 / 221; clip mean 132 / 219, diff -87.2 [-89.3, -85.1] (n 4525; 88 clips where the fitted shape has no pole below 9000 Hz for a true one, counted at that limit)
+   transfer function RMS dB (inversion / cascade): median 5.55 / 6.05, mean 5.64 / 6.43, diff -0.79 [-0.88, -0.71]
+   second solution within 10 cents: 86.9 % of clips (median normalised q distance 0.00)
+     f0 0-180        n 1499: F5-F8 diff   -95.8 cents, TF diff -0.76 dB, q1 R^2 0.596, fit 20.7 cents
+     f0 180-350      n 1115: F5-F8 diff   -83.0 cents, TF diff -1.25 dB, q1 R^2 0.637, fit 22.3 cents
+     f0 350-10000    n 2000: F5-F8 diff   -83.1 cents, TF diff -0.57 dB, q1 R^2 0.540, fit 23.7 cents
+     length short    n 1526: F5-F8 diff   -68.9 cents, TF diff -2.41 dB, q1 R^2 0.584, fit 29.3 cents
+     length mid      n 1534: F5-F8 diff   -92.4 cents, TF diff +0.61 dB, q1 R^2 0.648, fit 19.5 cents
+     length long     n 1554: F5-F8 diff   -99.0 cents, TF diff -0.60 dB, q1 R^2 0.513, fit 15.7 cents
+     constriction    n  660: F5-F8 diff   -59.6 cents, TF diff -0.35 dB, q1 R^2 0.380, fit 32.5 cents
+     pg or pm        n 2353: F5-F8 diff   -86.3 cents, TF diff -0.79 dB, q1 R^2 0.589, fit 22.3 cents
+     none of those   n 1953: F5-F8 diff   -93.6 cents, TF diff -0.88 dB, q1 R^2 0.614, fit 22.3 cents
+
+Arm (c1) v3.1 s1 on U: 4618 of 4619 fitted; F1-F4 fit error median 18.5 cents RMS
+   shape R^2: q1 0.786  q2 0.785  phar 0.699  oral 0.253  L 0.938   epilarynx |log ratio| median 0.167 (relative to mean area 0.165)
+   F5-F8 median |cents| (inversion / uniform): F5 36 / 102  F6 40 / 146  F7 51 / 125  F8 65 / 109; clip mean 61 / 127, diff -66.4 [-68.5, -64.3] (n 4528; 5 clips where the fitted shape has no pole below 9000 Hz for a true one, counted at that limit)
+   transfer function RMS dB (inversion / cascade): median 2.22 / 4.96, mean 2.83 / 5.40, diff -2.57 [-2.67, -2.47]
+   second solution within 10 cents: 83.6 % of clips (median normalised q distance 0.00)
+     f0 0-180        n 1499: F5-F8 diff   -68.4 cents, TF diff -2.45 dB, q1 R^2 0.811, fit 14.4 cents
+     f0 180-350      n 1115: F5-F8 diff   -65.2 cents, TF diff -2.63 dB, q1 R^2 0.806, fit 19.4 cents
+     f0 350-10000    n 2004: F5-F8 diff   -65.6 cents, TF diff -2.62 dB, q1 R^2 0.757, fit 20.1 cents
+     length short    n 1527: F5-F8 diff   -58.2 cents, TF diff -4.21 dB, q1 R^2 0.772, fit 27.6 cents
+     length mid      n 1534: F5-F8 diff   -77.0 cents, TF diff -0.81 dB, q1 R^2 0.807, fit 15.6 cents
+     length long     n 1557: F5-F8 diff   -63.6 cents, TF diff -2.69 dB, q1 R^2 0.780, fit 10.3 cents
+     constriction    n  662: F5-F8 diff   -25.3 cents, TF diff -0.95 dB, q1 R^2 0.654, fit 29.6 cents
+     pg or pm        n 2355: F5-F8 diff   -65.2 cents, TF diff -2.54 dB, q1 R^2 0.794, fit 18.6 cents
+     none of those   n 1954: F5-F8 diff   -75.7 cents, TF diff -2.91 dB, q1 R^2 0.802, fit 17.4 cents
+
+Arm (d1) v3.1 s1 on C: 4619 of 4619 fitted; F1-F4 fit error median 23.1 cents RMS
+   shape R^2: q1 0.550  q2 0.616  phar 0.470  oral 0.114  L 0.735   epilarynx |log ratio| median 0.201 (relative to mean area 0.206)
+   F5-F8 median |cents| (inversion / uniform): F5 106 / 181  F6 118 / 238  F7 112 / 228  F8 123 / 220; clip mean 131 / 219, diff -88.0 [-90.2, -85.9] (n 4529; 82 clips where the fitted shape has no pole below 9000 Hz for a true one, counted at that limit)
+   transfer function RMS dB (inversion / cascade): median 5.56 / 6.05, mean 5.65 / 6.42, diff -0.77 [-0.86, -0.68]
+   second solution within 10 cents: 87.4 % of clips (median normalised q distance 0.00)
+     f0 0-180        n 1499: F5-F8 diff   -96.7 cents, TF diff -0.69 dB, q1 R^2 0.582, fit 21.6 cents
+     f0 180-350      n 1116: F5-F8 diff   -84.0 cents, TF diff -1.28 dB, q1 R^2 0.607, fit 23.3 cents
+     f0 350-10000    n 2004: F5-F8 diff   -83.6 cents, TF diff -0.55 dB, q1 R^2 0.494, fit 23.9 cents
+     length short    n 1528: F5-F8 diff   -69.1 cents, TF diff -2.39 dB, q1 R^2 0.565, fit 29.7 cents
+     length mid      n 1534: F5-F8 diff   -94.9 cents, TF diff +0.60 dB, q1 R^2 0.589, fit 19.8 cents
+     length long     n 1557: F5-F8 diff   -98.6 cents, TF diff -0.53 dB, q1 R^2 0.496, fit 15.6 cents
+     constriction    n  662: F5-F8 diff   -60.3 cents, TF diff -0.38 dB, q1 R^2 0.406, fit 32.4 cents
+     pg or pm        n 2356: F5-F8 diff   -87.3 cents, TF diff -0.77 dB, q1 R^2 0.545, fit 22.8 cents
+     none of those   n 1954: F5-F8 diff   -94.7 cents, TF diff -0.84 dB, q1 R^2 0.585, fit 22.9 cents
+
+Decision rule
+  1. arm (a): F5-F8 pass, transfer function pass, q1 R^2 0.824 vs 0.869 fail, q2 R^2 0.811 vs 0.879 fail, phar R^2 0.725 vs 0.916 fail -> NOT usable from exact formants (rule 3: a learned tract head)
