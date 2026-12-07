@@ -1,0 +1,21 @@
+D-210: the no-ripple prior on D-209's family. 323 clips (D-209's exact ones); 0 skipped (fewer than 4 harmonics in 1000-7000 Hz); 323 paired with the convention (nominal pressure 7750 dyn/cm^2, peak area nearest the nominal glottis's).
+
+Median |error| against the truth   ripple prior   convention   family median
+  gap |error|                         0.079          0.057        0.050
+  oq |error|                          0.025          0.015        0.015
+  sq |error|                          0.229          0.155        0.129
+  shape RMS vs the truth's cycle      0.090          0.067        0.065
+
+gap/peak, prior minus convention (paired median): +0.029 [+0.017, +0.040]
+the truth's score in the lowest quarter of its family: 22.9 % of clips (median percentile 0.61)
+selected members: level x0.40-x1.46 (median x0.63); pressure 3500-12000 dyn/cm^2 (median 12000)
+
+By group (median |gap/peak error|: prior / convention; truth in lowest quarter)
+  family rosenberg n 100: 0.080 / 0.048; 18 %
+  family lf      n 115: 0.073 / 0.050; 23 %
+  family chimera n 108: 0.083 / 0.070; 27 %
+  f0 < 180       n 122: 0.091 / 0.047; 14 %
+  f0 180-350     n 121: 0.077 / 0.061; 23 %
+  f0 >= 350      n  80: 0.041 / 0.077; 36 %
+
+Decision rule: not useful (prior beats the convention on gap/peak) -> A2 takes a stated convention; the criterion is dropped
