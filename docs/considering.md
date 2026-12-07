@@ -311,6 +311,18 @@ Gathered 2026-10-29 (Hannah, after D-045 to D-047): D-045 found real and synthet
     - the interaction's flow shape.
   - The uncoupled tube still gains, less (−23.2 → −20.6 / −22.3 → −20.2), which hints at the variation more than the loop. That's one comparison.
   - *A possible entry*: CHIMERA's per-cycle variation in the cascade (its area track's cycle-by-cycle shape and amplitude, not the steady comb), and possibly the uncoupled tube's flow shape, against D-195's steady option, scored by D_p2. It matters because the cascade carries every training set.
+- **The tube as resynthesis renderer, and the synthesiser's own ceiling** (2026-12-07; Hannah, after D-202).
+  - *What we know*: on speech, full resynthesis still leaves about 0.4 of the train_v2 → real gap (D-202, the material's own discriminator); on singing about 0.15. The synthesiser's parts (source family, aspiration model) moved the scale almost nothing in the cascade. A renderer can cap the realism any controller reaches with it.
+  - *The interaction test*: start from D-202's B (a fitted glottal area, not the recovered flow, which already has the real interaction in it and would count it twice):
+    - **B_cascade**: D-202's arm B;
+    - **B_tube_U**: the same area pulse through the interactive tube, uncoupled, each frame's tract from the tracked formants;
+    - **B_tube_C**: the same, coupled.
+    - C − U is the interaction's realism; U − B_cascade the renderer change alone.
+  - *The tract without a trained head*: D-203 found Story's parameters well determined by the closed tube's formants (R² 0.92-0.97). A per-frame inversion from the tracked formants to q1, q2 and the length, fitted on D-203's cached clips, can drive the tube for the test. In the coupled arm it should match the acoustic formants (D-203 amendment 2), which sit a median 110 cents from the closed poles. A tube-controller head is worth training if the test shows a gain (roadmap item 12).
+  - *Other cheap ceilings*:
+    - **The pipeline's own cost**: D-202's A without the perturbation (the identity resynthesis, D-026's fixed point), against A. How much of the remaining gap is the perturbation and the cascade refilter?
+    - **The synthesiser driven by real controls**: B with every frame synthetic (no cross-fade to the recording outside the sonorant stretches; frication and whisper from the synthesiser, on the recording's voicing and envelope). That is the synthesiser's ceiling with a perfect controller; B minus it is what the real consonants carry.
+  - *Cheap approximations still belong in the synthesiser* (Hannah): a feature the resynthesiser carries implicitly (the piriform sinuses' ripple stays in the recovered source) can still be modelled and predicted in the synthesiser.
 
 ## Heads
 
