@@ -7957,3 +7957,72 @@ Synthetic and training only; descriptive.
     - D_h's large D-194 gain wasn't about the level at all. It marks the classic aspiration specifically (its character, the train_v2 aspiration D_h's negatives carry), and is otherwise flat for women. That is D-196's circularity, shown directly.
     - Hannah's listening agrees with D_p: the turbulence sounds less healthy.
   - **What follows (as registered)**: stage 2 runs as registered; D_p2 judges its noise cells too.
+
+## D-203 (registered 2026-12-07, Hannah: "That looks good to me, sould you be able to register it and start on the script?"; drafted 2026-12-06 and revised 2026-12-07 at her questions: "Interesting, are we approaching this all wrong, do you think? Should we be predicting an area function alongside or instead of the formants and bandwidths?", then "Could you draft the probe?", then on the revision "Yes please, that should hopefully give us the information we need to decide whether it's worth it or not"; seen beforehand: D-162's length oracle, D-196, D-201, the renderer audit of 2026-12-06 (not yet written up); nothing of the probes below): how much of the tract shape do the formants determine, and does the audio carry more through the source-tract interaction?
+
+*Status*: registered 2026-12-07, before anything ran. The first draft (2026-12-06) rendered every clip as tube poles through the cascade, whose audio holds nothing about the tract beyond its poles; Hannah asked why that solver, and the coupled and uncoupled tube arms replaced it (see "Why the coupled tube").
+
+- *Why*:
+  - The reconstruction renderer's largest gaps (the source-tract interaction, nasal and subglottal pole-zero pairs) are things a tube describes and a resonator cascade doesn't. The outcomes aim (laryngeal surgery) is about anatomy: the pharynx segment and the larynx's height.
+  - So a tract description predicted beside the formants could serve M4's renderer and the outcome measure at once.
+  - Even a tract head that knows nothing beyond the formants could help M4: driving a more realistic renderer from a few tract parameters constrains the outputs to shapes a tract can make, which may make the reconstruction loss more effective (Hannah, 2026-12-07). That is a hypothesis for the design entry, not something this probe tests.
+  - But an area function isn't determined by the audio: different shapes give the same formants. A tract head is worth designing only if the acoustics constrain a low-dimensional tract description well. It is worth more if the audio carries tract information beyond the formants.
+  - Two probes, no training, in the style of D-162's oracle.
+- *Why the coupled tube*:
+  - A closed, non-nasal tube driven by a fixed source is all-pole, so audio made from its poles (the cascade) or from an uncoupled waveguide carries nothing about the tract beyond those poles. A probe on it can only measure how precisely the trunk reads them, plus the poles above F4.
+  - The tract's input impedance loads the glottal flow when source and tract are coupled. That impedance depends mostly on the area near the glottis (the epilarynx and lower pharynx), which is the region the outcomes aim cares about. So that's where information beyond the formants could come from.
+  - The design therefore renders every clip twice on the same tube, coupled and uncoupled. The difference isolates the interaction, and nothing else changes.
+- **Clips** (fresh seed 5203; the tube's own parameterisation, so every tract parameter has an exact label):
+  - **Steady clips**: one tube target held per clip (no articulation, no keyframe blending), so each clip's labels are constants. 1.5 s each, train_v2's speaker, voice and f0 draws, `tube.sample_target` with train_v2's settings (constrictions 15 %, larynx and lip changes as drawn).
+  - **5000 clips**, from 2500 speaker draws with two targets each. Folds are grouped by speaker draw.
+  - **Arms** (paired; the same target, source draw, f0 track and noise seed):
+    - **C, coupled**: the interactive tube with CHIMERA's pulse and D-194's turbulence (`interactive_coupled=True`, the gain from cache/d194/calib.json), D-196 stage 2's most real tube.
+    - **U, uncoupled**: the same with `interactive_coupled=False`.
+    - **K, cascade (reported only)**: the tube's poles through the cascade (D-195's "tube poles") with train_v2's classic aspiration, for 1000 of the clips. It measures readout precision on the material v3.1 knows best.
+  - All arms go through teacher v3's channel augmentation (`[5059, i]`).
+  - *Dropped*: clips whose coupled render oscillates (D-193's residual over 0.01, from `interactive.residual_oscillation(C, U)`), from every arm. The count is reported.
+- **Targets** (per clip, from the draw):
+  - Story's mode coefficients **q1, q2** (the vowel shape);
+  - the **total length L**;
+  - the **pharynx length** (sections 1-22 of `build_shape` at the clip's pharynx ratio, larynx change included);
+  - the **oral length** (the rest);
+  - the **larynx change pg** and the **lip change pm**;
+  - the **epilarynx area** (the mean area of the sections nearest the glottis, the ones the input impedance depends on most; reported, since its spread in Story's family may be small);
+  - the **constriction**: present or not; for those with one, its location lc and area ac (reported only, since few clips have one).
+- **Probe 1, the information ceiling (no audio)**: from the clip's exact F1-F4 and B1-B4 (the closed tube's poles), predict each target.
+  - Model: gradient-boosted trees and a ridge on log F and B with pairwise ratios. The better on inner cross-validation is kept per target.
+  - Reported as held-out R² (5 folds by speaker draw) and RMSE against the target's own spread.
+  - Also with F1-F3 only, F1-F5, and F1-F4 plus the true f0: how much each adds.
+  - *Non-uniqueness, directly*: pairs of clips whose F1-F4 all lie within 2 %, and how far apart their q1, q2 and pharynx lengths are, against random pairs.
+- **Probe 2, what v3.1's trunk hears**: on each arm's audio, through teacher v3.1 (`d040_5b_s2_b20k`; seed 1's checkpoint beside it).
+  - **2a**: a ridge on the trunk's encoder features (D_h's h, mean over the clip's voiced, sonorant frames).
+  - **2b**: the same probe on the model's own F1-F4 and B1-B4 readings (medians over the same frames).
+  - **Beyond the readings**, per arm: Δ = 2a − 2b.
+  - **The interaction's share**: Δ_C − Δ_U, paired over clips. U's Δ is what the trunk reads more precisely than it reports; C's adds whatever the coupling carries.
+- **Noise floor**: each probe repeated with the targets shuffled across speaker draws (20 shuffles; their 95th percentile R²). The two checkpoints' spread is the seed floor for probe 2.
+- *Decision rule* (on q1, q2 and the pharynx length, the three a tract head would need; intervals by bootstrap over speaker draws, 1000):
+  - **Ceiling**: probe 1's held-out R² on all three is at least 0.6, and above its shuffle null.
+  - **Interaction-borne information**: Δ_C − Δ_U is at least 0.05 in R², with its 95 % interval above 0, on at least two of the three, for both checkpoints.
+  - The four outcomes:
+    - ceiling fails, interaction fails: the acoustics leave the tract mostly to the prior. A tract head could still be tried as a renderer constraint (Hannah's point above), but it would be a prior, and its design entry must say so;
+    - ceiling holds, interaction fails: a tract head is a structural prior tied to the formants. Its value is the renderer and the reconstruction loss; it is no better an outcome measure than the formants. Its own design entry;
+    - interaction holds (either way on the ceiling): the coupled audio carries tract information a formant head cannot report. A tract head is a candidate for M4 (renderer, nasal gate, outcome measure), and the trunk already hears some of it. Its own design entry;
+    - mixed across targets or checkpoints: reported, Hannah's call.
+- *Reported, deciding nothing*:
+  - Δ_U and Δ_K: does the trunk read the poles better than it reports, on the tube and on the cascade.
+  - Each target's R² by f0 band (< 180, 180-350, ≥ 350 Hz) and by sex group (the tract length's thirds). The interaction is expected to be stronger at high f0, where harmonics sit near F1.
+  - The epilarynx area's R² per arm.
+  - Parakeet's layers 0-5 in place of h for 2a (D-196's features), on C and U.
+  - The constriction's presence AUC.
+  - How far C's acoustic formants (v3.1's readings) sit from the closed tube's poles, by f0 band.
+- *What this leaves out*:
+  - Real voices: no exact tract exists outside MRI. A check on vtl-mri's dev speakers (MRI midline lengths against the probe) would be its own entry, dev only, under the MRI firewall.
+  - The nasal port and the subglottal coupling: KL has both and labels for the port, but the steady tube clips have neither. KL is a follow-up if this passes, kept out here to change one thing at a time.
+  - Whether a tract head actually helps the reconstruction loss: that needs training, in the design entry.
+- *Caveats*:
+  - The tract family is Story's two modes plus the synthesiser's perturbations. A probe can only find what that family varies, and real tracts vary in ways it doesn't. A high ceiling here is necessary, not sufficient.
+  - The interaction's strength is the interactive tube's (D-193's load, CHIMERA's pulse). If the tube's coupling is stronger or weaker than real voices', Δ_C − Δ_U is too.
+  - v3.1 has seen little coupled-tube audio, so 2b may read C worse than U. 2a and 2b come from the same model on the same clips, so Δ stays fair, but a worse 2b on C inflates Δ_C. Reported: 2b's R² on C against U. If it falls by more than 0.05 the interaction verdict is flagged.
+  - Steady clips have no articulation, so dynamic cues (formant transitions) aren't tested.
+  - h is 128-dimensional, pooled per clip. A frame-level probe might find more; the clip mean is the cheap first look.
+- *Cost*: 2 × 5000 interactive renders plus 1000 cascade (CPU, about an hour); teacher features for 11000 clips (GPU, about 10 min, vtl-mri warned); Parakeet features for C and U (GPU, about 15 min); probes (CPU, minutes). Script `scripts/analysis/d203_tract_probe.py`, chain `d203.sh`, report `reports/analysis/d203/`.
