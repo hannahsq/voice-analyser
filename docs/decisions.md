@@ -8177,3 +8177,62 @@ Synthetic and training only; descriptive.
 - **Hannah's call** (2026-12-07): the real contours matter on the discriminator that matches the material, and the singing reversal is the speech discriminator judging singing. Her division of labour between resynthesiser and synthesiser: "realness that comes from the presice source shape (rather than from a good approximation), and how the instrument is used is left up to the resynthesiser. That shouldn't stop us from adding good, cheap approximations - just because the piriform sinuses would show up as a ripple in the resynthesised source and thus show up in the resynthesised sample, doesn't mean we shouldn't add it to the synthesiser and predict its contribution".
   - *On the normalised scale* (0 = the train_v2 cascade, 1 = real; D_p2 and D_h2 by the material's own discriminator), full resynthesis reaches 0.5-0.6 on speech and about 0.8 on singing, B about 0.45-0.6, C 0.1-0.4. C keeps the recording's timing, envelope and consonants as well as its fitted source.
   - *Also*: the synthesiser can impose its own limit on the realism any controller reaches, and cheap tests of that limit could change this split. The tube as resynthesis renderer is one (`considering.md`, "The tube as resynthesis renderer").
+
+## D-204 (registered 2026-12-07, Hannah: "The running median is probably fine for now. Would you be able to register and start on implementation?"; drafted the same day at her request, "Could you add the requirements and draft the piriform measurement for me? I'm guessing that we might want to use a voicing-based noise-gate or something similar to avoid background noise effects in zeroth.", then revised at "We can probably use MFA as a second source of vowel identity in Zeroth (at least to flag potential inconsistencies), VocalSet probably has less vowel variety but I'm not sure if that would be a problem per-se since they have more pitches."; seen beforehand: D-202's 8 example spectra (`runs/d202_examples/spectra/`, VocalSet and Zeroth validation recordings, not committed), where Hannah saw narrow notches near 4.1-4.3 kHz in three men's clips and a plausible wider one near 5.1 kHz in a woman's; nothing of the training voices below): where is the piriform fossa zero in real voices, and can we measure it well enough to set a synthesis prior?
+
+- *Why*:
+  - Hannah wants the final v3.x model to estimate the piriform zero (roadmap item 12). A model can only learn it from clips that have it, and no synthesiser makes it (`considering.md`, "Side branches of the lower tract are missing from synthesis"). CHIMERA's man has one at about 4.1 kHz, and Dang & Honda (JASA 1997) place it at 4-5 kHz in men.
+  - A synthesiser prior needs its real spread (frequency, depth and width, per sex) and whether it stays put within a speaker as the vowel changes (anatomy) or moves (a dip between formants).
+  - Synthesis priors may only be fitted on training pools, so the prior comes from the training speakers; the validation speakers replicate it.
+- **Material** (training pools only, never an evaluation set):
+  - **Prior**: VocalSet's 15 training singers (7 women, 8 men) and Zeroth's 104 training speakers (63 women, 41 men; numeric ids and recorded sex only), every recording in the stores (`vocalset_train_d16k`, `zeroth_korean_train_d16k`), with the stores' cached analyses (teacher f0, voicing, sonorant mask, F1-F4).
+  - **Replicate**: the validation speakers (VocalSet 5, Zeroth 10), measured the same way, reported beside the prior.
+- **The measure**, per speaker, on the recording itself (not the recovered source, so no inverse filter can make or fill a notch):
+  - *Frames*: the tracker's voiced, sonorant frames with f0 (the stores' thresholds); 40 ms Hann, 10 ms hop, 2048-point FFT (7.8 Hz bins).
+  - *Noise gate* (Hannah's):
+    - per recording, a background spectrum: the mean power of its pause frames (neither voiced nor sonorant, at or below the recording's 20th percentile of frame energy). A recording with fewer than 20 pause frames is left out, and counted;
+    - per frame and bin, power minus that background, floored at 0;
+    - a frame is kept if its 3-7 kHz band after subtraction is at least 10 dB above the background's.
+    - This removes steady room noise and tones. A background that isn't steady is not helped.
+  - *Speaker spectrum*: each kept frame normalised to its 0.3-3 kHz power, then power-averaged over the speaker's frames, in dB. Averaging over vowels and pitches smears the formants and the harmonic comb; a fixed zero stays where it is. Speakers with fewer than 500 kept frames are reported but left out of the prior and the rule.
+  - *The notch*:
+    - the trend is the spectrum's running median over ±400 Hz;
+    - the residual is the spectrum minus the trend;
+    - the candidate is the residual's deepest point in 3.5-6.5 kHz: its **frequency**, its **depth** (dB below the trend) and its **width** (where the residual comes back up to half the depth).
+  - *Within-speaker constancy*: the speaker's frames split into front and back vowels, each half measured the same way (the notch searched within ±500 Hz of the whole-speaker one); |Δf| between halves. The vowel's identity comes from outside the tracker (Hannah):
+    - **VocalSet**: the file name's vowel (95 % of training files end in a, e, i, o or u). /i e/ against /o u/; /a/ and unlabelled files left out of the split. Fewer vowels than speech, but many more pitches per vowel.
+    - **Zeroth**: Montreal Forced Aligner phones (`korean_mfa` acoustic model, the patched dictionary as D-063 used; Zeroth isn't aligned yet, so this is a new alignment of the training store's files). Front /i e ɛ/ against back /u o ʌ ɯ/ (long variants with them); /a ɐ/ and every other phone left out. Words the dictionary lacks stay unaligned; their share is reported.
+    - **Second read, both materials**: the split at the speaker's median tracked F2. Its agreement with the label split is reported per speaker; speakers where the two disagree on more than a third of the labelled frames are flagged.
+- **Noise floor and recovery** (from the same training recordings):
+  - *Null*: each recording re-rendered without any zero:
+    - the source is LF, fitted to the recording's recovered source (D-202's fit, LF family only, over its voiced sonorant frames), on the tracker's f0, with D-202's arm B rendering: jitter and shimmer drawn in train_v2's ranges, D-200's fitted aspiration at the recovered source's noise ratio, level matched per frame. Zero outside voiced frames;
+    - the tract is the recording's own tracks, unperturbed, with the renderer's uniform-tube poles above F4 (`resynth.tracks.perturb` with every perturbation set to none), through `resynth.render.refilter`;
+    - then Gaussian noise shaped to the recording's background spectrum, at its level, over the whole recording.
+    - It is measured by the same pipeline, per speaker. A real notch **counts** if its depth exceeds the 95th percentile of the null speakers' depths for that material and sex.
+  - *Recovery*: the null's renders with one zero-pole pair added through `refilter`'s `extras` (zero at 3.8-5.5 kHz, bandwidth 80-400 Hz, both log-uniform; a pole 300 Hz above it at bandwidth 300 Hz; drawn per speaker). Reported: detection rate and frequency error. Rule 3 uses the inserted zeros whose measured depth lies within ±3 dB of the real counted speakers' median depth (material and sex).
+  - Seed 5204 for every draw. Smoke runs use another seed through `D204_SEED`, as D-202 and D-203 did.
+- *Decision rule* (training speakers with at least 500 kept frames, per sex and material):
+  - **Measurable** if all three hold:
+    1. at least half the speakers have a notch that counts;
+    2. among them, the median within-speaker |Δf| (the label split) is at most 150 Hz;
+    3. recovery finds at least 80 % of inserted zeros within ±100 Hz at the real median depth.
+  - Then the prior is set from those speakers (frequency, depth and width: median and interquartile range), in a synthesiser entry of its own.
+  - **Not measurable** otherwise: the synthesiser entry takes the literature's values (Dang & Honda for men; for women whatever the literature supports), marked as such.
+  - Women are expected to be harder: their notch looked wider and shallower in the example spectra, and Story's MRI comparison found the woman's sinuses poorly defined. "Not measurable" for women alone is a result, not a failure of the measure.
+- **Channel check** (a notch from the microphone or the room isn't anatomy), per material and sex:
+  - the across-speaker spread of the counted notches' frequencies: an interquartile range under 50 Hz points at the recording chain;
+  - the pause spectrum (before subtraction) measured the same way: if it has a counting notch within ±150 Hz of the voice's in more than half the speakers, the chain is suspect.
+  - Either flag stops that material and sex going into the prior; it is reported.
+- *Reported, deciding nothing*:
+  - notch frequency against apparent tract length (F1-F4 spacing) and against median f0;
+  - VocalSet by technique, since laryngeal posture may change the fossae;
+  - the replicate: whether the validation speakers' medians fall inside the training interquartile ranges;
+  - Zeroth on vowel frames only (the MFA labels), beside the main measure;
+  - per speaker, the kept frames and recordings after the noise gate.
+- *Caveats*:
+  - One zero per speaker. The left and right fossae can give two close zeros, which at this resolution may read as one wider notch.
+  - The running median absorbs part of a broad notch, so wide, shallow zeros (like the women's candidate) are under-read. Recovery at bandwidths up to 400 Hz measures how much.
+  - A valley between two resonances inside the ±400 Hz window also reads as a notch. The null calibrates that, but with the renderer's uniform-tube upper poles, which Hannah found sit on real dips more than peaks (roadmap item 12); the vowel split is the other guard, weaker in men, whose F4 and F5 move little with the vowel.
+  - The tracker's voicing and sonorant mask decide the frames, so nasals and liquids are inside the main measure. Nasal zeros fall mostly below 3.5 kHz, but not always.
+  - The noise gate removes steady background only. Zeroth's recording conditions vary by speaker.
+- *Cost*: CPU only. About 7,100 recordings (5,750 training, 1,320 validation), each measured, then rendered and measured twice (null, recovery); the MFA alignment of about 3,650 Zeroth files (training and validation stores). Script `scripts/analysis/d204_piriform.py`, chain `scripts/analysis/chains/d204.sh`, report `reports/analysis/d204/`.
