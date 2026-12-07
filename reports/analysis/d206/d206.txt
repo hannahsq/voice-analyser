@@ -1,0 +1,85 @@
+D-206: the piriform zero tracked through speaker x vowel x f0-tercile cells (seed 5206; D-204's renders, seed 5204).
+Cells: at least 150 kept frames. Candidates: up to 3 dips >= 1.0 dB, >= 300 Hz apart, in 3500-6500 Hz. Model: notch = speaker intercept + slopes (Hz per octave) on log2 covariates, within-speaker.
+
+vocalset, men (training: 8 speakers, 120 cells, 120 with candidates):
+  null: 95th percentile of chosen depths 2.56 dB
+  rule 1: counting cells 0.74 -> holds
+  model on 89 counting cells of 8 speakers (>= 4 counting cells each):
+    slopes (Hz/oct, 95 % speaker bootstrap): F1 -55 [-193, +59]; F2 +1 [-87, +102]; f0 -105 [-247, +12]
+    intercepts: median 6025 Hz [IQR 5829-6488], SD 339 Hz
+  rule 2: left-out-vowel remainder SD 239 Hz -> fails
+  rule 3: recovery over 8 speakers: slope error / tolerance, median F1 2.00, F2 0.93, f0 0.57; remainder SD 75 Hz -> fails
+    (reported: pooled slopes on the recovery -66, +75, +117; mean drawn -50, +37, +16)
+  channel: intercepts' IQR 659 Hz; pause spectrum dip within 150 Hz of the intercept in 0 of 8 speakers
+  -> NOT MEASURABLE
+  reported: cells where the tracked candidate isn't the deepest 0.53
+  reported: the null tracked as real, left-out-vowel remainder SD 672 Hz (all cells counted)
+  reported: per vowel, mean offset from the speaker intercept (Hz) [median F1, F2]: a -1383 [649, 1075] (n 16); e -1278 [503, 1585] (n 15); i -1275 [363, 1926] (n 20); o -1339 [553, 1144] (n 19); u -1248 [414, 2116] (n 19)
+  reported: steady stretches (6223 with candidates): nearest candidate minus the cell model, median |.| 216 Hz, within 150 Hz 0.36; median depth 16.7 dB
+  replicate (validation, 3 speakers): remainder SD with the training slopes 240 Hz; intercepts median 5556 Hz (0.33 inside the training IQR)
+  reported, length in place of the vowel (left-out-vowel remainder SD; paired by speaker against the main model, mean difference of per-speaker RMS, 95 % bootstrap):
+    len_v31 (Lv, f0): null p95 2.66 dB, counting 0.72, slopes Lv +171 [-139, +814], f0 -115 [-253, +11], remainder SD 240 Hz; vs main +0 Hz [-11, +13] over 8 speakers
+    len_app (La, f0): null p95 2.58 dB, counting 0.73, slopes La -42 [-436, +337], f0 -98 [-242, +20], remainder SD 232 Hz; vs main -4 Hz [-11, +4] over 8 speakers
+    vowel_and_v31 (F1, F2, Lv, f0): null p95 2.56 dB, counting 0.75, slopes F1 +193 [+31, +309], F2 +112 [-2, +217], Lv +1346 [+821, +2063], f0 -314 [-425, -194], remainder SD 217 Hz; vs main -14 Hz [-46, +22] over 8 speakers
+
+vocalset, women (training: 7 speakers, 105 cells, 105 with candidates):
+  null: 95th percentile of chosen depths 3.60 dB
+  rule 1: counting cells 0.53 -> holds
+  model on 56 counting cells of 7 speakers (>= 4 counting cells each):
+    slopes (Hz/oct, 95 % speaker bootstrap): F1 +636 [+197, +1123]; F2 -476 [-615, -290]; f0 -437 [-583, -322]
+    intercepts: median 7870 Hz [IQR 7455-8052], SD 463 Hz
+  rule 2: left-out-vowel remainder SD 336 Hz -> fails
+  rule 3: recovery over 7 speakers: slope error / tolerance, median F1 1.33, F2 0.41, f0 1.11; remainder SD 59 Hz -> fails
+    (reported: pooled slopes on the recovery +66, -23, +105; mean drawn +11, -33, +80)
+  channel: intercepts' IQR 597 Hz; pause spectrum dip within 150 Hz of the intercept in 0 of 7 speakers
+  -> NOT MEASURABLE
+  reported: cells where the tracked candidate isn't the deepest 0.48
+  reported: the null tracked as real, left-out-vowel remainder SD 617 Hz (all cells counted)
+  reported: per vowel, mean offset from the speaker intercept (Hz) [median F1, F2]: a -2706 [697, 1275] (n 5); e -2987 [646, 1779] (n 10); i -3456 [460, 2262] (n 11); o -2844 [623, 1167] (n 13); u -2822 [558, 1142] (n 17)
+  replicate (validation, 2 speakers): remainder SD with the training slopes 359 Hz; intercepts median 7451 Hz (0.50 inside the training IQR)
+  reported, length in place of the vowel (left-out-vowel remainder SD; paired by speaker against the main model, mean difference of per-speaker RMS, 95 % bootstrap):
+    len_v31 (Lv, f0): null p95 3.60 dB, counting 0.48, slopes Lv +35 [-4537, +756], f0 -59 [-197, +117], remainder SD 278 Hz; vs main -38 Hz [-150, +102] over 6 speakers
+    len_app (La, f0): null p95 3.60 dB, counting 0.52, slopes La +932 [-2275, +2599], f0 -69 [-231, +161], remainder SD 375 Hz; vs main +33 Hz [-120, +191] over 6 speakers
+    vowel_and_v31 (F1, F2, Lv, f0): null p95 3.60 dB, counting 0.53, slopes F1 +626 [-174, +1339], F2 -360 [-653, +71], Lv +629 [-1186, +5867], f0 -438 [-584, -139], remainder SD 385 Hz; vs main +46 Hz [-8, +113] over 7 speakers
+
+zeroth, men (training: 24 speakers, 215 cells, 215 with candidates):
+  null: 95th percentile of chosen depths 3.04 dB
+  rule 1: counting cells 0.60 -> holds
+  model on 117 counting cells of 13 speakers (>= 4 counting cells each):
+    slopes (Hz/oct, 95 % speaker bootstrap): F1 +470 [+245, +661]; F2 +186 [+69, +300]; f0 -283 [-492, -83]
+    intercepts: median 1034 Hz [IQR 846-1430], SD 403 Hz
+  rule 2: left-out-vowel remainder SD 244 Hz -> fails
+  rule 3: recovery over 11 speakers: slope error / tolerance, median F1 0.80, F2 1.24, f0 0.47; remainder SD 28 Hz -> fails
+    (reported: pooled slopes on the recovery +272, +86, +78; mean drawn +32, -22, +32)
+  channel: intercepts' IQR 584 Hz; pause spectrum dip within 150 Hz of the intercept in 0 of 13 speakers
+  -> NOT MEASURABLE
+  reported: cells where the tracked candidate isn't the deepest 0.42
+  reported: the null tracked as real, left-out-vowel remainder SD 328 Hz (all cells counted)
+  reported: per vowel, mean offset from the speaker intercept (Hz) [median F1, F2]: i +4084 [379, 2058] (n 22); e +4189 [480, 1810] (n 22); ɛ +4267 [521, 1879] (n 7); ɐ +4249 [623, 1338] (n 14); ʌ +4156 [539, 1224] (n 20); o +3991 [443, 963] (n 25); u +3878 [419, 1133] (n 7)
+  reported: steady stretches (5103 with candidates): nearest candidate minus the cell model, median |.| 216 Hz, within 150 Hz 0.37; median depth 11.0 dB
+  replicate (validation, 4 speakers): remainder SD with the training slopes 292 Hz; intercepts median 332 Hz (0.25 inside the training IQR)
+  reported, length in place of the vowel (left-out-vowel remainder SD; paired by speaker against the main model, mean difference of per-speaker RMS, 95 % bootstrap):
+    len_v31 (Lv, f0): null p95 3.04 dB, counting 0.62, slopes Lv -2184 [-3450, -724], f0 -256 [-439, -89], remainder SD 210 Hz; vs main -37 Hz [-59, -16] over 13 speakers
+    len_app (La, f0): null p95 3.04 dB, counting 0.60, slopes La +446 [-101, +990], f0 -530 [-666, -377], remainder SD 207 Hz; vs main -42 Hz [-70, -12] over 13 speakers
+    vowel_and_v31 (F1, F2, Lv, f0): null p95 3.03 dB, counting 0.63, slopes F1 +751 [+477, +1036], F2 +353 [+198, +472], Lv +2196 [-1775, +6972], f0 -72 [-313, +109], remainder SD 248 Hz; vs main +6 Hz [-18, +31] over 13 speakers
+
+zeroth, women (training: 39 speakers, 366 cells, 366 with candidates):
+  null: 95th percentile of chosen depths 3.45 dB
+  rule 1: counting cells 0.60 -> holds
+  model on 202 counting cells of 25 speakers (>= 4 counting cells each):
+    slopes (Hz/oct, 95 % speaker bootstrap): F1 +133 [-2, +247]; F2 +66 [-139, +236]; f0 -146 [-410, +37]
+    intercepts: median 4318 Hz [IQR 3584-4830], SD 704 Hz
+  rule 2: left-out-vowel remainder SD 346 Hz -> fails
+  rule 3: recovery over 25 speakers: slope error / tolerance, median F1 0.82, F2 1.10, f0 0.64; remainder SD 37 Hz -> fails
+    (reported: pooled slopes on the recovery -93, +48, -11; mean drawn -50, +27, +8)
+  channel: intercepts' IQR 1246 Hz; pause spectrum dip within 150 Hz of the intercept in 1 of 25 speakers
+  -> NOT MEASURABLE
+  reported: cells where the tracked candidate isn't the deepest 0.58
+  reported: the null tracked as real, left-out-vowel remainder SD 519 Hz (all cells counted)
+  reported: per vowel, mean offset from the speaker intercept (Hz) [median F1, F2]: i +781 [444, 2573] (n 41); e +759 [585, 2277] (n 46); ɛ +899 [563, 2287] (n 18); ɐ +846 [801, 1656] (n 35); ʌ +828 [673, 1443] (n 40); o +657 [522, 1153] (n 17); u +589 [504, 1349] (n 5)
+  replicate (validation, 4 speakers): remainder SD with the training slopes 387 Hz; intercepts median 3323 Hz (0.25 inside the training IQR)
+  reported, length in place of the vowel (left-out-vowel remainder SD; paired by speaker against the main model, mean difference of per-speaker RMS, 95 % bootstrap):
+    len_v31 (Lv, f0): null p95 3.45 dB, counting 0.60, slopes Lv -2434 [-4409, -340], f0 -147 [-389, +29], remainder SD 329 Hz; vs main -22 Hz [-86, +22] over 24 speakers
+    len_app (La, f0): null p95 3.37 dB, counting 0.63, slopes La +231 [-435, +812], f0 -107 [-339, +58], remainder SD 320 Hz; vs main -32 Hz [-97, +14] over 24 speakers
+    vowel_and_v31 (F1, F2, Lv, f0): null p95 3.45 dB, counting 0.60, slopes F1 +102 [-87, +273], F2 +54 [-259, +300], Lv -1786 [-7810, +1978], f0 -402 [-777, -144], remainder SD 352 Hz; vs main +12 Hz [-7, +31] over 25 speakers
+
