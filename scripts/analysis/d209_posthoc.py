@@ -1,4 +1,6 @@
 """D-209 post hoc (after the result): why clips failed the exactness check, and the ratios against a robust label spread."""
+import sys
+
 import numpy as np
 
 
