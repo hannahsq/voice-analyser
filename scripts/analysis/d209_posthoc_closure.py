@@ -1,4 +1,4 @@
-"""Post hoc: where do the 34 small exactness misses sit (closure? flow near zero?), and does a Newton polish fix them?"""
+"""Post hoc: where do the 34 small exactness misses sit (closure? flow near zero?), as D-187's solver failures did?"""
 import sys
 from concurrent.futures import ProcessPoolExecutor
 
