@@ -126,6 +126,9 @@ What is planned and in what order. Reasons and results go in `decisions.md`; thi
     - *Against source shortcuts*:
       - source family crossed with engine: some tube clips with the cascade's coverage source, and some cascade clips with CHIMERA's comb, so the pulse doesn't identify the engine;
       - a share of clips (about a quarter) with source parameters drawn independently of tract length (CHIMERA's body scale, the glottis, f0), since surgery and voice training change source and tract independently.
+    - *Hannah's requirements for the final v3.x model* (2026-12-07, from D-202's example spectra, `runs/d202_examples/spectra/`, not committed):
+      - **Track the real F5-F8.** Above F4 the cascade's poles are the uniform tube's at the drawn length with 5 % scatter (`synth/tract.py`), and the resynthesis renderer adds the same set from F1-F4's apparent length (`resynth/render.py`). In the recordings Hannah looked at they mostly fall on dips, not peaks. A head for F5-F8 needs training clips whose upper poles don't follow from F1-F4: the tube's and KL's come from the area function (D-203's exact poles are labels). No gold set labels anything above F4, so its evaluation is its own question.
+      - **Estimate the piriform fossa zero.** A narrow notch near 4.1-4.3 kHz in three men's clips (01, 02, 06), steady through vowel changes; in one woman's clip (03) a plausible wider, shallower one near 5.1 kHz. No synthesiser makes it yet (`considering.md`, "Side branches of the lower tract are missing from synthesis"), so it needs synthesiser support and a real prior first: D-204 (drafted) measures it on training voices.
     - *Open*: the noise (D-194's turbulence is favoured only by teacher v3's trunk; D-201 found Parakeet's discriminator prefers less noise); the interactive share and its render budget (residual-oscillation drops, as D-203's 17 of 5000). Its own entry.
 
 ## Paused or down-weighted (2026-10-26)
