@@ -8043,3 +8043,27 @@ Synthetic and training only; descriptive.
     - share\* = (2a − 2b\*) on C − (2a − 2b\*) on U, per checkpoint, with the 95 % bootstrap over speaker draws.
     - C's acoustic shift from the closed poles in cents, and v3.1's readings against the acoustic formants by f0 band.
   - *How to read it*: if 2b\* holds up on C where 2b falls, the flag is v3.1's reading. If share\* agrees with the registered share, the flag doesn't change the verdict.
+- **Result** (2026-12-07; `reports/analysis/d203/d203.txt`; 5000 clips, 17 dropped for residual oscillation, 364 for a missing F4 below 7.6 kHz or no voiced sonorant frames; 4619 kept):
+  - **Ceiling: holds.** From the closed tube's exact F1-F4 and B1-B4: q1 0.919, q2 0.929, pharynx length 0.966. Also L 0.984, oral length 0.921, epilarynx area 0.787. The larynx and lip changes are not recoverable (0.105, 0.036). F5 adds a little (oral 0.949, the larynx change 0.290). The shuffle nulls are all about 0.
+    - *Non-uniqueness*: 228 pairs from different speaker draws have F1-F4 within 2 %. Their tracts differ by 10-24 % of random pairs' spread (q1 0.24, q2 0.20, pharynx 0.16), and the epilarynx by 39 %.
+    - *Within a tract-length third*, the pharynx length's ceiling falls to 0.74-0.82: much of it comes through the total length.
+  - **Interaction (registered): MIXED.**
+    - Share = (2a − 2b on C) − (2a − 2b on U):
+      - seed 2: q1 +0.080 [+0.060, +0.101], q2 +0.039 [+0.022, +0.057], pharynx +0.039 [+0.026, +0.054];
+      - seed 1: q1 +0.081, q2 +0.053 [+0.034, +0.072], pharynx +0.025.
+    - Seed 2 passes on q1 only and seed 1 on q1 and q2, so the checkpoints disagree. By the rule that is Hannah's call.
+    - *The 2b flag fired* on every deciding target for both checkpoints: v3.1's readings predict the tract 0.11-0.16 worse on C than on U.
+  - **Amendment 2 explains the flag.**
+    - The coupling moves C's acoustic formants from the closed poles by a median 110, 47, 73 and 114 cents (F1-F4).
+    - v3.1 reads them better than the closed poles (F1 51-66 cents off the acoustic formants against 67-130 off the poles), but much worse than it reads U (15-19 cents).
+    - The true acoustic formants predict the tract as well on C as the closed poles do on U (2b\*: q1 0.899 against 0.868, q2 0.859 against 0.901, pharynx 0.937 against 0.955).
+    - With them in place of the readings, the share turns negative for every target and both checkpoints: q1 −0.107, q2 −0.049, pharynx −0.074 (seed 2; all intervals below 0).
+  - *Reading*:
+    - The registered share's positive part is v3.1 misreading coupled formants, which its h partly keeps. It is not tract information beyond the formants: the coupled tube's acoustic formants carry at least as much as the trunk does.
+    - So on this evidence the outcome is in substance "ceiling holds, interaction fails": a tract head would be a structural prior tied to the formants.
+    - share\* compares h with exact formants, which no model reads. A negative share\* says the trunk holds nothing beyond them; it doesn't prove the audio holds nothing.
+  - *Reported*:
+    - v3.1 is markedly worse on all coupled audio: 2a q1 0.74 on C against 0.82 on U, pharynx 0.85 against 0.94. The gap is largest above 350 Hz.
+    - Parakeet's layers carry much less than h (q1 0.52 on C, 0.62 on U; pharynx 0.35, 0.44).
+    - The constriction's presence: AUC 0.64 from the poles, 0.72 (C) and 0.79 (U) from h.
+  - *What follows*: Hannah's call (the rule says mixed).
