@@ -8509,3 +8509,42 @@ Synthetic and training only; descriptive.
     - The reported "second solution within 10 cents" share (83 %, median distance 0.00) mostly counts second starts that refined back onto the first solution (64 %). Distinct solutions (normalised q distance at least 0.25) within 10 cents: 5.0 % on arm (a), 4.4-5.3 % on the others (`scripts/analysis/d208_second.py`, on the fit files in `cache/d208`). So non-uniqueness isn't what costs the shape R^2. More likely it is what the inversion can't see: the speaker's omega warp, area scale and pharynx-ratio prior, which D-203's regressor learned from the sampler's own draws.
     - The criterion and the renderer's needs disagree: the registered shape test fails, while the two acoustic tests the renderer depends on pass by wide margins from exact formants and from v3.1's readings. Whether the path should still take the learned head (rule 3, as registered) or register a new question on the acoustic criteria is Hannah's call; this entry doesn't change the rule.
   - *Note (2026-12-07, after the result; Hannah)*: the path follows rule 3. A learned tract head (roadmap H1, on v3.2's trunk) replaces the inversion: it isn't limited to what F1-F4 carry, and it sidesteps the choice between acoustic and closed-pole formants (arms b and d). v3.2 should therefore store each tube clip's drawn shape (q1, q2, length, pharynx ratio, warp, area scale, pg, pm, constriction) as labels. `roadmap.md`'s path is updated.
+
+## D-209 (2026-12-08, roadmap "Path to driving the interactive tube", step A1, its true-tract arm; Hannah: "start option 2", then "register and run D-209"; seen beforehand: D-207, D-208 and the feasibility checks below, on unregistered seeds 9998-9999): how ambiguous is the glottal area pulse, given the audio and the true tract?
+
+- *Why*: the path's early stop. If the area pulse can't be recovered from audio even with the true tract, the area route fails before any training.
+- *Feasibility (before registering; scratch scripts, unregistered seeds)*:
+  - The coupled loop (`interactive._render`) can be inverted exactly. Deconvolve the lip flow by the tract's U_lips/U_g to get the glottal flow; the load pressure z * U follows. Each sample's area is then the positive root of a cubic: p_t a^3 - rho d u' a^2 - (k_t rho u|u| / 2) a - 12 mu d l^2 u = 0, with p_t the lung pressure less the load pressure. With the true tract, lung pressure, glottis and level, the area comes back to machine precision. Analysis by synthesis (Nelder-Mead on the Rosenberg family) instead stalled in local minima, 3-10 % waveform error on 2 of 3 in-family truths.
+  - The level is not a free gain: the loop is nonlinear. At half the true level, one truth's gap/peak read 0.22 for 0.15 (normalised shape RMS 0.10); at x2 the load exceeded the lung pressure and the inversion failed.
+  - Every (level, lung pressure) pair that keeps the area valid is an exact solution: a different pulse that re-renders the same audio. The audio can't choose among them. A ripple criterion (area energy above 0.7 F1) picked levels from x0.5 to x1.3 on 6 truths.
+  - So the question is how wide the family of exact solutions is, against how much pulses vary.
+- **Material**: 400 steady coupled-tube clips (seed 5209), 0.4 s at 16 kHz, no jitter, shimmer or noise.
+  - Tract: Story's shape with q1, q2 uniform over the box (open shapes only, as the sampler's rule), length uniform 10-20 cm, area scale (L/17.46)^2. Responses as D-207's (`tract_responses`, the glottis's sub_scale, sub_gain 1, z roll-off 7 kHz).
+  - Glottis: `coupling.sample_glottis` for the length. f0 log-uniform 80-600 Hz, constant.
+  - Truths in three families, a third each:
+    - Rosenberg-family area (`glottal_area_track` with sq): Rd uniform 0.3-2.7 (te and the gap from it, as the sampler), sq uniform 0.9-2.0 (`interactive_sq`), closure log-uniform 1-3, the return phase on in half;
+    - the LF-derived area pulse (`glottal_area_track`, sq None), Rd uniform 0.3-2.7;
+    - CHIMERA's area track (steady source; tension and breathiness uniform over D-202's grid; body scale for the length), as `interactive.synthesize` builds it.
+- **Procedure**:
+  - Invert each clip at its true level and pressure. This is a check: the area must come back exactly (relative RMS error under 1e-6 over the window), or the clip is reported and dropped.
+  - Then invert over a grid: level x0.4 to x2.5 (25 steps, log) and lung pressure 3,500-12,000 dyn/cm^2 (`sample_glottis`'s range, 9 steps), with the true tract and glottis geometry.
+  - A member is valid if, over the window 0.15-0.35 s, the transglottal pressure stays positive and a non-negative area exists at every sample, and its peak area lies in `sample_glottis`'s range for the length ((0.05-0.22) x (L/17.5)^2 cm^2). The valid members are the family of exact solutions.
+  - The window stops 50 ms before the render's end, where the truncated output corrupts the deconvolution.
+- **Measures**, on the period-synchronous average of the area over 0.25-0.35 s (200 bins per cycle, rotated so the minimum comes first, normalised to its peak):
+  - open quotient: the share of the cycle above min + 10 % of the swing;
+  - speed quotient: opening time over closing time, between those threshold crossings and the peak;
+  - gap/peak;
+  - closing slope: the steepest fall per cycle;
+  - shape RMS against the truth's normalised cycle.
+  - **Ambiguity** per clip: the 5th-95th percentile range of each measure across its valid members. **Label spread**: the SD of each measure across the truths.
+- *Decision rule*:
+  1. **Identifiable enough** if the median ambiguity is under 0.5 of the label spread for open quotient, gap/peak and closing slope, all three. A2 then probes v3.2's trunk with the true area pulses as labels.
+  2. Otherwise the labels need a convention: one member chosen the same way for every clip (fixed nominal pressure, level by a stated rule). A2 and A3 are then judged on re-rendered audio, not on the labels. A1's tracked-tract arm still follows S1.
+- *Reported*:
+  - the speed quotient and shape RMS alongside;
+  - ambiguity by family, f0 band and length third;
+  - the ambiguity among members within +-3 dB of the true level (a real recording's level is unknown by far more);
+  - whether the valid family is bounded by the inversion failing, or only by the peak-area range;
+  - the share of clips whose truth falls outside the peak-area range (kept; their family is still measured).
+- *Caveats*: noise-free and steady, so the best case. Glottal depth and length are held at the truth; they add their own ambiguity (a later arm, if this one passes). The tract is exact here; S1's error comes in A1's second arm.
+- *Cost*: CPU only, minutes. Script `scripts/analysis/d209_area_ambiguity.py`, report `reports/analysis/d209/`.
