@@ -8071,3 +8071,58 @@ Synthetic and training only; descriptive.
   - **Uncoupled clips**: the tract is mostly recoverable from the formants (the ceiling holds) and from v3.1's trunk.
   - **The interactive source**: unclear. train_v2 has no interactive clips (`p_interactive` 0), so v3.1's misreading of coupled formants says nothing about what a trunk trained on them would hear.
   - *What follows*: the question is reopened by a teacher trained with source-interactive clips (a v3.2, which could become v4.0), with the recent bandwidth changes folded in; its own entry. D-203's clips are cached (`cache/d203`), so the probe reruns on that teacher at the cost of the features.
+
+## D-202 (registered 2026-12-07, Hannah: "That looks about as good as we can get with what we have would you be able to register it and start the run?", and "Would you also be able to make sure we have copies of the fitted source parameters saved per clip in case we want to plot them vs other parameters e.g. VTL, f0, etc.?"; drafted 2026-12-06 and revised 2026-12-07 at her questions: "Before we do anything could we try one more discriminator comparison - between the full resynthesis pipeline, and the resynthesis pipeline with a per-clip fitted Chimera or LF source (whichever fits the best)?", then on the revision "Yep, that sounds good to me" to adding a contour arm and to the defaults below; seen beforehand: D-196's stages 1 and 2, D-201, D-203; nothing of any resynthesised clip through a discriminator): how much of resynthesis's realness is the real source, and how much the real contours?
+
+*Status*: registered 2026-12-07, before anything ran. Revised from the 2026-12-06 draft: contour arms added, Hannah's three open choices (noise, cycle variation, fit space) settled at the proposed defaults, the cascade caveat added.
+
+- *Why*:
+  - To Parakeet's discriminators every synthesiser sits about equally far from real speech (D-196 stage 2: 1-4 log-odds between engines and parts against a gap of about 43).
+  - The resynthesised stores keep the recording's own source (inverse-filtered) and its own tracks, replacing only the tract's filter. They are part of every teacher's training mixture, and no discriminator has scored them.
+  - If they sit much closer to real, the question is which of the two real ingredients carries it: the source, or the contours (f0 movement, formant motion). The first points at resynthesis as M4's lever; the second at real-contour recipes for the synthetic sets (`considering.md`, "Realistic contours"; roadmap Later, "Real f0 contours in synthesis").
+- **Material**: the validation resynthesis stores, which no discriminator was fitted on:
+  - `vocalset_val_d16k`: VocalSet's 5 held-out singers, the same recordings stage 1 scored as real;
+  - `zeroth_korean_val_d16k`: Zeroth's validation speakers. D_p is fitted on Zeroth's test split, which has different speakers.
+  - **200 recordings from each**, drawn with seed 5202. Variant 0 of each, with its stored perturbation (the stores' clip generator is seeded by recording and variant), so every arm shares the tract's perturbation, the voicing, the level envelope and the cross-fade.
+- **Arms** (paired over clips; each differs from its neighbour in one ingredient):
+  - **A, full resynthesis**: the stores' pipeline as it is (`resynth.render.render_variant` on the recording's recovered source), re-rendered from the cached analysis.
+  - **B, a fitted source on the real tracks**: the recovered source replaced by a parametric one, fitted per clip, then the same refilter, scaling and cross-fade.
+    - *Fitting*: the recovered source's harmonic levels (`source_qc`'s 40, relative to H1, over the clip's voiced frames, up to 4 kHz) against each candidate's comb, by least squares in dB.
+    - *Candidates*: LF on Fant's line, Rd on a 0.05 grid from 0.3 to 2.7; and CHIMERA's steady pulse (D-195's comb), tension 0.1-0.9 and breathiness 0-0.6 on a 0.05 grid, at the body scale for the clip's tracked length. Off-line LF is left out.
+    - The family with the smaller error wins the clip. Both errors are reported.
+    - *Rendering*: the cascade's source (`voice.synthesize` with no poles: the fitted pulse's harmonics on the tracker's f0 track and voicing). Its level per frame is matched to the recovered source's.
+    - *Cycle variation*: jitter and shimmer drawn per clip in train_v2's ranges. The recovered source's own cycle-to-cycle variation is not kept; that is part of what A − B measures.
+    - *Noise*: D-200's fitted aspiration, its level per clip set to the recovered source's own noise-to-voice ratio (1-5 kHz, voiced frames). Without this, B would be quieter than A, and D-201 found the noise level alone moves D_p's score.
+  - **C, drawn contours**: B's fitted source, noise and renderer, with both the f0 contour and the formant tracks replaced inside the clip's voiced sonorant stretches by ones the sampler draws.
+    - *f0*: `sampler._f0_contour` at the clip's median tracked f0, its kind drawn as train_v2 draws it, on the clip's own voicing.
+    - *Formants and bandwidths*: train_v2's cascade targets (`tract.sample_formants`, `tract.sample_bandwidths`) at train_v2's target rate, joined by its raised-cosine transitions. Each clip's drawn F1-F4 are scaled by one factor so that their geometric mean over the clip matches the tracked one's, so the speaker's formant scale stays.
+    - Outside the sonorant stretches the recording's own tracks and audio stay, as in A and B.
+  - **Reported halves of C**: **C_f0** (drawn f0, real formant tracks) and **C_F** (real f0, drawn formants and bandwidths), to split B − C between pitch and formant motion.
+- **Scoring**: D-196's discriminators as fitted: **D_p2** (stage 2; deciding), D_p, D_h2 and D_h (reported); against speechocean762 adults, Zeroth and VocalSet, per sex. The clips go through teacher v3's channel augmentation (D_h's draw, `[5059, i]`), as every set D-196 scored. The f0-weighted median log-odds, as D-196.
+  - *Ceilings, reported*: the real recordings these clips came from, through the same channel, scored by the same discriminators. For VocalSet's held-out singers these are stage 1's real rows.
+- *Decision rules* (D_p2, speechocean762 adults, channel, per sex; paired over clips, bootstrap 95 % intervals over recordings, 1000), each applied to its difference separately:
+  - **The real source** (A − B) and **the real contours** (B − C):
+    - **matters** if the difference is at least +1 log-odds with its interval above 0 for both sexes, in the VocalSet and the Zeroth material each;
+    - **doesn't matter** if |difference| < 1 with the interval inside ±1.5, for both sexes and both materials;
+    - otherwise mixed, reported as such.
+- *Reported, deciding nothing*:
+  - Where every arm sits on D-196's scale: real, A, B, C, C_f0, C_F, the factorial.
+  - B by winning family (LF, CHIMERA), with how often each wins and its fit error.
+  - A − B and B − C by f0 bin, by VocalSet technique and by IAIF against track inverse filtering.
+  - B − C on Parakeet frames at least 100 ms from a sonorant stretch's edge (where C's drawn tracks meet the recording's).
+  - D_p2 against VocalSet's real held-out singers, against each arm.
+- *What follows*:
+  - The real source matters: resynthesis is the realism lever. Synthesiser work turns to coverage, and M4's rounds carry realism.
+  - The real contours matter: real-contour recipes for the synthetic sets become a data arm (roadmap Later's "Real f0 contours in synthesis", widened to formant tracks), and feed roadmap item 12's mix.
+  - Neither: what separates resynthesis from synthesis is elsewhere (the tract's filter, the consonants, the phrasing). Reported.
+  - Either way, a training-set entry follows (the step 0 of 2026-12-06).
+- *Caveats*:
+  - The recovered source is not a clean glottal source. IAIF's and the tracks' errors (D-049's ripple, `tract_left`) stay in A, and B is fitted to them. A's advantage, if any, is "the recording's residual", not necessarily the glottis.
+  - **Every arm renders through the cascade** (`refilter`), with no source-tract loop. D-196 found CHIMERA's pulse gains nothing in the cascade but +3.7 / +1.4 in the coupled tube, so B may understate what a parametric CHIMERA source gives in a coupled renderer.
+  - B's pulse is steady within a clip, apart from the drawn jitter and shimmer, and LF stays on Fant's line.
+  - C's drawn tracks meet the recording's consonants at the edges of each sonorant stretch, which a fully synthetic clip never has. The edge-excluded comparison above reports how much that costs.
+  - C keeps the recording's voicing, phrasing and level envelope, so B − C tests the contours within real timing, not synthetic phrasing.
+  - D_p2 was fitted on speechocean762 against the factorial, none of which is resynthesised.
+- *Saved per clip* (Hannah, for plots against length, f0 and the like): both families' best fits and errors (LF's Rd; CHIMERA's tension and breathiness at the clip's body scale), the winner, the clip's tracked median f0 and formants, its length estimate, its noise-to-voice ratio, the drawn jitter and shimmer, and C's drawn contour parameters. In the cache and in `reports/analysis/d202/fits.csv` (no audio, nothing per speaker beyond the store's own ids).
+- *Aside* (Hannah, 2026-12-07): a teacher trained on source-interactive clips (roadmap item 12) would let this comparison use a coupled renderer instead of the cascade. Worth revisiting then.
+- *Cost*: 400 recordings × 5 arms, CPU (the fit grid is small); features for 2000 clips (GPU, about 10 min, vtl-mri warned); scoring with stored discriminators refitted as D-196's code does (about 30 min GPU, mostly D_h). Script `scripts/analysis/d202_resynth_source.py`, chain `d202.sh`, report `reports/analysis/d202/`.
