@@ -1,0 +1,5 @@
+D-207 amendment 2 (reported): the body-cover area through the uncoupled tube; 335 clips with frames (D-207's span threshold 5.43 dB, basis S2). Per set: coupled body-cover (D-207) | uncoupled (this arm)
+  bcM coupled   n 171: span error 3.92 dB, in span 86 %; false |beta| S0/S1/S2 0.078/0.082/0.083; label error T0-T3 5.03/4.43/4.95/4.39; preservation T2/T3 0.81/0.65; S2 picks CHIMERA 0.15
+  bcM uncoupled n 171: span error 2.57 dB, in span 99 %; false |beta| S0/S1/S2 0.057/0.045/0.047; label error T0-T3 3.42/2.96/3.29/2.95; preservation T2/T3 0.47/0.38; S2 picks CHIMERA 0.00
+  bcF coupled   n 164: span error 4.10 dB, in span 82 %; false |beta| S0/S1/S2 0.107/0.094/0.109; label error T0-T3 5.22/4.26/5.13/4.36; preservation T2/T3 1.00/0.84; S2 picks CHIMERA 1.00
+  bcF uncoupled n 164: span error 2.27 dB, in span 100 %; false |beta| S0/S1/S2 0.070/0.065/0.069; label error T0-T3 2.86/2.61/3.09/2.84; preservation T2/T3 0.58/0.52; S2 picks CHIMERA 0.00
