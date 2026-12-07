@@ -8153,3 +8153,24 @@ Synthetic and training only; descriptive.
     - Parakeet rows follow D-196 stage 1's rule (up to 60 per clip), teacher rows D-045's (up to 60), through the channel draw `[5059, clip id]`.
     - Clip ids are material × 10⁶ + file × 100 + clip.
   - *Saved per clip*: `fits.csv` (the fits, length, f0, formants, noise-to-voice ratio, aspiration gain, jitter and shimmer, IAIF share, C's draws) goes to `reports/analysis/d202/` with the report.
+- **Result** (2026-12-07; `reports/analysis/d202/d202.txt`, per-clip fits in `fits.csv`; 943 clips, 490 VocalSet and 453 Zeroth, from 400 recordings):
+  - **The real source: MATTERS.** D_p2 (speechocean762 adults), A − B:
+    - VocalSet: women +4.05 [+3.27, +4.75], men +3.35 [+2.54, +4.08];
+    - Zeroth: women +4.37 [+3.97, +4.79], men +4.09 [+3.58, +4.55].
+    - Every discriminator, against every real corpus and on both materials, agrees in sign: +0.8 to +11.7.
+  - **The real contours: MIXED** by the rule. D_p2 (speechocean762 adults), B − C:
+    - Zeroth: real contours matter (+6.88 [+6.33, +7.45] women, +6.41 [+5.80, +7.07] men);
+    - VocalSet: drawn contours score *more* real (−4.90 [−5.77, −3.90], −5.05 [−6.05, −4.18]).
+  - *Reading the contours*:
+    - The VocalSet reversal is the speech discriminator judging singing. Real VocalSet itself scores −18 to −20 against speechocean762 (Zeroth +13 to +14), and train_v2's drawn formant targets move like speech.
+    - The discriminators fitted on VocalSet's own training singers find the real contours matter more on the VocalSet material than anywhere: D_p2 +14.7 / +15.1, D_h2 +5.0 / +5.3. So do every teacher-trunk discriminator and the Zeroth discriminators.
+    - The negative is confined to Parakeet's speech-fitted discriminators. On the material each discriminator was built for, real contours matter.
+  - *Which contours*:
+    - Mostly formant motion. With D_p2 against speechocean762 on Zeroth, real formants alone (B − C_F) give +5.3 / +5.0 and real f0 alone (B − C_f0) +1.7 / +1.7. Against VocalSet's discriminator on VocalSet the split is +12.9 / +12.6 and +2.3 / +2.0.
+    - The edge-excluded comparison matches the full one (Zeroth +7.38 / +6.83, VocalSet −5.03 / −5.03), so it isn't the joins.
+  - *What resynthesis still lacks* (reported): real − A is +12.5 / +14.5 on Zeroth against speechocean762, larger than A − B and B − C together; on VocalSet it is +2.3 / +2.5. The resynthesis pipeline's own tract (the perturbed tracks through the cascade, the cross-fades) is still the largest single gap on speech.
+  - *The fits*:
+    - LF wins 359 of 490 VocalSet clips; CHIMERA wins 247 of 453 Zeroth clips.
+    - The median RMS errors are large for both families (VocalSet LF 7.95 dB, CHIMERA 8.45; Zeroth 9.45, 9.32). A recovered source carries a channel tilt and tract residue that neither family's line describes.
+    - A − B holds for either winner (Zeroth CHIMERA winners +3.87 / +3.79).
+  - *What follows*: Hannah's call on the contours (the rule says mixed).

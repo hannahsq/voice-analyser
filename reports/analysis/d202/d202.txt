@@ -1,0 +1,347 @@
+D-202: resynthesis's realness, split into the real source (A - B) and the real contours (B - C). Seed 5202; 200 recordings from each validation store; 943 clips (vocalset: 490), (zeroth: 453). Log-odds real (> 0 = real side), f0-weighted medians; differences paired over clips, 95 % bootstrap over recordings (1000); every clip under each sex's discriminator (D-196's convention), and matched-sex reported.
+
+D_p2 so_adult f | vocalset: real -17.87  A -20.18  B -24.23  C -19.33  C_f0 -22.90  C_F -18.81
+     A    - B     +4.05 [+3.27, +4.75] (n 490); matched sex +5.51 (n 221)
+     B    - C     -4.90 [-5.77, -3.90] (n 490); matched sex -2.12 (n 221)
+     B    - C_f0  -1.33 [-2.20, -0.55] (n 490); matched sex -0.68 (n 221)
+     B    - C_F   -5.42 [-6.33, -4.54] (n 490); matched sex -1.96 (n 221)
+     real - A     +2.31 [+1.44, +3.09] (n 490); matched sex +1.46 (n 221)
+     B - C on frames >= 100 ms from a sonorant edge: -5.03 [-5.95, -4.08]
+     winner lf (n 359): A - B +4.32, B - C -5.10
+     winner chimera (n 131): A - B +3.12, B - C -4.28
+     f0 180-350 (n 230): A - B +4.43, B - C -5.25
+     f0 >=350 (n 131): A - B +5.88, B - C -2.39
+     f0 <180 (n 129): A - B +2.29, B - C -4.31
+     method tracks (n 256): A - B +5.70, B - C -4.63
+     method iaif (n 234): A - B +3.51, B - C -4.93
+     technique arpeggios (n 142): A - B +3.99, B - C -4.73
+     technique excerpts (n 53): A - B +4.61, B - C -5.40
+     technique long_tones (n 94): A - B +3.83, B - C -4.41
+     technique scales (n 201): A - B +4.15, B - C -4.78
+D_p2 so_adult f | zeroth: real +12.96  A +0.43  B -3.93  C -10.81  C_f0 -5.67  C_F -9.26
+     A    - B     +4.37 [+3.97, +4.79] (n 453); matched sex +4.65 (n 270)
+     B    - C     +6.88 [+6.33, +7.45] (n 453); matched sex +6.98 (n 270)
+     B    - C_f0  +1.73 [+1.37, +2.12] (n 453); matched sex +1.72 (n 270)
+     B    - C_F   +5.33 [+4.85, +5.82] (n 453); matched sex +5.39 (n 270)
+     real - A    +12.53 [+11.78, +13.26] (n 453); matched sex +12.49 (n 270)
+     B - C on frames >= 100 ms from a sonorant edge: +7.38 [+6.57, +8.14]
+     winner chimera (n 247): A - B +3.87, B - C +6.55
+     winner lf (n 206): A - B +4.71, B - C +7.02
+     f0 <180 (n 186): A - B +2.57, B - C +5.84
+     f0 180-350 (n 267): A - B +4.66, B - C +6.97
+     method iaif (n 400): A - B +3.70, B - C +6.87
+     method tracks (n 53): A - B +8.73, B - C +7.00
+D_p so_adult f | vocalset: real -6.84  A -11.63  B -15.70  C -16.45  C_f0 -15.46  C_F -15.38
+     A    - B     +4.07 [+3.47, +4.72] (n 490); matched sex +7.88 (n 221)
+     B    - C     +0.74 [+0.04, +1.56] (n 490); matched sex +2.51 (n 221)
+     B    - C_f0  -0.24 [-0.87, +0.46] (n 490); matched sex +0.08 (n 221)
+     B    - C_F   -0.32 [-1.10, +0.57] (n 490); matched sex +1.67 (n 221)
+     real - A     +4.79 [+4.12, +5.45] (n 490); matched sex +2.71 (n 221)
+D_p so_adult f | zeroth: real +10.49  A -2.11  B -5.95  C -11.43  C_f0 -7.56  C_F -9.95
+     A    - B     +3.83 [+3.40, +4.28] (n 453); matched sex +4.21 (n 270)
+     B    - C     +5.49 [+5.09, +5.88] (n 453); matched sex +5.59 (n 270)
+     B    - C_f0  +1.61 [+1.38, +1.88] (n 453); matched sex +1.61 (n 270)
+     B    - C_F   +4.01 [+3.67, +4.39] (n 453); matched sex +4.09 (n 270)
+     real - A    +12.60 [+11.91, +13.27] (n 453); matched sex +12.59 (n 270)
+
+D_p2 so_adult m | vocalset: real -19.54  A -22.01  B -25.35  C -20.30  C_f0 -25.84  C_F -19.07
+     A    - B     +3.35 [+2.54, +4.08] (n 490); matched sex +3.39 (n 269)
+     B    - C     -5.05 [-6.05, -4.18] (n 490); matched sex -5.29 (n 269)
+     B    - C_f0  +0.48 [-0.14, +1.06] (n 490); matched sex +0.52 (n 269)
+     B    - C_F   -6.28 [-7.28, -5.37] (n 490); matched sex -6.59 (n 269)
+     real - A     +2.46 [+1.55, +3.35] (n 490); matched sex +2.52 (n 269)
+     B - C on frames >= 100 ms from a sonorant edge: -5.03 [-6.00, -4.23]
+     winner lf (n 359): A - B +3.06, B - C -4.84
+     winner chimera (n 131): A - B +3.67, B - C -5.32
+     f0 180-350 (n 230): A - B +4.49, B - C -4.97
+     f0 >=350 (n 131): A - B +3.72, B - C -0.59
+     f0 <180 (n 129): A - B +2.97, B - C -5.16
+     method tracks (n 256): A - B +4.73, B - C -4.16
+     method iaif (n 234): A - B +3.14, B - C -5.20
+     technique arpeggios (n 142): A - B +2.94, B - C -5.01
+     technique excerpts (n 53): A - B +4.29, B - C -5.12
+     technique long_tones (n 94): A - B +3.95, B - C -6.20
+     technique scales (n 201): A - B +3.17, B - C -4.78
+D_p2 so_adult m | zeroth: real +13.94  A -0.52  B -4.62  C -11.03  C_f0 -6.27  C_F -9.61
+     A    - B     +4.09 [+3.58, +4.55] (n 453); matched sex +3.96 (n 183)
+     B    - C     +6.41 [+5.80, +7.07] (n 453); matched sex +6.28 (n 183)
+     B    - C_f0  +1.66 [+1.31, +2.00] (n 453); matched sex +1.44 (n 183)
+     B    - C_F   +5.00 [+4.50, +5.59] (n 453); matched sex +5.03 (n 183)
+     real - A    +14.46 [+13.47, +15.34] (n 453); matched sex +15.35 (n 183)
+     B - C on frames >= 100 ms from a sonorant edge: +6.83 [+6.13, +7.62]
+     winner chimera (n 247): A - B +3.79, B - C +6.58
+     winner lf (n 206): A - B +5.09, B - C +5.42
+     f0 <180 (n 186): A - B +3.95, B - C +6.28
+     f0 180-350 (n 267): A - B +4.71, B - C +6.68
+     method iaif (n 400): A - B +3.99, B - C +6.40
+     method tracks (n 53): A - B +8.38, B - C +6.63
+D_p so_adult m | vocalset: real -5.24  A -8.28  B -10.48  C -10.44  C_f0 -10.74  C_F -9.60
+     A    - B     +2.20 [+1.84, +2.60] (n 490); matched sex +2.17 (n 269)
+     B    - C     -0.04 [-0.45, +0.37] (n 490); matched sex -0.16 (n 269)
+     B    - C_f0  +0.25 [-0.18, +0.67] (n 490); matched sex +0.33 (n 269)
+     B    - C_F   -0.89 [-1.31, -0.44] (n 490); matched sex -1.04 (n 269)
+     real - A     +3.05 [+2.54, +3.59] (n 490); matched sex +3.12 (n 269)
+D_p so_adult m | zeroth: real +6.78  A -2.69  B -4.10  C -7.06  C_f0 -4.97  C_F -6.20
+     A    - B     +1.41 [+1.21, +1.60] (n 453); matched sex +1.27 (n 183)
+     B    - C     +2.96 [+2.66, +3.25] (n 453); matched sex +2.87 (n 183)
+     B    - C_f0  +0.87 [+0.71, +1.05] (n 453); matched sex +0.74 (n 183)
+     B    - C_F   +2.11 [+1.86, +2.36] (n 453); matched sex +2.08 (n 183)
+     real - A     +9.47 [+8.93, +10.00] (n 453); matched sex +9.96 (n 183)
+
+D_p2 zeroth f | vocalset: real -11.76  A -12.45  B -14.55  C -12.49  C_f0 -13.97  C_F -12.10
+     A    - B     +2.11 [+1.73, +2.49] (n 490); matched sex +1.63 (n 221)
+     B    - C     -2.07 [-2.58, -1.52] (n 490); matched sex +0.16 (n 221)
+     B    - C_f0  -0.58 [-1.09, -0.04] (n 490); matched sex +0.19 (n 221)
+     B    - C_F   -2.46 [-3.00, -1.88] (n 490); matched sex -0.05 (n 221)
+     real - A     +0.69 [+0.41, +0.97] (n 490); matched sex +0.62 (n 221)
+D_p2 zeroth f | zeroth [IN-SAMPLE: the Zeroth discriminator's own real recordings, amendment 1]: real +7.44  A +0.68  B -2.58  C -5.92  C_f0 -3.53  C_F -4.98
+     A    - B     +3.26 [+3.02, +3.57] (n 453); matched sex +3.32 (n 270)
+     B    - C     +3.33 [+3.01, +3.61] (n 453); matched sex +3.33 (n 270)
+     B    - C_f0  +0.95 [+0.78, +1.11] (n 453); matched sex +0.96 (n 270)
+     B    - C_F   +2.39 [+2.10, +2.65] (n 453); matched sex +2.41 (n 270)
+     real - A     +6.76 [+6.31, +7.13] (n 453); matched sex +6.77 (n 270)
+D_p zeroth f | vocalset: real -9.22  A -10.80  B -13.44  C -13.27  C_f0 -13.61  C_F -12.55
+     A    - B     +2.64 [+2.37, +2.93] (n 490); matched sex +3.54 (n 221)
+     B    - C     -0.17 [-0.62, +0.29] (n 490); matched sex +1.21 (n 221)
+     B    - C_f0  +0.17 [-0.28, +0.53] (n 490); matched sex +0.03 (n 221)
+     B    - C_F   -0.89 [-1.34, -0.41] (n 490); matched sex +0.61 (n 221)
+     real - A     +1.58 [+1.28, +1.90] (n 490); matched sex +1.09 (n 221)
+D_p zeroth f | zeroth [IN-SAMPLE: the Zeroth discriminator's own real recordings, amendment 1]: real +7.40  A -0.66  B -4.09  C -7.67  C_f0 -5.22  C_F -6.65
+     A    - B     +3.43 [+3.18, +3.74] (n 453); matched sex +3.53 (n 270)
+     B    - C     +3.58 [+3.25, +3.85] (n 453); matched sex +3.58 (n 270)
+     B    - C_f0  +1.13 [+0.95, +1.30] (n 453); matched sex +1.10 (n 270)
+     B    - C_F   +2.56 [+2.27, +2.81] (n 453); matched sex +2.58 (n 270)
+     real - A     +8.06 [+7.60, +8.51] (n 453); matched sex +8.06 (n 270)
+
+D_p2 zeroth m | vocalset: real -3.47  A -3.83  B -4.66  C -4.01  C_f0 -4.72  C_F -3.87
+     A    - B     +0.84 [+0.53, +1.03] (n 490); matched sex +0.88 (n 269)
+     B    - C     -0.65 [-0.92, -0.33] (n 490); matched sex -0.64 (n 269)
+     B    - C_f0  +0.06 [-0.22, +0.45] (n 490); matched sex +0.10 (n 269)
+     B    - C_F   -0.79 [-1.08, -0.46] (n 490); matched sex -0.81 (n 269)
+     real - A     +0.35 [+0.19, +0.52] (n 490); matched sex +0.38 (n 269)
+D_p2 zeroth m | zeroth [IN-SAMPLE: the Zeroth discriminator's own real recordings, amendment 1]: real +3.73  A +0.76  B -0.67  C -1.50  C_f0 -0.90  C_F -1.35
+     A    - B     +1.43 [+1.31, +1.56] (n 453); matched sex +1.43 (n 183)
+     B    - C     +0.84 [+0.71, +0.97] (n 453); matched sex +0.84 (n 183)
+     B    - C_f0  +0.24 [+0.16, +0.32] (n 453); matched sex +0.23 (n 183)
+     B    - C_F   +0.69 [+0.57, +0.80] (n 453); matched sex +0.70 (n 183)
+     real - A     +2.97 [+2.79, +3.12] (n 453); matched sex +2.98 (n 183)
+D_p zeroth m | vocalset: real -3.32  A -4.08  B -4.78  C -4.69  C_f0 -5.01  C_F -4.49
+     A    - B     +0.70 [+0.55, +0.88] (n 490); matched sex +0.77 (n 269)
+     B    - C     -0.09 [-0.31, +0.11] (n 490); matched sex -0.10 (n 269)
+     B    - C_f0  +0.23 [+0.05, +0.41] (n 490); matched sex +0.26 (n 269)
+     B    - C_F   -0.30 [-0.50, -0.07] (n 490); matched sex -0.33 (n 269)
+     real - A     +0.75 [+0.59, +0.91] (n 490); matched sex +0.75 (n 269)
+D_p zeroth m | zeroth [IN-SAMPLE: the Zeroth discriminator's own real recordings, amendment 1]: real +3.22  A -0.52  B -1.69  C -2.66  C_f0 -2.00  C_F -2.46
+     A    - B     +1.17 [+1.08, +1.26] (n 453); matched sex +1.18 (n 183)
+     B    - C     +0.97 [+0.86, +1.08] (n 453); matched sex +0.96 (n 183)
+     B    - C_f0  +0.31 [+0.24, +0.36] (n 453); matched sex +0.27 (n 183)
+     B    - C_F   +0.77 [+0.68, +0.86] (n 453); matched sex +0.78 (n 183)
+     real - A     +3.75 [+3.53, +3.95] (n 453); matched sex +3.78 (n 183)
+
+D_p2 vocalset f | vocalset: real +3.62  A -0.28  B -9.73  C -24.41  C_f0 -11.98  C_F -22.59
+     A    - B     +9.44 [+8.22, +10.80] (n 490); matched sex +9.85 (n 221)
+     B    - C    +14.68 [+13.26, +15.89] (n 490); matched sex +15.56 (n 221)
+     B    - C_f0  +2.26 [+1.01, +3.39] (n 490); matched sex +2.86 (n 221)
+     B    - C_F  +12.87 [+11.85, +13.90] (n 490); matched sex +13.36 (n 221)
+     real - A     +3.90 [+2.87, +5.14] (n 490); matched sex +2.99 (n 221)
+D_p2 vocalset f | zeroth: real -15.38  A -21.94  B -24.23  C -27.65  C_f0 -25.29  C_F -26.88
+     A    - B     +2.29 [+1.49, +3.05] (n 453); matched sex +2.53 (n 270)
+     B    - C     +3.43 [+2.54, +4.45] (n 453); matched sex +3.49 (n 270)
+     B    - C_f0  +1.07 [+0.24, +1.92] (n 453); matched sex +1.13 (n 270)
+     B    - C_F   +2.66 [+1.90, +3.33] (n 453); matched sex +2.70 (n 270)
+     real - A     +6.55 [+5.54, +7.51] (n 453); matched sex +6.33 (n 270)
+D_p vocalset f | vocalset: real +11.26  A +6.75  B -4.28  C -21.35  C_f0 -5.24  C_F -19.98
+     A    - B    +11.02 [+9.71, +12.41] (n 490); matched sex +11.52 (n 221)
+     B    - C    +17.07 [+15.96, +18.37] (n 490); matched sex +17.81 (n 221)
+     B    - C_f0  +0.96 [-0.13, +2.26] (n 490); matched sex +1.31 (n 221)
+     B    - C_F  +15.70 [+14.81, +16.65] (n 490); matched sex +15.87 (n 221)
+     real - A     +4.51 [+3.59, +5.80] (n 490); matched sex +3.42 (n 221)
+D_p vocalset f | zeroth: real -10.69  A -19.71  B -24.95  C -27.73  C_f0 -25.86  C_F -26.72
+     A    - B     +5.24 [+4.28, +6.06] (n 453); matched sex +5.62 (n 270)
+     B    - C     +2.78 [+2.03, +3.50] (n 453); matched sex +2.88 (n 270)
+     B    - C_f0  +0.91 [+0.37, +1.55] (n 453); matched sex +0.89 (n 270)
+     B    - C_F   +1.78 [+1.06, +2.50] (n 453); matched sex +1.88 (n 270)
+     real - A     +9.01 [+8.02, +10.01] (n 453); matched sex +8.68 (n 270)
+
+D_p2 vocalset m | vocalset: real +6.95  A -0.86  B -12.58  C -27.68  C_f0 -14.60  C_F -25.22
+     A    - B    +11.73 [+10.74, +12.70] (n 490); matched sex +10.77 (n 269)
+     B    - C    +15.09 [+14.13, +16.07] (n 490); matched sex +15.77 (n 269)
+     B    - C_f0  +2.02 [+1.30, +2.78] (n 490); matched sex +2.15 (n 269)
+     B    - C_F  +12.63 [+11.78, +13.56] (n 490); matched sex +12.91 (n 269)
+     real - A     +7.81 [+6.59, +9.03] (n 490); matched sex +9.97 (n 269)
+D_p2 vocalset m | zeroth: real -16.33  A -24.90  B -27.78  C -30.54  C_f0 -29.15  C_F -29.43
+     A    - B     +2.88 [+2.48, +3.34] (n 453); matched sex +1.41 (n 183)
+     B    - C     +2.76 [+2.13, +3.35] (n 453); matched sex +3.66 (n 183)
+     B    - C_f0  +1.37 [+0.94, +1.80] (n 453); matched sex +1.89 (n 183)
+     B    - C_F   +1.65 [+1.17, +2.11] (n 453); matched sex +2.24 (n 183)
+     real - A     +8.56 [+7.82, +9.29] (n 453); matched sex +10.86 (n 183)
+D_p vocalset m | vocalset: real +12.34  A +4.67  B -5.17  C -19.62  C_f0 -5.64  C_F -18.20
+     A    - B     +9.84 [+8.80, +10.87] (n 490); matched sex +8.61 (n 269)
+     B    - C    +14.45 [+13.54, +15.29] (n 490); matched sex +14.43 (n 269)
+     B    - C_f0  +0.47 [-0.21, +1.10] (n 490); matched sex +0.81 (n 269)
+     B    - C_F  +13.03 [+12.12, +14.06] (n 490); matched sex +13.08 (n 269)
+     real - A     +7.67 [+6.42, +8.92] (n 490); matched sex +9.81 (n 269)
+D_p vocalset m | zeroth: real -10.99  A -20.38  B -23.76  C -25.22  C_f0 -24.84  C_F -24.25
+     A    - B     +3.38 [+2.92, +3.86] (n 453); matched sex +1.59 (n 183)
+     B    - C     +1.46 [+1.01, +1.88] (n 453); matched sex +1.62 (n 183)
+     B    - C_f0  +1.08 [+0.81, +1.37] (n 453); matched sex +1.46 (n 183)
+     B    - C_F   +0.48 [+0.14, +0.91] (n 453); matched sex +0.55 (n 183)
+     real - A     +9.39 [+8.65, +10.12] (n 453); matched sex +11.99 (n 183)
+
+D_h2 so_adult f | vocalset: real +0.10  A -6.26  B -10.18  C -12.39  C_f0 -9.87  C_F -12.26
+     A    - B     +3.91 [+3.10, +4.76] (n 490); matched sex +3.10 (n 221)
+     B    - C     +2.21 [+1.01, +3.32] (n 490); matched sex +4.28 (n 221)
+     B    - C_f0  -0.31 [-0.96, +0.26] (n 490); matched sex -0.69 (n 221)
+     B    - C_F   +2.08 [+0.99, +3.03] (n 490); matched sex +4.07 (n 221)
+     real - A     +6.36 [+5.35, +7.50] (n 490); matched sex +5.95 (n 221)
+D_h2 so_adult f | zeroth: real +10.16  A -2.31  B -4.07  C -6.99  C_f0 -5.01  C_F -6.50
+     A    - B     +1.77 [+1.33, +2.18] (n 453); matched sex +1.61 (n 270)
+     B    - C     +2.92 [+2.17, +3.72] (n 453); matched sex +2.86 (n 270)
+     B    - C_f0  +0.94 [+0.56, +1.35] (n 453); matched sex +0.93 (n 270)
+     B    - C_F   +2.43 [+1.60, +3.15] (n 453); matched sex +2.53 (n 270)
+     real - A    +12.47 [+11.67, +13.22] (n 453); matched sex +12.06 (n 270)
+D_h so_adult f | vocalset: real +2.51  A -3.53  B -6.38  C -11.70  C_f0 -5.81  C_F -11.39
+     A    - B     +2.85 [+2.28, +3.55] (n 490); matched sex +1.97 (n 221)
+     B    - C     +5.32 [+4.38, +6.18] (n 490); matched sex +6.43 (n 221)
+     B    - C_f0  -0.57 [-0.91, -0.16] (n 490); matched sex -0.37 (n 221)
+     B    - C_F   +5.01 [+4.07, +5.91] (n 490); matched sex +6.15 (n 221)
+     real - A     +6.04 [+5.09, +7.00] (n 490); matched sex +5.24 (n 221)
+D_h so_adult f | zeroth: real +7.81  A -3.14  B -4.22  C -7.14  C_f0 -5.08  C_F -6.82
+     A    - B     +1.08 [+0.75, +1.38] (n 453); matched sex +1.02 (n 270)
+     B    - C     +2.92 [+2.27, +3.62] (n 453); matched sex +2.81 (n 270)
+     B    - C_f0  +0.86 [+0.56, +1.23] (n 453); matched sex +0.77 (n 270)
+     B    - C_F   +2.60 [+1.91, +3.30] (n 453); matched sex +2.62 (n 270)
+     real - A    +10.95 [+10.26, +11.74] (n 453); matched sex +10.62 (n 270)
+
+D_h2 so_adult m | vocalset: real +3.18  A -0.89  B -2.93  C -4.47  C_f0 -2.56  C_F -4.29
+     A    - B     +2.04 [+1.53, +2.60] (n 490); matched sex +2.15 (n 269)
+     B    - C     +1.54 [+0.83, +2.17] (n 490); matched sex +1.37 (n 269)
+     B    - C_f0  -0.37 [-0.78, -0.01] (n 490); matched sex -0.44 (n 269)
+     B    - C_F   +1.37 [+0.56, +2.06] (n 490); matched sex +1.15 (n 269)
+     real - A     +4.07 [+3.33, +4.81] (n 490); matched sex +4.17 (n 269)
+D_h2 so_adult m | zeroth: real +6.70  A +0.10  B -1.52  C -2.06  C_f0 -1.33  C_F -2.11
+     A    - B     +1.62 [+1.40, +1.87] (n 453); matched sex +1.77 (n 183)
+     B    - C     +0.54 [+0.18, +0.90] (n 453); matched sex +0.62 (n 183)
+     B    - C_f0  -0.20 [-0.43, +0.04] (n 453); matched sex -0.09 (n 183)
+     B    - C_F   +0.59 [+0.25, +0.93] (n 453); matched sex +0.62 (n 183)
+     real - A     +6.60 [+6.09, +7.14] (n 453); matched sex +6.91 (n 183)
+D_h so_adult m | vocalset: real +6.17  A -4.46  B -8.66  C -15.04  C_f0 -7.17  C_F -14.36
+     A    - B     +4.19 [+2.83, +5.50] (n 490); matched sex +4.50 (n 269)
+     B    - C     +6.38 [+4.39, +8.18] (n 490); matched sex +5.81 (n 269)
+     B    - C_f0  -1.48 [-2.66, -0.42] (n 490); matched sex -1.71 (n 269)
+     B    - C_F   +5.71 [+3.82, +7.80] (n 490); matched sex +5.12 (n 269)
+     real - A    +10.63 [+9.04, +12.51] (n 490); matched sex +10.68 (n 269)
+D_h so_adult m | zeroth: real +12.41  A -6.66  B -9.55  C -11.25  C_f0 -9.09  C_F -11.31
+     A    - B     +2.89 [+2.24, +3.50] (n 453); matched sex +3.23 (n 183)
+     B    - C     +1.70 [+0.53, +2.83] (n 453); matched sex +1.81 (n 183)
+     B    - C_f0  -0.46 [-1.02, +0.05] (n 453); matched sex -0.12 (n 183)
+     B    - C_F   +1.76 [+0.70, +2.91] (n 453); matched sex +1.77 (n 183)
+     real - A    +19.07 [+17.77, +20.49] (n 453); matched sex +19.95 (n 183)
+
+D_h2 zeroth f | vocalset: real -0.02  A -4.81  B -7.96  C -11.84  C_f0 -7.60  C_F -11.60
+     A    - B     +3.15 [+2.50, +3.89] (n 490); matched sex +2.73 (n 221)
+     B    - C     +3.88 [+3.12, +4.64] (n 490); matched sex +4.46 (n 221)
+     B    - C_f0  -0.36 [-0.80, +0.06] (n 490); matched sex -0.14 (n 221)
+     B    - C_F   +3.64 [+2.95, +4.33] (n 490); matched sex +3.98 (n 221)
+     real - A     +4.79 [+3.96, +5.52] (n 490); matched sex +3.27 (n 221)
+D_h2 zeroth f | zeroth [IN-SAMPLE: the Zeroth discriminator's own real recordings, amendment 1]: real +7.07  A -1.35  B -3.28  C -5.77  C_f0 -3.91  C_F -5.24
+     A    - B     +1.93 [+1.61, +2.21] (n 453); matched sex +1.89 (n 270)
+     B    - C     +2.49 [+1.92, +3.09] (n 453); matched sex +2.38 (n 270)
+     B    - C_f0  +0.63 [+0.37, +0.93] (n 453); matched sex +0.49 (n 270)
+     B    - C_F   +1.96 [+1.40, +2.53] (n 453); matched sex +1.98 (n 270)
+     real - A     +8.42 [+7.74, +9.09] (n 453); matched sex +8.35 (n 270)
+D_h zeroth f | vocalset: real +5.88  A -1.91  B -6.83  C -16.66  C_f0 -6.22  C_F -16.23
+     A    - B     +4.92 [+3.99, +5.97] (n 490); matched sex +4.08 (n 221)
+     B    - C     +9.83 [+8.77, +10.95] (n 490); matched sex +10.50 (n 221)
+     B    - C_f0  -0.61 [-1.09, -0.09] (n 490); matched sex -0.03 (n 221)
+     B    - C_F   +9.40 [+8.44, +10.45] (n 490); matched sex +9.76 (n 221)
+     real - A     +7.79 [+6.64, +8.83] (n 490); matched sex +6.01 (n 221)
+D_h zeroth f | zeroth [IN-SAMPLE: the Zeroth discriminator's own real recordings, amendment 1]: real +9.60  A -2.11  B -4.59  C -9.36  C_f0 -5.72  C_F -8.62
+     A    - B     +2.48 [+2.05, +2.90] (n 453); matched sex +2.45 (n 270)
+     B    - C     +4.77 [+3.86, +5.53] (n 453); matched sex +4.63 (n 270)
+     B    - C_f0  +1.13 [+0.75, +1.49] (n 453); matched sex +0.96 (n 270)
+     B    - C_F   +4.03 [+3.17, +4.87] (n 453); matched sex +4.11 (n 270)
+     real - A    +11.71 [+10.90, +12.51] (n 453); matched sex +11.62 (n 270)
+
+D_h2 zeroth m | vocalset: real +1.42  A -4.66  B -7.84  C -10.44  C_f0 -7.43  C_F -10.04
+     A    - B     +3.18 [+2.26, +4.40] (n 490); matched sex +3.53 (n 269)
+     B    - C     +2.60 [+1.03, +3.76] (n 490); matched sex +2.36 (n 269)
+     B    - C_f0  -0.41 [-1.42, +0.23] (n 490); matched sex -0.60 (n 269)
+     B    - C_F   +2.20 [+0.60, +3.67] (n 490); matched sex +2.01 (n 269)
+     real - A     +6.07 [+4.77, +7.24] (n 490); matched sex +6.04 (n 269)
+D_h2 zeroth m | zeroth [IN-SAMPLE: the Zeroth discriminator's own real recordings, amendment 1]: real +7.49  A -3.96  B -7.30  C -7.01  C_f0 -7.00  C_F -7.26
+     A    - B     +3.34 [+2.90, +3.76] (n 453); matched sex +3.43 (n 183)
+     B    - C     -0.28 [-1.07, +0.49] (n 453); matched sex -0.23 (n 183)
+     B    - C_f0  -0.29 [-0.66, +0.09] (n 453); matched sex -0.10 (n 183)
+     B    - C_F   -0.04 [-0.74, +0.60] (n 453); matched sex +0.03 (n 183)
+     real - A    +11.45 [+10.50, +12.53] (n 453); matched sex +11.55 (n 183)
+D_h zeroth m | vocalset: real +1.05  A -7.74  B -11.69  C -16.01  C_f0 -10.26  C_F -15.31
+     A    - B     +3.95 [+2.55, +5.29] (n 490); matched sex +4.49 (n 269)
+     B    - C     +4.32 [+2.28, +6.46] (n 490); matched sex +3.70 (n 269)
+     B    - C_f0  -1.43 [-2.45, -0.01] (n 490); matched sex -1.87 (n 269)
+     B    - C_F   +3.62 [+1.49, +5.84] (n 490); matched sex +3.25 (n 269)
+     real - A     +8.80 [+7.04, +10.41] (n 490); matched sex +8.75 (n 269)
+D_h zeroth m | zeroth [IN-SAMPLE: the Zeroth discriminator's own real recordings, amendment 1]: real +9.22  A -9.44  B -13.23  C -13.12  C_f0 -12.73  C_F -13.64
+     A    - B     +3.79 [+3.25, +4.45] (n 453); matched sex +3.89 (n 183)
+     B    - C     -0.11 [-1.30, +1.12] (n 453); matched sex +0.26 (n 183)
+     B    - C_f0  -0.50 [-1.03, -0.01] (n 453); matched sex -0.12 (n 183)
+     B    - C_F   +0.41 [-0.73, +1.49] (n 453); matched sex +0.52 (n 183)
+     real - A    +18.65 [+17.36, +19.96] (n 453); matched sex +18.93 (n 183)
+
+D_h2 vocalset f | vocalset: real +4.40  A +2.15  B -0.63  C -5.67  C_f0 -1.17  C_F -5.30
+     A    - B     +2.79 [+2.38, +3.26] (n 490); matched sex +2.79 (n 221)
+     B    - C     +5.03 [+4.48, +5.54] (n 490); matched sex +5.42 (n 221)
+     B    - C_f0  +0.54 [+0.29, +0.73] (n 490); matched sex +0.56 (n 221)
+     B    - C_F   +4.66 [+4.06, +5.15] (n 490); matched sex +5.01 (n 221)
+     real - A     +2.25 [+1.85, +2.65] (n 490); matched sex +2.22 (n 221)
+D_h2 vocalset f | zeroth: real -0.54  A -2.74  B -3.52  C -4.66  C_f0 -3.95  C_F -4.15
+     A    - B     +0.78 [+0.57, +1.04] (n 453); matched sex +0.78 (n 270)
+     B    - C     +1.14 [+0.65, +1.56] (n 453); matched sex +1.17 (n 270)
+     B    - C_f0  +0.43 [+0.16, +0.66] (n 453); matched sex +0.46 (n 270)
+     B    - C_F   +0.63 [+0.16, +0.96] (n 453); matched sex +0.64 (n 270)
+     real - A     +2.20 [+1.82, +2.62] (n 453); matched sex +2.19 (n 270)
+D_h vocalset f | vocalset: real +7.68  A +4.35  B -0.48  C -9.66  C_f0 -1.38  C_F -8.90
+     A    - B     +4.83 [+4.18, +5.53] (n 490); matched sex +4.78 (n 221)
+     B    - C     +9.18 [+8.51, +9.97] (n 490); matched sex +9.67 (n 221)
+     B    - C_f0  +0.90 [+0.60, +1.18] (n 490); matched sex +0.88 (n 221)
+     B    - C_F   +8.43 [+7.68, +9.13] (n 490); matched sex +8.82 (n 221)
+     real - A     +3.32 [+2.83, +3.85] (n 490); matched sex +3.48 (n 221)
+D_h vocalset f | zeroth: real +1.01  A -3.52  B -5.14  C -7.30  C_f0 -5.90  C_F -6.61
+     A    - B     +1.62 [+1.17, +1.98] (n 453); matched sex +1.65 (n 270)
+     B    - C     +2.16 [+1.37, +2.90] (n 453); matched sex +2.25 (n 270)
+     B    - C_f0  +0.76 [+0.32, +1.17] (n 453); matched sex +0.81 (n 270)
+     B    - C_F   +1.47 [+0.77, +2.16] (n 453); matched sex +1.48 (n 270)
+     real - A     +4.53 [+3.77, +5.32] (n 453); matched sex +4.49 (n 270)
+
+D_h2 vocalset m | vocalset: real +5.51  A +2.37  B +0.04  C -5.25  C_f0 -0.03  C_F -4.99
+     A    - B     +2.33 [+2.06, +2.66] (n 490); matched sex +2.35 (n 269)
+     B    - C     +5.28 [+4.83, +5.72] (n 490); matched sex +5.22 (n 269)
+     B    - C_f0  +0.07 [-0.12, +0.23] (n 490); matched sex -0.12 (n 269)
+     B    - C_F   +5.03 [+4.62, +5.39] (n 490); matched sex +4.98 (n 269)
+     real - A     +3.14 [+2.69, +3.60] (n 490); matched sex +3.76 (n 269)
+D_h2 vocalset m | zeroth: real -1.07  A -3.13  B -4.20  C -4.23  C_f0 -4.33  C_F -4.10
+     A    - B     +1.06 [+0.94, +1.20] (n 453); matched sex +1.18 (n 183)
+     B    - C     +0.03 [-0.17, +0.24] (n 453); matched sex +0.26 (n 183)
+     B    - C_f0  +0.14 [-0.01, +0.25] (n 453); matched sex -0.10 (n 183)
+     B    - C_F   -0.10 [-0.32, +0.11] (n 453); matched sex +0.22 (n 183)
+     real - A     +2.06 [+1.79, +2.36] (n 453); matched sex +2.83 (n 183)
+D_h vocalset m | vocalset: real +8.84  A +4.31  B +0.92  C -8.10  C_f0 +0.81  C_F -7.66
+     A    - B     +3.39 [+2.98, +3.84] (n 490); matched sex +3.31 (n 269)
+     B    - C     +9.02 [+8.42, +9.65] (n 490); matched sex +8.85 (n 269)
+     B    - C_f0  +0.11 [-0.18, +0.33] (n 490); matched sex -0.21 (n 269)
+     B    - C_F   +8.57 [+7.97, +9.27] (n 490); matched sex +8.45 (n 269)
+     real - A     +4.53 [+3.97, +5.08] (n 490); matched sex +5.33 (n 269)
+D_h vocalset m | zeroth: real -1.20  A -4.49  B -5.85  C -7.02  C_f0 -6.08  C_F -6.64
+     A    - B     +1.37 [+1.19, +1.53] (n 453); matched sex +1.68 (n 183)
+     B    - C     +1.17 [+0.85, +1.48] (n 453); matched sex +1.35 (n 183)
+     B    - C_f0  +0.23 [+0.04, +0.39] (n 453); matched sex -0.26 (n 183)
+     B    - C_F   +0.79 [+0.46, +1.16] (n 453); matched sex +1.26 (n 183)
+     real - A     +3.28 [+2.91, +3.65] (n 453); matched sex +4.28 (n 183)
+
+Decision (D_p2, speechocean762 adults, channel; both sexes, both materials):
+   the real source (A - B): MATTERS  (vocalset f +4.05 [+3.27, +4.75]; vocalset m +3.35 [+2.54, +4.08]; zeroth f +4.37 [+3.97, +4.79]; zeroth m +4.09 [+3.58, +4.55])
+   the real contours (B - C): MIXED  (vocalset f -4.90 [-5.77, -3.90]; vocalset m -5.05 [-6.05, -4.18]; zeroth f +6.88 [+6.33, +7.45]; zeroth m +6.41 [+5.80, +7.07])
+
+Source fits (per clip; reports/analysis/d202/fits.csv):
+   vocalset: winners {'lf': 359, 'chimera': 131, 'none': 0}; median RMS error LF 7.95 dB, CHIMERA 8.45 dB
+   zeroth: winners {'lf': 206, 'chimera': 247, 'none': 0}; median RMS error LF 9.45 dB, CHIMERA 9.32 dB
