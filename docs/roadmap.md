@@ -141,7 +141,7 @@ Goal (Hannah, after D-207): v3.x's outputs drive the interactive tube directly, 
 |---|---|---|
 | f0 and voicing | v3.1 | have |
 | Glottis length and depth, subglottal scaling | a rule from VTL, as the sampler's | have |
-| Tract shape per frame (area function) | inverted from formants and VTL (P1, S1) | missing |
+| Tract shape per frame (area function) | a learned tract head on v3.2's trunk (H1, S1); D-208: inverting F1-F4 doesn't recover the shape | missing |
 | Upper poles F5-F8 | follow from the tract shape | free once the shape exists |
 | Glottal area pulse (shape, closed-phase gap) | a new head (A1-A3) | missing |
 | Excitation strength (peak area, lung pressure) | a convention plus gain matching (absolute area x pressure isn't identifiable) | missing |
@@ -154,9 +154,10 @@ Goal (Hannah, after D-207): v3.x's outputs drive the interactive tube directly, 
 
 ```mermaid
 flowchart TD
-    P1["P1: formant → tract-shape inversion check<br/>D-203's cached clips, exact formants<br/>(CPU, can start now)"]
-    T2["T2: v3.2, interactive clips in the mix<br/>acoustic-formant labels on coupled clips<br/>(item 12, not registered)"]
-    S1["S1: tract shape from audio<br/>v3.2's formants + VTL through P1's inversion"]
+    P1["P1: formant → tract-shape inversion (D-208, done)<br/>fails the shape test; acoustics better than<br/>the uniform tube, but not from coupled formants"]
+    T2["T2: v3.2, interactive clips in the mix<br/>acoustic-formant labels on coupled clips;<br/>the drawn tract shape stored per clip<br/>(item 12, not registered)"]
+    H1["H1: tract-shape head on v3.2's trunk<br/>labels: the drawn shape (exact on tube clips);<br/>probe first, then the head"]
+    S1["S1: tract shape from audio<br/>H1's output, per frame"]
     A1["A1: area-pulse identifiability<br/>analysis by synthesis through the coupled tube<br/>true tract (can start now), then S1's tract"]
     A2["A2: area-pulse probe on v3.2's trunk<br/>exact synthetic labels (tube, KL, body-cover)"]
     A3["A3: area-pulse head + peak area re the epilarynx<br/>(a training entry)"]
@@ -168,8 +169,9 @@ flowchart TD
     Z1["Z1: piriform branch in synthesis<br/>literature values"]
     D1["D1: differentiable interactive tube<br/>only if M4's loss trains through it"]
 
-    P1 --> S1
-    T2 --> S1
+    P1 -.-> H1
+    T2 --> H1
+    H1 --> S1
     S1 --> A1
     T2 --> A2
     A1 --> A2
@@ -185,14 +187,16 @@ flowchart TD
 
     classDef now fill:#d6f5ec,stroke:#00b894
     classDef side fill:#f4f4f4,stroke:#999999,stroke-dasharray: 4 3
-    class P1,A1 now
+    classDef done fill:#dbe9fa,stroke:#257de0
+    class A1 now
+    class P1 done
     class N1,G1,G2,Z1,D1 side
 ```
 
-Green: can start now (A1's true-tract arm; its tracked-tract arm waits for S1). Dashed: side branches; none blocks R1 for voiced oral vowels. v3.2's registration (T2) can also start now.
+Green: can start now (A1's true-tract arm; its tracked-tract arm waits for S1). Blue: done. Dashed: side branches; none blocks R1 for voiced oral vowels. v3.2's registration (T2) can also start now.
 
-- **Critical path**: T2 → S1 → A2 → A3 → R1. v3.2 is the bottleneck: the only full retrain on the path.
-- **Early stops**: if P1 can't recover shapes from exact formants, a real tract head is needed after all; if A1 can't recover the area pulse even with the true tract, the area route fails before any training.
+- **Critical path**: T2 → H1 → S1 → A2 → A3 → R1. v3.2 is the bottleneck: the only full retrain on the path.
+- **Early stops**: P1 stopped early (D-208, 2026-12-07): inverting exact F1-F4 recovered q1, q2 and pharynx length with R^2 0.82, 0.81 and 0.73, under the registered thresholds. Its upper poles (-69 cents) and transfer function (-2.7 dB) beat the uniform tube, but much less from coupled formants (-0.3 to -0.8 dB). Hannah chose the learned head (H1): it isn't limited to what F1-F4 carry, and it sidesteps acoustic against closed-pole formants. If A1 can't recover the area pulse even with the true tract, the area route fails before any training.
 - **Not on this path**: D-161's flow-source head and D-207's T1 labels (the cascade route); σ calibration (item 10; M4's gating needs it, driving the tube doesn't); CHIMERA's area functions as a shape family (item 11), which could later replace Story's modes inside P1's inversion.
 
 ## Paused or down-weighted (2026-10-26)
