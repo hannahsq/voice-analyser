@@ -1,0 +1,64 @@
+D-204: the piriform fossa zero, measured on training voices (prior) and validation voices (replicate).
+Seed 5204. Notch: deepest point of the speaker spectrum minus its ±400 Hz running median in 3500-6500 Hz. Speakers with at least 500 kept frames enter the rules.
+
+Recordings left out by the noise gate (fewer than 20 pause frames): vocalset train 13, vocalset val 5, zeroth train 0, zeroth val 0
+
+vocalset, men (training, 8 speakers):
+  null depth 95th percentile 0.70 dB; counting notches 8/8 -> rule 1 holds
+  within-speaker |df| (vowel labels), median 227 Hz over 8 -> rule 2 fails
+  recovery at the real median depth 3.00 dB (±3): 1.00 within ±100 Hz of 4 -> rule 3 holds
+  channel: counted notches' IQR 801 Hz; pause spectrum clear
+  -> NOT MEASURABLE
+  prior (counted speakers): frequency 5309 Hz [IQR 4674-5475], depth 3.0 dB [2.5-5.9], width 82 Hz [53-172]
+  replicate (validation, 3 counting): median frequency 4406 Hz (outside the training IQR)
+  reported: Spearman of notch frequency with apparent length +0.12, with median f0 +0.17
+  reported: label/F2 split agreement median 0.61; flagged (< 2/3) 4
+  reported: within-speaker |df| (F2 split), median 133 Hz
+  check: null render's voiced level re the recording, median +0.0 dB
+
+vocalset, women (training, 7 speakers):
+  null depth 95th percentile 1.26 dB; counting notches 7/7 -> rule 1 holds
+  within-speaker |df| (vowel labels), median 242 Hz over 7 -> rule 2 fails
+  recovery at the real median depth 2.61 dB (±3): 1.00 within ±100 Hz of 1 -> rule 3 holds
+  channel: counted notches' IQR 793 Hz; pause spectrum clear
+  -> NOT MEASURABLE
+  prior (counted speakers): frequency 5555 Hz [IQR 5199-5992], depth 2.6 dB [2.2-3.9], width 117 Hz [94-164]
+  replicate (validation, 2 counting): median frequency 6156 Hz (outside the training IQR)
+  reported: Spearman of notch frequency with apparent length -0.32, with median f0 -0.36
+  reported: label/F2 split agreement median 0.92; flagged (< 2/3) 0
+  reported: within-speaker |df| (F2 split), median 109 Hz
+  check: null render's voiced level re the recording, median +0.0 dB
+
+zeroth, men (training, 41 speakers):
+  null depth 95th percentile 2.84 dB; counting notches 14/41 -> rule 1 fails
+  within-speaker |df| (vowel labels), median 148 Hz over 14 -> rule 2 holds
+  recovery at the real median depth 3.51 dB (±3): 0.81 within ±100 Hz of 16 -> rule 3 holds
+  channel: counted notches' IQR 752 Hz; pause spectrum clear
+  -> NOT MEASURABLE
+  prior (counted speakers): frequency 4859 Hz [IQR 4613-5365], depth 3.5 dB [3.3-4.6], width 74 Hz [55-100]
+  replicate (validation, 1 counting): median frequency 5711 Hz (outside the training IQR)
+  reported: Spearman of notch frequency with apparent length +0.31, with median f0 +0.45
+  reported: label/F2 split agreement median 0.83; flagged (< 2/3) 0
+  reported: within-speaker |df| (F2 split), median 133 Hz
+  reported: vowels-only notch minus all-frames notch, median +66 Hz
+  check: null render's voiced level re the recording, median +0.1 dB
+
+zeroth, women (training, 63 speakers):
+  null depth 95th percentile 2.25 dB; counting notches 37/63 -> rule 1 holds
+  within-speaker |df| (vowel labels), median 184 Hz over 36 -> rule 2 fails
+  recovery at the real median depth 3.80 dB (±3): 0.87 within ±100 Hz of 31 -> rule 3 holds
+  channel: counted notches' IQR 1500 Hz; pause spectrum clear
+  -> NOT MEASURABLE
+  prior (counted speakers): frequency 5047 Hz [IQR 4602-6102], depth 3.8 dB [2.9-5.0], width 70 Hz [62-109]
+  replicate (validation, 1 counting): median frequency 6250 Hz (outside the training IQR)
+  reported: Spearman of notch frequency with apparent length -0.03, with median f0 -0.10
+  reported: label/F2 split agreement median 0.86; flagged (< 2/3) 0
+  reported: within-speaker |df| (F2 split), median 102 Hz
+  reported: vowels-only notch minus all-frames notch, median -867 Hz
+  check: null render's voiced level re the recording, median +0.1 dB
+
+VocalSet by technique (training; median notch frequency over singers, men / women):
+  arpeggios        4711 (n 8)     5219 (n 7)
+  excerpts         5102 (n 8)     5719 (n 7)
+  long_tones       4430 (n 8)     5367 (n 7)
+  scales           4551 (n 8)     4859 (n 7)
