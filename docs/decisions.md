@@ -8067,3 +8067,7 @@ Synthetic and training only; descriptive.
     - Parakeet's layers carry much less than h (q1 0.52 on C, 0.62 on U; pharynx 0.35, 0.44).
     - The constriction's presence: AUC 0.64 from the poles, 0.72 (C) and 0.79 (U) from h.
   - *What follows*: Hannah's call (the rule says mixed).
+- **Hannah's call** (2026-12-07: "I want to call it the tract seems mostly recoverable for uncoupled clips, and I'll leave the verdict as unclear for the interactive source since v3.1 never saw source-interactive audio. That would need a v3.2 (that could become a v4.0) that included source-interactive clips in the training mix (we'd probably fold in the recent bandwidth changes as well)."):
+  - **Uncoupled clips**: the tract is mostly recoverable from the formants (the ceiling holds) and from v3.1's trunk.
+  - **The interactive source**: unclear. train_v2 has no interactive clips (`p_interactive` 0), so v3.1's misreading of coupled formants says nothing about what a trunk trained on them would hear.
+  - *What follows*: the question is reopened by a teacher trained with source-interactive clips (a v3.2, which could become v4.0), with the recent bandwidth changes folded in; its own entry. D-203's clips are cached (`cache/d203`), so the probe reruns on that teacher at the cost of the features.
