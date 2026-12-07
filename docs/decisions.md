@@ -8253,3 +8253,44 @@ Synthetic and training only; descriptive.
   - *What the measure sees*: real speakers' spectra have a dip in 3.5-6.5 kHz deeper than the null's (median depth 2.6-3.6 dB against 0.3-1.6), but it is shallow, it moves by about 170-240 Hz between front and back vowels, and its frequency spreads widely across speakers (interquartile range 750-1,500 Hz; medians 4.8-5.6 kHz, men 4.8 / 5.3 kHz, women 5.0 / 5.6 kHz in Zeroth / VocalSet). Inserted zeros of the same averaged depth were found within ±100 Hz in 81-100 % of speakers (median error 8-26 Hz), so the measure can see a fixed zero; the real dip isn't one at this resolution.
   - *Reported, deciding nothing*: split at the speaker's median F2 instead of the vowel labels, the within-speaker |Δf| is 102-133 Hz in every cell (under the rule's 150). VocalSet's label split compares different files (one vowel per file), so it mixes vowel with recording; Zeroth's label and F2 splits agree on 83-86 % of frames, and its label split still moves the dip by 148-184 Hz. The validation speakers' medians fall outside the training interquartile ranges in all four cells (2 or 3 counting speakers in VocalSet, 1 in Zeroth). Notch frequency against apparent length: Spearman +0.12 / −0.32 (VocalSet men / women), +0.31 / −0.03 (Zeroth).
   - *Reading*: the averaged spectrum doesn't isolate the piriform zero. Either the zero moves with the vowel (larynx height and pharynx shape change the fossae), or the deepest dip in this band is often something else (a valley near F5), or both. Hannah's three men's notches near 4.1-4.3 kHz were single steady stretches, a different and sharper view than a speaker average.
+
+## D-205 (registered 2026-12-07, Hannah: "The D-205 draft looks good to me and the source-tract interaction follow-up seems like it could be informative at least to determine how much shows up in the recovered source."; drafted the same day at "While we wait for the results, would you be able to start on the QCP-FB work?", after "QCF-FB seems like it could be useful if it allows for IAIF at higher frequencies - most of the gross tracking errors seem to happen there - including the only mens failure in the 8 renders"; seen beforehand: D-016, D-046, D-202's example spectra, D-204's result, and a feasibility check on development vowels (below)): which inverse filter should resynthesis use at each f0: IAIF, QCP-FB or the tracks?
+
+- *Why*:
+  - D-016 inverse-filters by IAIF up to 250 Hz and by anti-resonators at the tracked formants above it (method `auto`, chosen per phrase). Above 250 Hz the recovered source inherits every tracking error. In D-202's example spectra the gross failures were there, among them the only man's (VocalSet long tones at 267 Hz, F3 and F4 tracked at 4.1 and 6.4 kHz).
+  - QCP-FB (Airaksinen et al. 2014; Gowda, Airaksinen & Alku 2017) weights the prediction towards each cycle's closed phase and predicts from both sides, so the harmonics drive the fit less. D-046 found it unbiased on F1 up to 330 Hz. As a formant *tracker* it failed on numbering the formants (`considering.md`, "QCP-FB in the labeller"); an inverse filter uses the whole polynomial and never numbers them.
+  - *Feasibility, development vowels only* (not part of any arm; `scratchpad/qcp_proto.py`, local): three cascade vowels at Rd 1.1 (true H1-H2 5.0 dB), no noise or jitter, f0 110-500 Hz. H1-H2 error:
+    - IAIF: within 1.2 dB up to 220 Hz on two vowels, but +7.1 dB at 220 Hz and +16.5 at 260 on the e-like one (F1 480 Hz); up to ±27 dB above 300 Hz.
+    - QCP-FB (weight 0.3, order 18): within 0.3-2.4 dB up to 220 Hz; above that mostly within ±5 dB, but +6.0, −5.9 and +9.4 in three cells.
+    - The tracks method with the true poles is exact, as it must be on cascade audio. With the tracker's real errors it isn't, which is what has to be compared.
+  - So QCP-FB removes IAIF's gross failures without reaching its low-f0 accuracy, and IAIF may fail below 250 Hz on some vowels (D-016 tested one vowel at 110 and 220 Hz).
+- **Material** (synthetic, fresh; none of the development vowels):
+  - Cascade vowels built as D-016's test harness builds them (steady, 0.6 s, the tract fixed per clip, poles above F3 from the clip's tube length).
+  - **f0**: 110, 140, 180, 220, 250, 280, 320, 360, 420 and 500 Hz.
+  - **Vowels**: F1-F3 from train_v2's sampler (`tract.sample_formants` with its settings) at tract lengths drawn from 13-18 cm, 30 per f0, seed 5205.
+  - **Source**: Rd 0.6, 1.1 and 1.8. Two conditions: *clean*, and *with variation*: jitter, shimmer and aspiration drawn in train_v2's ranges.
+  - So 10 × 30 × 3 × 2 = 1,800 clips.
+- **Arms** (each recovers the flow derivative from the same clip):
+  - **IAIF**: as the stores use it (`resynth.inverse.iaif`).
+  - **QCP-FB**: D-046's arm B weight (duration quotient 0.3), SEDREAMS closures from the clip's f0, 30 ms frames every 10 ms, pre-emphasis 0.97, IAIF's order (18 at 16 kHz), then IAIF's DC normalisation and overlap-add (`ola_fir`). Only the polynomial's fit differs from IAIF.
+  - **Tracks, tracked**: the stores' tracks method on the stores' tracker's formants (the checkpoint in the store index, smoothed as the stores smooth them). This is the method the stores use above 250 Hz, with its real errors.
+  - *Reported only*: QCP-FB with ideal closures (separates closure-detection error from the method's); QCP-FB at the published weight 0.7; the tracks method with the true poles (a check: exact by construction).
+- **Measures**, per clip (median over its steady frames):
+  - **|ΔH1-H2|**: the recovered source's H1-H2 minus the true source's (`source_h_db` at the clip's Rd);
+  - **β** (`tract_left`, `render.source_qc`) and its ripple;
+  - **the level error**: RMS over H2-H8 below 4 kHz of the recovered levels re H1 minus the true ones, the quantity D-202 fitted.
+- *Decision rule* (per f0, the "with variation" condition; paired over clips, bootstrap 95 % intervals over vowels, 2000):
+  - A method is **good enough** at an f0 if its median |ΔH1-H2| is at most 2 dB and its 90th percentile at most 5 dB.
+  - At each f0 the stores' method is the one that is good enough and has the smallest median level error, ties (intervals overlapping) going to the method already used there.
+  - If no method is good enough at an f0, that f0 is reported as unrecoverable, and the stores keep their current method there.
+  - The result is a set of switch points (for example IAIF to 220 Hz, QCP-FB to 360, the tracks above). Adopting it is a separate entry, since it changes the stores and needs them rebuilt.
+- *Reported, deciding nothing*:
+  - every arm by f0, Rd and vowel group (F1 near H2 or not);
+  - the clean condition beside the one with variation;
+  - **real voices**: the validation stores' recordings (VocalSet and Zeroth, the D-202 material), β and ripple by method and f0 band. These have no ground truth, but β should sit near 0.
+- *Caveats*:
+  - Cascade audio has no source-tract interaction, and LF closes completely; real voices do neither. D-046 found QCP-FB robust to leaky closure on the interactive tube.
+- *Follow-up, planned (Hannah)*: the same arms on interactive-tube clips, coupled and uncoupled (D-203's design), to see how much of the source-tract interaction shows up in each method's recovered source. Its own entry, after this one.
+  - The tracks arm depends on how well the tracker reads these synthetic vowels. Steady cascade vowels are what it trained on, so its errors here may be smaller than on real voices.
+  - SEDREAMS needs a mean f0; the clip's true f0 is used, while the stores would use the tracker's.
+- *Cost*: CPU for the inverse filters (minutes); the tracker on 1,800 short clips (GPU, about a minute). Script `scripts/analysis/d205_inverse_filters.py`, report `reports/analysis/d205/`.
