@@ -1,0 +1,66 @@
+D-205: inverse filters on 1800 synthetic cascade vowels (seed 5205).
+Good enough: median |dH1-H2| <= 2.0 dB and 90th percentile <= 5.0 dB (the 'variation' condition); then the smallest median level error, ties (95 % interval of the difference including 0) to the current method (IAIF up to 250 Hz, the tracks above).
+
+Condition: variation
+   f0 |              iaif              |              qcp               |             tracks             |           qcp_ideal            |             qcp_07             |          tracks_true          
+      |    med|dH12| p90  lvl  beta    |    med|dH12| p90  lvl  beta    |    med|dH12| p90  lvl  beta    |    med|dH12| p90  lvl  beta    |    med|dH12| p90  lvl  beta    |    med|dH12| p90  lvl  beta   
+  110 |      0.7   3.6   3.8 +0.00*    |      1.0   5.2   8.3 +0.04     |      0.1   0.8   1.4 +0.03*    |      0.4   4.4   2.8 -0.11     |      1.0   5.1   5.5 -0.07     |      0.0   0.1   0.1 -0.01    
+  140 |      1.0   5.9   4.2 -0.04     |      1.1   5.6   5.6 +0.03     |      0.1   2.4   1.2 +0.05*    |      0.5   4.6   3.4 -0.11     |      0.9   4.9   5.1 -0.08     |      0.0   0.1   0.2 -0.01    
+  180 |      0.5   6.8   3.9 -0.06     |      1.4   5.8   5.1 +0.10     |      0.2   4.8   1.5 +0.01*    |      0.5   4.7   3.7 -0.11     |      0.9   5.0   4.7 -0.11     |      0.0   0.2   0.2 -0.00    
+  220 |      2.0  10.8   4.2 -0.05     |      3.4   9.1   5.3 +0.04     |      1.1   5.7   1.6 +0.03     |      1.5   7.1   4.2 -0.06     |      2.5  11.3   5.7 -0.11     |      0.1   0.2   0.3 -0.00    
+  250 |      3.0  12.9   4.3 -0.06     |      3.6   8.9   4.6 -0.01     |      1.3  12.0   2.1 +0.03     |      1.9   6.6   3.9 -0.10     |      2.7   8.1   4.3 -0.12     |      0.1   0.2   0.4 -0.00    
+  280 |      6.8  20.3   5.8 -0.07     |      4.8  11.9   5.6 -0.03     |      2.7  17.3   3.1 +0.07     |      3.3   8.2   5.0 -0.04     |      4.0  11.6   5.8 -0.10     |      0.1   0.2   0.4 -0.00    
+  320 |     10.4  20.2   6.8 -0.14     |      4.3  11.8   5.7 +0.02     |      5.8  19.4   6.6 +0.04     |      3.9  10.7   5.5 -0.01     |      4.7  13.2   6.2 -0.07     |      0.1   0.2   0.8 -0.00    
+  360 |     10.5  21.9   8.7 -0.13     |      5.0  13.0   5.5 +0.04     |      7.9  18.8   7.5 +0.01     |      4.2  10.4   6.5 +0.04     |      5.5  12.3   6.9 -0.08     |      0.1   0.3   0.7 -0.00    
+  420 |     13.2  24.8  11.2 -0.20     |      6.1  13.9   7.4 +0.03     |      7.3  15.7   7.0 +0.06     |      4.5   9.2   7.7 +0.09     |      6.6  14.9   7.3 -0.06     |      0.1   0.2   0.8 +0.01    
+  500 |     15.9  23.8  16.6 -0.39     |      5.9  14.9   7.7 -0.08     |      5.7  16.7   6.8 +0.01     |      4.8  10.7   7.9 +0.07     |      9.0  16.8  10.0 -0.16     |      0.1   0.6   1.4 +0.01    
+
+Condition: clean
+   f0 |              iaif              |              qcp               |             tracks             |           qcp_ideal            |             qcp_07             |          tracks_true          
+      |    med|dH12| p90  lvl  beta    |    med|dH12| p90  lvl  beta    |    med|dH12| p90  lvl  beta    |    med|dH12| p90  lvl  beta    |    med|dH12| p90  lvl  beta    |    med|dH12| p90  lvl  beta   
+  110 |      0.9   3.6   4.1 -0.03*    |      1.0   5.3   5.5 -0.21     |      0.1   0.9   1.5 +0.04*    |      1.0   5.1   5.1 -0.19     |      3.3   5.6  10.8 -0.22     |      0.0   0.0   0.0 +0.00    
+  140 |      0.7   5.3   4.1 -0.09     |      1.1   5.3   5.0 -0.19     |      0.1   2.7   1.2 +0.08*    |      1.1   4.9   4.8 -0.17     |      3.0   5.3   9.7 -0.22     |      0.0   0.0   0.0 -0.00    
+  180 |      0.7   3.8   4.5 -0.14*    |      0.9   6.1   4.3 -0.15     |      0.5   4.5   2.1 +0.02*    |      0.8   5.4   4.8 -0.14     |      2.7   5.2   9.2 -0.19     |      0.0   0.0   0.0 +0.00    
+  220 |      1.8  13.9   5.4 -0.13     |      2.5   8.4   5.1 -0.13     |      1.4   4.8   2.2 +0.01*    |      2.4   8.5   6.1 -0.12     |      3.2   6.8   9.1 -0.14     |      0.0   0.0   0.0 -0.00    
+  250 |      3.4  15.7   5.8 -0.16     |      3.0   8.4   5.8 -0.10     |      1.7  12.2   2.8 +0.02     |      2.7   9.1   5.8 -0.09     |      4.3   9.5   9.2 -0.17     |      0.0   0.0   0.0 +0.00    
+  280 |      8.7  25.4   7.0 -0.20     |      4.2  11.6   7.0 -0.10     |      2.6  14.3   3.7 -0.04     |      4.2  10.3   7.1 -0.10     |      4.2  12.5   9.3 -0.19     |      0.0   0.0   0.0 +0.00    
+  320 |     13.3  24.0   9.5 -0.24     |      5.0  10.5   8.8 +0.04     |      7.2  19.0   6.1 -0.00     |      5.1  13.2   8.1 +0.14     |      5.0  12.7   9.1 -0.12     |      0.0   0.0   0.0 +0.00    
+  360 |     12.6  27.4  10.8 -0.29     |      5.2  10.9   6.1 +0.05     |      6.2  17.8   7.4 -0.08     |      4.4   8.9   7.1 +0.15     |      5.2  15.9   9.2 -0.09     |      0.0   0.0   0.0 -0.00    
+  420 |     17.4  31.1  15.2 -0.42     |      5.5  11.3   8.9 +0.21     |      9.1  18.6   8.2 -0.08     |      4.5  11.0   8.2 +0.32     |      7.7  18.6  10.8 -0.05     |      0.0   0.0   0.0 +0.00    
+  500 |     21.9  33.7  27.1 -0.63     |      5.6  13.3   9.2 +0.23     |      7.9  17.0  11.0 -0.09     |      5.7  11.9   9.1 +0.29     |      5.5  16.2   9.9 -0.20     |      0.0   0.0   0.0 -0.00    
+
+The rule (variation condition):
+   110 Hz: good enough ['iaif', 'tracks'] -> TRACKS (beats iaif on level error by -2.42 dB [-4.07, -1.45])
+   140 Hz: good enough ['tracks'] -> TRACKS (the current method (iaif) isn't good enough)
+   180 Hz: good enough ['tracks'] -> TRACKS (the current method (iaif) isn't good enough)
+   220 Hz: good enough - -> IAIF (no method good enough: unrecoverable, the current method kept)
+   250 Hz: good enough - -> IAIF (no method good enough: unrecoverable, the current method kept)
+   280 Hz: good enough - -> TRACKS (no method good enough: unrecoverable, the current method kept)
+   320 Hz: good enough - -> TRACKS (no method good enough: unrecoverable, the current method kept)
+   360 Hz: good enough - -> TRACKS (no method good enough: unrecoverable, the current method kept)
+   420 Hz: good enough - -> TRACKS (no method good enough: unrecoverable, the current method kept)
+   500 Hz: good enough - -> TRACKS (no method good enough: unrecoverable, the current method kept)
+
+Reported: by Rd and by F1 near H2 (variation condition; median |dH1-H2| per arm)
+   110: iaif@F1~H2   1.7 (n 9); iaif   0.6 (n 81); qcp@F1~H2   3.3 (n 9); qcp   0.8 (n 81); tracks@F1~H2   4.1 (n 9); tracks   0.1 (n 81)
+   140: iaif@F1~H2   6.7 (n 12); iaif   0.6 (n 78); qcp@F1~H2  10.6 (n 12); qcp   0.9 (n 78); tracks@F1~H2   2.6 (n 12); tracks   0.1 (n 78)
+   180: iaif@F1~H2   7.6 (n 12); iaif   0.5 (n 78); qcp@F1~H2   6.7 (n 12); qcp   1.3 (n 78); tracks@F1~H2   5.0 (n 12); tracks   0.2 (n 78)
+   220: iaif@F1~H2   6.8 (n 42); iaif   1.1 (n 48); qcp@F1~H2   4.5 (n 42); qcp   2.0 (n 48); tracks@F1~H2   2.3 (n 42); tracks   0.3 (n 48)
+   250: iaif@F1~H2   3.7 (n 57); iaif   1.6 (n 33); qcp@F1~H2   4.9 (n 57); qcp   2.2 (n 33); tracks@F1~H2   1.5 (n 57); tracks   0.4 (n 33)
+   280: iaif@F1~H2   7.0 (n 45); iaif   6.5 (n 45); qcp@F1~H2   5.7 (n 45); qcp   4.5 (n 45); tracks@F1~H2   1.3 (n 45); tracks   6.9 (n 45)
+   320: iaif@F1~H2  10.0 (n 45); iaif  12.9 (n 45); qcp@F1~H2   3.7 (n 45); qcp   5.0 (n 45); tracks@F1~H2   2.9 (n 45); tracks  14.0 (n 45)
+   360: iaif@F1~H2  11.0 (n 39); iaif  10.2 (n 51); qcp@F1~H2   4.8 (n 39); qcp   5.6 (n 51); tracks@F1~H2   4.1 (n 39); tracks  11.8 (n 51)
+   420: iaif@F1~H2  11.9 (n 24); iaif  15.0 (n 66); qcp@F1~H2   6.3 (n 24); qcp   6.1 (n 66); tracks@F1~H2   2.4 (n 24); tracks   9.7 (n 66)
+   500: iaif@F1~H2  16.0 (n 24); iaif  15.8 (n 66); qcp@F1~H2   7.6 (n 24); qcp   5.1 (n 66); tracks@F1~H2   0.8 (n 24); tracks   8.4 (n 66)
+  Rd 0.6: iaif   3.1; qcp   2.1; tracks   1.6 (all f0)
+  Rd 1.1: iaif   4.8; qcp   2.9; tracks   1.6 (all f0)
+  Rd 1.8: iaif   3.9; qcp   5.5; tracks   1.5 (all f0)
+  the tracker's median |F1-F3 error| on these clips: 16 cents
+
+Real voices (D-202's validation recordings; per-recording medians, then the median; no ground truth):
+  vocalset 0-250 Hz: iaif |beta| 0.11 ripple 4.5 dB (n 157); qcp |beta| 0.13 ripple 4.9 dB (n 157); tracks |beta| 0.20 ripple 6.1 dB (n 157)
+  vocalset 250-350 Hz: iaif |beta| 0.12 ripple 4.2 dB (n 191); qcp |beta| 0.17 ripple 4.4 dB (n 191); tracks |beta| 0.19 ripple 5.4 dB (n 191)
+  vocalset 350-2000 Hz: iaif |beta| 0.24 ripple 3.5 dB (n 140); qcp |beta| 0.24 ripple 3.5 dB (n 140); tracks |beta| 0.25 ripple 4.3 dB (n 140)
+  zeroth 0-250 Hz: iaif |beta| 0.13 ripple 4.8 dB (n 200); qcp |beta| 0.14 ripple 5.1 dB (n 200); tracks |beta| 0.28 ripple 6.0 dB (n 200)
+  zeroth 250-350 Hz: iaif |beta| 0.14 ripple 4.1 dB (n 111); qcp |beta| 0.16 ripple 4.3 dB (n 111); tracks |beta| 0.24 ripple 5.3 dB (n 111)
+  zeroth 350-2000 Hz: iaif |beta| 0.19 ripple 3.7 dB (n 22); qcp |beta| 0.17 ripple 3.8 dB (n 22); tracks |beta| 0.25 ripple 4.5 dB (n 22)
