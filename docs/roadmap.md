@@ -131,6 +131,70 @@ What is planned and in what order. Reasons and results go in `decisions.md`; thi
       - **Estimate the piriform fossa zero.** A narrow notch near 4.1-4.3 kHz in three men's clips (01, 02, 06), steady through vowel changes; in one woman's clip (03) a plausible wider, shallower one near 5.1 kHz. No synthesiser makes it yet (`considering.md`, "Side branches of the lower tract are missing from synthesis"), so it needs synthesiser support and a real prior first: D-204 (registered 2026-12-07) measures it on training voices.
     - *Open*: the noise (D-194's turbulence is favoured only by teacher v3's trunk; D-201 found Parakeet's discriminator prefers less noise); the interactive share and its render budget (residual-oscillation drops, as D-203's 17 of 5000). Its own entry.
 
+## Path to driving the interactive tube (added 2026-12-07)
+
+Goal (Hannah, after D-207): v3.x's outputs drive the interactive tube directly, with nothing taken from an inverse-filtered source, so no reconstructed-source residue reaches the render. D-207 found the coupled flow's misfit is mostly the tract's ripple, which an area pulse through the tube explains rather than fits. The cascade keeps flow-domain labels with the ripple (D-207's T1 weights).
+
+**What the tube needs, and where it would come from**
+
+| Tube input | Source | Status |
+|---|---|---|
+| f0 and voicing | v3.1 | have |
+| Glottis length and depth, subglottal scaling | a rule from VTL, as the sampler's | have |
+| Tract shape per frame (area function) | inverted from formants and VTL (P1, S1) | missing |
+| Upper poles F5-F8 | follow from the tract shape | free once the shape exists |
+| Glottal area pulse (shape, closed-phase gap) | a new head (A1-A3) | missing |
+| Excitation strength (peak area, lung pressure) | a convention plus gain matching (absolute area x pressure isn't identifiable) | missing |
+| Aspiration and turbulence level | a head or a per-clip fit (N1) | missing; v3.2's noise choice is open |
+| Nasal coupling | synth support plus a nasal gate (G1, G2) | missing; the tube has no nasal branch |
+| Piriform side branch | synth support (Z1) | missing; no measurable prior (D-204, D-206) |
+| Unvoiced segments (frication, whisper) | none at first: keep the original audio outside voiced sonorant stretches, as D-202 | workaround |
+
+**Dependencies** (an arrow: needed before)
+
+```mermaid
+flowchart TD
+    P1["P1: formant → tract-shape inversion check<br/>D-203's cached clips, exact formants<br/>(CPU, can start now)"]
+    T2["T2: v3.2, interactive clips in the mix<br/>acoustic-formant labels on coupled clips<br/>(item 12, not registered)"]
+    S1["S1: tract shape from audio<br/>v3.2's formants + VTL through P1's inversion"]
+    A1["A1: area-pulse identifiability<br/>analysis by synthesis through the coupled tube<br/>true tract (can start now), then S1's tract"]
+    A2["A2: area-pulse probe on v3.2's trunk<br/>exact synthetic labels (tube, KL, body-cover)"]
+    A3["A3: area-pulse head + peak area re the epilarynx<br/>(a training entry)"]
+    R1["R1: render loop<br/>per-frame shapes → tube responses, area pulse,<br/>gain matched to the recording"]
+    E1["E1: evaluation<br/>synthetic round trip; identity resynthesis (D-026);<br/>realness probe (D-045, D-188)"]
+    N1["N1: noise level<br/>v3.2's noise decision (D-194 vs D-201)"]
+    G1["G1: nasal gate on the trunk (D-170 AUC 0.96)<br/>render non-nasal frames first"]
+    G2["G2: nasal branch in the tube, or murmurs via KL<br/>(D-170: KL's murmurs too vowel-like)"]
+    Z1["Z1: piriform branch in synthesis<br/>literature values"]
+    D1["D1: differentiable interactive tube<br/>only if M4's loss trains through it"]
+
+    P1 --> S1
+    T2 --> S1
+    S1 --> A1
+    T2 --> A2
+    A1 --> A2
+    A2 --> A3
+    S1 --> R1
+    A3 --> R1
+    R1 --> E1
+    N1 -.-> R1
+    G1 -.-> R1
+    G2 -.-> G1
+    Z1 -.-> R1
+    R1 -.-> D1
+
+    classDef now fill:#d6f5ec,stroke:#00b894
+    classDef side fill:#f4f4f4,stroke:#999999,stroke-dasharray: 4 3
+    class P1,A1 now
+    class N1,G1,G2,Z1,D1 side
+```
+
+Green: can start now (A1's true-tract arm; its tracked-tract arm waits for S1). Dashed: side branches; none blocks R1 for voiced oral vowels. v3.2's registration (T2) can also start now.
+
+- **Critical path**: T2 → S1 → A2 → A3 → R1. v3.2 is the bottleneck: the only full retrain on the path.
+- **Early stops**: if P1 can't recover shapes from exact formants, a real tract head is needed after all; if A1 can't recover the area pulse even with the true tract, the area route fails before any training.
+- **Not on this path**: D-161's flow-source head and D-207's T1 labels (the cascade route); σ calibration (item 10; M4's gating needs it, driving the tube doesn't); CHIMERA's area functions as a shape family (item 11), which could later replace Story's modes inside P1's inversion.
+
 ## Paused or down-weighted (2026-10-26)
 
 - **Further D-034 student arms**: word weight, the schedule branch (Hannah's cosine branch from 6–8k), domain-adversarial training, and the in-batch noise mixup student (from MERT: each clip mixed with shorter excerpts from other clips in the batch, Parakeet's targets recomputed on the mix, excerpts kept well below the main voice). The effects they target are at or below what dev can resolve, and the labeller doesn't need a small model. Revisit when M5's real-time student needs the correction, or once evaluation power improves.
