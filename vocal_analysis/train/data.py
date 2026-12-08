@@ -27,6 +27,10 @@ LABEL_KEYS = ("f0", "voiced", "sonorant", "whisper", "formants", "bandwidths", "
 # D-085: also the acoustic bandwidths, the open quotient and the clip's coupling, for the paired closed / acoustic heads
 OPTIONAL_LABEL_KEYS = ("formants_acoustic", "bandwidths_acoustic", "glottal_opening", "open_quotient", "gap_offset",
                        "coupling_df", "coupling_bm")
+# D-212: labels the renderer stores in every shard that used to be added beside flat/ afterwards by scripts
+# (vtl_labels.py, inst_labels.py, d161_source_labels.py, which stay for sets whose shards are gone). Consolidated
+# under the file names those scripts wrote, as float32, when the shards have them; loaded only when a run asks.
+DERIVED_LABEL_KEYS = ("length_cm", "length_inst_cm", "source_h_db40")
 N_TRAIN_FORMANTS = 4
 N_UPPER = 3  # D-090: F5-F7 labels, for the upper heads (unused without them)
 TRACT_LEFT_WEIGHT = (0.15, 0.5)
@@ -54,7 +58,7 @@ def consolidate(root: str | Path, log=print) -> Path:
     for s in shards:
         with np.load(s) as z:
             sizes.append((int(z["audio_offsets"][-1]), int(z["frame_offsets"][-1])))
-            have = {k for k in OPTIONAL_LABEL_KEYS if f"label_{k}" in z.files}
+            have = {k for k in (*OPTIONAL_LABEL_KEYS, *DERIVED_LABEL_KEYS) if f"label_{k}" in z.files}
         # D-085: a set re-rendered after a label change can keep older shards (train_long_v3 did); packing them
         # would leave the later keys' frames unwritten
         if optional is not None and have != optional:
@@ -67,15 +71,21 @@ def consolidate(root: str | Path, log=print) -> Path:
     a_pos = f_pos = 0
     resynth = reader.index.get("kind") == "resynth"
     clip_tl: list[float] = []
+    clip_tract: list[tuple] = []  # D-212: synthetic clips' (length_cm, length_from_f0, tract), as vtl_labels.py writes
     for k, s in enumerate(shards):
         with np.load(s) as z:
             a, ao, fo = z["audio"], z["audio_offsets"], z["frame_offsets"]
+            metas = json.loads(str(z["meta"]))
             if resynth:
                 clip_tl.extend(m["qc"]["tract_left_median"] if m["qc"]["tract_left_median"] is not None else np.nan
-                               for m in json.loads(str(z["meta"])))
+                               for m in metas)
+            else:
+                clip_tract.extend((m.get("length_cm"), m.get("length_from_f0"), m.get("tract")) for m in metas)
             audio[a_pos : a_pos + len(a)] = a
-            for key in (*LABEL_KEYS, *(k for k in OPTIONAL_LABEL_KEYS if f"label_{k}" in z.files)):
+            for key in (*LABEL_KEYS, *(k for k in (*OPTIONAL_LABEL_KEYS, *DERIVED_LABEL_KEYS) if f"label_{k}" in z.files)):
                 arr = z[f"label_{key}"]
+                if key in DERIVED_LABEL_KEYS:
+                    arr = arr.astype(np.float32)
                 if key not in labels:
                     labels[key] = np.lib.format.open_memmap(out / f"label_{key}.npy", "w+", arr.dtype, (n_frames,) + arr.shape[1:])
                 labels[key][f_pos : f_pos + len(arr)] = arr
@@ -89,6 +99,10 @@ def consolidate(root: str | Path, log=print) -> Path:
     np.save(out / "frame_offsets.npy", np.array(f_off, np.int64))
     if resynth:  # per clip; synthetic sets have no such file
         np.save(out / "clip_tract_left.npy", np.array(clip_tl, np.float64))
+    elif clip_tract and all(None not in c for c in clip_tract):
+        np.save(out / "clip_length_cm.npy", np.array([c[0] for c in clip_tract], np.float32))
+        np.save(out / "clip_length_from_f0.npy", np.array([bool(c[1]) for c in clip_tract], bool))
+        np.save(out / "clip_tube.npy", np.array([c[2] == "tube" for c in clip_tract], bool))
     for m in [audio, *labels.values()]:
         m.flush()
     (out / "done").write_text(json.dumps({"n_clips": len(a_off) - 1, "n_audio": n_audio, "n_frames": n_frames}))

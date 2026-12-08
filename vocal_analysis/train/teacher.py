@@ -82,6 +82,8 @@ class TrainConfig:
     # D-211: the extra sets' formant and bandwidth labels are their acoustic ones ("formants_acoustic",
     # "bandwidths_acoustic"; equal to the closed ones on clips without feedback), in training and their own validation
     extra_acoustic_labels: bool = False
+    # D-212: label needs (label_needs' keys, e.g. "vtl") that check_labels lets a training set lack; empty: none
+    allow_missing_labels: tuple[str, ...] = ()
     # D-065: the channel's gain range for training crops (None: ChannelConfig's); validation keeps the default range
     channel_gain_db: tuple[float, float] | None = None
     tract_left_weight: tuple[float, float] = TRACT_LEFT_WEIGHT
@@ -694,6 +696,56 @@ def _raise_priority(log) -> None:
         log(f"teacher: could not raise the process priority (error {k32.GetLastError()})")
 
 
+def label_needs(cfg: TrainConfig, obs: bool = False) -> dict[str, tuple[str, ...]]:
+    """D-212: the files beside flat/ that each part of the run needs on every synthetic set it trains on. The loader
+    fills a missing one with NaN (or a stand-in), so without this check a head can train on nothing: D-211's first
+    start had no length labels in its replacement set and its VTL loss stayed 0 for 7,000 steps."""
+    need: dict[str, tuple[str, ...]] = {}
+    if cfg.vtl:
+        need["vtl"] = ("label_length_cm.npy", "clip_tube.npy", "clip_length_from_f0.npy")
+    if cfg.vtl_inst:
+        need["vtl_inst"] = ("label_length_inst_cm.npy",)
+    if cfg.opening:
+        need["opening"] = ("label_glottal_opening.npy",)
+    if obs:
+        need["obs_head"] = ("obs_sig.npy", "obs_noise.npy", "obs_peak.npy")
+    if cfg.source:
+        need["source"] = ("label_source_h_db40.npy",)
+    if cfg.formant_label != "formants":
+        need["formant_label"] = (f"label_{cfg.formant_label}.npy",)
+    return need
+
+
+def check_labels(cfg: TrainConfig, flat: Path, obs: bool = False, log=print) -> None:
+    """D-212: fail before training if a synthetic set in the training mix lacks a label a head trains on. Checked on
+    every synthetic training part: the main set (unless an extra set replaces it), each extra set, the long set.
+    `cfg.allow_missing_labels` names needs to skip (e.g. "vtl"), for a run that means to train a head on part of the mix."""
+    need = {k: v for k, v in label_needs(cfg, obs).items() if k not in cfg.allow_missing_labels}
+    parts = [] if cfg.synth_extra and cfg.synth_extra_replace else [Path(flat)]
+    parts += [consolidate(d, log=log) for d in cfg.synth_extra]
+    if cfg.long_set:
+        parts.append(consolidate(cfg.long_set, log=log))
+    extra = {"formants_acoustic", "bandwidths_acoustic"} if cfg.extra_acoustic_labels else set()
+    missing = []
+    for p in parts:
+        is_extra = Path(p).parent.as_posix() in {Path(d).as_posix() for d in cfg.synth_extra}
+        for what, files in need.items():
+            for f in files:
+                if what == "source" and not (Path(p) / f).exists():
+                    if np.load(Path(p) / "label_source_h_db.npy", mmap_mode="r").shape[1] == 40:
+                        continue  # a re-rendered set whose own source label is 40 wide
+                if not (Path(p) / f).exists():
+                    missing.append(f"{p}: {f} (for {what})")
+        if is_extra:
+            missing += [f"{p}: label_{k}.npy (for extra_acoustic_labels)" for k in sorted(extra)
+                        if not (Path(p) / f"label_{k}.npy").exists()]
+    if missing:
+        raise FileNotFoundError("training sets lack labels the run needs (D-212; re-consolidate the set, run the label "
+                                "script, or name the need in allow_missing_labels):\n  " + "\n  ".join(missing))
+    if need:
+        log(f"labels: {', '.join(need)} present on {len(parts)} synthetic training set(s)")
+
+
 def train(cfg: TrainConfig, model_cfg: TeacherConfig | None = None, log=print) -> Path:
     import torch
     from torch.utils.data import DataLoader
@@ -894,6 +946,7 @@ def train(cfg: TrainConfig, model_cfg: TeacherConfig | None = None, log=print) -
     if obs and not (flat / "obs_sig.npy").exists():
         raise FileNotFoundError(f"obs_head needs {flat}'s observability store (obs_store.write_store)")
     vtl, vti = bool(cfg.vtl), bool(cfg.vtl_inst)
+    check_labels(cfg, flat, obs, log=log)
     ds = SynthCrops(flat, train_ids, cfg.n_frames, channel, seed=cfg.seed, epoch_size=epoch, observability=obs, vtl=vtl,
                     vtl_inst=vti, opening=cfg.opening, formant_label=cfg.formant_label, acoustic=cfg.acoustic, source40=bool(cfg.source))
     if cfg.resynth:

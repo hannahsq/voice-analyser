@@ -34,6 +34,9 @@ va = "vocal_analysis.cli:main"
 [tool.setuptools.packages.find]
 include = ["vocal_analysis*"]
 
+[tool.setuptools.package-data]
+"vocal_analysis.train" = ["recipes/*.json"]  # D-212: va train teacher --recipe NAME
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 markers = ["gpu: needs a working torch GPU device",

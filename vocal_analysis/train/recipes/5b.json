@@ -1,0 +1,16 @@
+{
+ "description": "D-040 item 5b, teacher v3.1's recipe: rA (conformer, muon_adan, crops 32-400 frames) with the joint VTL head from scratch, on train_v2 and the two resynthesised sets; 16,000 constant steps, then a 4,000-step decay branch (va train teacher --branch-from RUN/ckpt_016000.pt --decay-steps 4000). Copied from scripts/analysis/chains/d040.sh; pass --out and --train-set seed=N.",
+ "source": "scripts/analysis/chains/d040.sh",
+ "decay_steps": 4000,
+ "args": [
+  "--data", "data/synth/train_v2",
+  "--resynth", "data/resynth/vocalset_train_d16k", "--resynth", "data/resynth/zeroth_korean_train_d16k",
+  "--resynth-val", "data/resynth/vocalset_val_d16k", "--resynth-val", "data/resynth/zeroth_korean_val_d16k",
+  "--steps", "16000", "--model-set", "temporal=conformer", "--workers", "8",
+  "--optimizer", "muon_adan", "--train-set", "lr=0.002", "--train-set", "rest_lr_scale=5", "--train-set", "weight_decay=0.007",
+  "--train-set", "warmup=1000", "--train-set", "crop_frames=32,400",
+  "--train-set", "vtl=new", "--train-set", "vtl_start=0", "--train-set", "vtl_schedule=model", "--train-set", "vtl_detach=1000",
+  "--train-set", "vtl_warmup=300", "--train-set", "vtl_gate_ramp=700", "--train-set", "vtl_optimizer=adamw",
+  "--train-set", "vtl_lr=0.001", "--train-set", "vtl_weight_decay=0.01", "--train-set", "vtl_seed=0"
+ ]
+}

@@ -16,6 +16,7 @@ Every command takes --config FILE and repeated --set key.sub=value overrides.
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -240,8 +241,7 @@ def _parse_value(v: str):
 
 
 def cmd_train(cfg: Config, args: argparse.Namespace) -> int:
-    from .models.teacher import TeacherConfig
-    from .train.teacher import TrainConfig, train
+    from .train.teacher import train
 
     if args.model == "student":  # D-128: plain distillation into a causal copy of the teacher
         from .train.distil import DistilConfig, distil
@@ -257,6 +257,16 @@ def cmd_train(cfg: Config, args: argparse.Namespace) -> int:
                     else tuple(_parse_value(x) for x in v.split(",")) if isinstance(cur, tuple) else type(cur)(v))
         distil(dc, log=lambda m: print(m, flush=True))
         return 0
+    tc, mc = teacher_configs(args)
+    train(tc, mc, log=lambda m: print(m, flush=True))
+    return 0
+
+
+def teacher_configs(args: argparse.Namespace):
+    """The teacher run's TrainConfig and TeacherConfig from `va train teacher`'s arguments (recipes already expanded)."""
+    from .models.teacher import TeacherConfig
+    from .train.teacher import TrainConfig
+
     if args.branch_from:  # decay branch of a wsd run: everything else comes from the parent run's config
         import torch
 
@@ -286,8 +296,29 @@ def cmd_train(cfg: Config, args: argparse.Namespace) -> int:
             setattr(mc, k, tuple(int(x) for x in v.split(",")))
         else:
             setattr(mc, k, v.lower() in ("1", "true") if isinstance(cur, bool) else type(cur)(v))
-    train(tc, mc, log=lambda m: print(m, flush=True))
-    return 0
+    return tc, mc
+
+
+RECIPES = Path(__file__).parent / "train" / "recipes"
+
+
+def expand_recipe(argv: list[str]) -> list[str]:
+    """D-212: `va train teacher --recipe NAME ...` -> the recipe's arguments (train/recipes/NAME.json "args"), placed
+    before the command's own: a scalar given again overrides the recipe's, and a --train-set / --model-set given again
+    is applied after the recipe's (so it wins); --resynth and --resynth-val add to the recipe's sets. The decay branch
+    stays its own command (`--branch-from ... --decay-steps`, the recipe's "decay_steps")."""
+    if "--recipe" not in argv:
+        return argv
+    if argv[:2] != ["train", "teacher"]:
+        raise SystemExit("--recipe: only for `va train teacher`")
+    i = argv.index("--recipe")
+    name = argv[i + 1]
+    path = RECIPES / f"{name}.json"
+    if not path.exists():
+        raise SystemExit(f"no recipe {name!r} (have: {', '.join(sorted(p.stem for p in RECIPES.glob('*.json')))})")
+    rec = json.loads(path.read_text())
+    print(f"recipe {name}: {' '.join(rec['args'])}", flush=True)
+    return argv[:2] + list(rec["args"]) + argv[2:i] + argv[i + 2:]
 
 
 def cmd_eval(cfg: Config, args: argparse.Namespace) -> int:
@@ -367,6 +398,7 @@ def build_parser() -> argparse.ArgumentParser:
     t.add_argument("--resynth", action="append", default=[], metavar="DIR", help="resynthesised training set (repeatable)")
     t.add_argument("--resynth-frac", type=float, default=0.3, help="fraction of training items from --resynth sets")
     t.add_argument("--resynth-val", action="append", default=[], metavar="DIR", help="held-out resynthesised set to score")
+    t.add_argument("--recipe", default=None, metavar="NAME", help="D-212: a named recipe (vocal_analysis/train/recipes/NAME.json): its arguments come first, so the command's own override them")
     t.add_argument("--train-set", action="append", default=[], metavar="KEY=VALUE", help="other TrainConfig fields")
     t.add_argument("--model-set", action="append", default=[], metavar="KEY=VALUE",
                    help="TeacherConfig fields for a new run, e.g. channels=16,32,48 gru_hidden=128")
@@ -412,7 +444,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    args = build_parser().parse_args(argv)
+    args = build_parser().parse_args(expand_recipe(list(sys.argv[1:] if argv is None else argv)))
     path = args.config or ("configs/default.yaml" if Path("configs/default.yaml").exists() else None)
     cfg = load_config(path, args.overrides)
     return args.fn(cfg, args)
