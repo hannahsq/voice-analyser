@@ -28,6 +28,18 @@ render() {  # arm, dir, workers
       || fail "consolidate $2"
     say "d211: $2 rendered"
   fi
+  # C: is short of space (2026-12-08, Hannah: archive to the NAS): once packed, training reads only flat/, so the shards
+  # go to the NAS cold cache (scripts/cold_store.sh: tested archive, then deleted locally). Restore: 7z x the archive
+  # into the repo root, then move <set>/shards_cold/shard_*.npz back into <set>/.
+  if ls $2/shard_*.npz > /dev/null 2>&1; then
+    mkdir -p $2/shards_cold && mv $2/shard_*.npz $2/shards_cold/ || fail "moving $2's shards"
+  fi
+  if [ -d $2/shards_cold ]; then
+    say "d211: archiving $2's shards to the NAS"
+    bash scripts/cold_store.sh $2/shards_cold >> runs/d211_cold.log 2>&1
+    [ -d $2/shards_cold ] && fail "archiving $2's shards (runs/d211_cold.log)"
+    say "d211: $2's shards archived"
+  fi
 }
 
 run() {  # name, seed, set
