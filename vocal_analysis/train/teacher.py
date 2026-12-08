@@ -79,6 +79,9 @@ class TrainConfig:
     # D-065: the extra sets take the main set's whole share instead (synth_extra_frac unused; the resynthesised sets keep
     # theirs); the main set is then used only for validation, so synthetic validation stays comparable with earlier runs
     synth_extra_replace: bool = False
+    # D-211: the extra sets' formant and bandwidth labels are their acoustic ones ("formants_acoustic",
+    # "bandwidths_acoustic"; equal to the closed ones on clips without feedback), in training and their own validation
+    extra_acoustic_labels: bool = False
     # D-065: the channel's gain range for training crops (None: ChannelConfig's); validation keeps the default range
     channel_gain_db: tuple[float, float] | None = None
     tract_left_weight: tuple[float, float] = TRACT_LEFT_WEIGHT
@@ -910,16 +913,20 @@ def train(cfg: TrainConfig, model_cfg: TeacherConfig | None = None, log=print) -
     if cfg.synth_extra:  # D-051: the rest keeps its proportions, scaled by 1 - synth_extra_frac
         base_parts, base_w = ([ds, *parts], weights) if cfg.resynth else ([ds], [1.0])
         xparts, xsizes = [], []
+        xlab = (dict(formant_label="formants_acoustic", bandwidth_label="bandwidths_acoustic") if cfg.extra_acoustic_labels
+                else {})  # D-211
         for d in cfg.synth_extra:
             xflat = consolidate(d, log=log)
             n = json.loads((xflat / "done").read_text())["n_clips"]
             xtr, xva = split_ids(n)
             xseed = cfg.seed if cfg.synth_extra_replace else cfg.seed + 101 + len(xparts)  # replace: the main set's seed
             xparts.append(SynthCrops(xflat, xtr, cfg.n_frames, channel, seed=xseed, epoch_size=epoch,
-                                     observability=obs, vtl=vtl, vtl_inst=vti, opening=cfg.opening, acoustic=cfg.acoustic, source40=bool(cfg.source)))
+                                     observability=obs, vtl=vtl, vtl_inst=vti, opening=cfg.opening, acoustic=cfg.acoustic, source40=bool(cfg.source),
+                                     **xlab))
             xsizes.append(len(xtr))
             extra_val[f"eval_extra:{Path(d).name}"] = SynthCrops(xflat, xva[: cfg.val_clips], cfg.n_frames, val_channel, seed=12345,
-                                                                  fixed=True, observability=obs, vtl=vtl, vtl_inst=vti, opening=cfg.opening, acoustic=cfg.acoustic, source40=bool(cfg.source))
+                                                                  fixed=True, observability=obs, vtl=vtl, vtl_inst=vti, opening=cfg.opening, acoustic=cfg.acoustic, source40=bool(cfg.source),
+                                                                  **xlab)
         f = cfg.synth_extra_frac
         if cfg.synth_extra_replace:  # in the main set's place, position and seed: the mix is the usual one with the set swapped
             if len(xparts) != 1:

@@ -117,7 +117,8 @@ class SynthCrops:
                  fixed: bool = False, tract_left_weight: tuple[float, float] = TRACT_LEFT_WEIGHT,
                  observability: bool = False, obs_config=None, obs_floor: str = "recording",
                  obs_rec_snr_db: float | None = None, vtl: bool = False, vtl_inst: bool = False,
-                 formant_label: str = "formants", opening: bool = False, acoustic: bool = False, source40: bool = False):
+                 formant_label: str = "formants", opening: bool = False, acoustic: bool = False, source40: bool = False,
+                 bandwidth_label: str = "bandwidths"):
         self.dir = Path(flat_dir)
         self.clip_ids = np.asarray(clip_ids)
         self.n_frames = n_frames
@@ -139,6 +140,8 @@ class SynthCrops:
         self.vtl_inst = vtl_inst
         # D-078: the label served as "formants" (an OPTIONAL_LABEL_KEYS file beside flat/); "formants" = the closed-glottis poles
         self.formant_label = formant_label
+        # D-211: likewise the label served as "bandwidths" ("bandwidths_acoustic" with formant_label "formants_acoustic")
+        self.bandwidth_label = bandwidth_label
         # D-080: also the per-frame glottal opening ("glottal_opening", <a>) where the set has it; NaN elsewhere
         self.opening = opening
         # D-085: also "formants_acoustic" and "bandwidths_acoustic" (the closed labels where a set has no acoustic ones:
@@ -159,6 +162,8 @@ class SynthCrops:
                             **{k: load(f"label_{k}.npy") for k in LABEL_KEYS}}
             if self.formant_label != "formants":
                 self._arrays["formants"] = load(f"label_{self.formant_label}.npy")
+            if self.bandwidth_label != "bandwidths":  # D-211
+                self._arrays["bandwidths"] = load(f"label_{self.bandwidth_label}.npy")
             if self.acoustic:
                 for k, base in (("formants_acoustic", "formants"), ("bandwidths_acoustic", "bandwidths")):
                     f = self.dir / f"label_{k}.npy"
