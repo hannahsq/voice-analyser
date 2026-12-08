@@ -8664,3 +8664,7 @@ Synthetic and training only; descriptive.
   - Training, GPU: 4 × about 8.7 h, about 35 h. vtl-mri is warned.
   - Scoring: D-065's guards, D-203's features for 4 trunks (about 10 min each), probes.
   - Order: B s1, B s2 (rendered first), then B+I s1, s2.
+- *Amendment 1 (2026-12-08, during B s1's training; seen: its training log only, nothing scored)*: the length labels were missing. 5b's joint VTL head trains on per-frame length labels, which `scripts/analysis/vtl_labels.py` writes beside a set's `flat/` after rendering, and the chain never ran it. So every clip's VTL target was NaN, the VTL loss was 0 throughout, and the head stayed at its start (dev VTL bias -93 %, NLL 7.3 at step 7000; Hannah spotted it). The registered design is unchanged:
+  - the chain now writes the labels for both sets and won't train without them;
+  - `vtl_labels.py` (`sampler.clip_tract`, no rendering) agrees with rendered clips of both arms on 40 clips each, the source-length guard (11 clips) and the conversion (13) included: lengths, tube flag, and B's stored frame counts;
+  - B s1 restarts from scratch (the stopped run's logs are kept in `runs/d211_b_s1_novtl/`); B+I's render resumes from its finished shards.

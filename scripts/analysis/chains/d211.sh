@@ -28,6 +28,13 @@ render() {  # arm, dir, workers
       || fail "consolidate $2"
     say "d211: $2 rendered"
   fi
+  # 5b's joint VTL head trains on the per-frame length labels, which vtl_labels.py writes beside flat/ (the first
+  # start, 2026-12-08, lacked them: every clip's target was NaN and the VTL loss 0). Checked against rendered D-211
+  # clips of both arms, source guard and conversion included (lengths, tube flag and frame counts agree).
+  if [ ! -f $2/flat/label_length_cm.npy ]; then
+    $PY -u $SA/vtl_labels.py $2 8 >> runs/d211_render_$1.log 2>&1 || fail "VTL labels $2"
+    say "d211: $2's VTL labels written"
+  fi
   # C: is short of space (2026-12-08, Hannah: archive to the NAS): once packed, training reads only flat/, so the shards
   # go to the NAS cold cache (scripts/cold_store.sh: tested archive, then deleted locally). Restore: 7z x the archive
   # into the repo root, then move <set>/shards_cold/shard_*.npz back into <set>/.
@@ -45,6 +52,7 @@ render() {  # arm, dir, workers
 run() {  # name, seed, set
   local R=runs/d211_$1 B=runs/d211_$1_b20k
   mkdir -p $R $B
+  [ -f $3/flat/label_length_cm.npy ] || fail "no VTL labels in $3"
   if [ ! -f $R/ckpt_016000.pt ]; then
     say "d211: $R (5b's recipe, seed $2, $3)"
     $VA train teacher --data data/synth/train_v2 $R2 $RV --steps 16000 --out $R --model-set temporal=conformer --workers 8 \
