@@ -8586,3 +8586,81 @@ Synthetic and training only; descriptive.
   - The selected members pile up at the grid's low-load corner: level median x0.63 (5th-95th pct x0.40-x1.46), pressure median 12,000 dyn/cm^2, the grid's top.
   - By group: worse than the convention in every family (Rosenberg 0.080 / 0.048, LF 0.073 / 0.050, CHIMERA 0.083 / 0.070) and below 350 Hz. Better at f0 >= 350 Hz (0.041 / 0.077, 80 clips), where few harmonics fall in the band.
   - *Post hoc (after the result; `scripts/analysis/d210_posthoc_sign.py`)*: within a pressure column the score rises with the assumed level (median correlation +0.92, positive in 79 % of columns). The score tracks the load a member assumes, not how wrong it is. Consistent with (not shown directly) the flow having notches at the impedance peaks, where the load impedes it: under-compensating members inherit the notches and score below the truth, so a one-sided "least energy on the peaks" criterion is biased towards low load. A two-sided criterion (the area's harmonic spectrum smooth across each peak, neither peaked nor notched) would be a new question, needing its own registration and a reference for what smooth means.
+
+## D-211 (registered 2026-12-08, Hannah: "That looks good and noted on the caveat ... Would you be able to implement and run it?"; roadmap item 12 and T2; first asked: "can we start setting up the v3.2 run?", then her choices: full runs for both arms ("Given that it only saves about 9 GPU hours I'm leaning towards just running the full arms"), train_v2's aspiration on the interactive clips ("for attributability only"), the guards in both arms, and half the tube clips interactive ("Half seems reasonable based on the above"); seen beforehand: D-160, D-190 to D-210, the sampler's interactive and label code; nothing of any model trained on the data below): teacher v3.2, source-interactive tube clips in the training mix
+
+*Status*: registered 2026-12-08, before anything was built or rendered. Seen beforehand, for the bar in rule (2) only: v3.1's two seeds on D-203's cached clips (`scratchpad`, not kept; the numbers are below).
+
+- *Why*:
+  - D-203 left the interactive source unclear because v3.1 never heard it: train_v2 has no interactive clips. v3.1 reads coupled F1 51-66 cents off the tube's acoustic formants, against 15-19 on the uncoupled tube.
+  - M4's renderer and the tract head (H1) need a trunk that has heard the interaction (roadmap critical path T2 → H1 → S1 → A2).
+  - D-196 and D-189: CHIMERA's pulse gains realness in the coupled tube and KL but not in the cascade, so the interactive clips use it.
+  - D-209 and D-210: the audio fixes the open quotient and closing slope but not the gap or skew, and the reconstruction loss is flat across the ambiguous family. So the stored source labels describe the glottis as drawn, under the nominal-glottis convention where one is needed (A2), and nothing here trains a source head.
+- **Arms** (from scratch, 5b's recipe exactly: `chains/d040.sh`, rA + joint VTL head, 16,000 constant steps and the 4,000-step decay branch, seeds 1 and 2; each arm's set takes train_v2's share of the mix through `synth_extra_replace`, so the resynthesised 30 % and every other draw stay 5b's; train_v2 stays the synthetic validation):
+  - **B** (`train_v3b`): train_v2w (D-160) with the two guards below.
+  - **B+I** (`train_v3bi`): B's set with half the tube clips re-rendered as interactive coupled clips. Nothing else changes.
+  - B+I against B is the interaction's own effect. Each arm against 5b (`d040_5b_s{1,2}_b20k`, seeds paired) is non-regression against v3.1.
+- **Data** (train_v2's seed 2, its 100,000 clips and settings, as train_v2w):
+  - *The interactive conversion* (B+I only): per tube clip, with probability **0.5**, the clip is rendered through the interactive tube with the load's feedback on (`p_interactive` 0.5, `p_interactive_coupled` 1). About 30 % of the set.
+    - *Own generator*: the choice and every interactive draw (glottis, speed quotient, subglottal gain, pulse family) come from `default_rng([seed, index, 211, k])`, not the clip's main generator. A converted clip therefore keeps B's speaker, tract targets, f0 contour, timing, length and nose. New option, default off; with it off the sampler is unchanged.
+    - *Pulse*: CHIMERA's area pulse on **75 %** of converted clips (D-190's tension 0.2-0.8 and breathiness 0-0.5, body scale from the length), Rosenberg's area pulse on the other 25 % (speed quotient 0.9-2.0). No LF-derived pulses: with feedback they count the interaction twice (D-026).
+    - *Noise*: the tube's own aspiration, train_v2's classic model (`interactive_chimera_noise_gain` None), so the converted clips' noise is the same kind as the rest of the set (Hannah: for attributability; D-194's turbulence would be a second change).
+    - *Loop*: D-193's 7 kHz load roll-off (the default), 16 kHz.
+    - *Dropped*: converted clips whose coupled render oscillates (`interactive.residual_oscillation` over 0.01, D-193 and D-203's test) are replaced by their B version, so the set keeps its size. The count is reported (D-203: 17 of 5000).
+    - *What the conversion also changes, unavoidably*: D-160's bandwidth widening and off-line Ra don't apply to interactive clips (their bandwidths come from the tube's losses, their source is an area pulse). About 30 % × 0.35 of the set loses widened bandwidths and 30 % × 0.5 the Ra spread. D-160's measures are reported for B+I against B to show what that costs.
+  - *Guards against source shortcuts* (both arms; Hannah: "Both arms"):
+    - **Pulse family crossed with engine**: on non-interactive clips (cascade formants and tube poles), CHIMERA's steady pulse in place of LF with probability **0.25** (`p_chimera_cascade`, D-195's source). With the interactive clips' 25 % Rosenberg pulses, neither CHIMERA nor Rosenberg identifies the engine. LF stays cascade-only (see Caveats).
+    - **Source drawn independently of the tract**: on **25 %** of clips, the source's anatomy is drawn from a length of its own, uniform 10-20 cm in its own generator, in place of the tract's length: the interactive glottis (`coupling.sample_glottis`, peak area, glottal length and depth, subglottal scale) and CHIMERA's body scale. f0 needs no change: train_v2 already draws the tract length independently of f0 on half its clips (`p_length_from_f0` 0.5). LF clips have no length-dependent source, so the guard is a no-op on them.
+  - *Labels*:
+    - **Trained formant labels are the acoustic formants** (Hannah: "source gets anatomy, formants get acoustics"). On interactive clips: the tract's poles with the glottis open at the clip's mean glottal area over its voiced frames (`coupling.open_poles`, continued from the closed poles; D-203 amendment 2's method), per keyframe shape, interpolated as the closed ones are. The area is captured from the render, so the audio is unchanged. On every other clip the acoustic formants are the closed ones (D-085). The same holds for the bandwidths. A formant whose continuation fails is NaN for that clip (masked in the loss) and counted.
+    - Training reads `formants_acoustic` and `bandwidths_acoustic` as the formant labels for these sets (`TeacherConfig.formant_label`, extended to the extra set; a code change in this repo). In B every acoustic label equals the closed one, so B trains exactly as with the closed labels; the setting is the same in both arms.
+    - **Stored, not trained** (for H1, A2 and later heads):
+      - the closed poles (`formants`, `bandwidths`, as now);
+      - the drawn tract per target: q1, q2, length, pharynx ratio, warp, area scale, larynx and lip changes, constriction;
+      - the glottis and pulse: pressure, peak area, gap, speed quotient or CHIMERA's tension, breathiness and body scale, subglottal gain, the source length where the guard drew one;
+      - **interaction strength**, continuous: the mean voiced glottal area over the epilarynx area (sections 1-6), and the acoustic-minus-closed shift per formant in cents; both 0 on non-interactive clips;
+      - H40 combs (D-190's, as now).
+  - *Checks before rendering* (six clips per engine, as D-160):
+    - B's config with the guards at 0 reproduces train_v2w byte for byte;
+    - B+I's config with the conversion at 0 reproduces B byte for byte;
+    - converted clips carry B's f0, length, targets, timing and durations exactly;
+    - the golden synthesiser tests are unchanged (every new option is off by default).
+- **Measures and decision rules** (dev tier; seed means, each seed reported; disagreement flagged NOT ROBUST TO THE SEED):
+  - **(1) Non-regression, each arm against 5b**: D-051's guard-rails as in D-065, unchanged. They are:
+    - synthetic F1-F4 within +2 SE, RPA ≥ −0.1;
+    - Hillenbrand F1 ≤ +4, F2 ≤ +9, F3 ≤ +20 Hz;
+    - PTDB-TUG RPA ≥ −1.0;
+    - women's F1 |error| ≤ +5 Hz, **against whole-cycle LPC** in place of the closed phase (Hannah, 2026-12-08: D-091 made the reported F1 the acoustic F1, which the closed phase sits below by the open-phase shift; B+I is taught that F1, so the closed phase would fail it by design). Same windowed PTDB-TUG dev cache and frames (`cycle` beside `cp`), paired against 5b, for both arms. The closed-phase |error| and signed bias are reported;
+    - Hillenbrand length reliability, lower bound above −0.02, with w/m 0.85-0.92;
+    - f0 probe excess ≤ 10 c/oct.
+  - **(2) The interaction is learned, B+I against B**: on D-203's cached clips (4,619 kept), the F1 |error| against the coupled arm's (C) acoustic formants falls by at least **15 cents** on seed means, with each seed's paired bootstrap interval below 0.
+    - *The bar*: about a third of v3.1's gap between coupled and uncoupled clips. v3.1 reads C's F1 59.0 / 59.1 cents off the acoustic formants (seeds 1 / 2, median over clips) and U's 17.7 / 17.6 off the closed poles. Its seeds differ by +0.2 [−1.3, +1.4] cents on C, so seed noise is far below the bar. (The draft's reason, "v3.1's two seeds differ by 15", misread D-203's report: 51-66 there is the range over f0 bands on seed 2.) Also, the uncoupled arm's (U) F1 |error| gets no worse than +5 cents.
+  - **v3.2 is**:
+    - B+I if it passes (1) and (2);
+    - otherwise, if B passes (1), Hannah's call between B and v3.1 (B alone is D-160's data change at full length with the guards);
+    - otherwise v3.1 stays.
+  - **(3) D-203's question, reopened** (registered here, decided separately from v3.2's choice): D-203's probe 2 on each arm's trunk, with 2b\* (the true acoustic formants). Interaction-borne tract information if share\* ≥ 0.05 in R², with its 95 % interval above 0, on at least two of q1, q2 and the pharynx length, for both B+I seeds. Read against B's share\*, which is the floor for a trunk that hasn't heard interaction.
+  - *Reported, deciding nothing*:
+    - D-203's F2-F4 and bandwidth readings on C, U and K by f0 band;
+    - synthetic validation on each set's held-out 2 % (interactive and non-interactive clips separately), against the acoustic and the closed labels;
+    - D-160's measures (VocalSet failure share, the B2 grid, the bandwidth read-out), B+I against B and each against 5b;
+    - women's closed-phase F1 |error| and signed bias, beside the shift the labels predict (synthetic acoustic − closed, by f0 band);
+    - the probe suite (D-050);
+    - the label shares as rendered: pulse family by engine, the guard's source-length share, the interaction-strength distribution, dropped and NaN counts.
+- *Caveats*:
+  - The interaction's strength is the interactive tube's (D-193's load, the drawn glottis). If it is stronger or weaker than real voices', B+I learns the wrong amount.
+  - LF still identifies a non-interactive clip. The acoustic labels are true either way, so a formant head can't be misled by it, but a later source or tract head could use it as a shortcut. D-199's off-line LF in the loop would close it, at D-026's double-counting risk; not done here.
+  - The acoustic label is taken at the clip's mean area, one value per keyframe, not per cycle. Within-cycle movement is in the audio but not in the label (D-078's cycle-mean convention).
+  - D-203's C clips carry D-194's turbulence, not the classic aspiration B+I trains with, so (2) also tests generalisation across noise.
+- *Settled before registration* (Hannah, 2026-12-08):
+  - The women's F1 guard is judged against whole-cycle LPC ("Given that we decided to use acoustic F1 back around D-120, is it possible to use women's cycle averaged instead?"; the decision was D-091).
+  - The shares (CHIMERA 75 % of converted clips, CHIMERA in the cascade 25 %, independent source 25 %): "The shares look ok to me".
+- *Caveat on the guard's reference*: on PTDB-TUG dev's six women, whole-cycle LPC and Praat disagree by 9 Hz and straddle the closed phase (D-091 amendment 1). The paired comparison against 5b cancels most of a reference's offset, so the guard still detects a change, but it can't say which absolute level is right.
+- *Code*:
+  - voice-analyser-synth: the interactive draw on its own generator; acoustic labels for interactive clips; the source-length guard; the stored labels. All default off; tests: goldens unchanged, the reproductions above, a unit test that acoustic = closed with the glottis closed.
+  - voice-analyser: `formant_label` for extra sets; a set builder (`scripts/analysis/d211_make_sets.py`, from `d160_make_set.py`); chain `d211.sh`; scoring `d211_score.py`.
+- *Cost*:
+  - Rendering, CPU: B's set; then B+I's 30,000 interactive clips, each rendered twice for the oscillation test. The time is measured on the smoke set (unregistered seed 9211) and recorded before the full render. It overlaps B's training.
+  - Training, GPU: 4 × about 8.7 h, about 35 h. vtl-mri is warned.
+  - Scoring: D-065's guards, D-203's features for 4 trunks (about 10 min each), probes.
+  - Order: B s1, B s2 (rendered first), then B+I s1, s2.
