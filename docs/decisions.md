@@ -8717,7 +8717,7 @@ Evaluation code that every model comparison uses still lives in one-off scripts 
 
 ## D-214 (registered 2026-12-08, Hannah: "I'd be very interested to see the numbers even despite the obvious caveat that they would only represent two models' opinions on what "real" sounds like rather than something based on e.g. listener preferences. Would you be able to register a "deciding nothing" run since we're not planning on using this data for anything immediately?"; seen beforehand: D-059's and D-186's results; D-207's body-cover clips through its own measures (its report), never through the discriminators): how real do the body-cover clips look to D-045's discriminators?
 
-*Status*: registered 2026-12-08. **Descriptive, deciding nothing**: no flag, no branch; the numbers are recorded for later. No model is trained.
+*Status*: **done 2026-12-09** (result below; amendments 1-2). Registered 2026-12-08. **Descriptive, deciding nothing**: no flag, no branch; the numbers are recorded for later. No model is trained.
 
 - *Why*: D-059 scored KL, the interactive tube and the cascade; D-186 scored KL, the tube and CHIMERA. The body-cover glottis (D-180 to D-183, synth branch `d180-bodycover`, unmerged) was heard in D-185's listening clips and used as a source truth in D-207, but never scored. Roadmap A2's body-cover evaluation set would use these settings.
 - *Sets* (`scripts/analysis/d214_bodycover_realness.py`):
@@ -8740,3 +8740,19 @@ Evaluation code that every model comparison uses still lives in one-off scripts 
   - Everything on the CPU, D_p's and D_p2's fits with D-196's torch solver.
   - *Reported*: per discriminator, corpus and sex, each set's f0-weighted median [95 % bootstrap over its groups] and position, channel and clean. Still deciding nothing.
   - *Caveat*: Parakeet's frames are 80 ms, so a 0.6 s static clip gives about 6 frames and a body-cover clip about 7. D-196 found D_p puts real singing near its boundary against the speech corpora, so sustained vowels may look unlike speech to it whatever their source.
+- *Implementation note (2026-12-09, before the remaining runs; Hannah: GPU beside D-211's training)*: amendment 2 said everything on the CPU. The first 24 teacher feature sets (both body-cover sets and 10 of the 12 static ones, clean and channel) and Parakeet's on the body-cover sets ran on the CPU; the rest, and every fit, on the GPU (`scripts/analysis/chains/d214.sh`), after the CPU jobs had slowed D-211's loaders (about 21 min per 1000 steps before, 80-90 during). CPU and GPU agree to about 1e-6.
+- *Result (2026-12-09; `reports/analysis/d214/d214.txt` (D_h, D_a, measures), `d214_amend2.txt` (all four discriminators); features in `cache/d214`, not committed)*:
+  - **Position** between each discriminator's own negatives (0) and real voices (1), channel, speechocean762 adults, women / men; the matched body-cover set for each sex, then the closest static control (coupled tube, CHIMERA pulse, clean) and D-186's CHIMERA:
+
+    | | D_h | D_h2 | D_p | D_p2 |
+    |---|---|---|---|---|
+    | Body-cover (bcF / bcM) | 0.78 / 0.81 | 0.64 / 0.60 | 0.06 / −0.04 | −0.06 / −0.21 |
+    | Static coupled tube, CHIMERA pulse, clean | 0.80 / 0.73 | 0.67 / 0.52 | 0.04 / −0.02 | −0.14 / −0.32 |
+    | Static coupled tube, LF, clean | 0.75 / 0.86 | 0.55 / 0.54 | 0.38 / 0.24 | 0.20 / −0.02 |
+    | CHIMERA (D-186) | 0.48 / 0.40 | 0.17 / 0.18 | 0.21 / 0.19 | −0.05 / −0.04 |
+    | KL (D-186) | 0.31 / 0.29 | −0.02 / 0.09 | 0.10 / 0.09 | −0.04 / −0.05 |
+
+  - **Teacher v3's trunk (D_h, D_h2)**: the body-cover sets score high, but so do the static controls. In log-odds, bcF +3.82 [+3.28, +4.40] against the closest control's +4.42 [+3.77, +5.07] (D_h, speechocean762 women); bcM +8.05 [+7.14, +10.57] against +5.01 [+2.89, +7.54] (men). The same holds against Zeroth and VocalSet and under D_h2. Adding train_v2's jitter, shimmer and aspiration draws to the static clips ("variation") lowers them by 0.2-0.5 of the way, in every engine. So most of what D_h read as "real" in the first score is the recipe: clean, steady vowels, without train_v2's phrasing or noise.
+  - **Parakeet's trunk (D_p, D_p2)**: the body-cover sets sit at their negatives (positions −0.25 to +0.19 over corpora and sexes), no closer to real than KL, and below CHIMERA under D_p (speechocean762 women −17.4 [−18.9, −16.2] against −11.3). The static controls sit at 0 to +0.38; the LF ones highest.
+  - **D_a** (interpretable measures; first score): the body-cover sets are on the real side (+0.6 to +4.9), the only sets ever scored there, while their measures are far from real voices': HNR 30-44 dB (real 14-15), no jitter or shimmer, tilt −2.4 to −2.9 dB/oct (real −6.7 to −7.2), B2 110-155 Hz (real 86-90). A linear discriminator on 8 measures extrapolates outside its training range (20 % of these frames are beyond the train_v2 and Zeroth pool's 99th-percentile nearest-neighbour distance, a scratch check).
+  - *Reading* (descriptive, deciding nothing): no discriminator finds the body-cover glottis more real than the other sources once the recipe is matched. Teacher v3's trunk prefers clean, steady vowels to train_v2's phrasing and noise, whatever the engine; Parakeet's sees the body-cover clips as synthetic as the rest. Two classifiers' opinions, as Hannah noted, not listeners'.

@@ -1,0 +1,458 @@
+D-214: realness (decision function of D-045's discriminators, refitted as D-186; log-odds real, > 0 = real side)
+per set: median over frames (synthetic sets weighted to the real sex's f0 distribution) [95 % bootstrap: clips for D-186's sets, source settings for the body-cover sets, vowel draws for the static (st) sets]; real and train_v2 rows out-of-fold (5-fold, grouped). Effective frames = (sum w)^2 / sum w^2.
+
+D_h zeroth f (CV AUC 1.000)
+  real (out-of-fold)                +10.47 [+8.73, +12.22]  (9960 frames, eff 9960)
+  train_v2 channel (out-of-fold)    -20.95 [-22.13, -19.76]  (44820 frames, eff 9631)
+  kl_clean                          -18.43 [-19.82, -17.19]  (8520 frames, eff 2024)
+  kl_channel                        -16.87 [-18.55, -15.14]  (8520 frames, eff 2049)
+  tube_clean                        -19.62 [-21.95, -17.63]  (7100 frames, eff 1666)
+  tube_channel                      -17.31 [-19.96, -15.20]  (6662 frames, eff 1441)
+  chimera_clean                     -13.94 [-15.08, -12.78]  (9568 frames, eff 4630)
+  chimera_channel                   -11.45 [-12.75, -10.01]  (9542 frames, eff 4689)
+  bcF_clean                          +6.05 [+5.03, +6.96]  (9840 frames, eff 5986)
+  bcF_channel                        +6.28 [+5.10, +7.04]  (9840 frames, eff 5998)
+  bcM_clean                          +5.96 [+3.40, +7.49]  (10260 frames, eff 3262)
+  bcM_channel                        +6.51 [+5.55, +7.46]  (10260 frames, eff 3240)
+  stK_lf_clean_clean                 -4.08 [-5.50, -1.31]  (10200 frames, eff 4345)
+  stK_lf_clean_channel               -2.51 [-3.51, -1.00]  (10200 frames, eff 4345)
+  stK_lf_variation_clean            -16.74 [-19.95, -11.79]  (10200 frames, eff 267)
+  stK_lf_variation_channel          -13.79 [-18.19, -9.67]  (10200 frames, eff 135)
+  stK_chi_clean_clean                -2.75 [-3.99, -0.66]  (10200 frames, eff 4345)
+  stK_chi_clean_channel              -1.10 [-2.61, +0.17]  (10200 frames, eff 4344)
+  stK_chi_variation_clean           -14.63 [-16.65, -12.29]  (10200 frames, eff 156)
+  stK_chi_variation_channel         -10.71 [-12.71, -7.55]  (10200 frames, eff 275)
+  stU_lf_clean_clean                 -8.91 [-9.92, -7.79]  (10200 frames, eff 4345)
+  stU_lf_clean_channel               -8.35 [-9.48, -6.87]  (10200 frames, eff 4345)
+  stU_lf_variation_clean            -20.59 [-22.27, -18.87]  (10200 frames, eff 352)
+  stU_lf_variation_channel          -17.43 [-18.87, -16.35]  (10198 frames, eff 211)
+  stU_chi_clean_clean                -2.62 [-5.15, -0.53]  (10200 frames, eff 4345)
+  stU_chi_clean_channel              -1.92 [-3.39, -0.58]  (10200 frames, eff 4345)
+  stU_chi_variation_clean           -19.12 [-20.58, -17.81]  (10200 frames, eff 4345)
+  stU_chi_variation_channel         -13.80 [-15.88, -12.36]  (10200 frames, eff 550)
+  stC_lf_clean_clean                 +3.23 [+1.51, +4.90]  (10200 frames, eff 4345)
+  stC_lf_clean_channel               +2.36 [+1.34, +3.54]  (10199 frames, eff 4343)
+  stC_lf_variation_clean             -9.77 [-10.49, -7.45]  (10200 frames, eff 266)
+  stC_lf_variation_channel           -6.38 [-7.79, -2.32]  (10200 frames, eff 133)
+  stC_chi_clean_clean                +5.17 [+3.05, +6.24]  (10200 frames, eff 4345)
+  stC_chi_clean_channel              +5.94 [+4.85, +6.79]  (10200 frames, eff 4374)
+  stC_chi_variation_clean            -8.42 [-10.20, -6.08]  (10200 frames, eff 4345)
+  stC_chi_variation_channel          -5.94 [-8.15, -3.45]  (10200 frames, eff 4345)
+
+D_h zeroth m (CV AUC 1.000)
+  real (out-of-fold)                 +7.28 [+6.53, +10.21]  (8320 frames, eff 8320)
+  train_v2 channel (out-of-fold)    -18.84 [-20.02, -17.46]  (44820 frames, eff 6779)
+  kl_clean                          -14.52 [-17.03, -11.24]  (8520 frames, eff 942)
+  kl_channel                        -12.97 [-16.19, -9.40]  (8520 frames, eff 911)
+  tube_clean                        -17.09 [-21.51, -13.22]  (7100 frames, eff 825)
+  tube_channel                      -14.85 [-20.58, -11.51]  (6662 frames, eff 833)
+  chimera_clean                     -15.54 [-16.73, -14.53]  (9568 frames, eff 3396)
+  chimera_channel                   -12.60 [-13.91, -11.26]  (9542 frames, eff 3383)
+  bcF_clean                          +6.55 [+2.76, +7.50]  (9840 frames, eff 423)
+  bcF_channel                        +4.41 [+0.18, +4.71]  (9840 frames, eff 423)
+  bcM_clean                          +3.92 [+1.30, +5.84]  (10260 frames, eff 917)
+  bcM_channel                        +3.82 [-4.56, +5.77]  (10260 frames, eff 934)
+  stK_lf_clean_clean                -14.06 [-16.12, -11.97]  (10200 frames, eff 2114)
+  stK_lf_clean_channel              -11.76 [-13.69, -9.31]  (10200 frames, eff 2114)
+  stK_lf_variation_clean            -21.97 [-26.30, -18.58]  (10200 frames, eff 155)
+  stK_lf_variation_channel          -18.02 [-22.01, -17.62]  (10200 frames, eff 155)
+  stK_chi_clean_clean               -12.09 [-14.06, -10.03]  (10200 frames, eff 2114)
+  stK_chi_clean_channel             -11.78 [-14.02, -8.28]  (10200 frames, eff 2114)
+  stK_chi_variation_clean           -19.87 [-25.89, -16.79]  (10200 frames, eff 36)
+  stK_chi_variation_channel         -19.54 [-24.44, -16.73]  (10200 frames, eff 240)
+  stU_lf_clean_clean                -17.09 [-20.44, -14.21]  (10200 frames, eff 2114)
+  stU_lf_clean_channel              -15.52 [-17.61, -11.04]  (10200 frames, eff 2114)
+  stU_lf_variation_clean            -25.14 [-28.59, -18.46]  (10200 frames, eff 132)
+  stU_lf_variation_channel          -20.84 [-24.83, -14.54]  (10198 frames, eff 42)
+  stU_chi_clean_clean               -13.67 [-15.88, -11.29]  (10200 frames, eff 2114)
+  stU_chi_clean_channel             -12.05 [-13.85, -9.79]  (10200 frames, eff 2114)
+  stU_chi_variation_clean           -23.91 [-28.24, -19.73]  (10200 frames, eff 2114)
+  stU_chi_variation_channel         -17.25 [-21.04, -15.48]  (10200 frames, eff 2114)
+  stC_lf_clean_clean                 +4.69 [+2.53, +6.25]  (10200 frames, eff 2114)
+  stC_lf_clean_channel               +1.93 [+0.59, +3.34]  (10199 frames, eff 2114)
+  stC_lf_variation_clean             -6.46 [-16.16, +4.27]  (10200 frames, eff 107)
+  stC_lf_variation_channel           -7.98 [-12.35, -2.53]  (10200 frames, eff 343)
+  stC_chi_clean_clean                +1.63 [+0.05, +2.83]  (10200 frames, eff 2114)
+  stC_chi_clean_channel              -0.47 [-2.63, +2.06]  (10200 frames, eff 2114)
+  stC_chi_variation_clean           -14.34 [-16.77, -11.85]  (10200 frames, eff 2114)
+  stC_chi_variation_channel         -11.55 [-14.65, -8.40]  (10200 frames, eff 2114)
+
+D_h so_adult f (CV AUC 0.999)
+  real (out-of-fold)                 +9.75 [+9.16, +10.41]  (19944 frames, eff 19944)
+  train_v2 channel (out-of-fold)    -16.82 [-18.06, -15.66]  (44820 frames, eff 9018)
+  kl_clean                           -9.71 [-11.26, -8.37]  (8520 frames, eff 1976)
+  kl_channel                         -8.65 [-10.01, -7.52]  (8520 frames, eff 1995)
+  tube_clean                        -14.71 [-17.21, -11.72]  (7100 frames, eff 1625)
+  tube_channel                      -12.79 [-16.66, -9.32]  (6662 frames, eff 1422)
+  chimera_clean                      -5.79 [-6.50, -5.11]  (9568 frames, eff 4369)
+  chimera_channel                    -4.18 [-4.95, -3.28]  (9542 frames, eff 4516)
+  bcF_clean                          +4.04 [+3.44, +4.69]  (9840 frames, eff 6362)
+  bcF_channel                        +3.82 [+3.27, +4.41]  (9840 frames, eff 6376)
+  bcM_clean                          +4.64 [+2.28, +6.59]  (10260 frames, eff 2819)
+  bcM_channel                        +5.17 [+3.99, +7.52]  (10260 frames, eff 2790)
+  stK_lf_clean_clean                 -1.73 [-3.61, +0.07]  (10200 frames, eff 4117)
+  stK_lf_clean_channel               -0.35 [-2.41, +0.90]  (10200 frames, eff 4117)
+  stK_lf_variation_clean            -15.15 [-17.85, -11.81]  (10200 frames, eff 529)
+  stK_lf_variation_channel          -12.03 [-16.18, -8.07]  (10200 frames, eff 246)
+  stK_chi_clean_clean                -0.82 [-1.72, +0.91]  (10200 frames, eff 4117)
+  stK_chi_clean_channel              +0.03 [-1.26, +1.11]  (10200 frames, eff 4116)
+  stK_chi_variation_clean           -12.44 [-15.05, -10.87]  (10200 frames, eff 386)
+  stK_chi_variation_channel          -8.94 [-10.64, -6.85]  (10200 frames, eff 633)
+  stU_lf_clean_clean                 -7.37 [-8.61, -6.15]  (10200 frames, eff 4117)
+  stU_lf_clean_channel               -6.09 [-7.76, -4.83]  (10200 frames, eff 4117)
+  stU_lf_variation_clean            -18.47 [-19.38, -17.46]  (10200 frames, eff 741)
+  stU_lf_variation_channel          -15.52 [-16.96, -14.71]  (10198 frames, eff 403)
+  stU_chi_clean_clean                -1.84 [-3.62, +0.01]  (10200 frames, eff 4117)
+  stU_chi_clean_channel              -1.32 [-2.56, +0.39]  (10200 frames, eff 4117)
+  stU_chi_variation_clean           -16.18 [-17.60, -15.25]  (10200 frames, eff 4117)
+  stU_chi_variation_channel         -11.81 [-13.60, -9.59]  (10200 frames, eff 895)
+  stC_lf_clean_clean                 +4.24 [+2.51, +5.83]  (10200 frames, eff 4117)
+  stC_lf_clean_channel               +3.07 [+1.53, +3.96]  (10199 frames, eff 4115)
+  stC_lf_variation_clean             -6.65 [-10.02, -3.40]  (10200 frames, eff 527)
+  stC_lf_variation_channel           -2.71 [-6.26, -0.57]  (10200 frames, eff 243)
+  stC_chi_clean_clean                +3.65 [+2.76, +4.51]  (10200 frames, eff 4117)
+  stC_chi_clean_channel              +4.42 [+3.78, +5.08]  (10200 frames, eff 4149)
+  stC_chi_variation_clean            -4.66 [-6.60, -1.92]  (10200 frames, eff 4117)
+  stC_chi_variation_channel          -2.78 [-4.72, -0.13]  (10200 frames, eff 4117)
+
+D_h so_adult m (CV AUC 0.999)
+  real (out-of-fold)                +15.43 [+14.59, +16.30]  (19992 frames, eff 19992)
+  train_v2 channel (out-of-fold)    -23.24 [-24.73, -21.95]  (44820 frames, eff 8754)
+  kl_clean                          -13.25 [-18.82, -9.04]  (8520 frames, eff 1234)
+  kl_channel                        -11.85 [-18.39, -7.57]  (8520 frames, eff 1225)
+  tube_clean                        -21.10 [-24.90, -15.40]  (7100 frames, eff 912)
+  tube_channel                      -18.48 [-24.12, -11.46]  (6662 frames, eff 942)
+  chimera_clean                     -10.56 [-11.64, -9.37]  (9568 frames, eff 4137)
+  chimera_channel                    -7.92 [-9.29, -6.64]  (9542 frames, eff 4405)
+  bcF_clean                         +11.01 [+7.48, +11.92]  (9840 frames, eff 1309)
+  bcF_channel                        +8.39 [+5.82, +12.01]  (9840 frames, eff 1310)
+  bcM_clean                         +11.34 [+8.71, +13.13]  (10260 frames, eff 2379)
+  bcM_channel                        +8.05 [+7.15, +10.61]  (10260 frames, eff 2428)
+  stK_lf_clean_clean                -13.12 [-14.46, -9.98]  (10200 frames, eff 3046)
+  stK_lf_clean_channel               -9.61 [-13.35, -5.99]  (10200 frames, eff 3046)
+  stK_lf_variation_clean            -22.58 [-29.93, -22.07]  (10200 frames, eff 72)
+  stK_lf_variation_channel          -22.12 [-24.33, -15.39]  (10200 frames, eff 71)
+  stK_chi_clean_clean               -11.04 [-14.09, -8.80]  (10200 frames, eff 3046)
+  stK_chi_clean_channel              -8.51 [-12.89, -4.84]  (10200 frames, eff 3046)
+  stK_chi_variation_clean           -22.84 [-31.66, -14.11]  (10200 frames, eff 16)
+  stK_chi_variation_channel         -23.34 [-28.76, -19.03]  (10200 frames, eff 98)
+  stU_lf_clean_clean                -16.44 [-18.66, -13.99]  (10200 frames, eff 3046)
+  stU_lf_clean_channel              -13.92 [-16.02, -11.56]  (10200 frames, eff 3046)
+  stU_lf_variation_clean            -27.71 [-30.35, -25.11]  (10200 frames, eff 61)
+  stU_lf_variation_channel          -22.25 [-26.80, -19.20]  (10198 frames, eff 19)
+  stU_chi_clean_clean               -13.43 [-16.12, -10.17]  (10200 frames, eff 3046)
+  stU_chi_clean_channel              -9.66 [-13.11, -8.57]  (10200 frames, eff 3046)
+  stU_chi_variation_clean           -27.15 [-30.00, -25.23]  (10200 frames, eff 3046)
+  stU_chi_variation_channel         -19.51 [-23.65, -16.01]  (10200 frames, eff 2691)
+  stC_lf_clean_clean                +13.96 [+11.16, +16.36]  (10200 frames, eff 3046)
+  stC_lf_clean_channel              +10.08 [+6.41, +12.57]  (10199 frames, eff 3046)
+  stC_lf_variation_clean             -4.03 [-17.37, +6.59]  (10200 frames, eff 49)
+  stC_lf_variation_channel           -9.05 [-13.49, -1.24]  (10200 frames, eff 143)
+  stC_chi_clean_clean                +6.98 [+4.70, +9.78]  (10200 frames, eff 3046)
+  stC_chi_clean_channel              +5.01 [+2.53, +7.34]  (10200 frames, eff 3047)
+  stC_chi_variation_clean           -16.35 [-19.10, -13.36]  (10200 frames, eff 3046)
+  stC_chi_variation_channel         -11.73 [-16.52, -7.24]  (10200 frames, eff 3046)
+
+D_a zeroth f (CV AUC 0.854)
+  real (out-of-fold)                 +0.92 [+0.50, +1.23]  (9960 frames, eff 9960)
+  train_v2 channel (out-of-fold)     -1.56 [-1.76, -1.40]  (44820 frames, eff 9631)
+  kl_clean                           -1.34 [-1.66, -0.98]  (8520 frames, eff 2024)
+  kl_channel                         -1.53 [-1.85, -1.24]  (8520 frames, eff 2049)
+  tube_clean                         -2.11 [-2.98, -1.50]  (7100 frames, eff 1666)
+  tube_channel                       -2.29 [-3.10, -1.63]  (6662 frames, eff 1441)
+  chimera_clean                      -0.32 [-0.41, -0.22]  (9568 frames, eff 4630)
+  chimera_channel                    -0.99 [-1.23, -0.78]  (9542 frames, eff 4689)
+  bcF_clean                          +3.63 [+3.25, +3.92]  (9840 frames, eff 5986)
+  bcF_channel                        +2.23 [+1.84, +2.57]  (9840 frames, eff 5998)
+  bcM_clean                          +1.99 [+1.29, +2.55]  (10260 frames, eff 3262)
+  bcM_channel                        +0.64 [+0.25, +1.17]  (10260 frames, eff 3240)
+  stK_lf_clean_clean                 +1.86 [+1.70, +2.30]  (10200 frames, eff 4345)
+  stK_lf_clean_channel               +0.08 [-0.68, +0.90]  (10200 frames, eff 4345)
+  stK_lf_variation_clean             -2.25 [-2.55, -2.05]  (10200 frames, eff 267)
+  stK_lf_variation_channel           -2.41 [-2.45, -2.25]  (10200 frames, eff 135)
+  stK_chi_clean_clean                +2.42 [+2.13, +2.73]  (10200 frames, eff 4345)
+  stK_chi_clean_channel              +0.74 [+0.18, +1.26]  (10200 frames, eff 4344)
+  stK_chi_variation_clean            -1.69 [-1.89, -1.51]  (10200 frames, eff 156)
+  stK_chi_variation_channel          -2.01 [-2.17, -1.62]  (10200 frames, eff 275)
+  stU_lf_clean_clean                 +0.49 [+0.15, +1.22]  (10200 frames, eff 4345)
+  stU_lf_clean_channel               -0.40 [-0.80, +0.00]  (10200 frames, eff 4345)
+  stU_lf_variation_clean             -2.27 [-2.48, -2.01]  (10200 frames, eff 352)
+  stU_lf_variation_channel           -2.45 [-2.48, -2.09]  (10198 frames, eff 211)
+  stU_chi_clean_clean                +2.34 [+1.96, +2.62]  (10200 frames, eff 4345)
+  stU_chi_clean_channel              +0.70 [+0.08, +1.16]  (10200 frames, eff 4345)
+  stU_chi_variation_clean            -1.40 [-1.69, -1.12]  (10200 frames, eff 4345)
+  stU_chi_variation_channel          -1.62 [-2.22, -1.34]  (10200 frames, eff 550)
+  stC_lf_clean_clean                 +2.36 [+1.87, +2.59]  (10200 frames, eff 4345)
+  stC_lf_clean_channel               +0.41 [+0.02, +0.74]  (10199 frames, eff 4343)
+  stC_lf_variation_clean             -1.68 [-1.94, -1.30]  (10200 frames, eff 266)
+  stC_lf_variation_channel           -1.60 [-2.13, -1.41]  (10200 frames, eff 133)
+  stC_chi_clean_clean                +3.39 [+2.94, +3.68]  (10200 frames, eff 4345)
+  stC_chi_clean_channel              +1.70 [+1.12, +2.32]  (10200 frames, eff 4374)
+  stC_chi_variation_clean            -1.01 [-1.38, -0.66]  (10200 frames, eff 4345)
+  stC_chi_variation_channel          -1.29 [-1.55, -0.98]  (10200 frames, eff 4345)
+
+D_a zeroth m (CV AUC 0.647)
+  real (out-of-fold)                 -0.07 [-0.18, +0.16]  (8320 frames, eff 8320)
+  train_v2 channel (out-of-fold)     -0.61 [-0.76, -0.49]  (44820 frames, eff 6779)
+  kl_clean                           -0.93 [-1.49, -0.59]  (8520 frames, eff 942)
+  kl_channel                         -0.87 [-1.33, -0.31]  (8520 frames, eff 911)
+  tube_clean                         -0.99 [-1.52, -0.65]  (7100 frames, eff 825)
+  tube_channel                       -0.86 [-1.47, -0.52]  (6662 frames, eff 833)
+  chimera_clean                      -1.78 [-1.84, -1.73]  (9568 frames, eff 3396)
+  chimera_channel                    -1.55 [-1.67, -1.44]  (9542 frames, eff 3383)
+  bcF_clean                          -0.85 [-1.40, -0.44]  (9840 frames, eff 423)
+  bcF_channel                        -0.98 [-1.00, +0.08]  (9840 frames, eff 423)
+  bcM_clean                          -1.38 [-1.73, -1.01]  (10260 frames, eff 917)
+  bcM_channel                        -1.46 [-1.59, -1.22]  (10260 frames, eff 934)
+  stK_lf_clean_clean                 -1.57 [-1.77, -1.40]  (10200 frames, eff 2114)
+  stK_lf_clean_channel               -1.47 [-1.66, -1.22]  (10200 frames, eff 2114)
+  stK_lf_variation_clean             -1.76 [-2.10, -1.12]  (10200 frames, eff 155)
+  stK_lf_variation_channel           -1.73 [-2.02, -0.70]  (10200 frames, eff 155)
+  stK_chi_clean_clean                -1.29 [-1.78, -0.90]  (10200 frames, eff 2114)
+  stK_chi_clean_channel              -1.31 [-1.74, -0.94]  (10200 frames, eff 2114)
+  stK_chi_variation_clean            -1.52 [-2.37, -0.27]  (10200 frames, eff 36)
+  stK_chi_variation_channel          -1.53 [-1.79, -1.36]  (10200 frames, eff 240)
+  stU_lf_clean_clean                 -2.14 [-2.60, -1.89]  (10200 frames, eff 2114)
+  stU_lf_clean_channel               -2.04 [-2.35, -1.62]  (10200 frames, eff 2114)
+  stU_lf_variation_clean             -2.22 [-2.47, -1.52]  (10200 frames, eff 132)
+  stU_lf_variation_channel           -1.89 [-2.25, -0.99]  (10198 frames, eff 42)
+  stU_chi_clean_clean                -1.26 [-1.75, -0.94]  (10200 frames, eff 2114)
+  stU_chi_clean_channel              -1.27 [-1.59, -0.96]  (10200 frames, eff 2114)
+  stU_chi_variation_clean            -1.90 [-2.40, -1.51]  (10200 frames, eff 2114)
+  stU_chi_variation_channel          -1.67 [-2.07, -1.22]  (10200 frames, eff 2114)
+  stC_lf_clean_clean                 -0.95 [-1.06, -0.86]  (10200 frames, eff 2114)
+  stC_lf_clean_channel               -0.89 [-1.05, -0.70]  (10199 frames, eff 2114)
+  stC_lf_variation_clean             -1.02 [-1.63, -0.35]  (10200 frames, eff 107)
+  stC_lf_variation_channel           -1.36 [-1.65, -0.86]  (10200 frames, eff 343)
+  stC_chi_clean_clean                -0.60 [-0.86, -0.37]  (10200 frames, eff 2114)
+  stC_chi_clean_channel              -0.83 [-1.12, -0.48]  (10200 frames, eff 2114)
+  stC_chi_variation_clean            -1.68 [-2.05, -1.31]  (10200 frames, eff 2114)
+  stC_chi_variation_channel          -1.54 [-1.90, -1.22]  (10200 frames, eff 2114)
+
+D_a so_adult f (CV AUC 0.863)
+  real (out-of-fold)                 +1.13 [+0.97, +1.28]  (19944 frames, eff 19944)
+  train_v2 channel (out-of-fold)     -1.33 [-1.48, -1.16]  (44820 frames, eff 9018)
+  kl_clean                           +0.18 [-0.22, +0.55]  (8520 frames, eff 1976)
+  kl_channel                         -0.28 [-0.72, +0.17]  (8520 frames, eff 1995)
+  tube_clean                         -0.50 [-1.59, +0.08]  (7100 frames, eff 1625)
+  tube_channel                       -1.09 [-1.98, -0.41]  (6662 frames, eff 1422)
+  chimera_clean                      +0.77 [+0.71, +0.84]  (9568 frames, eff 4369)
+  chimera_channel                    -0.21 [-0.58, +0.06]  (9542 frames, eff 4516)
+  bcF_clean                          +4.87 [+4.58, +5.06]  (9840 frames, eff 6362)
+  bcF_channel                        +2.87 [+2.51, +3.31]  (9840 frames, eff 6376)
+  bcM_clean                          +3.10 [+2.38, +3.57]  (10260 frames, eff 2819)
+  bcM_channel                        +1.58 [+0.89, +2.00]  (10260 frames, eff 2790)
+  stK_lf_clean_clean                 +3.80 [+3.67, +4.00]  (10200 frames, eff 4117)
+  stK_lf_clean_channel               +1.27 [+0.19, +2.13]  (10200 frames, eff 4117)
+  stK_lf_variation_clean             -1.34 [-1.82, -0.96]  (10200 frames, eff 529)
+  stK_lf_variation_channel           -1.79 [-2.27, -1.34]  (10200 frames, eff 246)
+  stK_chi_clean_clean                +4.06 [+3.72, +4.35]  (10200 frames, eff 4117)
+  stK_chi_clean_channel              +2.02 [+0.75, +2.58]  (10200 frames, eff 4116)
+  stK_chi_variation_clean            -1.13 [-1.33, -0.91]  (10200 frames, eff 386)
+  stK_chi_variation_channel          -1.70 [-1.94, -1.38]  (10200 frames, eff 633)
+  stU_lf_clean_clean                 +2.56 [+2.08, +2.93]  (10200 frames, eff 4117)
+  stU_lf_clean_channel               +0.91 [+0.14, +1.40]  (10200 frames, eff 4117)
+  stU_lf_variation_clean             -1.48 [-1.78, -1.18]  (10200 frames, eff 741)
+  stU_lf_variation_channel           -1.69 [-2.23, -1.43]  (10198 frames, eff 403)
+  stU_chi_clean_clean                +3.92 [+3.48, +4.14]  (10200 frames, eff 4117)
+  stU_chi_clean_channel              +1.46 [+1.05, +1.92]  (10200 frames, eff 4117)
+  stU_chi_variation_clean            -0.71 [-0.99, -0.42]  (10200 frames, eff 4117)
+  stU_chi_variation_channel          -1.16 [-1.69, -0.82]  (10200 frames, eff 895)
+  stC_lf_clean_clean                 +3.96 [+3.56, +4.29]  (10200 frames, eff 4117)
+  stC_lf_clean_channel               +1.39 [+0.65, +1.76]  (10199 frames, eff 4115)
+  stC_lf_variation_clean             -0.27 [-0.82, +0.21]  (10200 frames, eff 527)
+  stC_lf_variation_channel           -0.80 [-1.10, -0.24]  (10200 frames, eff 243)
+  stC_chi_clean_clean                +4.65 [+4.32, +4.99]  (10200 frames, eff 4117)
+  stC_chi_clean_channel              +2.68 [+1.67, +3.43]  (10200 frames, eff 4149)
+  stC_chi_variation_clean            +0.58 [+0.15, +0.97]  (10200 frames, eff 4117)
+  stC_chi_variation_channel          -0.20 [-0.48, +0.04]  (10200 frames, eff 4117)
+
+D_a so_adult m (CV AUC 0.803)
+  real (out-of-fold)                 +0.70 [+0.56, +0.84]  (19992 frames, eff 19992)
+  train_v2 channel (out-of-fold)     -0.75 [-0.90, -0.62]  (44820 frames, eff 8754)
+  kl_clean                           +0.63 [+0.47, +0.85]  (8520 frames, eff 1234)
+  kl_channel                         +0.42 [+0.20, +0.62]  (8520 frames, eff 1225)
+  tube_clean                         +0.60 [+0.22, +0.94]  (7100 frames, eff 912)
+  tube_channel                       +0.21 [-0.30, +0.77]  (6662 frames, eff 942)
+  chimera_clean                      +0.34 [+0.28, +0.40]  (9568 frames, eff 4137)
+  chimera_channel                    -0.22 [-0.41, -0.05]  (9542 frames, eff 4405)
+  bcF_clean                          +3.72 [+3.28, +4.05]  (9840 frames, eff 1309)
+  bcF_channel                        +2.68 [+1.78, +2.80]  (9840 frames, eff 1310)
+  bcM_clean                          +2.90 [+2.56, +3.28]  (10260 frames, eff 2379)
+  bcM_channel                        +1.71 [+1.34, +2.64]  (10260 frames, eff 2428)
+  stK_lf_clean_clean                 +2.02 [+1.78, +2.20]  (10200 frames, eff 3046)
+  stK_lf_clean_channel               +0.92 [+0.25, +1.71]  (10200 frames, eff 3046)
+  stK_lf_variation_clean             -0.08 [-0.57, +0.27]  (10200 frames, eff 72)
+  stK_lf_variation_channel           -0.36 [-1.02, +0.21]  (10200 frames, eff 71)
+  stK_chi_clean_clean                +2.58 [+2.37, +2.70]  (10200 frames, eff 3046)
+  stK_chi_clean_channel              +1.57 [+0.80, +2.20]  (10200 frames, eff 3046)
+  stK_chi_variation_clean            +0.73 [-0.19, +0.89]  (10200 frames, eff 16)
+  stK_chi_variation_channel          -0.49 [-0.63, -0.03]  (10200 frames, eff 98)
+  stU_lf_clean_clean                 +1.56 [+1.27, +1.84]  (10200 frames, eff 3046)
+  stU_lf_clean_channel               +0.60 [+0.02, +0.96]  (10200 frames, eff 3046)
+  stU_lf_variation_clean             +0.19 [-0.58, +1.01]  (10200 frames, eff 61)
+  stU_lf_variation_channel           +0.12 [-0.85, +0.91]  (10198 frames, eff 19)
+  stU_chi_clean_clean                +2.32 [+2.12, +2.45]  (10200 frames, eff 3046)
+  stU_chi_clean_channel              +0.92 [+0.61, +1.42]  (10200 frames, eff 3046)
+  stU_chi_variation_clean            +0.13 [-0.08, +0.58]  (10200 frames, eff 3046)
+  stU_chi_variation_channel          -0.31 [-0.53, +0.05]  (10200 frames, eff 2691)
+  stC_lf_clean_clean                 +2.72 [+2.61, +2.93]  (10200 frames, eff 3046)
+  stC_lf_clean_channel               +1.79 [+1.53, +2.11]  (10199 frames, eff 3046)
+  stC_lf_variation_clean             +1.21 [+0.19, +1.83]  (10200 frames, eff 49)
+  stC_lf_variation_channel           +0.49 [-0.06, +1.12]  (10200 frames, eff 143)
+  stC_chi_clean_clean                +2.98 [+2.73, +3.30]  (10200 frames, eff 3046)
+  stC_chi_clean_channel              +1.86 [+1.08, +2.32]  (10200 frames, eff 3047)
+  stC_chi_variation_clean            +0.83 [+0.12, +1.29]  (10200 frames, eff 3046)
+  stC_chi_variation_channel          +0.34 [-0.11, +0.67]  (10200 frames, eff 3046)
+
+Differences, D_h, channel sets (median [95 %] of independent bootstraps):
+  women zeroth   bcF_channel - kl_channel +23.08 [+20.84, +25.01]
+  women zeroth   bcF_channel - tube_channel +23.57 [+21.24, +26.37]
+  women zeroth   bcF_channel - chimera_channel +17.74 [+15.91, +19.29]
+  women zeroth   bcF_channel - stK_lf_clean_channel  +8.78 [+7.08, +10.09]
+  women zeroth   bcF_channel - stK_lf_variation_channel +20.11 [+15.43, +24.48]
+  women zeroth   bcF_channel - stK_chi_clean_channel  +7.32 [+5.64, +9.10]
+  women zeroth   bcF_channel - stK_chi_variation_channel +16.89 [+13.51, +19.18]
+  women zeroth   bcF_channel - stU_lf_clean_channel +14.56 [+12.85, +16.06]
+  women zeroth   bcF_channel - stU_lf_variation_channel +23.65 [+22.19, +25.24]
+  women zeroth   bcF_channel - stU_chi_clean_channel  +8.15 [+6.32, +9.89]
+  women zeroth   bcF_channel - stU_chi_variation_channel +20.02 [+17.90, +22.36]
+  women zeroth   bcF_channel - stC_lf_clean_channel  +3.93 [+2.30, +5.27]
+  women zeroth   bcF_channel - stC_lf_variation_channel +12.50 [+8.41, +14.45]
+  women zeroth   bcF_channel - stC_chi_clean_channel  +0.30 [-1.13, +1.66]
+  women zeroth   bcF_channel - stC_chi_variation_channel +12.19 [+9.72, +14.57]
+  women so_adult bcF_channel - kl_channel +12.49 [+11.28, +13.99]
+  women so_adult bcF_channel - tube_channel +16.79 [+13.13, +20.57]
+  women so_adult bcF_channel - chimera_channel  +8.02 [+7.01, +8.96]
+  women so_adult bcF_channel - stK_lf_clean_channel  +4.20 [+2.87, +6.19]
+  women so_adult bcF_channel - stK_lf_variation_channel +15.87 [+12.10, +19.99]
+  women so_adult bcF_channel - stK_chi_clean_channel  +3.78 [+2.59, +5.19]
+  women so_adult bcF_channel - stK_chi_variation_channel +12.69 [+10.57, +14.53]
+  women so_adult bcF_channel - stU_lf_clean_channel  +9.90 [+8.57, +11.70]
+  women so_adult bcF_channel - stU_lf_variation_channel +19.49 [+18.40, +20.96]
+  women so_adult bcF_channel - stU_chi_clean_channel  +5.16 [+3.49, +6.57]
+  women so_adult bcF_channel - stU_chi_variation_channel +15.67 [+13.38, +17.47]
+  women so_adult bcF_channel - stC_lf_clean_channel  +0.75 [-0.28, +2.52]
+  women so_adult bcF_channel - stC_lf_variation_channel  +6.58 [+4.31, +10.26]
+  women so_adult bcF_channel - stC_chi_clean_channel  -0.60 [-1.46, +0.24]
+  women so_adult bcF_channel - stC_chi_variation_channel  +6.69 [+4.03, +8.68]
+  men   zeroth   bcM_channel - kl_channel +16.15 [+8.18, +20.54]
+  men   zeroth   bcM_channel - tube_channel +18.14 [+9.84, +24.14]
+  men   zeroth   bcM_channel - chimera_channel +16.28 [+8.41, +18.49]
+  men   zeroth   bcM_channel - stK_lf_clean_channel +15.32 [+7.16, +18.11]
+  men   zeroth   bcM_channel - stK_lf_variation_channel +22.04 [+13.97, +26.15]
+  men   zeroth   bcM_channel - stK_chi_clean_channel +14.95 [+7.25, +18.79]
+  men   zeroth   bcM_channel - stK_chi_variation_channel +23.01 [+14.89, +28.30]
+  men   zeroth   bcM_channel - stU_lf_clean_channel +18.91 [+10.40, +22.08]
+  men   zeroth   bcM_channel - stU_lf_variation_channel +24.17 [+14.88, +29.43]
+  men   zeroth   bcM_channel - stU_chi_clean_channel +15.66 [+7.55, +18.54]
+  men   zeroth   bcM_channel - stU_chi_variation_channel +20.82 [+13.24, +25.06]
+  men   zeroth   bcM_channel - stC_lf_clean_channel  +1.65 [-6.41, +4.12]
+  men   zeroth   bcM_channel - stC_lf_variation_channel +11.17 [+3.35, +16.57]
+  men   zeroth   bcM_channel - stC_chi_clean_channel  +3.94 [-4.23, +7.07]
+  men   zeroth   bcM_channel - stC_chi_variation_channel +14.97 [+7.07, +19.00]
+  men   so_adult bcM_channel - kl_channel +20.00 [+15.70, +27.05]
+  men   so_adult bcM_channel - tube_channel +26.73 [+20.17, +32.34]
+  men   so_adult bcM_channel - chimera_channel +16.00 [+14.40, +18.87]
+  men   so_adult bcM_channel - stK_lf_clean_channel +17.71 [+14.11, +21.68]
+  men   so_adult bcM_channel - stK_lf_variation_channel +30.17 [+23.53, +33.09]
+  men   so_adult bcM_channel - stK_chi_clean_channel +16.99 [+12.93, +21.42]
+  men   so_adult bcM_channel - stK_chi_variation_channel +31.37 [+26.84, +37.28]
+  men   so_adult bcM_channel - stU_lf_clean_channel +22.26 [+19.60, +25.29]
+  men   so_adult bcM_channel - stU_lf_variation_channel +30.23 [+26.68, +35.09]
+  men   so_adult bcM_channel - stU_chi_clean_channel +17.85 [+16.32, +21.51]
+  men   so_adult bcM_channel - stU_chi_variation_channel +27.80 [+23.86, +32.11]
+  men   so_adult bcM_channel - stC_lf_clean_channel  -1.88 [-4.69, +2.26]
+  men   so_adult bcM_channel - stC_lf_variation_channel +17.02 [+9.32, +22.23]
+  men   so_adult bcM_channel - stC_chi_clean_channel  +3.18 [+0.71, +6.15]
+  men   so_adult bcM_channel - stC_chi_variation_channel +19.97 [+15.03, +25.29]
+  men   zeroth   bcF_channel - kl_channel +16.73 [+12.04, +20.67]
+  men   zeroth   bcF_channel - tube_channel +18.71 [+14.14, +24.44]
+  men   zeroth   bcF_channel - chimera_channel +16.78 [+12.57, +18.40]
+  men   so_adult bcF_channel - kl_channel +20.55 [+15.00, +27.81]
+  men   so_adult bcF_channel - tube_channel +26.91 [+20.22, +33.47]
+  men   so_adult bcF_channel - chimera_channel +16.02 [+13.38, +20.30]
+  women zeroth   bcM_channel - kl_channel +23.34 [+21.33, +25.22]
+  women zeroth   bcM_channel - tube_channel +23.76 [+21.52, +26.56]
+  women zeroth   bcM_channel - chimera_channel +17.92 [+16.22, +19.55]
+  women so_adult bcM_channel - kl_channel +13.92 [+12.22, +16.45]
+  women so_adult bcM_channel - tube_channel +18.23 [+14.39, +22.34]
+  women so_adult bcM_channel - chimera_channel  +9.34 [+7.84, +11.81]
+
+Measures (median over frames, unweighted): H1-H2  H1-A1  CPP  HNR  tilt  HF  jitter  shimmer  B1  B2  B3
+  real zeroth             1.12    -1.25    19.70    13.89    -7.21   -35.16     0.01     0.12    66.76    86.43   168.62
+  real so_adult          -0.45    -1.58    21.79    14.62    -6.68   -28.46     0.01     0.09    73.04    90.08   156.56
+  train_v2 channel        5.96     0.00    16.88    12.32    -4.27   -28.23     0.01     0.12    78.93    81.05   111.52
+  kl_clean                6.82     0.00    23.49    14.26    -2.36   -16.71     0.01     0.09    97.22    96.72   119.33
+  kl_channel              5.00     0.00    21.28    12.07    -2.64   -17.78     0.01     0.11    96.19    97.29   120.63
+  tube_clean              6.71     0.00    20.89    10.45    -1.07   -10.10     0.01     0.09    87.50    83.91    91.76
+  tube_channel            4.20     0.00    19.17     9.02    -1.87   -12.13     0.01     0.11    89.43    84.34    94.11
+  chimera_clean          -1.22    -5.39    27.45    24.64    -8.09   -28.61     0.00     0.04    76.30    69.85    82.38
+  chimera_channel        -3.27    -7.03    24.20    20.26    -6.99   -28.30     0.00     0.06    80.10    72.68    82.76
+  bcF_clean               1.20    -0.60    36.28    44.06    -2.60   -17.56     0.00     0.00    64.62   155.48   217.65
+  bcF_channel             1.13    -1.53    31.42    32.55    -2.72   -19.82     0.00     0.01    65.06   138.87   209.40
+  bcM_clean               0.95    -2.03    37.15    40.30    -2.44   -16.48     0.00     0.00    62.33   115.63   151.58
+  bcM_channel            -0.43    -4.18    33.15    30.32    -2.93   -17.34     0.00     0.01    63.12   110.68   151.33
+  stK_lf_clean_clean      3.22    -0.29    38.07    61.83    -8.32   -30.24     0.00     0.00    71.44    84.48   131.82
+  stK_lf_clean_channel    1.32    -1.99    30.24    36.27    -6.05   -29.34     0.00     0.01    71.73    81.37   123.21
+  stK_lf_variation_clean    3.23    -0.28    21.33    17.73    -4.63   -20.83     0.01     0.06    70.12    56.86    58.15
+  stK_lf_variation_channel    1.17    -1.32    19.68    15.92    -4.18   -22.01     0.01     0.07    70.04    61.25    67.37
+  stK_chi_clean_clean    -2.09    -4.28    37.74    61.78    -8.85   -28.88     0.00     0.00    69.26    82.78   148.00
+  stK_chi_clean_channel   -3.11    -6.21    29.94    33.69    -6.31   -28.53     0.00     0.01    69.99    82.02   138.94
+  stK_chi_variation_clean   -2.07    -4.74    21.19    19.03    -5.37   -22.25     0.01     0.07    69.44    58.76    60.26
+  stK_chi_variation_channel   -3.21    -5.32    19.54    16.68    -4.97   -22.43     0.01     0.08    68.57    61.19    73.46
+  stU_lf_clean_clean      4.93     0.00    36.95    44.36    -5.72   -23.42     0.00     0.00    69.67    66.00    85.73
+  stU_lf_clean_channel    3.89    -0.17    29.73    28.28    -4.93   -24.23     0.00     0.02    67.95    65.34    89.59
+  stU_lf_variation_clean    5.02     0.00    22.21    16.37    -4.20   -18.27     0.00     0.07    61.28    49.42    50.54
+  stU_lf_variation_channel    4.30     0.00    20.51    14.64    -4.13   -19.26     0.01     0.08    63.84    53.70    56.37
+  stU_chi_clean_clean    -1.33    -3.70    38.23    54.67    -8.84   -32.43     0.00     0.00    69.12    77.54   127.78
+  stU_chi_clean_channel   -2.07    -4.50    29.40    34.03    -6.75   -31.03     0.00     0.01    70.29    78.41   126.30
+  stU_chi_variation_clean   -1.32    -3.65    23.77    21.38    -5.59   -22.71     0.00     0.05    60.80    52.20    53.59
+  stU_chi_variation_channel   -2.54    -4.27    21.76    19.57    -5.22   -24.64     0.00     0.06    62.89    56.60    62.37
+  stC_lf_clean_clean      4.87     0.00    37.31    42.37    -5.63   -23.32     0.00     0.00    76.56    98.62   178.44
+  stC_lf_clean_channel    4.36     0.00    29.95    28.94    -4.60   -23.84     0.00     0.02    75.07    95.36   161.06
+  stC_lf_variation_clean    4.88     0.00    23.32    17.14    -4.50   -19.27     0.01     0.06    80.64    78.02    97.13
+  stC_lf_variation_channel    2.55     0.00    21.58    15.20    -4.12   -20.24     0.01     0.07    79.42    77.57   103.60
+  stC_chi_clean_clean     0.50    -2.83    38.47    51.25    -6.95   -27.73     0.00     0.00    71.27    97.12   190.61
+  stC_chi_clean_channel   -0.05    -4.29    31.31    31.56    -5.81   -28.80     0.00     0.01    71.91    96.54   187.82
+  stC_chi_variation_clean    0.51    -2.81    26.73    21.80    -3.53   -19.68     0.00     0.03    81.07    83.66   103.77
+  stC_chi_variation_channel   -1.32    -4.33    24.32    19.89    -3.50   -21.10     0.00     0.04    78.23    79.22   109.31
+
+Frame f0 (median, 10th-90th percentile, Hz):
+  real zeroth             179 (103-264)
+  real so_adult           178 (108-257)
+  train_v2 channel        312 (78-968)
+  kl_clean                330 (78-1019)
+  kl_channel              328 (78-1015)
+  tube_clean              328 (76-1057)
+  tube_channel            332 (75-1044)
+  chimera_clean           173 (99-280)
+  chimera_channel         175 (100-280)
+  bcF_clean               258 (208-325)
+  bcF_channel             259 (208-325)
+  bcM_clean               179 (137-225)
+  bcM_channel             179 (137-224)
+  stK_lf_clean_clean      265 (137-429)
+  stK_lf_clean_channel    265 (136-430)
+  stK_lf_variation_clean    264 (136-431)
+  stK_lf_variation_channel    264 (136-431)
+  stK_chi_clean_clean     265 (137-429)
+  stK_chi_clean_channel    266 (137-429)
+  stK_chi_variation_clean    265 (136-431)
+  stK_chi_variation_channel    265 (136-434)
+  stU_lf_clean_clean      265 (137-429)
+  stU_lf_clean_channel    264 (137-429)
+  stU_lf_variation_clean    264 (136-431)
+  stU_lf_variation_channel    276 (139-446)
+  stU_chi_clean_clean     265 (137-429)
+  stU_chi_clean_channel    265 (137-429)
+  stU_chi_variation_clean    265 (136-429)
+  stU_chi_variation_channel    265 (136-430)
+  stC_lf_clean_clean      265 (137-429)
+  stC_lf_clean_channel    279 (134-437)
+  stC_lf_variation_clean    264 (136-430)
+  stC_lf_variation_channel    264 (136-431)
+  stC_chi_clean_clean     265 (137-429)
+  stC_chi_clean_channel    250 (136-429)
+  stC_chi_variation_clean    265 (136-430)
+  stC_chi_variation_channel    265 (136-430)
