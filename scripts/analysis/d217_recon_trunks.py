@@ -257,7 +257,7 @@ def cmd_path() -> None:
             if out.exists():
                 continue
             md = load_teacher(str(ROOT / f"runs/{m}/ckpt_last.pt"), dev)[0]
-            rows = {k: [] for k in ("file", "fail", "start", "end_f", "bar_f", "path_f", "end_full", "bar_full", "path_full", "praat", "praat_hm")}
+            rows = {k: [] for k in ("file_idx", "fail", "start", "end_f", "bar_f", "path_f", "end_full", "bar_full", "path_full", "praat", "praat_hm")}
             for i, u in enumerate(units):
                 y = _audio(u)
                 r = analyse(md, y.astype(np.float32), dev)
@@ -278,7 +278,7 @@ def cmd_path() -> None:
                 st, ef, bf, pf = _frame_stats(Lf)
                 _, eb, bb, pb = _frame_stats(Lb)
                 keep = np.isfinite(st) & np.all(np.isfinite(Lf), 0) & np.all(np.isfinite(Lb), 0) & np.isfinite(Lhm)
-                for k, v in (("file", np.full(len(st), i)), ("fail", fail), ("start", st), ("end_f", ef), ("bar_f", bf), ("path_f", pf),
+                for k, v in (("file_idx", np.full(len(st), i)), ("fail", fail), ("start", st), ("end_f", ef), ("bar_f", bf), ("path_f", pf),
                              ("end_full", eb), ("bar_full", bb), ("path_full", pb), ("praat", eb), ("praat_hm", Lhm)):
                     rows[k].append(v[keep])
             np.savez_compressed(out, **{k: np.concatenate(v) for k, v in rows.items()})
@@ -369,13 +369,16 @@ def _scan_report(lines, js):
             if not t or not t["readable"]:
                 continue
 
-            def e_of(draw, X=X):
+            # each speaker's errors in this cell, gathered once (a draw selects speakers as a set, as np.isin did)
+            per = {s: _by_speaker(spk, women & (cells[s] == X) & np.isfinite(cp), 1200 * np.log2(F1[s] / cp)) for s in (1, 2)}
+
+            def e_of(draw, per=per):
                 v = []
                 for s in (1, 2):
-                    fr = women & (cells[s] == X) & np.isin(spk, draw) & np.isfinite(cp)
-                    if not fr.any():
+                    x = _gather(per[s], draw)
+                    if not len(x):
                         return np.nan
-                    v.append(np.median(1200 * np.log2(F1[s][fr] / cp[fr])))
+                    v.append(np.median(x))
                 return float(np.mean(v))
             e = e_of(spks)
             if not np.isfinite(e):
@@ -393,15 +396,22 @@ def _scan_report(lines, js):
     rs = z[f"{D.PTDB}|rec_spk"]
     wrec = np.array([r[0] == "F" for r in rs])
 
+    # per recording, the women's cells summed once; a draw's total is then a sum over its recordings (repeats counted)
+    S_rec = {(f, s): z[f"{D.PTDB}|{f}|{s}|S"][:D.N_CELL].sum(0) for f in FAM for s in (1, 2)}
+    n_rec = {(f, s): z[f"{D.PTDB}|{f}|{s}|cnt"][:D.N_CELL].sum(0) for f in FAM for s in (1, 2)}
+
     def cw(f, s, recs):
-        S = z[f"{D.PTDB}|{f}|{s}|S"][:D.N_CELL][:, recs].sum((0, 1))
-        n = z[f"{D.PTDB}|{f}|{s}|cnt"][:D.N_CELL][:, recs].sum()
-        return D.cstar_curv(S, n)[0]
+        return D.cstar_curv(S_rec[f, s][recs].sum(0), n_rec[f, s][recs].sum())[0]
+
+    E_spk = {}
+    for f in FAM:
+        for s in (1, 2):
+            cells = z[f"{D.PTDB}|{f}|{s}|cells"]
+            E_spk[f, s] = _by_speaker(spk, women & (cells >= 0) & (cells < D.N_CELL) & np.isfinite(cp),
+                                      1200 * np.log2(z[f"ptdb|{f}|{s}|F1"] / cp))
 
     def ew(f, s, draw):
-        cells = z[f"{D.PTDB}|{f}|{s}|cells"]
-        fr = women & (cells >= 0) & (cells < D.N_CELL) & np.isin(spk, draw) & np.isfinite(cp)
-        return float(np.median(1200 * np.log2(z[f"ptdb|{f}|{s}|F1"][fr] / cp[fr])))
+        return float(np.median(_gather(E_spk[f, s], draw)))
 
     wr = np.nonzero(wrec)[0]
     wspk = sorted(set(rs[wr]))
@@ -443,7 +453,7 @@ def _path_report(lines, js):
         a, b = Z["5b"][s], Z["B"][s]
         # frames are the same per file only if both trunks kept them: align by (file, order within file) via start of the shared set
         lines.append(f" seed {s}: failing frames 5b {int(a['fail'].sum())} of {len(a['fail'])}, B {int(b['fail'].sum())} of {len(b['fail'])}")
-        files = np.union1d(np.unique(a["file"]), np.unique(b["file"]))
+        files = np.union1d(np.unique(a["file_idx"]), np.unique(b["file_idx"]))
         joint = _joint(a, b)
         unpaired = joint is None or joint[0].sum() < MIN_JOINT
         if unpaired:
@@ -451,7 +461,7 @@ def _path_report(lines, js):
         res = {}
         for f, z in (("5b", a), ("B", b)):
             sel = z["fail"] if unpaired else joint[0 if f == "5b" else 1]
-            fl = z["file"][sel]
+            fl = z["file_idx"][sel]
 
             def share(key, draw, z=z, sel=sel, fl=fl):
                 m = np.isin(fl, draw)
@@ -465,16 +475,21 @@ def _path_report(lines, js):
             res[f]["praat_lower"] = float(np.mean(z["praat"][sel] < z["start"][sel]))
             res[f]["hm_lower"] = float(np.mean(z["praat_hm"][sel] < z["start"][sel]))
             okf = ~z["fail"]
-            res[f]["ok_excess_praat"] = _file_mean_median(z["start"][okf] - z["praat"][okf], z["file"][okf])
+            res[f]["ok_excess_praat"] = _file_mean_median(z["start"][okf] - z["praat"][okf], z["file_idx"][okf])
+        # per file, the failing frames' path count and frame count, once; a draw's share is then total paths / total frames
+        tot = {}
+        for f, z in (("5b", a), ("B", b)):
+            sel = z["fail"] if unpaired else joint[0 if f == "5b" else 1]
+            fl = z["file_idx"][sel]
+            pos = np.searchsorted(files, fl)
+            tot[f] = (np.bincount(pos, z["path_f"][sel].astype(float), len(files)), np.bincount(pos, None, len(files)).astype(float))
         boots = []
         for _ in range(N_BOOT_FILES):
-            dr = files[rng.integers(0, len(files), len(files))]
+            ix = rng.integers(0, len(files), len(files))
             vals = []
-            for f, z in (("5b", a), ("B", b)):
-                sel = z["fail"] if unpaired else joint[0 if f == "5b" else 1]
-                fl = z["file"][sel]
-                w = np.concatenate([np.nonzero(fl == x)[0] for x in dr])
-                vals.append(float(np.mean(z["path_f"][sel][w])) if len(w) else np.nan)
+            for f in ("5b", "B"):
+                k, n = tot[f][0][ix].sum(), tot[f][1][ix].sum()
+                vals.append(float(k / n) if n else np.nan)
             boots.append(vals[1] - vals[0])
         lo, hi = np.nanpercentile(boots, [2.5, 97.5])
         diff = res["B"]["path_f"] - res["5b"]["path_f"]
@@ -503,13 +518,28 @@ def _joint(a, b):
     """masks over a's and b's frames for frames both trunks fail: frames are matched by (file, start index within the file's
     kept frames) only when both trunks kept the same frames of that file"""
     ma, mb = np.zeros(len(a["fail"]), bool), np.zeros(len(b["fail"]), bool)
-    for x in np.intersect1d(a["file"], b["file"]):
-        ia, ib = np.nonzero(a["file"] == x)[0], np.nonzero(b["file"] == x)[0]
+    for x in np.intersect1d(a["file_idx"], b["file_idx"]):
+        ia, ib = np.nonzero(a["file_idx"] == x)[0], np.nonzero(b["file_idx"] == x)[0]
         if len(ia) != len(ib):
             continue  # the trunks kept different frames of this file; left out of the paired set
         both = a["fail"][ia] & b["fail"][ib]
         ma[ia[both]], mb[ib[both]] = True, True
     return ma, mb
+
+
+def _by_speaker(spk, mask, values):
+    """{speaker: values on the speaker's masked frames}"""
+    out = {}
+    idx = np.nonzero(mask)[0]
+    for sp in np.unique(spk[idx]):
+        out[sp] = values[idx[spk[idx] == sp]]
+    return out
+
+
+def _gather(per, draw):
+    """the values of the drawn speakers, each once (np.isin's semantics: a draw selects a set of speakers)"""
+    parts = [per[sp] for sp in sorted(set(draw)) if sp in per]
+    return np.concatenate(parts) if parts else np.array([])
 
 
 def _file_mean_median(x, fl):
