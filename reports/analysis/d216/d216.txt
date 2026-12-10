@@ -1,0 +1,69 @@
+D-216: D-211's arms (B, B+I) against 5b on the low-f0 F1 and length-head probes. Values are seed means; differences arm - 5b with a paired 95 % bootstrap; REAL = interval excludes 0 and both of the arm's seeds lie beyond both 5b seeds (registered rule).
+
+P1, the low-f0 F1 overread
+F1 median signed error, f0 100 Hz, D-130 clips, 24 clips (cents; ideal 0)
+  5b    +17.980  (seeds +16.471, +19.488)
+  B     +15.109  (seeds +16.045, +14.173); minus 5b -2.870 [-4.620, -1.335]; REAL, towards ideal
+  B+I   +12.304  (seeds +10.547, +14.061); minus 5b -5.676 [-7.213, -4.414]; REAL, towards ideal
+
+F1 median signed error, f0 100 Hz, D-131 J clips (speech-like source), 24 clips (cents; ideal 0)
+  5b     +9.563  (seeds +8.720, +10.406)
+  B     +10.116  (seeds +11.277, +8.955); minus 5b +0.553 [-0.373, +1.576]; not real
+  B+I    +8.659  (seeds +7.514, +9.804); minus 5b -0.904 [-2.098, +0.369]; not real
+
+F1 median signed error, f0 200 Hz, D-130 clips, 24 clips (cents; ideal 0)
+  5b    +24.536  (seeds +31.646, +17.426)
+  B     +25.287  (seeds +27.540, +23.033); minus 5b +0.751 [-2.404, +3.904]; not real
+  B+I   +17.365  (seeds +29.227, +5.504); minus 5b -7.170 [-9.900, -3.845]; not real
+
+F1 median signed error, f0 200 Hz, D-131 J clips (speech-like source), 24 clips (cents; ideal 0)
+  5b    +13.427  (seeds +12.697, +14.157)
+  B     +18.081  (seeds +21.291, +14.872); minus 5b +4.654 [+2.610, +7.002]; REAL, away from ideal
+  B+I   +14.977  (seeds +20.926, +9.029); minus 5b +1.550 [+0.005, +3.052]; not real
+
+F1 pitch slope within (length, vowel) cells, D-132's clips (cents per octave of f0; ideal 0)
+  5b    +29.554  (seeds +29.189, +29.919)
+  B     +29.108  (seeds +30.073, +28.144); minus 5b -0.445 [-4.055, +3.349]; not real
+  B+I   +39.394  (seeds +44.398, +34.389); minus 5b +9.840 [+2.384, +19.629]; REAL, away from ideal
+
+P2, the length head
+Length pitch slope within (length, vowel) cells, D-132's clips (cm per octave of f0; ideal 0)
+  5b     +0.024  (seeds +0.027, +0.020)
+  B      +0.033  (seeds +0.037, +0.029); minus 5b +0.009 [-0.016, +0.035]; not real
+  B+I    +0.122  (seeds +0.097, +0.146); minus 5b +0.098 [+0.066, +0.129]; REAL, away from ideal
+
+Length scaling: slope of log estimate on log true length within (vowel, f0, seed) cells, D-132's cascade clips (log/log; ideal 1)
+  5b     +0.919  (seeds +0.934, +0.905)
+  B      +0.912  (seeds +0.919, +0.906); minus 5b -0.007 [-0.016, +0.001]; not real
+  B+I    +0.914  (seeds +0.915, +0.913); minus 5b -0.005 [-0.014, +0.003]; not real
+
+Length bias, D-132's cascade clips (cm, median estimate - truth; ideal 0)
+  5b     -0.016  (seeds +0.014, -0.047)
+  B      +0.023  (seeds +0.041, +0.006); minus 5b +0.040 [+0.022, +0.061]; not real
+  B+I    -0.012  (seeds -0.006, -0.018); minus 5b +0.004 [-0.028, +0.026]; not real
+
+Length scaling on KL renders (D-134 arm B), within (vowel, f0, seed) cells (log/log; ideal 1)
+  5b     +0.696  (seeds +0.637, +0.756)
+  B      +0.777  (seeds +0.807, +0.747); minus 5b +0.080 [+0.028, +0.139]; not real
+  B+I    +0.933  (seeds +0.917, +0.948); minus 5b +0.236 [+0.177, +0.307]; REAL, towards ideal
+
+Length bias on KL renders (D-134 arm B) (cm, median estimate - truth; ideal 0)
+  5b     -0.263  (seeds -0.333, -0.193)
+  B      -0.175  (seeds -0.144, -0.207); minus 5b +0.087 [+0.013, +0.137]; not real
+  B+I    +0.013  (seeds +0.019, +0.008); minus 5b +0.276 [+0.188, +0.344]; REAL, towards ideal
+
+Length scaling on CHIMERA's own postures (D-135 arm 2, 212 open) (log/log; ideal 1)
+  5b     +0.945  (seeds +0.975, +0.916)
+  B      +0.950  (seeds +0.975, +0.926); minus 5b +0.005 [-0.020, +0.035]; not real
+  B+I    +0.944  (seeds +0.936, +0.952); minus 5b -0.001 [-0.047, +0.043]; not real
+
+Length bias on CHIMERA's own postures (D-135 arm 2) (cm, mean estimate - truth; ideal 0)
+  5b     -0.131  (seeds -0.112, -0.151)
+  B      -0.108  (seeds -0.019, -0.196); minus 5b +0.024 [-0.010, +0.058]; not real
+  B+I    +0.359  (seeds +0.376, +0.342); minus 5b +0.490 [+0.433, +0.547]; REAL, away from ideal
+
+Length bias, Story's shapes through CHIMERA (D-135 arm 1) (cm, mean estimate - truth; ideal 0)
+  5b     -0.451  (seeds -0.511, -0.391)
+  B      -0.417  (seeds -0.363, -0.470); minus 5b +0.034 [-0.009, +0.080]; not real
+  B+I    +0.243  (seeds +0.257, +0.229); minus 5b +0.694 [+0.626, +0.758]; REAL, towards ideal
+

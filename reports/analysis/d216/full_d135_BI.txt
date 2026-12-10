@@ -1,0 +1,29 @@
+D-135: CHIMERA renders; length bias = median estimate - CHIMERA's length (cm); F1-F3 error in cents against CHIMERA's closed-glottis resonances
+
+Arm 1, Story's ten shapes through CHIMERA: 150 clips
+  d040_5b_s1_b20k          mean -0.51; range 1.02 cm; back - others +0.45 [+0.24, +0.64]; by vowel i -0.56, I -0.63, E -0.75, ae -0.68, V -0.46, A -1.07, O -0.61, U -0.06, o -0.10, u -0.19
+  d040_5b_s2_b20k          mean -0.39; range 1.25 cm; back - others +0.46 [+0.31, +0.63]; by vowel i -0.61, I -0.52, E -0.42, ae -0.52, V -0.38, A -1.00, O -0.64, U -0.02, o +0.24, u -0.05
+  5b (seed mean)           mean -0.45; range 1.11 cm; back - others +0.45 [+0.29, +0.64]; by vowel i -0.58, I -0.58, E -0.58, ae -0.60, V -0.42, A -1.04, O -0.62, U -0.04, o +0.07, u -0.12
+  B+I (seed mean)          mean +0.24; range 0.94 cm; back - others +0.09 [-0.12, +0.33]; by vowel i +0.14, I +0.13, E +0.25, ae +0.58, V +0.50, A -0.36, O +0.23, U +0.34, o +0.30, u +0.31
+  F1-F3 median error (cents), 5b seed mean / B+I, by vowel:
+    i   F1  +173 /  +168 F2   +25 /   +34 F3   +11 /   +25
+    I   F1   +65 /   +81 F2   +26 /   +39 F3    +3 /   +26
+    E   F1   +66 /   +54 F2   +33 /   +51 F3   +11 /   +35
+    ae  F1   +58 /   +84 F2   +51 /   +82 F3   +14 /   +40
+    V   F1   +64 /   +83 F2   +65 /   +93 F3   +11 /   +31
+    A   F1   +61 /   +89 F2  +109 /  +152 F3   +21 /   +25
+    O   F1   +78 /   +90 F2   +81 /  +141 F3   +15 /   +19
+    U   F1   +83 /   +77 F2   +55 /   +84 F3   +19 /   +38
+    o   F1   +91 /   +94 F2   +38 /   +50 F3   +20 /   +36
+    u   F1  +112 /  +138 F2    +1 /    -2 F3   +25 /   +34
+
+Arm 2, CHIMERA's own postures: 212 of 300 open (narrowest area >= 0.1 cm^2); lengths 13.6-19.7 cm
+  d040_5b_s1_b20k          mean bias -0.11 cm; per cm of true length -0.02; change in bias from the 10th to 90th percentile of each articulator [95 % bootstrap]:
+    tbX +0.22 [+0.01, +0.44]; tbY -0.16 [-0.35, +0.00]; jaw +0.20 [+0.05, +0.38]; lipAp -0.47 [-0.64, -0.30]; lipProt -0.06 [-0.28, +0.15]; lipWidth -0.36 [-0.51, -0.21]; root +0.09 [-0.07, +0.26]; larynx -0.05 [-0.29, +0.20]; curl -0.03 [-0.16, +0.11]
+  d040_5b_s2_b20k          mean bias -0.15 cm; per cm of true length -0.03; change in bias from the 10th to 90th percentile of each articulator [95 % bootstrap]:
+    tbX +0.34 [+0.14, +0.54]; tbY -0.50 [-0.70, -0.30]; jaw +0.14 [-0.01, +0.31]; lipAp -0.40 [-0.56, -0.26]; lipProt -0.02 [-0.25, +0.19]; lipWidth -0.25 [-0.41, -0.10]; root +0.09 [-0.06, +0.25]; larynx -0.01 [-0.22, +0.19]; curl -0.14 [-0.32, +0.04]
+  5b (seed mean)           mean bias -0.13 cm; per cm of true length -0.02; change in bias from the 10th to 90th percentile of each articulator [95 % bootstrap]:
+    tbX +0.28 [+0.10, +0.47]; tbY -0.33 [-0.51, -0.18]; jaw +0.17 [+0.03, +0.32]; lipAp -0.43 [-0.58, -0.29]; lipProt -0.04 [-0.23, +0.17]; lipWidth -0.30 [-0.44, -0.17]; root +0.09 [-0.06, +0.25]; larynx -0.03 [-0.22, +0.16]; curl -0.09 [-0.23, +0.06]
+  B+I (seed mean)          mean bias +0.36 cm; per cm of true length +0.06; change in bias from the 10th to 90th percentile of each articulator [95 % bootstrap]:
+    tbX +0.81 [+0.66, +1.00]; tbY -0.47 [-0.67, -0.30]; jaw -0.04 [-0.19, +0.10]; lipAp -0.36 [-0.50, -0.21]; lipProt -0.29 [-0.47, -0.09]; lipWidth -0.17 [-0.31, -0.02]; root -0.03 [-0.20, +0.13]; larynx -0.01 [-0.19, +0.17]; curl -0.05 [-0.19, +0.09]
+  F1-F3 median error (cents), 5b / B+I: F1 +42 / +51, F2 +19 / +31, F3 +13 / +31
