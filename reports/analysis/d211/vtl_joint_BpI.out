@@ -1,0 +1,128 @@
+
+[d040_5b_s1_b20k] synthetic per-clip median |error| (c): tube, not from f0 10  cascade, not from f0 50  length from f0 21; coverage frames 0.80 / 0.98
+[d040_5b_s1_b20k] probe: median |slope| f0 <= 250 Hz 9.5 c/oct; shuffle null median 9.0 (95 % 12.6); excess +0.5; P(null >= obs) 0.404; vowel spread 21 c; bias by length 13: +10  15.5: +9  18: -11
+
+[d040_5b_s2_b20k] synthetic per-clip median |error| (c): tube, not from f0 12  cascade, not from f0 47  length from f0 24; coverage frames 0.79 / 0.99
+[d040_5b_s2_b20k] probe: median |slope| f0 <= 250 Hz 9.1 c/oct; shuffle null median 8.4 (95 % 11.4); excess +0.7; P(null >= obs) 0.356; vowel spread 18 c; bias by length 13: +15  15.5: +17  18: -10
+
+[d211_bi_s1_b20k] synthetic per-clip median |error| (c): tube, not from f0 14  cascade, not from f0 52  length from f0 22; coverage frames 0.74 / 0.97
+[d211_bi_s1_b20k] probe: median |slope| f0 <= 250 Hz 7.2 c/oct; shuffle null median 8.3 (95 % 11.4); excess -1.1; P(null >= obs) 0.682; vowel spread 27 c; bias by length 13: -2  15.5: +6  18: +2
+
+[d211_bi_s2_b20k] synthetic per-clip median |error| (c): tube, not from f0 17  cascade, not from f0 53  length from f0 20; coverage frames 0.75 / 0.97
+[d211_bi_s2_b20k] probe: median |slope| f0 <= 250 Hz 10.4 c/oct; shuffle null median 9.1 (95 % 13.1); excess +1.4; P(null >= obs) 0.284; vowel spread 25 c; bias by length 13: +15  15.5: -1  18: -17
+
+Hillenbrand dev (m 27, w 29, b 16, g 11 speakers, 996 files): point [95 % speaker bootstrap]
+  reliability
+    d040_5b_s1_b20k                 0.228 [   0.168,    0.274]
+    d040_5b_s2_b20k                 0.261 [   0.205,    0.303]
+    d211_bi_s1_b20k                 0.264 [   0.195,    0.312]
+    d211_bi_s2_b20k                 0.263 [   0.197,    0.308]
+    A                               0.153 [   0.104,    0.198]
+  rel men
+    d040_5b_s1_b20k                 0.254 [   0.164,    0.332]
+    d040_5b_s2_b20k                 0.328 [   0.235,    0.402]
+    d211_bi_s1_b20k                 0.308 [   0.201,    0.382]
+    d211_bi_s2_b20k                 0.320 [   0.218,    0.392]
+    A                               0.170 [   0.089,    0.255]
+  rel women
+    d040_5b_s1_b20k                 0.201 [   0.130,    0.259]
+    d040_5b_s2_b20k                 0.194 [   0.136,    0.244]
+    d211_bi_s1_b20k                 0.219 [   0.138,    0.286]
+    d211_bi_s2_b20k                 0.205 [   0.130,    0.265]
+    A                               0.135 [   0.089,    0.174]
+  w/m
+    d040_5b_s1_b20k                 0.869 [   0.844,    0.900]
+    d040_5b_s2_b20k                 0.860 [   0.843,    0.893]
+    d211_bi_s1_b20k                 0.870 [   0.844,    0.889]
+    d211_bi_s2_b20k                 0.875 [   0.853,    0.892]
+    A                               0.863 [   0.849,    0.891]
+  within SD c
+    d040_5b_s1_b20k               119.030 [ 113.492,  124.966]
+    d040_5b_s2_b20k               110.776 [ 105.592,  116.099]
+    d211_bi_s1_b20k               109.851 [ 104.519,  115.081]
+    d211_bi_s2_b20k               110.111 [ 104.888,  115.586]
+    A                             155.816 [ 149.963,  161.710]
+  men cm
+    d040_5b_s1_b20k                17.015 [  16.514,   17.347]
+    d040_5b_s2_b20k                17.316 [  16.824,   17.524]
+    d211_bi_s1_b20k                17.491 [  17.303,   17.868]
+    d211_bi_s2_b20k                17.524 [  17.207,   17.830]
+    A                              17.837 [  17.431,   18.062]
+  women cm
+    d040_5b_s1_b20k                14.782 [  14.542,   15.078]
+    d040_5b_s2_b20k                14.900 [  14.638,   15.138]
+    d211_bi_s1_b20k                15.222 [  14.898,   15.421]
+    d211_bi_s2_b20k                15.328 [  15.045,   15.469]
+    A                              15.390 [  15.248,   15.657]
+  children cm
+    d040_5b_s1_b20k                13.869 [  13.721,   14.218]
+    d040_5b_s2_b20k                13.986 [  13.642,   14.232]
+    d211_bi_s1_b20k                14.107 [  13.831,   14.361]
+    d211_bi_s2_b20k                14.236 [  13.952,   14.560]
+    A                              14.679 [  14.421,   15.008]
+  r(len, f0) in sex
+    d040_5b_s1_b20k                -0.399 [  -0.641,   -0.127]
+    d040_5b_s2_b20k                -0.417 [  -0.674,   -0.128]
+    d211_bi_s1_b20k                -0.491 [  -0.709,   -0.241]
+    d211_bi_s2_b20k                -0.489 [  -0.707,   -0.237]
+    A                              -0.347 [  -0.582,   -0.093]
+
+Paired differences (speaker bootstrap)
+  d040_5b_s1_b20k - A                          reliability    +0.075 [  +0.037,   +0.113]
+  d040_5b_s1_b20k - A                          w/m            +0.006 [  -0.025,   +0.023]
+  d040_5b_s1_b20k - A                          within SD c   -36.786 [ -41.579,  -31.902]
+  d040_5b_s1_b20k - d040_5b_s2_b20k            reliability    -0.034 [  -0.060,   -0.005]
+  d040_5b_s1_b20k - d040_5b_s2_b20k            w/m            +0.008 [  -0.011,   +0.019]
+  d040_5b_s1_b20k - d040_5b_s2_b20k            within SD c    +8.253 [  +5.542,  +11.353]
+  d040_5b_s1_b20k - d211_bi_s1_b20k            reliability    -0.036 [  -0.075,   +0.009]
+  d040_5b_s1_b20k - d211_bi_s1_b20k            w/m            -0.001 [  -0.018,   +0.020]
+  d040_5b_s1_b20k - d211_bi_s1_b20k            within SD c    +9.179 [  +5.775,  +13.034]
+  d040_5b_s1_b20k - d211_bi_s2_b20k            reliability    -0.035 [  -0.067,   +0.005]
+  d040_5b_s1_b20k - d211_bi_s2_b20k            w/m            -0.006 [  -0.025,   +0.014]
+  d040_5b_s1_b20k - d211_bi_s2_b20k            within SD c    +8.919 [  +4.995,  +12.913]
+  d040_5b_s2_b20k - A                          reliability    +0.109 [  +0.064,   +0.150]
+  d040_5b_s2_b20k - A                          w/m            -0.002 [  -0.028,   +0.017]
+  d040_5b_s2_b20k - A                          within SD c   -45.040 [ -48.915,  -41.423]
+  d040_5b_s2_b20k - d040_5b_s1_b20k            reliability    +0.034 [  +0.005,   +0.060]
+  d040_5b_s2_b20k - d040_5b_s1_b20k            w/m            -0.008 [  -0.019,   +0.011]
+  d040_5b_s2_b20k - d040_5b_s1_b20k            within SD c    -8.253 [ -11.353,   -5.542]
+  d040_5b_s2_b20k - d211_bi_s1_b20k            reliability    -0.002 [  -0.042,   +0.044]
+  d040_5b_s2_b20k - d211_bi_s1_b20k            w/m            -0.010 [  -0.020,   +0.012]
+  d040_5b_s2_b20k - d211_bi_s1_b20k            within SD c    +0.926 [  -2.294,   +4.080]
+  d040_5b_s2_b20k - d211_bi_s2_b20k            reliability    -0.001 [  -0.032,   +0.034]
+  d040_5b_s2_b20k - d211_bi_s2_b20k            w/m            -0.014 [  -0.025,   +0.005]
+  d040_5b_s2_b20k - d211_bi_s2_b20k            within SD c    +0.665 [  -2.294,   +3.596]
+  d211_bi_s1_b20k - A                          reliability    +0.111 [  +0.051,   +0.158]
+  d211_bi_s1_b20k - A                          w/m            +0.007 [  -0.021,   +0.022]
+  d211_bi_s1_b20k - A                          within SD c   -45.965 [ -50.160,  -41.620]
+  d211_bi_s1_b20k - d040_5b_s1_b20k            reliability    +0.036 [  -0.009,   +0.075]
+  d211_bi_s1_b20k - d040_5b_s1_b20k            w/m            +0.001 [  -0.020,   +0.018]
+  d211_bi_s1_b20k - d040_5b_s1_b20k            within SD c    -9.179 [ -13.034,   -5.775]
+  d211_bi_s1_b20k - d040_5b_s2_b20k            reliability    +0.002 [  -0.044,   +0.042]
+  d211_bi_s1_b20k - d040_5b_s2_b20k            w/m            +0.010 [  -0.012,   +0.020]
+  d211_bi_s1_b20k - d040_5b_s2_b20k            within SD c    -0.926 [  -4.080,   +2.294]
+  d211_bi_s1_b20k - d211_bi_s2_b20k            reliability    +0.001 [  -0.030,   +0.029]
+  d211_bi_s1_b20k - d211_bi_s2_b20k            w/m            -0.004 [  -0.021,   +0.009]
+  d211_bi_s1_b20k - d211_bi_s2_b20k            within SD c    -0.260 [  -3.574,   +3.183]
+  d211_bi_s2_b20k - A                          reliability    +0.110 [  +0.048,   +0.158]
+  d211_bi_s2_b20k - A                          w/m            +0.012 [  -0.016,   +0.026]
+  d211_bi_s2_b20k - A                          within SD c   -45.705 [ -50.299,  -41.235]
+  d211_bi_s2_b20k - d040_5b_s1_b20k            reliability    +0.035 [  -0.005,   +0.067]
+  d211_bi_s2_b20k - d040_5b_s1_b20k            w/m            +0.006 [  -0.014,   +0.025]
+  d211_bi_s2_b20k - d040_5b_s1_b20k            within SD c    -8.919 [ -12.913,   -4.995]
+  d211_bi_s2_b20k - d040_5b_s2_b20k            reliability    +0.001 [  -0.034,   +0.032]
+  d211_bi_s2_b20k - d040_5b_s2_b20k            w/m            +0.014 [  -0.005,   +0.025]
+  d211_bi_s2_b20k - d040_5b_s2_b20k            within SD c    -0.665 [  -3.596,   +2.294]
+  d211_bi_s2_b20k - d211_bi_s1_b20k            reliability    -0.001 [  -0.029,   +0.030]
+  d211_bi_s2_b20k - d211_bi_s1_b20k            w/m            +0.004 [  -0.009,   +0.021]
+  d211_bi_s2_b20k - d211_bi_s1_b20k            within SD c    +0.260 [  -3.183,   +3.574]
+
+Seed mean BpI (d211_bi_s1_b20k + d211_bi_s2_b20k): reliability - A +0.111 [+0.051, +0.157]; w/m 0.872; probe excess +0.1 c/oct
+
+Seed mean 5b (d040_5b_s1_b20k + d040_5b_s2_b20k): reliability - A +0.092 [+0.052, +0.129]; w/m 0.865; probe excess +0.6 c/oct
+
+Paired seed means pair: reliability +0.019 [-0.018, +0.048]; w/m 0.872; probe excess +0.1 c/oct
+
+Paired seed means s1: reliability +0.036 [-0.009, +0.075]; w/m 0.870; probe excess -1.1 c/oct
+
+Paired seed means s2: reliability +0.001 [-0.034, +0.032]; w/m 0.875; probe excess +1.4 c/oct

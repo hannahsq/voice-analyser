@@ -242,7 +242,8 @@ def rule3(d203, lab, keep, feats, lines, res):
 def rule1(sw, arm, lines, res):
     """D-065's guard-rails, the women's F1 against whole-cycle LPC (`cycle`)."""
     dd = _mod("decide_d065")
-    tiers = json.load(open(ROOT / "vocal_analysis/eval/tiers.json"))["speakers"]
+    from vocal_analysis.eval.tiers import TIER_FILE  # tiers.json moved to the bench (D-164)
+    tiers = json.load(open(TIER_FILE))["speakers"]
     d = dict(np.load(Path(sw) / "ptdb_egg_sub.npz", allow_pickle=True))
     dev = np.array([tiers.get(f"ptdb_tug:{s}") == "dev" for s in d["speaker"]])
     vj = json.load(open(REP / f"vtl_joint_{arm.replace('+', 'p')}.json"))

@@ -1,0 +1,1 @@
+73d14557d29ea4a8ea3e50b89a44969e76e169ad D-211: the interactive draw on its own generator, the interactive tube's acoustic labels (open poles at the clip's mean voiced glottal area, per keyframe) with the interaction's strength, and the source-length guard; all off by default, goldens unchanged

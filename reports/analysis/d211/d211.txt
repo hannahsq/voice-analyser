@@ -1,0 +1,52 @@
+D-211: teacher v3.2. B (train_v3b: train_v2w with the source guards) and B+I (train_v3bi: half the tube clips interactive coupled, acoustic labels), from scratch on 5b's recipe, seeds 1 and 2, against 5b.
+
+Rule (1), arm B against 5b (D-065's guard-rails; women's F1 |error| against whole-cycle LPC)
+   seed 1: synthetic F1-F4 +1.5 +1.6 +1.3 -0.1 SE, RPA +0.03 | Hillenbrand F1/F2/F3 +3.6/+1.5/-4.6 Hz, PTDB RPA -0.2 | women F1 |error| vs whole-cycle +1.2 Hz (reported: vs closed phase -2.2; signed vs closed phase +4.3 -> +9.9, vs whole-cycle +5.5 -> +11.3) | length [+0.004, +0.059], w/m 0.885, probe excess +5.4 c/oct
+   seed 2: synthetic F1-F4 +0.3 +0.9 -0.2 +0.7 SE, RPA -0.02 | Hillenbrand F1/F2/F3 +1.6/-0.1/+2.8 Hz, PTDB RPA +0.2 | women F1 |error| vs whole-cycle +2.8 Hz (reported: vs closed phase -0.8; signed vs closed phase +4.1 -> +5.0, vs whole-cycle +5.2 -> +7.6) | length [-0.038, +0.022], w/m 0.877, probe excess -2.1 c/oct
+   seed means: formants yes (women F1 +2.0 Hz), length yes [-0.012, +0.035] w/m 0.881, f0 guard yes -> PASSES (NOT ROBUST TO THE SEED)
+
+Rule (1), arm B+I against 5b (D-065's guard-rails; women's F1 |error| against whole-cycle LPC)
+   seed 1: synthetic F1-F4 +3.5 +4.3 +2.0 +1.1 SE, RPA -0.01 | Hillenbrand F1/F2/F3 +4.0/+2.5/+2.3 Hz, PTDB RPA -0.2 | women F1 |error| vs whole-cycle +1.1 Hz (reported: vs closed phase -0.6; signed vs closed phase +4.3 -> +9.4, vs whole-cycle +5.5 -> +11.2) | length [-0.009, +0.075], w/m 0.870, probe excess -1.1 c/oct
+   seed 2: synthetic F1-F4 +2.2 +1.2 +1.1 +1.9 SE, RPA -0.08 | Hillenbrand F1/F2/F3 +0.8/+0.9/+3.3 Hz, PTDB RPA +0.4 | women F1 |error| vs whole-cycle +0.4 Hz (reported: vs closed phase -0.9; signed vs closed phase +4.1 -> +4.1, vs whole-cycle +5.2 -> +5.1) | length [-0.034, +0.032], w/m 0.875, probe excess +1.4 c/oct
+   seed means: formants NO (women F1 +0.8 Hz), length yes [-0.018, +0.048] w/m 0.872, f0 guard yes -> FAILS (NOT ROBUST TO THE SEED)
+
+Rule (2): D-203's clips (4614 with readings from every trunk), median |error| in cents against C's acoustic formants and U's closed poles, F1-F4
+   d040_5b_s1_b20k    C  59.0  21.2  23.8  25.8   U  17.7   5.7   4.1   4.4
+   d040_5b_s2_b20k    C  59.2  21.7  23.8  26.8   U  17.6   5.5   4.1   4.4
+   d211_b_s1_b20k     C  61.4  21.4  23.7  26.0   U  17.3   5.7   4.2   4.7
+   d211_b_s2_b20k     C  59.6  21.2  24.0  25.9   U  17.2   5.6   4.5   4.6
+   d211_bi_s1_b20k    C  47.8  16.6  14.0  20.1   U  20.1   8.4  11.1  15.4
+   d211_bi_s2_b20k    C  47.0  16.1  14.3  22.2   U  21.1   8.9  11.3  18.6
+   seed 1: B+I - B, C F1 -13.6 [-15.6, -11.1] c; U F1 +2.7 c
+   seed 2: B+I - B, C F1 -12.6 [-14.6, -10.2] c; U F1 +3.9 c
+   seed means: C F1 -13.1 c (bar -15), U F1 +3.3 c (bar +5); each seed's interval below 0: [np.True_, np.True_] -> NOT LEARNED
+   reported, C F1 |error| by f0 band (5b / B / B+I, seed 1 | seed 2):
+     f0 0-180 (1494 clips): 56 / 56 / 41 | 56 / 51 / 41
+     f0 180-350 (1116 clips): 51 / 51 / 45 | 51 / 52 / 44
+     f0 350-10000 (2004 clips): 67 / 73 / 57 | 66 / 72 / 57
+
+Rule (3): share* = (2a - 2b*) on C - (2a - 2b*) on U (4613 clips; 2b* the true acoustic formants; [95 % bootstrap over speaker draws]); targets q1, q2, phar
+   d040_5b_s1_b20k    q1 -0.100 [-0.113, -0.086] (2a C 0.733 U 0.801)  q2 -0.040 [-0.053, -0.029] (2a C 0.764 U 0.846)  phar -0.065 [-0.076, -0.055] (2a C 0.855 U 0.938)
+   d040_5b_s2_b20k    q1 -0.109 [-0.122, -0.096] (2a C 0.740 U 0.817)  q2 -0.049 [-0.060, -0.038] (2a C 0.759 U 0.850)  phar -0.075 [-0.087, -0.065] (2a C 0.844 U 0.936)
+   d211_b_s1_b20k     q1 -0.092 [-0.106, -0.079] (2a C 0.723 U 0.784)  q2 -0.058 [-0.073, -0.045] (2a C 0.735 U 0.835)  phar -0.068 [-0.078, -0.058] (2a C 0.849 U 0.934)
+   d211_b_s2_b20k     q1 -0.068 [-0.080, -0.055] (2a C 0.749 U 0.785)  q2 -0.051 [-0.064, -0.039] (2a C 0.752 U 0.845)  phar -0.059 [-0.070, -0.050] (2a C 0.857 U 0.934)
+   d211_bi_s1_b20k    q1 -0.044 [-0.056, -0.033] (2a C 0.782 U 0.794)  q2 -0.019 [-0.032, -0.007] (2a C 0.752 U 0.814)  phar -0.033 [-0.041, -0.025] (2a C 0.879 U 0.930)
+   d211_bi_s2_b20k    q1 -0.033 [-0.044, -0.022] (2a C 0.798 U 0.800)  q2 -0.021 [-0.033, -0.010] (2a C 0.755 U 0.818)  phar -0.030 [-0.039, -0.022] (2a C 0.877 U 0.924)
+   -> no interaction-borne tract information by the rule
+
+DECISION: B+I does not qualify; B passes (1): B or v3.1 is Hannah's call. Rule (3), decided separately: does not hold.
+
+Reported: synthetic validation (each set's first 512 held-out clips, clean), median F1 |error| (cents) on voiced sonorant frames: interactive-feedback clips against acoustic / closed labels; other clips
+   set B, seed 1: d040_5b_s1_b20k: other 31; d211_b_s1_b20k: other 31; d211_bi_s1_b20k: other 33
+   set B, seed 2: d040_5b_s2_b20k: other 31; d211_b_s2_b20k: other 31; d211_bi_s2_b20k: other 33
+   set B+I, seed 1: d040_5b_s1_b20k: interactive 60 / 77 (33248 frames), other 31; d211_b_s1_b20k: interactive 61 / 77 (33248 frames), other 31; d211_bi_s1_b20k: interactive 44 / 104 (33248 frames), other 34
+   set B+I, seed 2: d040_5b_s2_b20k: interactive 61 / 80 (33248 frames), other 32; d211_b_s2_b20k: interactive 62 / 77 (33248 frames), other 31; d211_bi_s2_b20k: interactive 42 / 103 (33248 frames), other 33
+
+Reported: B+I's label shift, acoustic - closed F1 on interactive voiced frames (every 7th frame): median +96 c, 29.6% of voiced sonorant frames interactive
+   f0 0-180: +85 c (+28 Hz), 302807 frames
+   f0 180-350: +100 c (+36 Hz), 220803 frames
+   f0 350-10000: +103 c (+39 Hz), 399966 frames
+
+Reported: D-160's VocalSet measure (D-153's 188 files, mean failure share) and D-155's low-f0 B2 grid (failure at B2 250-400)
+   seed 1: d040_5b_s1_b20k 0.169 / 0.809; d211_b_s1_b20k 0.173 / 0.005; d211_bi_s1_b20k 0.230 / 0.281
+   seed 2: d040_5b_s2_b20k 0.204 / 0.598; d211_b_s2_b20k 0.116 / 0.476; d211_bi_s2_b20k 0.135 / 0.385

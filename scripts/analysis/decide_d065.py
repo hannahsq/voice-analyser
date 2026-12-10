@@ -31,7 +31,9 @@ sys.stdout.reconfigure(encoding="utf-8")
 SE = {"F1": 0.71, "F2": 0.92, "F3": 1.58, "F4": 2.55}
 P = Path("reports/analysis/paired/w400")
 PR = Path("reports/probes")
-tiers = json.load(open("vocal_analysis/eval/tiers.json"))["speakers"]
+from vocal_analysis.eval.tiers import TIER_FILE  # tiers.json moved to the bench (D-164)
+
+tiers = json.load(open(TIER_FILE))["speakers"]
 B = [f"B{k}" for k in range(1, 5)]
 F = [f"F{k}" for k in range(1, 5)]
 

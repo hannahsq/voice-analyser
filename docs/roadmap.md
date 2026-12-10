@@ -1,8 +1,17 @@
 # Roadmap
 
-What is planned and in what order. Reasons and results go in `decisions.md`; this file only tracks what is next. "Now" updated 2026-11-30 (the newest state block comes first); the order was last checked on 2026-10-26, in a full re-read of the plan, the decisions log and `considering.md` against what D-028 to D-034 found.
+What is planned and in what order. Reasons and results go in `decisions.md`; this file only tracks what is next. "Now" updated 2026-12-10 (the newest state block comes first); the order was last checked on 2026-10-26, in a full re-read of the plan, the decisions log and `considering.md` against what D-028 to D-034 found.
 
 ## Now
+
+**State on 2026-12-10 (D-211 to D-217).** This is the current state; the blocks below stay as the record.
+
+- **Teacher v3.1 stays the single model** and M4's default base (D-211, Hannah's call). Item 12's v3.2 is not adopted: B+I didn't learn the interaction to the bar (D-211 rule (2)), and B passed the guard-rails but not on each seed alone.
+- *B* (`d211_b_s{1,2}_b20k`, train_v3b): far fewer low-f0 B2 failures (seed 1 0.005 against 0.809) and better bandwidth scaling, at about +4 Hz of women's F1 overread against the closed phase, as D-160 and D-161 also cost. Kept as a candidate for a **scoped variant** (a named model beside v3.1 for low voices, as labeller v3 sits beside it), which needs its own entry. Next: a private check of both B seeds against 5b on a private recording (inference only, counts only), as D-143 and D-149.
+- *M4's loss* (D-217): the starting trunk isn't decisive. On real failing frames the loss ranks the truth far above the dropped-formant reading (13-18 dB), but from either trunk the path first rises on about two thirds of frames. That points to the plan's candidate generator (the loss choosing among discrete readings, with Viterbi) rather than the loss as a gradient; a no-training check of that comes first.
+- *B+I* (D-211, D-215): it reads uncoupled tube clips high, and the pulse family carries only about a quarter of it. The registered follow-ups (the bandwidth cue, then separate closed and acoustic heads) are unregistered.
+- *Suggested M4 order* (2026-12-10, not yet agreed): D-122's rule (Hannah's two answers), σ calibration (item 10), the candidate-choice check, T1 equivariance, then round 1.
+- *Housekeeping waiting*: bench v1.1.0 (push d213, tag, merge, move the pin, rerun the quick suite); tooling-d212's merge.
 
 **State on 2026-11-30 (D-163).** This is the current state; the blocks below stay as the record.
 
