@@ -123,69 +123,88 @@ def _frames(which, tk, clips, lab):
     return np.concatenate(X), np.concatenate(Y), np.concatenate(C), np.concatenate(A)
 
 
+def _split(lab):
+    """Training clips and early-stopping clips (10 % of speaker draws held out, HEAD_SEED)."""
+    keep = np.flatnonzero(_train_keep(lab))
+    rng = np.random.default_rng(HEAD_SEED)
+    spk = np.unique(keep // 2)
+    hold = set(rng.choice(spk, len(spk) // 10, replace=False).tolist())
+    return np.array([j for j in keep if j // 2 not in hold]), np.array([j for j in keep if j // 2 in hold])
+
+
+def fit(tk, dev, lab, tr_c, va_c) -> dict:
+    """D-218's head for trunk tk (also used by D-219, which keeps the weights): net (eval mode), standardisation,
+    validation-loss log."""
+    import torch
+    Xtr, Ytr, _, _ = _frames("train", tk, tr_c, lab)
+    Xva, Yva, _, _ = _frames("train", tk, va_c, lab)
+    mx, sx = Xtr.astype(np.float32).mean(0), Xtr.astype(np.float32).std(0) + 1e-6
+    my, sy = Ytr.mean(0), Ytr.std(0)
+
+    def T(x, m, s):
+        return torch.from_numpy(((x.astype(np.float32) - m) / s).astype(np.float32)).to(dev)
+    xt, yt, xv, yv = T(Xtr, mx, sx), T(Ytr, my, sy), T(Xva, mx, sx), T(Yva, my, sy)
+    torch.manual_seed(HEAD_SEED)
+    net = torch.nn.Sequential(torch.nn.Linear(128, 256), torch.nn.ReLU(), torch.nn.Linear(256, 256), torch.nn.ReLU(),
+                              torch.nn.Linear(256, len(TARGETS))).to(dev)
+    opt = torch.optim.Adam(net.parameters(), 1e-3)
+    best, best_state, wait, log = np.inf, None, 0, []
+    g = torch.Generator(device="cpu").manual_seed(HEAD_SEED)
+    for ep in range(100):
+        net.train()
+        perm = torch.randperm(len(xt), generator=g).to(dev)
+        for i in range(0, len(xt), 4096):
+            b = perm[i:i + 4096]
+            loss = torch.nn.functional.mse_loss(net(xt[b]), yt[b])
+            opt.zero_grad()
+            loss.backward()
+            opt.step()
+        net.eval()
+        with torch.inference_mode():
+            vl = float(sum(torch.nn.functional.mse_loss(net(xv[i:i + 65536]), yv[i:i + 65536], reduction="sum")
+                           for i in range(0, len(xv), 65536)) / yv.numel())
+        log.append(vl)
+        if vl < best - 1e-5:
+            best, wait = vl, 0
+            best_state = {k: v.detach().clone() for k, v in net.state_dict().items()}
+        else:
+            wait += 1
+            if wait >= 5:
+                break
+    net.load_state_dict(best_state)
+    net.eval()
+    del xt, yt, xv, yv
+    return {"net": net, "mx": mx, "sx": sx, "my": my, "sy": sy, "log": log, "best": best, "n_train": len(Xtr)}
+
+
+def predict(h, net, mx, sx, my, sy, dev) -> np.ndarray:
+    import torch
+    with torch.inference_mode():
+        x = torch.from_numpy(((h.astype(np.float32) - mx) / sx).astype(np.float32)).to(dev)
+        return torch.cat([net(x[i:i + 65536]) for i in range(0, len(x), 65536)]).cpu().numpy() * sy + my
+
+
 def heads():
     import torch
     from vocal_analysis.device import DeviceConfig, setup_device
     dev = setup_device(DeviceConfig(device=os.environ.get("VA_DEVICE", "cuda")))
     lab = _labels(TRAIN, N_TRAIN)
-    keep = np.flatnonzero(_train_keep(lab))
-    rng = np.random.default_rng(HEAD_SEED)
-    spk = np.unique(keep // 2)
-    hold = set(rng.choice(spk, len(spk) // 10, replace=False).tolist())
-    tr_c = np.array([j for j in keep if j // 2 not in hold])
-    va_c = np.array([j for j in keep if j // 2 in hold])
+    tr_c, va_c = _split(lab)
     for tk in TRUNKS:
         outp = CACHE / f"head_{tk}.npz"
         if outp.exists():
             continue
-        Xtr, Ytr, _, _ = _frames("train", tk, tr_c, lab)
-        Xva, Yva, _, _ = _frames("train", tk, va_c, lab)
-        mx, sx = Xtr.astype(np.float32).mean(0), Xtr.astype(np.float32).std(0) + 1e-6
-        my, sy = Ytr.mean(0), Ytr.std(0)
-
-        def T(x, m, s):
-            return torch.from_numpy(((x.astype(np.float32) - m) / s).astype(np.float32)).to(dev)
-        xt, yt, xv, yv = T(Xtr, mx, sx), T(Ytr, my, sy), T(Xva, mx, sx), T(Yva, my, sy)
-        torch.manual_seed(HEAD_SEED)
-        net = torch.nn.Sequential(torch.nn.Linear(128, 256), torch.nn.ReLU(), torch.nn.Linear(256, 256), torch.nn.ReLU(),
-                                  torch.nn.Linear(256, len(TARGETS))).to(dev)
-        opt = torch.optim.Adam(net.parameters(), 1e-3)
-        best, best_state, wait, log = np.inf, None, 0, []
-        g = torch.Generator(device="cpu").manual_seed(HEAD_SEED)
-        for ep in range(100):
-            net.train()
-            perm = torch.randperm(len(xt), generator=g).to(dev)
-            for i in range(0, len(xt), 4096):
-                b = perm[i:i + 4096]
-                loss = torch.nn.functional.mse_loss(net(xt[b]), yt[b])
-                opt.zero_grad()
-                loss.backward()
-                opt.step()
-            net.eval()
-            with torch.inference_mode():
-                vl = float(sum(torch.nn.functional.mse_loss(net(xv[i:i + 65536]), yv[i:i + 65536], reduction="sum")
-                               for i in range(0, len(xv), 65536)) / yv.numel())
-            log.append(vl)
-            if vl < best - 1e-5:
-                best, wait = vl, 0
-                best_state = {k: v.detach().clone() for k, v in net.state_dict().items()}
-            else:
-                wait += 1
-                if wait >= 5:
-                    break
-        net.load_state_dict(best_state)
-        net.eval()
+        f = fit(tk, dev, lab, tr_c, va_c)
+        net, log, best = f["net"], f["log"], f["best"]
         preds = {}
         for a in ("C", "U"):
             z = np.load(_featfile("eval", tk, a))
-            with torch.inference_mode():
-                xe = T(z["h"], mx, sx)
-                pe = torch.cat([net(xe[i:i + 65536]) for i in range(0, len(xe), 65536)]).cpu().numpy() * sy + my
+            pe = predict(z["h"], net, f["mx"], f["sx"], f["my"], f["sy"], dev)
             preds[f"frames_{a}"] = pe.astype(np.float32)
             preds[f"off_{a}"] = z["off"]
         np.savez(outp, val_loss=np.array(log), epochs=len(log), **preds)
-        print(f"head {tk}: {len(log)} epochs, best val loss {best:.4f}, {len(Xtr)} train frames", flush=True)
-        del xt, yt, xv, yv, net
+        print(f"head {tk}: {len(log)} epochs, best val loss {best:.4f}, {f['n_train']} train frames", flush=True)
+        del f, net
         torch.cuda.empty_cache()
 
 
