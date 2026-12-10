@@ -1,0 +1,10 @@
+D-211's private check: arm B against 5b on a private recording (inference only; nothing of it kept here)
+
+  6 takes 5b fails (seed mean >= 0.5), 31 it reads (< 0.2), 5 between;
+  counts by run (reads: failure share < 0.5 on a take 5b fails; new failures: >= 0.5 on a take 5b reads):
+    d040_5b_s1_b20k  reads 0 of 6 failing takes; 0 new failures; 2 of 5 between-takes fail
+    d040_5b_s2_b20k  reads 0 of 6 failing takes; 0 new failures; 1 of 5 between-takes fail
+    d211_b_s1_b20k   reads 3 of 6 failing takes; 0 new failures; 0 of 5 between-takes fail
+    d211_b_s2_b20k   reads 1 of 6 failing takes; 0 new failures; 1 of 5 between-takes fail
+
+  for comparison (D-160, D-161's reports): d160_s1 3 of 6, d160_s2 1 of 6; d161_env 2 / 1, d161_zero 2 / 1; no new failures
