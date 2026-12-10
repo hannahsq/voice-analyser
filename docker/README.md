@@ -18,8 +18,8 @@ Download it from johnvansickle.com, and the Dockerfile checks its SHA-256 at bui
 
 ## Run
 
-    docker run --rm -v "$PWD/work:/work" voice-analyser:<sha>-cpu bash -c "cd /app && python -m pytest -q -m 'not slow'"
-    docker run --rm --gpus all -v "$PWD/work:/work" voice-analyser:<sha> docker/run_v2_conformer.sh 1
+    docker run --rm --shm-size=8g -v "$PWD/work:/work" voice-analyser:<sha>-cpu bash -c "cd /app && python -m pytest -q -m 'not slow'"
+    docker run --rm --gpus all --shm-size=8g -v "$PWD/work:/work" voice-analyser:<sha> docker/run_v2_conformer.sh 1
 
 `run_v2_conformer.sh SEED` renders train_v2 (100,000 clips, seed 2) and checks its `synth_config` against train_v2's.
 It then trains 16k steps under WSD and branches a 4k decay from step 16,000. Checkpoints and logs go to
@@ -33,3 +33,5 @@ figures (D-164 amendment 3).
   0.01-0.17 dB. The golden hashes are Windows hashes.
 - **Tests.** The quick suite passes on Linux with ffmpeg 7.
 - **Data loading.** Linux starts DataLoader workers by fork, not spawn.
+
+Shared memory: the data loader's workers pass batches through `/dev/shm`, which Docker limits to 64 MB by default; training fails at the first batch ("unable to allocate shared memory"). Pass `--shm-size=8g` (or `--ipc=host`). Rental templates often raise it already; `run_v2_conformer.sh` stops early with a message if it's under 1 GB.

@@ -12,6 +12,12 @@ W=${VA_WORK:-/work}
 DATA=$W/data/synth/train_v2
 RUN=$W/runs/conformer_v2_s${SEED}_rented
 cd /app
+# The loader's workers pass batches through /dev/shm; Docker's default (64 MB) fails at the first batch.
+SHM_KB=$(df -k --output=size /dev/shm | tail -1)
+if [ "$SHM_KB" -lt 1048576 ]; then
+  echo "/dev/shm is $(( SHM_KB / 1024 )) MB: run the container with --shm-size=8g (or --ipc=host)" >&2
+  exit 1
+fi
 if [ ! -f "$DATA/index.json" ]; then
   va synth train --n "$N" --seed 2 --workers "$(nproc)" --out "$DATA"
 fi
