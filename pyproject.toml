@@ -25,7 +25,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8", "matplotlib>=3.8"]  # matplotlib: diagnostic plots
 baselines = ["praat-parselmouth>=0.4"]
-train = ["schedulefree>=1.4"]  # --optimizer schedulefree (D-018); torch itself comes from the ROCm index (D-001)
+train = ["schedulefree>=1.4", "adan-pytorch>=0.1"]  # --optimizer schedulefree (D-018); adan / muon_adan (MIT); torch itself comes from the ROCm index (D-001)
 parakeet = ["safetensors>=0.4", "transformers>=5.0"]  # scripts/parakeet: Parakeet weights (external_models/); DAC runs in its own .venv-dac (descript-audio-codec)
 
 [project.scripts]
