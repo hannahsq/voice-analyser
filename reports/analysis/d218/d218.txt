@@ -1,0 +1,51 @@
+D-218: a per-frame tract-shape head on frozen trunks; D-203's clips (4616 kept per arm, both arms with frames from every trunk); R^2 per target, clip mean of the head's frame outputs
+
+Head epochs (early stopping): d211_bi_s1_b20k 6, d211_bi_s2_b20k 6, d211_b_s1_b20k 6, d211_b_s2_b20k 6, d040_5b_s2_b20k 6
+
+Deciding targets, arm C (U): head | ridge on clip-mean h (D-211's 2a) | ceiling 2b* (true acoustic formants on C, closed poles on U)
+  q1: ceiling C 0.899 (U 0.868)
+    d211_bi_s1_b20k    head 0.850 (0.859)  ridge 0.780 (0.794)
+    d211_bi_s2_b20k    head 0.846 (0.855)  ridge 0.798 (0.800)
+    d211_b_s1_b20k     head 0.818 (0.854)  ridge 0.724 (0.784)
+    d211_b_s2_b20k     head 0.818 (0.853)  ridge 0.751 (0.784)
+    d040_5b_s2_b20k    head 0.814 (0.857)  ridge 0.740 (0.817)
+  q2: ceiling C 0.859 (U 0.901)
+    d211_bi_s1_b20k    head 0.840 (0.878)  ridge 0.752 (0.813)
+    d211_bi_s2_b20k    head 0.838 (0.877)  ridge 0.755 (0.818)
+    d211_b_s1_b20k     head 0.819 (0.883)  ridge 0.734 (0.836)
+    d211_b_s2_b20k     head 0.824 (0.886)  ridge 0.753 (0.845)
+    d040_5b_s2_b20k    head 0.819 (0.888)  ridge 0.762 (0.850)
+  phar: ceiling C 0.937 (U 0.955)
+    d211_bi_s1_b20k    head 0.905 (0.934)  ridge 0.880 (0.930)
+    d211_bi_s2_b20k    head 0.900 (0.934)  ridge 0.877 (0.924)
+    d211_b_s1_b20k     head 0.884 (0.937)  ridge 0.850 (0.934)
+    d211_b_s2_b20k     head 0.888 (0.935)  ridge 0.859 (0.935)
+    d040_5b_s2_b20k    head 0.877 (0.937)  ridge 0.844 (0.937)
+
+Rule: (a) H1 works: head R^2 on C >= ceiling - 0.05 on >= 2 of q1, q2, phar, both B+I seeds;
+      (b) interaction helps: B+I head - B head (same seed) on C >= 0.05, 95 % interval above 0, on >= 2, both seeds
+  seed 1: q1: head - ceiling -0.049 [-0.059, -0.040], B+I - B +0.032 [+0.025, +0.039]; q2: head - ceiling -0.019 [-0.029, -0.009], B+I - B +0.022 [+0.014, +0.030]; phar: head - ceiling -0.033 [-0.044, -0.022], B+I - B +0.021 [+0.014, +0.028] -> works True, helps False
+  seed 2: q1: head - ceiling -0.053 [-0.063, -0.043], B+I - B +0.028 [+0.021, +0.036]; q2: head - ceiling -0.021 [-0.032, -0.011], B+I - B +0.015 [+0.008, +0.022]; phar: head - ceiling -0.038 [-0.049, -0.027], B+I - B +0.011 [+0.004, +0.017] -> works True, helps False
+DECISION: H1 WORKS, NO INTERACTION GAIN: a tract head is worth adding as a structural prior tied to the formants
+
+Reported: every target, head R^2 on C (U) per trunk; ceiling
+  q1    ceiling 0.899 (0.868)  bi1 0.850 (0.859)  bi2 0.846 (0.855)  b1 0.818 (0.854)  b2 0.818 (0.853)  v31 0.814 (0.857)
+  q2    ceiling 0.859 (0.901)  bi1 0.840 (0.878)  bi2 0.838 (0.877)  b1 0.819 (0.883)  b2 0.824 (0.886)  v31 0.819 (0.888)
+  L     ceiling 0.970 (0.974)  bi1 0.932 (0.957)  bi2 0.926 (0.958)  b1 0.908 (0.958)  b2 0.913 (0.957)  v31 0.902 (0.960)
+  phar  ceiling 0.937 (0.955)  bi1 0.905 (0.934)  bi2 0.900 (0.934)  b1 0.884 (0.937)  b2 0.888 (0.935)  v31 0.877 (0.937)
+  oral  ceiling 0.928 (0.914)  bi1 0.889 (0.906)  bi2 0.884 (0.908)  b1 0.863 (0.906)  b2 0.867 (0.904)  v31 0.862 (0.910)
+  pg    ceiling 0.085 (0.060)  bi1 0.061 (0.032)  bi2 0.017 (0.028)  b1 0.030 (0.046)  b2 0.068 (0.063)  v31 0.037 (0.082)
+  pm    ceiling 0.018 (0.036)  bi1 0.033 (0.010)  bi2 0.039 (0.030)  b1 0.016 (0.010)  b2 0.024 (0.016)  v31 0.036 (0.047)
+  epi   ceiling 0.740 (0.730)  bi1 0.724 (0.729)  bi2 0.729 (0.737)  b1 0.711 (0.733)  b2 0.723 (0.737)  v31 0.713 (0.730)
+
+Reported: deciding targets by f0 band, head R^2 on C per trunk
+  f0 0-180 (1496 clips): q1 bi1 0.87 bi2 0.87 b1 0.87 b2 0.87 v31 0.84; q2 bi1 0.84 bi2 0.83 b1 0.83 b2 0.83 v31 0.81; phar bi1 0.90 bi2 0.90 b1 0.90 b2 0.90 v31 0.88
+  f0 180-350 (1116 clips): q1 bi1 0.87 bi2 0.87 b1 0.83 b2 0.84 v31 0.85; q2 bi1 0.84 bi2 0.84 b1 0.82 b2 0.83 v31 0.83; phar bi1 0.90 bi2 0.90 b1 0.89 b2 0.89 v31 0.88
+  f0 350-10000 (2004 clips): q1 bi1 0.82 bi2 0.82 b1 0.77 b2 0.77 v31 0.78; q2 bi1 0.84 bi2 0.84 b1 0.80 b2 0.82 v31 0.82; phar bi1 0.88 bi2 0.87 b1 0.83 b2 0.84 v31 0.83
+
+Reported: per-frame R^2 (frame outputs against the clip's constant label; what S1 would inherit), C (U)
+  d211_bi_s1_b20k    q1 0.825 (0.840)  q2 0.817 (0.861)  phar 0.899 (0.930)
+  d211_bi_s2_b20k    q1 0.820 (0.836)  q2 0.815 (0.860)  phar 0.894 (0.931)
+  d211_b_s1_b20k     q1 0.794 (0.837)  q2 0.793 (0.869)  phar 0.875 (0.934)
+  d211_b_s2_b20k     q1 0.793 (0.836)  q2 0.799 (0.872)  phar 0.880 (0.931)
+  d040_5b_s2_b20k    q1 0.785 (0.838)  q2 0.795 (0.875)  phar 0.869 (0.932)
