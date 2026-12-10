@@ -1,0 +1,118 @@
+{
+ "contour_probs_high": {
+  "glide": 0.2,
+  "singing": 0.7,
+  "speech": 0.1
+ },
+ "contour_probs_low": {
+  "glide": 0.2,
+  "singing": 0.3,
+  "speech": 0.5
+ },
+ "duration_s": [
+  2.0,
+  4.0
+ ],
+ "f0_limits_hz": [
+  50.0,
+  1600.0
+ ],
+ "f1_band_f0_hz": [
+  150.0,
+  350.0
+ ],
+ "f1_band_ratio": [
+  1.5,
+  4.5
+ ],
+ "formant_constraint": null,
+ "gap_kinds": {
+  "frication": 0.25,
+  "silence": 0.5,
+  "whisper": 0.25
+ },
+ "gap_s": [
+  0.05,
+  0.5
+ ],
+ "h_amp": [
+  1.5,
+  5.0
+ ],
+ "high_f0_hz": [
+  300.0,
+  1300.0
+ ],
+ "hnr_db": [
+  5.0,
+  40.0
+ ],
+ "hop_s": 0.01,
+ "jitter": [
+  0.0,
+  0.02
+ ],
+ "length_cm": [
+  10.0,
+  20.0
+ ],
+ "length_f0_cap_hz": 350.0,
+ "length_f0_sd_cm": 1.5,
+ "length_f0_slope_cm": 2.5,
+ "length_redraw": true,
+ "loudness_sd_db": [
+  0.0,
+  3.0
+ ],
+ "low_f0_hz": [
+  55.0,
+  400.0
+ ],
+ "p_cluster": 0.1,
+ "p_f1_band": 0.3,
+ "p_h_onset": 0.25,
+ "p_high_f0": 0.45,
+ "p_length_from_f0": 0.5,
+ "p_nasal": 0.15,
+ "p_register_step": 0.15,
+ "p_subglottal": 0.2,
+ "p_tube": 0.6,
+ "p_tube_constrict": 0.15,
+ "p_uniform_formants": 0.3,
+ "p_vibrato": 0.8,
+ "p_vibrato_wide": 0.3,
+ "p_whisper_clip": 0.06,
+ "rd": [
+  0.3,
+  2.7
+ ],
+ "rd_wander_sd": [
+  0.0,
+  0.25
+ ],
+ "shimmer_db": [
+  0.0,
+  1.0
+ ],
+ "sonorant_includes_whisper": true,
+ "target_every_s": [
+  0.08,
+  0.4
+ ],
+ "transition_s": [
+  0.03,
+  0.15
+ ],
+ "vibrato_extent_cents": [
+  40.0,
+  100.0
+ ],
+ "vibrato_rate_hz": [
+  4.0,
+  8.0
+ ],
+ "voiced_seg_s": [
+  0.3,
+  2.0
+ ]
+}
