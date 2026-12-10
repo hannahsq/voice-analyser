@@ -207,10 +207,11 @@ def ptdb_pack(models, vq, dev):
     import soundfile as sf
     from scipy.signal import resample_poly
 
+    from vocal_analysis.eval.tiers import TIER_FILE  # tiers.json moved to the bench (D-164)
     from vocal_analysis.train.reconstruction import HOP
 
     d = dict(np.load("cache/m3w/ptdb_egg_sub.npz", allow_pickle=False))
-    tiers = json.load(open("vocal_analysis/eval/tiers.json"))["speakers"]
+    tiers = json.load(open(TIER_FILE))["speakers"]
     keep = np.array([tiers.get(f"ptdb_tug:{s}") == "dev" for s in d["speaker"]])
     keep &= np.isfinite(d["cp"][:, 0]) & np.isfinite(d["cycle"][:, 0]) & np.isfinite(d["praat"][:, 0]) & (d["f0"] > 0)
     utts = sorted({(d["speaker"][i], d["utt"][i]) for i in np.nonzero(keep)[0]})
