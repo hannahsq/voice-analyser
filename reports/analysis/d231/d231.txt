@@ -1,0 +1,101 @@
+D-231: phase-feature ridge probes to the true area's 8 PCs. Training 5036 (held out 559), evaluation 1384 clips. Closure-estimate lag (training, against the oracle) +0.0968 cycles.
+Per row: RMS to the true area (median); R^2 of open quotient, log closing rate, minimum / peak, mean level; closing timing error (median, cycles); share of the oracle flow's RMS gain; [features, ridge penalty]
+
+  M                RMS 0.1222; R^2 OQ 0.326, close 0.056, min 0.251, level 0.326; timing 0.055; gap +0.00 [63, 10]
+  M + RPS          RMS 0.1099; R^2 OQ 0.494, close 0.154, min 0.292, level 0.446; timing 0.039; gap +0.32 [187, 100]
+  M + PD           RMS 0.0983; R^2 OQ 0.723, close 0.266, min 0.407, level 0.611; timing 0.039; gap +0.62 [185, 100]
+  M + ST           RMS 0.0985; R^2 OQ 0.571, close 0.222, min 0.426, level 0.529; timing 0.039; gap +0.62 [607, 100]
+  M + CC           RMS 0.1111; R^2 OQ 0.547, close 0.134, min 0.315, level 0.460; timing 0.047; gap +0.29 [152, 10]
+  M + ALL          RMS 0.0851; R^2 OQ 0.731, close 0.306, min 0.496, level 0.668; timing 0.031; gap +0.97 [942, 1000]
+  M + flow         RMS 0.0838; R^2 OQ 0.741, close 0.345, min 0.476, level 0.682; timing 0.031; gap +1.00 [191, 100]
+  M + MPflow       RMS 0.0847; R^2 OQ 0.744, close 0.344, min 0.474, level 0.681; timing 0.031; gap +0.98 [191, 100]
+  M + CCo          RMS 0.0927; R^2 OQ 0.719, close 0.284, min 0.421, level 0.645; timing 0.039; gap +0.77 [152, 100]
+  KT               RMS 0.0838; R^2 OQ 0.718, close 0.338, min 0.569, level 0.734; timing 0.039; gap +0.00 [304, 10]
+  KT + RPS         RMS 0.0848; R^2 OQ 0.749, close 0.328, min 0.552, level 0.733; timing 0.031; gap -0.21 [428, 100]
+  KT + PD          RMS 0.0792; R^2 OQ 0.785, close 0.354, min 0.594, level 0.761; timing 0.039; gap +0.90 [426, 10]
+  KT + ST          RMS 0.0785; R^2 OQ 0.725, close 0.333, min 0.628, level 0.748; timing 0.039; gap +1.04 [848, 100]
+  KT + CC          RMS 0.0802; R^2 OQ 0.768, close 0.324, min 0.591, level 0.758; timing 0.039; gap +0.70 [393, 10]
+  KT + ALL         RMS 0.0735; R^2 OQ 0.759, close 0.345, min 0.618, level 0.772; timing 0.039; gap +2.00 [1183, 100]
+  KT + flow        RMS 0.0787; R^2 OQ 0.797, close 0.385, min 0.559, level 0.752; timing 0.031; gap +1.00 [432, 100]
+  KT + MPflow      RMS 0.0789; R^2 OQ 0.798, close 0.384, min 0.558, level 0.751; timing 0.031; gap +0.95 [432, 100]
+  KT + CCo         RMS 0.0800; R^2 OQ 0.783, close 0.353, min 0.580, level 0.764; timing 0.031; gap +0.73 [393, 100]
+  H_bi1            RMS 0.1347; R^2 OQ 0.155, close -0.040, min 0.257, level 0.258; timing 0.055; gap +0.00 [128, 0.1]
+  H_bi1 + RPS      RMS 0.1099; R^2 OQ 0.453, close 0.146, min 0.330, level 0.443; timing 0.047; gap +0.48 [252, 10]
+  H_bi1 + PD       RMS 0.1020; R^2 OQ 0.654, close 0.221, min 0.370, level 0.543; timing 0.047; gap +0.63 [250, 100]
+  H_bi1 + ST       RMS 0.0988; R^2 OQ 0.539, close 0.187, min 0.485, level 0.545; timing 0.039; gap +0.69 [672, 100]
+  H_bi1 + CC       RMS 0.1090; R^2 OQ 0.507, close 0.119, min 0.351, level 0.455; timing 0.047; gap +0.50 [217, 1]
+  H_bi1 + ALL      RMS 0.0817; R^2 OQ 0.741, close 0.316, min 0.539, level 0.694; timing 0.031; gap +1.02 [1007, 1000]
+  H_bi1 + flow     RMS 0.0829; R^2 OQ 0.714, close 0.356, min 0.507, level 0.689; timing 0.031; gap +1.00 [256, 10]
+  H_bi1 + MPflow   RMS 0.0829; R^2 OQ 0.716, close 0.351, min 0.507, level 0.689; timing 0.031; gap +1.00 [256, 10]
+  H_bi1 + CCo      RMS 0.0945; R^2 OQ 0.640, close 0.236, min 0.423, level 0.604; timing 0.039; gap +0.78 [217, 10]
+  H_bi2            RMS 0.1275; R^2 OQ 0.186, close -0.011, min 0.318, level 0.314; timing 0.055; gap +0.00 [128, 100]
+  H_bi2 + RPS      RMS 0.1078; R^2 OQ 0.466, close 0.175, min 0.370, level 0.473; timing 0.047; gap +0.42 [252, 100]
+  H_bi2 + PD       RMS 0.1004; R^2 OQ 0.682, close 0.267, min 0.420, level 0.586; timing 0.047; gap +0.58 [250, 100]
+  H_bi2 + ST       RMS 0.0980; R^2 OQ 0.538, close 0.202, min 0.496, level 0.546; timing 0.047; gap +0.63 [672, 100]
+  H_bi2 + CC       RMS 0.1033; R^2 OQ 0.509, close 0.135, min 0.387, level 0.484; timing 0.047; gap +0.52 [217, 10]
+  H_bi2 + ALL      RMS 0.0818; R^2 OQ 0.733, close 0.323, min 0.544, level 0.696; timing 0.039; gap +0.98 [1007, 1000]
+  H_bi2 + flow     RMS 0.0810; R^2 OQ 0.718, close 0.367, min 0.534, level 0.710; timing 0.031; gap +1.00 [256, 10]
+  H_bi2 + MPflow   RMS 0.0809; R^2 OQ 0.721, close 0.360, min 0.533, level 0.709; timing 0.031; gap +1.00 [256, 10]
+  H_bi2 + CCo      RMS 0.0924; R^2 OQ 0.628, close 0.267, min 0.460, level 0.639; timing 0.039; gap +0.75 [217, 10]
+
+Comparisons: gain (RMS paired median; R^2 OQ; R^2 log closing rate) [95 %], shuffle floor; timing change; passes on; helps
+  M: RPS vs input        RMS +0.0115 [+0.0084, +0.0144] floor 0.0000; OQ +0.167 [+0.135, +0.200] floor 0.000; close +0.097 [+0.065, +0.130] floor 0.016; timing -0.016; rms,oq,close; True
+  M: PD vs input         RMS +0.0242 [+0.0196, +0.0278] floor 0.0000; OQ +0.397 [+0.363, +0.431] floor 0.000; close +0.210 [+0.161, +0.263] floor 0.026; timing -0.016; rms,oq,close; True
+  M: ST vs input         RMS +0.0219 [+0.0183, +0.0249] floor 0.0000; OQ +0.245 [+0.216, +0.276] floor 0.000; close +0.165 [+0.126, +0.205] floor 0.000; timing -0.016; rms,oq,close; True
+  M: CC vs input         RMS +0.0101 [+0.0080, +0.0127] floor 0.0000; OQ +0.221 [+0.191, +0.251] floor 0.000; close +0.078 [+0.046, +0.111] floor 0.000; timing -0.008; rms,oq,close; True
+  M: ALL vs input        RMS +0.0357 [+0.0317, +0.0395] floor 0.0000; OQ +0.405 [+0.362, +0.449] floor 0.000; close +0.249 [+0.196, +0.304] floor 0.000; timing -0.023; rms,oq,close; True
+  M: PD vs RPS           RMS +0.0096 [+0.0068, +0.0123] floor 0.0000; OQ +0.229 [+0.202, +0.258] floor 0.000; close +0.112 [+0.073, +0.152] floor 0.012; timing +0.000; rms,oq,close; True
+  M: ST vs RPS           RMS +0.0073 [+0.0044, +0.0110] floor 0.0000; OQ +0.078 [+0.042, +0.111] floor 0.000; close +0.068 [+0.029, +0.107] floor 0.000; timing +0.000; rms,oq,close; True
+  M: CC vs RPS           RMS -0.0012 [-0.0042, +0.0006] floor 0.0000; OQ +0.054 [+0.022, +0.084] floor 0.000; close -0.020 [-0.049, +0.012] floor 0.000; timing +0.008; oq; True
+  M: ALL vs RPS          RMS +0.0203 [+0.0174, +0.0233] floor 0.0000; OQ +0.237 [+0.196, +0.277] floor 0.000; close +0.152 [+0.105, +0.196] floor 0.000; timing -0.008; rms,oq,close; True
+  M: flow (reference)    RMS +0.0342; OQ +0.415; close +0.289; timing -0.023 (reported)
+  M: MPflow (reference)  RMS +0.0340; OQ +0.417; close +0.287; timing -0.023 (reported)
+  M: CCo (reference)     RMS +0.0256; OQ +0.393; close +0.228; timing -0.016 (reported)
+  KT: RPS vs input       RMS +0.0006 [-0.0006, +0.0018] floor 0.0000; OQ +0.031 [+0.016, +0.046] floor 0.000; close -0.011 [-0.027, +0.008] floor 0.011; timing -0.008; -; False
+  KT: PD vs input        RMS +0.0048 [+0.0034, +0.0060] floor 0.0000; OQ +0.067 [+0.050, +0.085] floor 0.000; close +0.015 [-0.004, +0.035] floor 0.000; timing +0.000; oq; True
+  KT: ST vs input        RMS +0.0057 [+0.0040, +0.0076] floor 0.0000; OQ +0.007 [-0.014, +0.026] floor 0.000; close -0.005 [-0.033, +0.023] floor 0.000; timing +0.000; rms; True
+  KT: CC vs input        RMS +0.0048 [+0.0040, +0.0061] floor 0.0000; OQ +0.050 [+0.033, +0.067] floor 0.000; close -0.015 [-0.037, +0.006] floor 0.000; timing +0.000; -; False
+  KT: ALL vs input       RMS +0.0109 [+0.0089, +0.0131] floor 0.0000; OQ +0.041 [+0.006, +0.073] floor 0.000; close +0.006 [-0.025, +0.038] floor 0.000; timing +0.000; rms; True
+  KT: PD vs RPS          RMS +0.0051 [+0.0034, +0.0063] floor 0.0000; OQ +0.037 [+0.021, +0.052] floor 0.000; close +0.026 [+0.007, +0.047] floor 0.005; timing +0.008; rms; True
+  KT: ST vs RPS          RMS +0.0047 [+0.0025, +0.0066] floor 0.0000; OQ -0.024 [-0.046, -0.003] floor 0.000; close +0.005 [-0.023, +0.039] floor 0.000; timing +0.008; -; False
+  KT: CC vs RPS          RMS +0.0041 [+0.0028, +0.0054] floor 0.0000; OQ +0.019 [+0.002, +0.036] floor 0.000; close -0.004 [-0.028, +0.019] floor 0.000; timing +0.008; -; False
+  KT: ALL vs RPS         RMS +0.0097 [+0.0081, +0.0114] floor 0.0000; OQ +0.010 [-0.025, +0.042] floor 0.000; close +0.017 [-0.014, +0.051] floor 0.000; timing +0.008; rms; True
+  KT: flow (reference)   RMS +0.0057; OQ +0.079; close +0.047; timing -0.008 (reported)
+  KT: MPflow (reference) RMS +0.0057; OQ +0.080; close +0.046; timing -0.008 (reported)
+  KT: CCo (reference)    RMS +0.0059; OQ +0.065; close +0.014; timing -0.008 (reported)
+  H_bi1: RPS vs input    RMS +0.0164 [+0.0132, +0.0214] floor 0.0000; OQ +0.297 [+0.259, +0.334] floor 0.000; close +0.186 [+0.149, +0.227] floor 0.020; timing -0.008; rms,oq,close; True
+  H_bi1: PD vs input     RMS +0.0220 [+0.0186, +0.0273] floor 0.0000; OQ +0.499 [+0.463, +0.535] floor 0.000; close +0.262 [+0.217, +0.318] floor 0.025; timing -0.008; rms,oq,close; True
+  H_bi1: ST vs input     RMS +0.0258 [+0.0206, +0.0298] floor 0.0000; OQ +0.383 [+0.343, +0.422] floor 0.000; close +0.227 [+0.180, +0.276] floor 0.000; timing -0.016; rms,oq,close; True
+  H_bi1: CC vs input     RMS +0.0178 [+0.0145, +0.0213] floor 0.0000; OQ +0.351 [+0.315, +0.389] floor 0.000; close +0.159 [+0.119, +0.203] floor 0.000; timing -0.008; rms,oq,close; True
+  H_bi1: ALL vs input    RMS +0.0439 [+0.0398, +0.0487] floor 0.0000; OQ +0.586 [+0.542, +0.631] floor 0.000; close +0.356 [+0.298, +0.421] floor 0.000; timing -0.023; rms,oq,close; True
+  H_bi1: PD vs RPS       RMS +0.0068 [+0.0049, +0.0099] floor 0.0000; OQ +0.202 [+0.175, +0.231] floor 0.000; close +0.075 [+0.044, +0.109] floor 0.001; timing +0.000; rms,oq,close; True
+  H_bi1: ST vs RPS       RMS +0.0101 [+0.0061, +0.0146] floor 0.0000; OQ +0.086 [+0.043, +0.127] floor 0.000; close +0.041 [+0.001, +0.082] floor 0.000; timing -0.008; rms,oq; True
+  H_bi1: CC vs RPS       RMS +0.0002 [-0.0016, +0.0021] floor 0.0000; OQ +0.054 [+0.019, +0.091] floor 0.000; close -0.027 [-0.065, +0.009] floor 0.000; timing +0.000; oq; True
+  H_bi1: ALL vs RPS      RMS +0.0239 [+0.0204, +0.0280] floor 0.0000; OQ +0.289 [+0.248, +0.328] floor 0.000; close +0.170 [+0.125, +0.216] floor 0.000; timing -0.016; rms,oq,close; True
+  H_bi1: flow (reference) RMS +0.0418; OQ +0.559; close +0.396; timing -0.023 (reported)
+  H_bi1: MPflow (reference) RMS +0.0428; OQ +0.561; close +0.391; timing -0.023 (reported)
+  H_bi1: CCo (reference) RMS +0.0294; OQ +0.485; close +0.277; timing -0.016 (reported)
+  H_bi2: RPS vs input    RMS +0.0151 [+0.0125, +0.0186] floor 0.0000; OQ +0.280 [+0.243, +0.316] floor 0.000; close +0.186 [+0.149, +0.232] floor 0.025; timing -0.008; rms,oq,close; True
+  H_bi2: PD vs input     RMS +0.0197 [+0.0165, +0.0255] floor 0.0000; OQ +0.496 [+0.463, +0.530] floor 0.000; close +0.278 [+0.230, +0.335] floor 0.015; timing -0.008; rms,oq,close; True
+  H_bi2: ST vs input     RMS +0.0230 [+0.0197, +0.0264] floor 0.0000; OQ +0.352 [+0.316, +0.390] floor 0.000; close +0.214 [+0.166, +0.267] floor 0.000; timing -0.008; rms,oq,close; True
+  H_bi2: CC vs input     RMS +0.0149 [+0.0118, +0.0170] floor 0.0000; OQ +0.323 [+0.286, +0.359] floor 0.000; close +0.146 [+0.110, +0.188] floor 0.000; timing -0.008; rms,oq,close; True
+  H_bi2: ALL vs input    RMS +0.0357 [+0.0311, +0.0411] floor 0.0000; OQ +0.547 [+0.505, +0.591] floor 0.000; close +0.334 [+0.273, +0.400] floor 0.000; timing -0.016; rms,oq,close; True
+  H_bi2: PD vs RPS       RMS +0.0067 [+0.0042, +0.0089] floor 0.0000; OQ +0.216 [+0.191, +0.244] floor 0.000; close +0.092 [+0.060, +0.125] floor 0.007; timing +0.000; rms,oq,close; True
+  H_bi2: ST vs RPS       RMS +0.0063 [+0.0025, +0.0095] floor 0.0000; OQ +0.072 [+0.030, +0.112] floor 0.000; close +0.028 [-0.009, +0.068] floor 0.000; timing +0.000; rms,oq; True
+  H_bi2: CC vs RPS       RMS +0.0011 [-0.0012, +0.0035] floor 0.0000; OQ +0.043 [+0.006, +0.079] floor 0.000; close -0.040 [-0.077, -0.004] floor 0.000; timing +0.000; -; False
+  H_bi2: ALL vs RPS      RMS +0.0214 [+0.0177, +0.0243] floor 0.0000; OQ +0.267 [+0.226, +0.309] floor 0.000; close +0.148 [+0.103, +0.194] floor 0.000; timing -0.008; rms,oq,close; True
+  H_bi2: flow (reference) RMS +0.0376; OQ +0.532; close +0.378; timing -0.023 (reported)
+  H_bi2: MPflow (reference) RMS +0.0373; OQ +0.535; close +0.372; timing -0.023 (reported)
+  H_bi2: CCo (reference) RMS +0.0259; OQ +0.442; close +0.278; timing -0.016 (reported)
+
+READING (registered): makes the pulse more readable (M / K+T / H both seeds)
+  RPS vs input: M True, K+T False, H True
+  PD vs input : M True, K+T True, H True
+  ST vs input : M True, K+T True, H True
+  CC vs input : M True, K+T False, H True
+  ALL vs input: M True, K+T True, H True
+  PD vs RPS   : M True, K+T True, H True
+  ST vs RPS   : M True, K+T False, H True
+  CC vs RPS   : M True, K+T False, H False
+  ALL vs RPS  : M True, K+T True, H True
+  purpose-built (PD, ST or CC beats RPS): M True, K+T True, H True

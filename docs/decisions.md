@@ -9365,3 +9365,26 @@ does the heads' training lose what the inputs carry? D-227's loss normalises eac
 - *Leaves out*: MLP heads (next, if a set helps); an inverse filter from estimated formants (suggested by MPflow; its own entry); ZZT (equivalent to CC); phase distortion deviation and other frame-to-frame measures (zero on stationary clips: they measure aperiodicity, which these clips don't have); moving f0 and real voices (where instantaneous frequency also carries jitter, and the GCI estimate and the cepstrum's centring get harder); RPS and PD above 5 kHz; GOLF-inv's STFT input; H with M appended (check (iv) has H alone below M, a trunk question for the roadmap).
 - *Cost*: CPU only, from the cached harmonics and audio, and the clips' tract responses for MPflow. Features take about 5 minutes in a pool, the probes (about 240 ridge fits and 36 bootstraps) a few minutes. It can run beside a GPU chain.
 - *Script and chain*: `scripts/analysis/d231_phase_feature_probe.py` (with a self-test of the cepstrum split and the instantaneous-frequency sign on known signals, run first), `scripts/analysis/chains/d231.sh`; report `reports/analysis/d231/`.
+- *Result* (2026-12-11; `reports/analysis/d231/d231.{txt,json}`; 5,036 training, 1,384 evaluation clips; the self-test passed; the closure estimate lags the oracle by +0.097 cycles on the training clips, spread median 0.056):
+  - *Rows* (RMS to the true area, median; open-quotient R^2; log closing-rate R^2; closing timing error, cycles):
+
+    | Input | alone | + RPS | + PD | + ST | + CC | + ALL | + flow (oracle) | + MPflow | + CCo |
+    |---|---|---|---|---|---|---|---|---|---|
+    | M | 0.122, 0.33, 0.06; 0.055 | 0.110, 0.49, 0.15; 0.039 | 0.098, 0.72, 0.27; 0.039 | 0.099, 0.57, 0.22; 0.039 | 0.111, 0.55, 0.13; 0.047 | 0.085, 0.73, 0.31; 0.031 | 0.084, 0.74, 0.35; 0.031 | 0.085, 0.74, 0.34 | 0.093, 0.72, 0.28 |
+    | K+T | 0.084, 0.72, 0.34; 0.039 | 0.085, 0.75, 0.33 | 0.079, 0.79, 0.35 | 0.079, 0.73, 0.33 | 0.080, 0.77, 0.32 | **0.074**, 0.76, 0.35; 0.039 | 0.079, 0.80, 0.39; 0.031 | 0.079, 0.80, 0.38 | 0.080, 0.78, 0.35 |
+    | H seed 1 | 0.135, 0.16, -0.04; 0.055 | 0.110, 0.45, 0.15 | 0.102, 0.65, 0.22 | 0.099, 0.54, 0.19 | 0.109, 0.51, 0.12 | **0.082**, 0.74, 0.32; 0.031 | 0.083, 0.71, 0.36; 0.031 | 0.083, 0.72, 0.35 | 0.095, 0.64, 0.24 |
+    | H seed 2 | 0.128, 0.19, -0.01; 0.055 | 0.108, 0.47, 0.18 | 0.100, 0.68, 0.27 | 0.098, 0.54, 0.20 | 0.103, 0.51, 0.14 | **0.082**, 0.73, 0.32; 0.039 | 0.081, 0.72, 0.37; 0.031 | 0.081, 0.72, 0.36 | 0.092, 0.63, 0.27 |
+
+  - Every shuffle floor is 0 for RMS and open quotient, and at most 0.026 for the closing rate.
+  - **Reading** (registered), against the input alone (M / K+T / H on both seeds):
+    - RPS: yes / no / yes. PD: yes / yes / yes. ST: yes / yes / yes. CC: yes / no / yes. ALL: yes / yes / yes.
+  - Against RPS:
+    - PD: yes / yes / yes. ST: yes / no / yes. CC: yes / no / no. ALL: yes / yes / yes.
+    - So the purpose-built representations beat the raw phase on every input, phase distortion most consistently.
+    - On H, against RPS: PD RMS +0.007, open quotient +0.20 and +0.22, closing rate +0.08 and +0.09. ALL: +0.024 / +0.021 RMS, +0.29 / +0.27, +0.17 / +0.15.
+  - *What it shows*:
+    - The audio's phase, in the right representation, makes the pulse almost as linearly readable as the oracle flow cycle, which needs the true tract. With H, ALL reaches the oracle's RMS (0.082 against 0.083 / 0.081) and open quotient (0.74 / 0.73 against 0.71 / 0.72), though not its closing rate (0.32 against 0.36-0.37). The closing timing error falls from 0.055 to 0.031-0.039 cycles, the oracle's level. That is what D-230 found missing.
+    - Of the single sets, phase distortion is best for the open quotient. The short-time features are best for RMS and the minimum. The cepstrum is weakest, and its closure estimate costs it a third of its gain (CC against CCo).
+    - MPflow matches flow on every input. A minimum-phase tract is all the oracle needs, so the K+T rows' gap to the oracle is the ridge's inability to divide, not missing phase.
+    - H alone is worse than the plain magnitudes M (0.128-0.135 against 0.122), and with ALL the two inputs are about level. The trunk contributes little to the pulse beyond what the harmonics carry.
+  - *Caveats*: ridge probes, not heads; stationary synthetic clips with the true f0 (the harmonics, ST's frames and CC's closures all use it); ALL has about 1,000 features, though its shuffle floor is 0.
