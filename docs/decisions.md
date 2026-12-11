@@ -9245,3 +9245,27 @@ does the heads' training lose what the inputs carry? D-227's loss normalises eac
     - **MAE helps on K+T** (0.066, open quotient 0.77, minimum / peak 0.64), not on H;
     - the flow cycle misses the RMS threshold (-0.004) but lifts the open quotient most (0.75 -> 0.84).
   - *What it shows*: the max-normalised loss was costing the head what a linear probe could read. Without it, and with MAE, K+T's head is 0.066 from the true area, the first head under the convention label's own distance (0.077). The flow's phase helps the open quotient more than the RMS, as the ridge probes suggested. On H the steps all point the same way but are small: the frozen trunk's features, not the loss, are its limit. The floor level stays at R^2 0.57-0.64 on K+T and about 0.35-0.42 on H, consistent with its being barely audible. MAE and the flow cycle weren't combined.
+
+## D-229 (registered 2026-12-11, Hannah, after D-228's result was offered with a draft of the derivative arm: "Yes please"; her question while D-228 ran: "if the sound comes from the flow derivative, would it make more sense to fit that instead and numerically integrate?"; seen beforehand: D-223 to D-228 and their reports; a smoke test of the script (2 epochs, 12 clips; numbers not a record); and a check of closure descriptors on D-228's heads, not a record (`scratchpad/d229_feas.py`). The true areas' peak closing rate (max of -dA/dphase, peak-normalised, per cycle) is median 4.87 (10-90 % 2.26-9.51). D-228's heads reach log closing-rate R^2 0.09 (D-227's head) to 0.45 (K+T PCmae) and underestimate it by 10-17 % (median ratio 0.83-0.90). Their closure timing error is 0.02-0.04 cycles unnormalised, 0.11 for D-227's. The mean level is read at R^2 0.76-0.81 on K+T, against 0.57-0.64 for the minimum): does fitting the area's derivative and integrating, with the level as a separate output, recover the shape and the closure better than fitting the area?
+- *Why*: the radiated pressure is the first difference of the lip flow, so what the audio carries is in the derivative, and the steady leak is barely audible (D-228 check iii). For a periodic pulse, an error on the derivative weights harmonic k by k (squared for MSE), which moves the loss towards the closing slope and corners. Integration leaves one constant, the mean level, which becomes its own output, so the hedging on the level no longer drags the shape. The area is fitted directly, not the flow, because going from flow to area means inverting the loop at a pressure and scale (D-209's ambiguity).
+- **Unchanged from D-228**: the true-area targets, clips, split, inputs (K+T with D-228's flow cycle; H seeds 1 and 2), the MLP trunk, Adam, weight decay, batches, batch order, at most 60 epochs, patience 8. Early stopping now needs a relative improvement of 1e-4 on the head's own held-out loss (the arms' losses differ in scale).
+- **Arms** (MAE throughout):
+  - *Apc*: D-228's PCmae; on K+T with the flow cycle added (D-228 didn't combine them).
+  - *Af*: as Apc, with the output 128 free points (linear, starting at the mean true area). It spans the same functions as D.
+  - *Af2*: Af with a second initialisation seed, the noise floor.
+  - *D*: as Af, with the output a 128-point derivative g, made zero-mean, and a level. The area is the level plus the running sum of g, its mean removed. The loss is MAE between g and the target's circular first difference divided by D0, plus MAE between the level and the target's mean divided by L0. D0 and L0 are the training mean pulse's values.
+- **Measures** (evaluation clips; estimates non-negative, peak-normalised and peak-centred), against the true area:
+  - RMS (median);
+  - R^2 of the open quotient, minimum / peak, mean level and log peak closing rate;
+  - the closing timing error (median, cycles) and the closing-rate ratio (median).
+  The re-render misfit at the true pressure and peak is reported, not judged.
+- **Reading**, D against Af:
+  - the derivative fit *helps the shape* if D's paired median RMS change is at most -max(0.005, twice |Af2 - Af|), its bootstrap 95 % interval (1,000 resamples of clips) is below 0, and the open-quotient R^2 is no more than 0.02 lower;
+  - it *helps the closure* if the log closing-rate R^2 rises by at least 0.05, with the bootstrap interval of the rise above 0;
+  - H must pass on both seeds.
+  Reported as well: Af against Apc (free against PCA output); K+T's Apc against D-228's PCmae (the flow cycle added to MAE); every descriptor for every arm.
+  - D helps the shape or closure on K+T: the derivative fit with its own level is the head's output from here, and on H too if it passes there.
+  - Neither: the area fit stays. The closure is then limited by the input's information (the closing-rate R^2 says how far).
+- *Leaves out*: the harmonic-balance losses; real voices; derivative weights other than k (MAE on the first difference); head seeds beyond Af2.
+- *Cost*: heads a few minutes (12, three inputs in parallel); scoring about 10 minutes.
+- *Script and chain*: `scripts/analysis/d229_derivative_head.py`, `scripts/analysis/chains/d229.sh`; report `reports/analysis/d229/`.
