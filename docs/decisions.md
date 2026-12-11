@@ -9090,3 +9090,16 @@ Evaluation code that every model comparison uses still lives in one-off scripts 
 - *Leaves out*: moving f0 and quasi-steady use (later, before A3 uses it on real voices); the tract's own gradients (the tract is fixed and true here); noise; M = 512.
 - *Cost*: prep a minute; the check a few minutes; heads about 35 s per epoch for S and L+S (three inputs in parallel, up to about 75 minutes); re-render scoring a few minutes.
 - *Script and chain*: `scripts/analysis/d225_hb_pulse_head.py`, `scripts/analysis/chains/d225.sh`; report `reports/analysis/d225/`.
+- *Result* (2026-12-11; `reports/analysis/d225/d225.{txt,json}`): no solve failed, in training or evaluation.
+  - *(E)*: harmonic balance against the real re-render, |misfit difference| 0.05 dB median (90th 0.27), Spearman 0.997: **passes**. On every head's estimates its misfit ranks the real one at 0.992-0.998.
+  - *Heads* (real misfit median, open quotient R^2, label error):
+
+    | Input | L | S | L+S |
+    |---|---|---|---|
+    | K+T | 8.03 dB, 0.66, 0.092 | **2.67**, 0.29, 0.177 | 3.09, 0.38, 0.122 |
+    | H seed 1 | 9.02, 0.29, 0.111 | 3.37, 0.07, 0.196 | 3.43, 0.26, 0.128 |
+    | H seed 2 | 9.05, 0.27, 0.105 | 3.34, 0.06, 0.177 | 3.54, 0.22, 0.131 |
+
+  - **Reading** (registered): the spectral loss **helps** on both inputs (L+S 4.9-5.6 dB below L), but **no head reads the pulse**: the loss is the right direction, and something else limits it.
+  - *What limits it, as the table shows*: the two legs pull apart. Trained on the spectrum alone, K+T gets under the bar (2.67, 95 % 2.61-2.74) but its open quotient falls from 0.66 to 0.29 and its label error doubles; trained on labels, the open quotient holds but the spectrum is a mean pulse's. Gain-matched harmonic magnitudes don't pin the pulse down: other pulses than the convention member re-render the magnitudes about as well (the mirror check, D-224's feasibility, showed only that the mirror is not one of them). The rule's two legs were there for this. The misfit is worst at low f0 (K+T S 3.62 in the lowest third against 2.28-2.43 above).
+  - *Next*: the steady state gives complex harmonics, so a loss on the relative harmonic phases (phi_k - k phi_1, shift-invariant) as well as the magnitudes would constrain the shape where magnitudes don't. Whether the clip audio's phases are reliable enough to train on (they are exact here, constant f0, no noise) is the question for real voices.

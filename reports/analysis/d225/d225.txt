@@ -1,0 +1,29 @@
+D-225: a pulse head trained through harmonic balance (M 256). Evaluation clips 1384.
+Floor 0.43 dB, null (D-223's min-first mean pulse) 5.04, bar 2.74
+Harmonic balance against the real re-render (labels and the null, evaluation clips): |misfit difference| median 0.05 dB, 90th 0.27; Spearman 0.997; failed solves 0; HB misfit of the labels 0.37, of the null 5.07 -> PASSES (median <= 0.3, Spearman >= 0.98)
+
+KT L: 25 epochs; real misfit median 8.03 dB (95 % [7.89, 8.17]), 90th 12.28; open quotient R^2 0.658; label error 0.092; HB misfit 8.10 (Spearman with real 0.995, failed 0); does not read
+  by f0 third 9.11, 6.96, 7.91; by family 8.45, 6.91, 8.78
+KT S: 32 epochs; real misfit median 2.67 dB (95 % [2.61, 2.74]), 90th 5.13; open quotient R^2 0.293; label error 0.177; HB misfit 2.67 (Spearman with real 0.994, failed 0); does not read
+  by f0 third 3.62, 2.43, 2.28; by family 2.47, 3.07, 2.41
+KT LS: 24 epochs; real misfit median 3.09 dB (95 % [2.99, 3.2]), 90th 6.88; open quotient R^2 0.382; label error 0.122; HB misfit 3.12 (Spearman with real 0.997, failed 0); does not read
+  by f0 third 4.93, 2.57, 2.43; by family 2.89, 3.27, 3.02
+
+H_bi1 L: 31 epochs; real misfit median 9.02 dB (95 % [8.89, 9.22]), 90th 12.53; open quotient R^2 0.291; label error 0.111; HB misfit 9.12 (Spearman with real 0.992, failed 0); does not read
+  by f0 third 9.34, 8.46, 9.30; by family 9.34, 8.30, 9.54
+H_bi1 S: 28 epochs; real misfit median 3.37 dB (95 % [3.24, 3.5]), 90th 5.78; open quotient R^2 0.066; label error 0.196; HB misfit 3.35 (Spearman with real 0.998, failed 0); does not read
+  by f0 third 3.84, 3.18, 3.20; by family 3.12, 3.88, 2.92
+H_bi1 LS: 45 epochs; real misfit median 3.43 dB (95 % [3.3, 3.54]), 90th 6.52; open quotient R^2 0.262; label error 0.128; HB misfit 3.44 (Spearman with real 0.998, failed 0); does not read
+  by f0 third 4.20, 3.03, 3.16; by family 3.29, 3.71, 3.21
+
+H_bi2 L: 27 epochs; real misfit median 9.05 dB (95 % [8.9, 9.24]), 90th 12.62; open quotient R^2 0.269; label error 0.105; HB misfit 9.11 (Spearman with real 0.993, failed 0); does not read
+  by f0 third 8.99, 8.56, 9.78; by family 9.50, 8.36, 9.54
+H_bi2 S: 31 epochs; real misfit median 3.34 dB (95 % [3.23, 3.44]), 90th 5.66; open quotient R^2 0.060; label error 0.177; HB misfit 3.33 (Spearman with real 0.998, failed 0); does not read
+  by f0 third 3.69, 3.09, 3.13; by family 3.02, 3.97, 2.87
+H_bi2 LS: 31 epochs; real misfit median 3.54 dB (95 % [3.45, 3.63]), 90th 6.62; open quotient R^2 0.220; label error 0.131; HB misfit 3.56 (Spearman with real 0.998, failed 0); does not read
+  by f0 third 4.59, 3.11, 3.31; by family 3.39, 3.82, 3.34
+
+READING (registered):
+  K+T: L+S reads the pulse False; the spectral loss helps (L+S >= 1 dB below L) True
+  H (both seeds): L+S reads the pulse False; helps True
+  (S alone, reported: K+T False, H False)
