@@ -270,6 +270,14 @@ class Emu:
         return o[:, :4] * self.sy + self.my, o[:, 4:]
 
 
+def _emu_load(name):
+    """E1's draws without failed pole searches: a non-positive pole is a failure, as an exception is (D-220)."""
+    z = np.load(CACHE / f"emu_{name}.npz")
+    X, F = z["X"], z["F"]
+    bad = np.any(np.isfinite(F) & (F <= 0), 1)
+    return X[~bad], F[~bad], int(z["failed"]) + int(bad.sum()), int(bad.sum())
+
+
 def _cents_err(F, Y):
     with np.errstate(invalid="ignore", divide="ignore"):
         return 1200 * np.abs(np.log2(F / Y))
@@ -280,8 +288,9 @@ def emutrain():
     out = CACHE / "emu.pt"
     if not out.exists():
         dev = _dev()
-        z = np.load(CACHE / "emu_train.npz")
-        X, F = z["X"].astype(np.float32), z["F"]
+        X, F, _, nbad = _emu_load("train")
+        X = X.astype(np.float32)
+        print(f"emu: {nbad} training draws with a non-positive pole dropped", flush=True)
         V = np.isfinite(F)
         Y = np.where(V, np.log2(np.where(V, F, 1000.0) / 1000.0), 0.0).astype(np.float32)
         mx, sx = X.mean(0), X.std(0) + 1e-6
@@ -351,8 +360,9 @@ def _emu_bar():
         return
     dev = _dev()
     res = {}
-    zt = np.load(CACHE / "emu_test.npz")
-    sets = {"held-out draws": (zt["X"], zt["F"])}
+    Xt, Ft, _, nbt = _emu_load("test")
+    res["test_nonpositive_dropped"] = nbt
+    sets = {"held-out draws": (Xt, Ft)}
     le = np.load(CACHE / "labels_eval.npz")
     d203 = _mod("d218_tract_head")
     lab = d203._labels(SETS["eval"][0], len(le["q1"]))
@@ -627,8 +637,8 @@ def report():
     for name in ("held-out draws", "D-203's true shapes"):
         L.append(f"  {name:20s} " + "; ".join(f"F{i} median {bar[name][f'F{i}']['median']:.2f} c, 99th {bar[name][f'F{i}']['p99']:.1f} c, "
                                              f"validity agrees {bar[name][f'F{i}']['validity_agree']:.4f}" for i in range(1, 5)))
-    zt = np.load(CACHE / "emu_train.npz")
-    L.append(f"  E1's draws: {len(zt['X'])} training, {int(zt['failed'])} failed pole searches dropped")
+    Xd, _, nf, nb = _emu_load("train")
+    L.append(f"  E1's draws: {len(Xd)} training, {nf} failed pole searches dropped ({nb} of them a non-positive pole)")
     L.append("")
 
     # evaluation clips (D-218's filter) and validation clips
