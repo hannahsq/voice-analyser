@@ -1,0 +1,25 @@
+D-222: closed formants derived from the tract head (D-221) on cascade clips (descriptive)
+
+Reproduction check (q1 / q2 / pharynx R^2 on D-203's C clips, refit against D-220 / D-221's):
+  bi1 L: q1 0.8338 (D-220/221 0.8337), q2 0.8235 (D-220/221 0.8240), phar 0.9005 (D-220/221 0.9005): ok
+  bi1 LF: q1 0.8257 (D-220/221 0.8445), q2 0.8384 (D-220/221 0.8469), phar 0.9030 (D-220/221 0.9040): ok
+  bi2 L: q1 0.8325 (D-220/221 0.8324), q2 0.8240 (D-220/221 0.8242), phar 0.8956 (D-220/221 0.8955): ok
+  bi2 LF: q1 0.8409 (D-220/221 0.8400), q2 0.8435 (D-220/221 0.8431), phar 0.9044 (D-220/221 0.9041): ok
+  refit bi1 L: pole error on D-203's C clips 83/64/36 (61.0)
+  refit bi1 LF: pole error on D-203's C clips 54/35/23 (37.4)
+  refit bi2 L: pole error on D-203's C clips 85/65/34 (61.2)
+  refit bi2 LF: pole error on D-203's C clips 54/30/21 (35.1)
+  (D-220 / D-221 on their kept C clips: L about 60.4 / 61.3, L+F 35.9 / 34.1)
+
+Median |cents| against the clips' formants, F1 / F2 / F3 (mean)
+  K-free  d211_bi_s1_b20k    n  5261: derived (L) 249/170/156 (191.5); derived (LF) 150/96/114 (120.0); model's readings 34/18/18 (23.4)
+  K-free  d211_bi_s2_b20k    n  5270: derived (L) 221/185/148 (184.7); derived (LF) 159/85/118 (120.7); model's readings 33/18/18 (22.8)
+  K-story d211_bi_s1_b20k    n  5274: derived (L) 125/94/53 (90.5); derived (LF) 89/50/41 (59.7); model's readings 31/15/9 (18.3)
+  K-story d211_bi_s2_b20k    n  5284: derived (L) 126/115/53 (97.9); derived (LF) 77/43/35 (51.7); model's readings 31/15/9 (18.3)
+  (D-221, uncoupled tube clips, L+F: about 25 cents mean)
+
+Reachability floor: the closest tube shape to each frame's labelled F1-F3 (fitted through E1, 16 starts x 2 constriction states, 300 steps), scored with the exact tube.poles
+  K-free  n 5199: 12.6/12.9/10.3 (11.9); frames over 50 c on some formant: 0.234; by F2-F3 spacing (cents) 0-300: 0.468 (n 374), 300-600: 0.269 (n 1002), 600-up: 0.202 (n 3823)
+  K-story n 5272: 9.3/10.2/8.7 (9.4); frames over 50 c on some formant: 0.130; by F2-F3 spacing (cents) 0-300: 0.241 (n 191), 300-600: 0.171 (n 891), 600-up: 0.116 (n 4190)
+
+READING (stated at registration): K-free L+F 120.4 c against K-story 55.7 c (ratio 2.16, bar 1.25); K-free reachability floor 11.9 c (bar 15): reachable, but the head misreads cascade audio (ratio over 1.25): a retrain on the mix may fix it
