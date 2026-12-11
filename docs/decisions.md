@@ -9103,3 +9103,40 @@ Evaluation code that every model comparison uses still lives in one-off scripts 
   - **Reading** (registered): the spectral loss **helps** on both inputs (L+S 4.9-5.6 dB below L), but **no head reads the pulse**: the loss is the right direction, and something else limits it.
   - *What limits it, as the table shows*: the two legs pull apart. Trained on the spectrum alone, K+T gets under the bar (2.67, 95 % 2.61-2.74) but its open quotient falls from 0.66 to 0.29 and its label error doubles; trained on labels, the open quotient holds but the spectrum is a mean pulse's. Gain-matched harmonic magnitudes don't pin the pulse down: other pulses than the convention member re-render the magnitudes about as well (the mirror check, D-224's feasibility, showed only that the mirror is not one of them). The rule's two legs were there for this. The misfit is worst at low f0 (K+T S 3.62 in the lowest third against 2.28-2.43 above).
   - *Next*: the steady state gives complex harmonics, so a loss on the relative harmonic phases (phi_k - k phi_1, shift-invariant) as well as the magnitudes would constrain the shape where magnitudes don't. Whether the clip audio's phases are reliable enough to train on (they are exact here, constant f0, no noise) is the question for real voices.
+
+## D-226 (registered 2026-12-11, Hannah: "Would you be able to draft the phase-aware version?", then "Please go ahead"; seen beforehand: D-223 to D-225 and their reports; a smoke test of the script (one epoch per head, 12 evaluation clips; numbers not a record); and three feasibility checks, not a record (`scratchpad/d226_feas.py`, `d226_inv.py`, `d226_closure.py`), on D-225's evaluation estimates (384 clips, seed 226) and 48 training clips (seed 2261): (i) relative harmonic phases separate D-225's pulses from the labels where the magnitudes don't. The phase error is the weighted RMS of the wrapped phase difference against the clip audio's harmonics after the best circular time shift. Labels: 0.039 rad uniformly weighted, 0.018 weighted by amplitude (sign-flipped 1.22, so the polarity is consistent). D-225's heads: 0.74-1.01 uniform, 0.47-0.62 by amplitude, K+T's S head (2.63 dB) included. The null: 0.59 / 0.74. On K+T's S head, |open-quotient error| ranks with the phase error at Spearman 0.26 and with the magnitude misfit at 0.10 (H seed 1's S head: 0.38 and 0.09). (ii) Per-clip inversion through harmonic balance on 24 label principal components (300 Adam steps) doesn't settle identifiability. From the mean pulse, magnitudes alone reach 1.18 dB but the open-quotient error grows from 0.10 to 0.12; magnitudes and phases together reach 1.77 dB and 0.25 rad, open-quotient error 0.078. From the label's own projection (0.016 RMS from the label, yet 5.3 dB and 0.92 rad), both drift away (|open-quotient error| 0.051 and 0.055): the 24-component pulse can't reach the label's 0.53 dB. (iii) The re-render is very sensitive to point-to-point detail. Point noise of 0.5 % of the peak on the label's open phase gives 4.8 dB and 0.72 rad (uniform); 1 % gives 6.8 dB and 0.93 rad. A floor or offset up to 1 % of the peak changes almost nothing (0.53 -> 0.57 dB), and 2.5 % of label points are closed. Uniform weighting over harmonics is dominated by the high harmonics, where the pulse has little energy): does a loss on the relative harmonic phases, added to D-225's magnitude loss through the harmonic balance, get a pulse head to read the pulse?
+- *Why*: D-225's S loss got K+T under the misfit bar (2.67 dB) but its open quotient fell to R^2 0.29. Gain-matched magnitudes leave the shape loose; the phases carry it, and the harmonic balance already gives complex harmonics. Check (i) shows that the heads that match magnitudes are far off in phase.
+- **Unchanged from D-225**:
+  - the clips, labels (peak-centred) and split; the inputs (K+T; H seeds 1 and 2);
+  - the head, its softplus output and initialisation (the same seed), the optimiser, batches, epochs and early stopping (on the head's own loss);
+  - M = 256; the magnitude target and S;
+  - the real-renderer scoring and D-223's bar (2.74 dB).
+  D-225's L, S and L+S heads are the reference arms. They are not retrained: their cached estimates are re-scored here with the phase measures.
+- **The phase loss P** (the one change):
+  - The target is each clip's complex harmonics of the clean audio, over the same whole periods in 0.3-0.85 s as `harm_db`, harmonics below 5 kHz, at most 62 (their magnitudes are checked equal to D-225's targets).
+  - From the harmonic balance: P_k = (1 - e^{-j w_k / fs}) H(w_k) U_k.
+  - The error is d_k = angle(P_k) - angle(T_k) - 2 pi k tau. Tau (in cycles) is the best circular shift. It is found without gradient on a grid of 2048 shifts (one FFT) and refined by three Newton steps. Gradients don't pass through tau (envelope theorem).
+  - P = sum_k w_k (1 - cos d_k), with w_k = |T_k| / sum |T| over the clip's harmonics. Amplitude weighting puts the loss on the low harmonics, where the shape is; uniform weighting is dominated by the high harmonics, where 0.5 % point noise costs 0.7 rad (check iii).
+  - Polarity is fixed (check i). Failed solves are masked, as for S.
+  - P0 is D-223's null's P on the training clips.
+- **Arms** (one head per input and loss): *S+P*: S / S0 + P / P0; *L+S+P*: L / L0 + S / S0 + P / P0.
+- **Measures** (evaluation clips, the real renderer), for all fifteen heads:
+  - D-225's: misfit median and bootstrap interval, open-quotient R^2, label error, by f0 third and family; open-quotient R^2 by f0 third is added;
+  - the phase error of the re-render against the clip audio (the same harmonic extraction on both, best shift), amplitude-weighted (as the loss) and uniform (reported);
+  - for the new heads, the harmonic balance's phase error and misfit and their Spearman with the real ones.
+  The label's and the null's misfit and phase error are re-scored the same way, for scale.
+- **Reading**:
+  - A head *reads the pulse* if its median misfit is at most 2.74 dB and its open-quotient R^2 at least 0.6 (H: both seeds), as D-225.
+  - Phase *helps* if, on the same input, both of these hold: S+P's open-quotient R^2 is at least 0.15 above S's, and L+S+P's at least 0.15 above L+S's. Each pair needs its paired bootstrap 95 % interval (1,000 resamples of clips) above 0, and the median misfit no more than 0.5 dB worse. H must pass on both seeds. The 0.15 is about four times the seed-to-seed gap in D-225's open-quotient R^2 (0.04 on L+S, 0.01 on S).
+  - Outcomes:
+    - K+T's S+P or L+S+P reads the pulse: given the information, magnitudes and phases through the loop recover the pulse. **A3's pulse branch trains on that loss**, with the phase reliability of real voices as A3's first check. If H reads too, a head on the frozen trunk is enough to start.
+    - Phase helps but nothing reads: the direction is right. The head's output (128 free points, whose ripple the re-render punishes, check iii) is next: a smooth parametrisation of the pulse.
+    - Phase doesn't help on K+T: the shape isn't recoverable from the radiated harmonics through this head. Before A3, the convention (D-210) and the pulse's identifiability from the steady state need a direct check.
+  - Reported as well: S+P against L+S+P; everything by f0 third; the misfits of D-225's heads as re-scored here against D-225's report (they should agree; CPU rendering).
+- *Leaves out*:
+  - noise and channel effects on the phases (the clips are clean and steady, so the phases are exact here). Those and moving f0 are A3's checks before real voices;
+  - group delay from a recording chain;
+  - a change to the output parametrisation (one thing at a time);
+  - M = 512.
+- *Cost*: about 38 s per epoch (three inputs in parallel), two losses each, up to about 80 minutes. Prep a minute. Scoring re-renders 17 pulses per evaluation clip (about 15 minutes).
+- *Script and chain*: `scripts/analysis/d226_phase_pulse_head.py` (imports D-225's), `scripts/analysis/chains/d226.sh`; report `reports/analysis/d226/`.
