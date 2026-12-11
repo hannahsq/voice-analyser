@@ -9474,3 +9474,25 @@ does the heads' training lose what the inputs carry? D-227's loss normalises eac
 - *Leaves out*: short-window framing (the follow-up if not kept); the oracle references; training on true f0 and testing on the estimate; moving f0, real voices; v3.1's f0 (the B+I trunks are the ones H comes from).
 - *Cost*: the GPU pass is done (3 minutes); features about 5 minutes on the CPU, six heads a few minutes each, scoring a minute. About 15 minutes in all.
 - *Script and chain*: `scripts/analysis/d233_estimated_f0.py`, `scripts/analysis/chains/d233.sh`; report `reports/analysis/d233/`.
+- *Result* (2026-12-12; `reports/analysis/d233/d233.{txt,json}`; 1,384 evaluation clips; A, A2, PD, PD2 and ALL reproduce D-232's exactly):
+  - *f0 error* (evaluation clips): median 1.30 / 1.37 cents (seeds 1 / 2), 90th percentile 3.3 / 3.5, 99th 5.7 / 5.4; none beyond 1 %.
+  - *Heads at the estimated f0* (same measures as D-232: RMS median; R^2 of open quotient, minimum / peak, mean level, log closing rate; closing timing error, cycles; closing-rate ratio):
+
+    | Input | PDe | PDe2 | ALLe |
+    |---|---|---|---|
+    | H seed 1 | 0.090, 0.68, 0.44, 0.61, 0.33; 0.031; 0.92 | 0.093, 0.66, 0.43, 0.60, 0.31; 0.031; 0.89 | **0.062**, 0.72, 0.59, 0.77, 0.46; 0.031; 0.99 |
+    | H seed 2 | 0.087, 0.68, 0.44, 0.63, 0.29; 0.031; 0.84 | 0.088, 0.68, 0.43, 0.62, 0.31; 0.031; 0.86 | **0.063**, 0.77, 0.61, 0.77, 0.46; 0.023; 0.95 |
+
+    For reference, D-232 with the true f0: A 0.112 / 0.107, PD 0.081 / 0.078, ALL 0.065 / 0.060.
+  - Paired comparisons (RMS, open-quotient R^2, log closing-rate R^2; positive = the estimated-f0 arm is better):
+    - PDe vs A: seed 1 +0.016, +0.40, +0.17; seed 2 +0.014, +0.37, +0.09. All intervals above 0.
+    - ALLe vs A: seed 1 +0.038, +0.43, +0.30; seed 2 +0.035, +0.47, +0.27. All intervals above 0.
+    - PDe vs PD: seed 1 -0.007, -0.05, -0.07; seed 2 -0.007, -0.09, -0.11. RMS thresholds 0.0064 / 0.0050; both seeds exceed them.
+    - ALLe vs ALL: seed 1 +0.0005, -0.059, -0.009; seed 2 -0.004, -0.037, -0.007. RMS is within the thresholds on both seeds; the open quotient drops by more than 0.05 on seed 1.
+    - Share of the true-f0 gain kept (RMS, open quotient): PDe 0.68 / 0.68 and 0.88 / 0.81; ALLe 1.00 / 0.95 and 0.88 / 0.93.
+    - PDe's RMS loss against PD grows with the f0 error. By tercile (edges about 0.8 and 2.0 cents) it is +0.006, +0.006, +0.010 on seed 1 and +0.001, +0.007, +0.013 on seed 2.
+  - **Reading** (registered): the gain **survives** for PDe and ALLe on both seeds, but it is **not kept**. PDe loses about a third of its RMS gain on both seeds. ALLe keeps its RMS on both seeds but fails on seed 1's open quotient (-0.059 against a limit of 0.05). By the registered reading, the gain is real but sensitive to the f0 estimate, so before real voices the framing should change to short, period-synchronous windows.
+  - *What it shows*:
+    - The analyser's f0 is good (about 1.3 cents), but phase distortion over a 0.55 s window still loses a third of its gain to that error. The loss rises with the f0 error, as the feasibility check's drift estimate predicted.
+    - All four sets together are much less sensitive. Their RMS is unchanged, perhaps because the short-time and cepstral sets work on one- and two-period frames. What they lose is mainly the open quotient and the closing timing (0.023 → 0.031 cycles on seed 1).
+  - *Caveats*: stationary synthetic clips; heads trained and tested at the estimated f0, with one training run per arm and trunk and the second seeds as the floor. ALLe's failure is a single measure on a single seed, just over the limit.
