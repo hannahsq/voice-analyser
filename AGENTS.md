@@ -45,6 +45,7 @@ A voice analyser: f0, voicing, formants F1–F4 with bandwidths, and related mea
 - **Check a hypothesis can hold before pre-registering it**: estimate the measure's noise floor (e.g. a shuffle null; a small effect seen once may be sampling noise), and trace the code path to confirm the proposed cause can reach what is measured.
 - **Committed reports are immutable.** A correction or a new layout goes into a new file, with a dated note in the decision log or plan pointing to it; the original stays as the record of what was reported then (the git history is to be archived with a DOI).
 - **Commit messages** say what changed and why, referencing D-xxx.
+- **Decision titles** are short: the conceptual question, ideally without numbers (`## D-xxx: Which representation of the audio's phase makes the pulse readable without knowing the tract?`). The provenance (date, what prompted it, what was seen beforehand), the motivating numbers and the design go in the body. Quote Hannah's wording only when it matters, e.g. when she decides how to proceed after an unclear result; a sign-off needs no quote.
 
 ## Sandboxed agents
 
