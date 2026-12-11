@@ -9302,3 +9302,22 @@ does the heads' training lose what the inputs carry? D-227's loss normalises eac
 - *Leaves out*: other gammas and bands; a learned closure time; a combination with MAE; the harmonic-balance losses; real voices.
 - *Cost*: the soft-DTW arms take about 50 s per epoch (six in parallel), up to about an hour; the MAE arms seconds; scoring about 10 minutes.
 - *Script and chain*: `scripts/analysis/d230_shift_tolerant_head.py`, `scripts/analysis/chains/d230.sh`; report `reports/analysis/d230/`.
+- *Result* (2026-12-11; `reports/analysis/d230/d230.{txt,json}`):
+  - *Heads* (against the true area: RMS median; R^2 of open quotient, minimum / peak, mean level, log closing rate; closing timing error, cycles; closing-rate ratio):
+
+    | Input | A | A2 | S4 | S8 |
+    |---|---|---|---|---|
+    | K+T (+ flow) | **0.055**, 0.86, 0.69, 0.84, 0.47; 0.023; 0.94 | 0.057, 0.86, 0.65, 0.83, 0.51; 0.023; 0.97 | 0.066, 0.83, 0.66, 0.83, 0.50; 0.039; 0.99 | 0.088, 0.64, 0.64, 0.81, 0.49; 0.047; 0.99 |
+    | H seed 1 | 0.112, 0.29, 0.34, 0.38, 0.16; 0.039; 0.86 | 0.112, 0.28, 0.36, 0.39, 0.15; 0.043; 0.86 | 0.119, 0.19, 0.32, 0.39, 0.21; 0.047; 0.95 | 0.135, -0.17, 0.31, 0.36, 0.25; 0.055; 1.00 |
+    | H seed 2 | 0.107, 0.31, 0.42, 0.43, 0.20; 0.039; 0.87 | 0.110, 0.28, 0.39, 0.41, 0.15; 0.047; 0.84 | 0.113, 0.19, 0.38, 0.42, 0.26; 0.047; 0.96 | 0.122, 0.03, 0.37, 0.45, 0.27; 0.055; 0.95 |
+
+  - A reproduces D-229's Apc exactly (difference 0 on every measure).
+  - Paired, against A (RMS change, open-quotient R^2 change, log closing-rate R^2 change [95 %]; closure threshold from the seed gap: K+T 0.084, H 0.050 and 0.087):
+    - K+T: S4 +0.008, -0.03, +0.034 [+0.009, +0.058]; S8 +0.022, -0.22, +0.019 [-0.005, +0.042].
+    - H seed 1: S4 +0.002, -0.10, +0.049 [+0.017, +0.078]; S8 +0.015, -0.46, +0.094 [+0.059, +0.126].
+    - H seed 2: S4 +0.004, -0.11, +0.059 [+0.030, +0.089]; S8 +0.009, -0.28, +0.074 [+0.044, +0.101].
+    
+    No arm passes. The closing-rate gain falls short of the threshold everywhere but H seed 1's S8, which fails the RMS and open-quotient guards.
+  - Reported: the re-render misfit falls with the band (K+T 6.25 -> 6.02 / 5.95 dB; H 7.88 -> 6.80 / 6.49 and 7.30 -> 6.54 / 6.43).
+  - **Reading** (registered): the shift-tolerant loss **doesn't help the closure**, on any input.
+  - *What it shows*: the soft-DTW loss does sharpen the closure. The closing-rate ratio rises from 0.86-0.94 to 0.95-1.00, and on H the closing-rate R^2 rises by 0.05-0.09. But the closure lands later and less reliably: the timing error goes from 0.023 to 0.039-0.047 cycles on K+T and from 0.039 to 0.047-0.055 on H. The open quotient falls as the band widens. So timing uncertainty is what rounds the closure under MAE. But a loss that stops charging for timing buys sharpness with timing, because the input doesn't say when the closure is. That fits the registered alternative: the limit is the input's information about the closure's timing relative to the peak, which is phase information (D-231's question). The misfit falls because the harmonic magnitudes reward a sharp closure and barely see when it happens.

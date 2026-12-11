@@ -1,0 +1,32 @@
+D-230: banded soft-DTW against MAE (PCA output). Evaluation clips 1384.
+Against the true area: RMS (median); R^2 of open quotient, minimum / peak, mean level, log peak closing rate; closing timing error (median, cycles); closing-rate ratio (median); re-render misfit at the true pressure and peak (reported)
+
+KT_A: RMS 0.0554; R^2 OQ 0.859, min 0.685, level 0.842, closing rate 0.468; timing 0.023; rate ratio 0.94; misfit 6.25 dB
+KT_A2: RMS 0.0573; R^2 OQ 0.856, min 0.652, level 0.826, closing rate 0.510; timing 0.023; rate ratio 0.97; misfit 6.38 dB
+KT_S4: RMS 0.0659; R^2 OQ 0.830, min 0.660, level 0.825, closing rate 0.502; timing 0.039; rate ratio 0.99; misfit 6.02 dB
+KT_S8: RMS 0.0880; R^2 OQ 0.642, min 0.638, level 0.809, closing rate 0.487; timing 0.047; rate ratio 0.99; misfit 5.95 dB
+H_bi1_A: RMS 0.1117; R^2 OQ 0.287, min 0.343, level 0.378, closing rate 0.161; timing 0.039; rate ratio 0.86; misfit 7.88 dB
+H_bi1_A2: RMS 0.1118; R^2 OQ 0.279, min 0.358, level 0.391, closing rate 0.151; timing 0.043; rate ratio 0.86; misfit 8.03 dB
+H_bi1_S4: RMS 0.1188; R^2 OQ 0.186, min 0.324, level 0.389, closing rate 0.210; timing 0.047; rate ratio 0.95; misfit 6.80 dB
+H_bi1_S8: RMS 0.1348; R^2 OQ -0.174, min 0.306, level 0.358, closing rate 0.254; timing 0.055; rate ratio 1.00; misfit 6.49 dB
+H_bi2_A: RMS 0.1065; R^2 OQ 0.306, min 0.417, level 0.431, closing rate 0.195; timing 0.039; rate ratio 0.87; misfit 7.30 dB
+H_bi2_A2: RMS 0.1098; R^2 OQ 0.276, min 0.391, level 0.407, closing rate 0.152; timing 0.047; rate ratio 0.84; misfit 7.44 dB
+H_bi2_S4: RMS 0.1128; R^2 OQ 0.194, min 0.384, level 0.421, closing rate 0.255; timing 0.047; rate ratio 0.96; misfit 6.54 dB
+H_bi2_S8: RMS 0.1215; R^2 OQ 0.027, min 0.374, level 0.446, closing rate 0.269; timing 0.055; rate ratio 0.95; misfit 6.43 dB
+KT_d229_Apc: RMS 0.0554; R^2 OQ 0.859, min 0.685, level 0.842, closing rate 0.468; timing 0.023; rate ratio 0.94 (D-229)
+
+Paired RMS to the true area (median, 95 %), R^2 changes (open quotient; log closing rate, 95 %)
+  KT_seed: +0.0010 [-0.0001, +0.0021], dOQ -0.002, dclose +0.042 [+0.023, +0.064] (closure threshold 0.084)
+  KT_S4_vs_A: +0.0081 [+0.0066, +0.0096], dOQ -0.029, dclose +0.034 [+0.009, +0.058] -> closure False
+  KT_S8_vs_A: +0.0224 [+0.0197, +0.0244], dOQ -0.217, dclose +0.019 [-0.005, +0.042] -> closure False
+  H_bi1_seed: -0.0010 [-0.0028, +0.0008], dOQ -0.008, dclose -0.010 [-0.039, +0.017] (closure threshold 0.050)
+  H_bi1_S4_vs_A: +0.0022 [-0.0001, +0.0044], dOQ -0.101, dclose +0.049 [+0.017, +0.078] -> closure False
+  H_bi1_S8_vs_A: +0.0148 [+0.0121, +0.0179], dOQ -0.461, dclose +0.094 [+0.059, +0.126] -> closure False
+  H_bi2_seed: +0.0006 [-0.0012, +0.0036], dOQ -0.030, dclose -0.043 [-0.070, -0.018] (closure threshold 0.087)
+  H_bi2_S4_vs_A: +0.0041 [+0.0018, +0.0070], dOQ -0.112, dclose +0.059 [+0.030, +0.089] -> closure False
+  H_bi2_S8_vs_A: +0.0089 [+0.0067, +0.0116], dOQ -0.279, dclose +0.074 [+0.044, +0.101] -> closure False
+  KT_A_vs_d229_Apc: +0.0000 [+0.0000, +0.0000], dOQ +0.000, dclose +0.000 [+0.000, +0.000]
+
+READING (registered): the shift-tolerant loss helps the closure
+  S4: K+T False, H (both seeds) False
+  S8: K+T False, H (both seeds) False
