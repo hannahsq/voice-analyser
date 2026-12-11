@@ -9530,3 +9530,23 @@ does the heads' training lose what the inputs carry? D-227's loss normalises eac
 - *Leaves out*: RPS, ST, CC and ALL in the short framing (next, if robust); other N (chosen above on training clips); per-frame f0 (the clips are stationary, and the trunk's per-frame f0 is the natural follow-up with moving f0); weighting the frames' phasors by amplitude; moving f0, real voices.
 - *Cost*: CPU only. Features about 2 minutes in a pool, four heads a few minutes each in parallel, scoring and report a minute. About 10 minutes in all.
 - *Script and chain*: `scripts/analysis/d234_short_frames.py`, `scripts/analysis/chains/d234.sh`; report `reports/analysis/d234/`.
+- *Result* (2026-12-12; `reports/analysis/d234/d234.{txt,json}`; 1,384 evaluation clips; the reused heads reproduce D-232's and D-233's exactly):
+  - *Features*: on the evaluation clips, D-232's PD has a between-clip spread of 0.553. At the trunks' estimates, short-frame PD is a median 0.020 / 0.019 from it (seeds 1 / 2), against 0.253 / 0.255 for D-233's long window.
+  - *Heads* (D-232's measures: RMS median; R^2 of open quotient, minimum / peak, mean level, log closing rate; closing timing error, cycles; closing-rate ratio):
+
+    | Input | PD (true f0) | PDe (D-233) | PDs | PDs2 |
+    |---|---|---|---|---|
+    | H seed 1 | 0.081, 0.74, 0.47, 0.69, 0.40; 0.023; 0.96 | 0.090, 0.68, 0.44, 0.61, 0.33; 0.031; 0.92 | 0.084, 0.75, 0.45, 0.68, 0.39; 0.031; 0.92 | 0.085, 0.75, 0.46, 0.67, 0.38; 0.031; 0.90 |
+    | H seed 2 | 0.078, 0.76, 0.51, 0.71, 0.40; 0.023; 0.94 | 0.087, 0.68, 0.44, 0.63, 0.29; 0.031; 0.84 | 0.085, 0.74, 0.49, 0.69, 0.40; 0.023; 0.94 | 0.084, 0.75, 0.47, 0.70, 0.41; 0.023; 0.94 |
+
+  - Paired comparisons (RMS, open-quotient R^2, log closing-rate R^2; positive = PDs is better):
+    - PDs vs PD: seed 1 -0.0003, +0.01, -0.01; seed 2 -0.004, -0.02, +0.01. RMS threshold 0.005 on both seeds; kept on both.
+    - PDs vs PDe: seed 1 +0.005, +0.07, +0.06; seed 2 +0.002, +0.06, +0.12. It passes on the open quotient on both seeds (thresholds 0.054 / 0.050); the RMS gain is under the threshold (0.0064 / 0.005).
+    - PDs vs A: seed 1 +0.022, +0.46, +0.23; seed 2 +0.015, +0.43, +0.21. All intervals above 0.
+    - Share of D-232's gain kept (RMS, open quotient): seed 1 0.93 and 1.03; seed 2 0.72 and 0.95 (D-233's PDe: 0.68 and 0.81-0.88).
+    - PDs's RMS change against PD by f0-error tercile: seed 1 +0.002, +0.000, -0.001; seed 2 +0.004, +0.003, +0.005. It no longer grows with the error.
+  - **Reading** (registered): PDs is **robust** on both seeds (kept against PD) and **better** than PDe. Short frames remove phase distortion's sensitivity to the f0 estimate on these clips. The next step is the same framing for the other sets (ST's frame grid drifts across the window in the same way), then moving f0 and real voices.
+  - *What it shows*:
+    - On seed 1, short frames restore the true-f0 head completely; the open quotient and closing rate come back, and only the closing timing stays at 0.031.
+    - On seed 2, the open quotient and closing measures come back, and the RMS is within the threshold but 0.004 short of PD. That remainder is the same in every f0-error tercile, so it isn't the f0. It may be the short framing itself (the features are 0.02 from PD's) or a training run's variation; PDs2 is 0.0841.
+  - *Caveats*: stationary synthetic clips with a small f0 error (median 1.3 cents); one training run per arm and trunk, with the second seeds as the floor; N chosen on training clips.

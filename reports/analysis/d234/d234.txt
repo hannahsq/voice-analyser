@@ -1,0 +1,43 @@
+D-234: D-233's PDe arm with phase distortion from short frames (4 estimated periods, hop one period). Evaluation clips 1384 of 1384.
+
+Features (reported): D-232's PD (true f0, long window) has a between-clip spread of 0.553; median distance from it: bi1 PDe 0.253, PDs 0.020; bi2 PDe 0.255, PDs 0.019
+
+Against the true area: RMS (median); R^2 of open quotient, minimum / peak, mean level, log peak closing rate; closing timing error (median, cycles); closing-rate ratio (median); misfit (reported, short-frame arms)
+
+H_bi1_A: RMS 0.1117; R^2 OQ 0.287, min 0.343, level 0.378, closing rate 0.161; timing 0.039; rate ratio 0.86
+H_bi1_A2: RMS 0.1118; R^2 OQ 0.279, min 0.358, level 0.391, closing rate 0.151; timing 0.043; rate ratio 0.86
+H_bi1_PD: RMS 0.0811; R^2 OQ 0.737, min 0.472, level 0.687, closing rate 0.403; timing 0.023; rate ratio 0.96
+H_bi1_PDe: RMS 0.0903; R^2 OQ 0.684, min 0.435, level 0.608, closing rate 0.332; timing 0.031; rate ratio 0.92
+H_bi1_PDe2: RMS 0.0929; R^2 OQ 0.657, min 0.425, level 0.600, closing rate 0.306; timing 0.031; rate ratio 0.89
+H_bi1_PDs: RMS 0.0840; R^2 OQ 0.750, min 0.452, level 0.676, closing rate 0.391; timing 0.031; rate ratio 0.92; misfit 6.83 dB
+H_bi1_PDs2: RMS 0.0847; R^2 OQ 0.753, min 0.455, level 0.667, closing rate 0.384; timing 0.031; rate ratio 0.90; misfit 7.20 dB
+H_bi2_A: RMS 0.1065; R^2 OQ 0.306, min 0.417, level 0.431, closing rate 0.195; timing 0.039; rate ratio 0.87
+H_bi2_A2: RMS 0.1098; R^2 OQ 0.276, min 0.391, level 0.407, closing rate 0.152; timing 0.047; rate ratio 0.84
+H_bi2_PD: RMS 0.0783; R^2 OQ 0.763, min 0.514, level 0.713, closing rate 0.397; timing 0.023; rate ratio 0.94
+H_bi2_PDe: RMS 0.0865; R^2 OQ 0.676, min 0.441, level 0.626, closing rate 0.286; timing 0.031; rate ratio 0.84
+H_bi2_PDe2: RMS 0.0878; R^2 OQ 0.681, min 0.433, level 0.621, closing rate 0.312; timing 0.031; rate ratio 0.86
+H_bi2_PDs: RMS 0.0850; R^2 OQ 0.740, min 0.487, level 0.686, closing rate 0.404; timing 0.023; rate ratio 0.94; misfit 7.15 dB
+H_bi2_PDs2: RMS 0.0841; R^2 OQ 0.747, min 0.474, level 0.696, closing rate 0.405; timing 0.023; rate ratio 0.94; misfit 6.83 dB
+
+Comparisons (RMS: base - test, paired median [95 %]; R^2 OQ and closing rate: test - base [95 %])
+  H_bi1: A2 vs A (D-232's floor): RMS +0.0010 [-0.0009, +0.0027]; OQ -0.008 [-0.038, +0.021]; close -0.010 [-0.038, +0.019]
+  H_bi1: PDe2 vs PDe (D-233's floor): RMS -0.0032 [-0.0054, -0.0013]; OQ -0.027 [-0.057, -0.001]; close -0.026 [-0.053, -0.004]
+  H_bi1: PDs2 vs PDs (floor): RMS -0.0022 [-0.0039, +0.0008]; OQ +0.003 [-0.013, +0.018]; close -0.007 [-0.026, +0.011]
+  H_bi1: PDs vs PD (robust): RMS -0.0003 [-0.0021, +0.0011]; OQ +0.012 [-0.016, +0.050]; close -0.012 [-0.028, +0.004]; RMS threshold 0.0050; kept True
+  H_bi1: PDs vs PDe (better): RMS +0.0046 [+0.0016, +0.0072]; OQ +0.066 [+0.040, +0.093]; close +0.059 [+0.023, +0.093]; thresholds 0.0064 / 0.054; oq; True
+  H_bi1: PDs vs A (reported): RMS +0.0221 [+0.0177, +0.0273]; OQ +0.463 [+0.411, +0.513]; close +0.230 [+0.170, +0.294]; thresholds 0.0050 / 0.050; rms,oq; True
+  H_bi1: PDs share of PD's gain (reported): {"rms": 0.9346472333734394, "oq": 1.0276488449044803}
+  H_bi1: PDs - PD RMS by f0-error tercile (reported): {"edges_cents": [0.7993352980615749, 1.936841465264477], "median_change": [0.0020777758990551676, 0.0004887886082229898, -0.0010066295502200832]}
+  H_bi2: A2 vs A (D-232's floor): RMS -0.0006 [-0.0036, +0.0013]; OQ -0.030 [-0.058, -0.001]; close -0.043 [-0.069, -0.018]
+  H_bi2: PDe2 vs PDe (D-233's floor): RMS -0.0004 [-0.0023, +0.0022]; OQ +0.005 [-0.018, +0.024]; close +0.025 [+0.005, +0.044]
+  H_bi2: PDs2 vs PDs (floor): RMS +0.0018 [-0.0006, +0.0041]; OQ +0.007 [-0.022, +0.041]; close +0.001 [-0.015, +0.018]
+  H_bi2: PDs vs PD (robust): RMS -0.0041 [-0.0065, -0.0014]; OQ -0.024 [-0.049, +0.002]; close +0.008 [-0.011, +0.030]; RMS threshold 0.0050; kept True
+  H_bi2: PDs vs PDe (better): RMS +0.0017 [-0.0009, +0.0042]; OQ +0.064 [+0.027, +0.098]; close +0.118 [+0.087, +0.150]; thresholds 0.0050 / 0.050; oq; True
+  H_bi2: PDs vs A (reported): RMS +0.0151 [+0.0106, +0.0194]; OQ +0.434 [+0.378, +0.487]; close +0.209 [+0.153, +0.267]; thresholds 0.0050 / 0.060; rms,oq; True
+  H_bi2: PDs share of PD's gain (reported): {"rms": 0.7192772502309782, "oq": 0.9481263289602552}
+  H_bi2: PDs - PD RMS by f0-error tercile (reported): {"edges_cents": [0.8680665926326936, 1.990037299297697], "median_change": [0.003927535706152327, 0.0033559411231046388, 0.004652372455637745]}
+
+READING (registered; both H seeds)
+  robust (PDs kept against PD): True
+  better (PDs against PDe): True
+  PDs helps against A: True
