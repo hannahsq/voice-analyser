@@ -3,7 +3,7 @@ the training split) before being added to the input; ridge probes as D-231's."""
 import sys
 from pathlib import Path
 import numpy as np
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts/analysis"))
 
 KS = (4, 8, 16, 32, 64)
