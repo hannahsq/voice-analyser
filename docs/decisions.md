@@ -9223,3 +9223,25 @@ does the heads' training lose what the inputs carry? D-227's loss normalises eac
 - *Leaves out*: the harmonic-balance losses; real voices; a learned flow cycle (the flow arm uses the true tract); head seeds beyond T2.
 - *Cost*: heads about a minute each (14, three inputs in parallel); scoring about 10 minutes.
 - *Script and chain*: `scripts/analysis/d228_unnormalised_head.py`, `scripts/analysis/chains/d228.sh`; report `reports/analysis/d228/`.
+- *Result* (2026-12-11; `reports/analysis/d228/d228.{txt,json}`):
+  - *Heads* (against the true area: RMS median, open-quotient R^2, minimum / peak R^2):
+
+    | Input | T (D-227) | T2 (seed 2) | N | PC | PCmae | PCflow |
+    |---|---|---|---|---|---|---|
+    | K+T | 0.092, 0.75, 0.57 | 0.100, 0.74, 0.58 | 0.075, 0.74, 0.58 | 0.076, 0.75, 0.58 | **0.066**, 0.77, 0.64 | 0.070, **0.84**, 0.62 |
+    | H seed 1 | 0.124, 0.24, 0.32 | 0.121, 0.29, 0.36 | 0.120, 0.26, 0.34 | 0.115, 0.27, 0.34 | 0.112, 0.29, 0.34 | |
+    | H seed 2 | 0.123, 0.26, 0.37 | 0.114, 0.27, 0.38 | 0.114, 0.25, 0.38 | 0.112, 0.30, 0.40 | 0.107, 0.31, 0.42 | |
+
+  - The paired seed gap (T2 - T) is -0.0005 on K+T and -0.0008 on H seed 1, so their threshold is 0.005. On H seed 2 it is -0.0081, so its threshold is 0.016.
+  - Paired steps (median, 95 %):
+    - N - T: K+T -0.014 [-0.016, -0.013], H -0.007 and -0.011;
+    - PC - N: -0.002 on every input;
+    - PCmae - PC: K+T -0.007 [-0.009, -0.005], H -0.003 and -0.003;
+    - PCflow - PC: -0.004 [-0.006, -0.002], with open-quotient R^2 +0.097.
+  - The re-render misfit (reported) stays 6.8-8.2 dB everywhere.
+  - **Reading** (registered):
+    - **dropping the normalisation helps on K+T** (0.092 -> 0.075, under the ridge probe's 0.084). On H it passes seed 1, and on seed 2 (-0.011) it falls under that seed's wide threshold, so not on H;
+    - the PCA output doesn't help beyond that;
+    - **MAE helps on K+T** (0.066, open quotient 0.77, minimum / peak 0.64), not on H;
+    - the flow cycle misses the RMS threshold (-0.004) but lifts the open quotient most (0.75 -> 0.84).
+  - *What it shows*: the max-normalised loss was costing the head what a linear probe could read. Without it, and with MAE, K+T's head is 0.066 from the true area, the first head under the convention label's own distance (0.077). The flow's phase helps the open quotient more than the RMS, as the ridge probes suggested. On H the steps all point the same way but are small: the frozen trunk's features, not the loss, are its limit. The floor level stays at R^2 0.57-0.64 on K+T and about 0.35-0.42 on H, consistent with its being barely audible. MAE and the flow cycle weren't combined.

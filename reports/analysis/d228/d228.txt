@@ -1,0 +1,43 @@
+D-228: true-area heads without max-normalisation, a PCA output, MAE and the flow cycle. Evaluation clips 1384.
+Against the true area: RMS (median), open quotient R^2, minimum / peak R^2; re-render misfit at the true pressure and peak (reported)
+
+KT T: RMS 0.0917; open quotient R^2 0.747; minimum / peak R^2 0.572; misfit 7.31 dB; RMS by f0 third 0.091, 0.089, 0.096
+KT T2: RMS 0.0998; open quotient R^2 0.742; minimum / peak R^2 0.578; misfit 7.25 dB; RMS by f0 third 0.097, 0.095, 0.108
+KT N: RMS 0.0754; open quotient R^2 0.742; minimum / peak R^2 0.576; misfit 7.51 dB; RMS by f0 third 0.074, 0.072, 0.084
+KT PC: RMS 0.0756; open quotient R^2 0.747; minimum / peak R^2 0.583; misfit 7.34 dB; RMS by f0 third 0.074, 0.072, 0.084
+KT PCmae: RMS 0.0662; open quotient R^2 0.770; minimum / peak R^2 0.636; misfit 6.83 dB; RMS by f0 third 0.063, 0.062, 0.076
+KT PCflow: RMS 0.0699; open quotient R^2 0.844; minimum / peak R^2 0.623; misfit 7.01 dB; RMS by f0 third 0.065, 0.067, 0.079
+
+H_bi1 T: RMS 0.1238; open quotient R^2 0.243; minimum / peak R^2 0.324; misfit 7.27 dB; RMS by f0 third 0.125, 0.119, 0.126
+H_bi1 T2: RMS 0.1207; open quotient R^2 0.290; minimum / peak R^2 0.355; misfit 7.97 dB; RMS by f0 third 0.118, 0.115, 0.128
+H_bi1 N: RMS 0.1200; open quotient R^2 0.263; minimum / peak R^2 0.339; misfit 8.07 dB; RMS by f0 third 0.113, 0.120, 0.123
+H_bi1 PC: RMS 0.1145; open quotient R^2 0.270; minimum / peak R^2 0.341; misfit 7.50 dB; RMS by f0 third 0.113, 0.107, 0.126
+H_bi1 PCmae: RMS 0.1117; open quotient R^2 0.287; minimum / peak R^2 0.343; misfit 7.88 dB; RMS by f0 third 0.111, 0.103, 0.125
+
+H_bi2 T: RMS 0.1232; open quotient R^2 0.261; minimum / peak R^2 0.374; misfit 7.51 dB; RMS by f0 third 0.124, 0.118, 0.128
+H_bi2 T2: RMS 0.1135; open quotient R^2 0.273; minimum / peak R^2 0.381; misfit 7.89 dB; RMS by f0 third 0.114, 0.108, 0.118
+H_bi2 N: RMS 0.1140; open quotient R^2 0.252; minimum / peak R^2 0.381; misfit 8.17 dB; RMS by f0 third 0.117, 0.102, 0.122
+H_bi2 PC: RMS 0.1123; open quotient R^2 0.296; minimum / peak R^2 0.400; misfit 7.72 dB; RMS by f0 third 0.109, 0.099, 0.122
+H_bi2 PCmae: RMS 0.1065; open quotient R^2 0.306; minimum / peak R^2 0.417; misfit 7.30 dB; RMS by f0 third 0.105, 0.098, 0.113
+
+Paired RMS to the true area (median, 95 % bootstrap), open quotient R^2 change; threshold max(0.005, twice the seed gap)
+  KT_seed: -0.0005 [-0.0033, +0.0015], dOQ -0.005 (threshold 0.0050)
+  KT_N_vs_T: -0.0141 [-0.0160, -0.0127], dOQ -0.004 -> helps
+  KT_PC_vs_N: -0.0017 [-0.0030, -0.0006], dOQ +0.005 -> no
+  KT_PCmae_vs_PC: -0.0067 [-0.0085, -0.0052], dOQ +0.022 -> helps
+  KT_PCflow_vs_PC: -0.0044 [-0.0063, -0.0017], dOQ +0.097 -> no
+  H_bi1_seed: -0.0008 [-0.0034, +0.0018], dOQ +0.047 (threshold 0.0050)
+  H_bi1_N_vs_T: -0.0068 [-0.0091, -0.0042], dOQ +0.020 -> helps
+  H_bi1_PC_vs_N: -0.0020 [-0.0046, +0.0000], dOQ +0.007 -> no
+  H_bi1_PCmae_vs_PC: -0.0027 [-0.0043, +0.0001], dOQ +0.017 -> no
+  H_bi2_seed: -0.0081 [-0.0106, -0.0047], dOQ +0.012 (threshold 0.0162)
+  H_bi2_N_vs_T: -0.0106 [-0.0128, -0.0080], dOQ -0.009 -> no
+  H_bi2_PC_vs_N: -0.0028 [-0.0054, -0.0008], dOQ +0.044 -> no
+  H_bi2_PCmae_vs_PC: -0.0026 [-0.0046, -0.0006], dOQ +0.010 -> no
+
+READING (registered): helps on K+T / on H (both seeds)
+  N_vs_T: K+T True, H False
+  PC_vs_N: K+T False, H False
+  PCmae_vs_PC: K+T True, H False
+  PCflow_vs_PC: K+T False
+  (ridge probes, feasibility, not a record: K+T 0.084, K+T + flow 0.079)
