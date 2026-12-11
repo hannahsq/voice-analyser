@@ -9393,3 +9393,34 @@ does the heads' training lose what the inputs carry? D-227's loss normalises eac
     - ALL at k = 64 is 0.090 / 0.70, still ahead of PD from k = 16 on. Its full 0.082 / 0.74 uses about 880 features.
     - The oracle flow cycle at k = 8 is already 0.082 / 0.70.
     - The audio's phase carries the information, but far less compactly than the inverse-filtered cycle. Seed 2 and M show the same pattern. PCA keeps variance, not relevance, so the curves are if anything pessimistic for the large sets.
+
+## D-232: Does a pulse head on the trunk read the pulse once it also gets the audio's phase?
+
+- *Registered* 2026-12-11, the next step D-231's reading names for "helps on H". Hannah asked for a draft after the matched-dimension check.
+- *Seen beforehand*: D-223 to D-231 and their reports, including D-231's dated note; and a smoke test of the script (one epoch per head, 12 evaluation clips; numbers not a record).
+- *Why*: D-231's ridge probes found the trunk's features (H) carry little of the pulse: worse than the plain harmonic magnitudes. Phase features computed from the audio supply most of what's missing. On H seed 1, ridge RMS to the true area / open-quotient R^2 is 0.135 / 0.16 alone, 0.102 / 0.65 with phase distortion, and 0.082 / 0.74 with all four phase sets. The pulse heads so far (D-227 to D-230) are MLPs; on H alone they reach 0.107-0.112 / 0.28-0.31 (D-229's Apc). The question is whether a head turns the phase into a pulse as well as the ridge does, or better, since it can combine the inputs nonlinearly. A head is what the analyser would ship, so this decides whether phase features go into the pulse head's input.
+- **Unchanged from D-229's Apc** (D-230's arm A): everything but the input. That is the true-area targets, clips and split; the PCA output (8 components of the training split's true areas); MAE; the MLP (256-256, ReLU, dropout 0.1), Adam 1e-3 with weight decay 1e-4, batches and batch order, at most 60 epochs, patience 8, relative improvement 1e-4; inputs standardised on training. CPU.
+- **Inputs**, on each of H seeds 1 and 2 (D-223's frozen B+I trunks, `d211_bi_s{1,2}_b20k`, 128 features averaged over voiced frames):
+  - *A*: H alone, D-229's Apc retrained here (it should reproduce D-230's A exactly, as D-230's reproduced D-229's);
+  - *A2*: A with a second initialisation seed, the noise floor;
+  - *PD*: H + D-231's phase distortion (122 features), the compact phase input;
+  - *ALL*: H + all four of D-231's phase sets (RPS, PD, ST, CC; 879 features), the higher-capacity input.
+  
+  The phase features are D-231's (cached in `cache/d231`, the same computation), using the true f0 as there.
+- **Reported, not judged**:
+  - *M+PD*: the harmonic magnitudes and log f0 (D-231's M) + PD, no trunk. Does the trunk add anything to a head once the phase is there?
+  - *PD2*: PD with the second initialisation seed, so the PD-to-ALL comparison has its own floor.
+  - Each arm against D-231's ridge probe on the same input.
+  - K+T's best head (D-229's Apc with the flow cycle, 0.055 RMS) as the oracle-input reference.
+- **Measures**: D-230's, against the true area: RMS (median); R^2 of open quotient, minimum / peak, mean level and log peak closing rate; closing timing error; closing-rate ratio. The re-render misfit at the true pressure and peak is reported.
+- **Reading**: PD or ALL *helps the head* if, against A, both of these hold:
+  - the RMS drops (paired median over clips) by at least max(0.005, twice |A2 - A|'s), or the open-quotient R^2 rises by at least max(0.05, twice |A2 - A|'s change in it), with the bootstrap 95 % interval of that gain (1,000 resamples of clips) above 0;
+  - the median RMS is no more than 0.005 worse, and the log closing-rate R^2 no more than 0.05 lower.
+  
+  Both H seeds must pass. D-230's seed gaps on H were 0.0001 and 0.0033 RMS, 0.008 and 0.030 open quotient, so the thresholds will most likely be 0.005-0.007 RMS and 0.05-0.06. ALL is also compared with PD by the same rule, the floor then |PD2 - PD|'s.
+  - PD helps: phase distortion goes into the pulse head's input. The next questions are whether the teacher's own input should carry phase (a roadmap item for the next teacher, not this entry), and real voices with estimated f0.
+  - ALL helps beyond PD: the extra capacity is worth carrying, and the short-time features are the candidate to add.
+  - Neither helps: the head doesn't use what the ridge reads. Then check that the input standardisation and the head's capacity aren't the limit before concluding anything about the phase.
+- *Leaves out*: other phase sets alone (ST, CC, RPS); reduced phase inputs (D-231's principal components); the trunk-input question; moving f0, estimated f0 and real voices; K+T arms (the flow cycle already carries what the phase would add).
+- *Cost*: CPU only. Ten heads (5 arms on 2 seeds) plus M+PD, in parallel at about 2-3 minutes each; scoring about a minute; about 15 minutes in all.
+- *Script and chain*: `scripts/analysis/d232_phase_input_head.py`, `scripts/analysis/chains/d232.sh`; report `reports/analysis/d232/`.
