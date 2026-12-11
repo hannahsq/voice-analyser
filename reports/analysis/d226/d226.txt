@@ -1,0 +1,47 @@
+D-226: phase-aware pulse heads through harmonic balance. Evaluation clips 1384.
+Bar 2.74 dB (D-223's). Re-scored here: label misfit 0.43 (D-223's floor 0.43), null 5.04; phase error (rad, amplitude-weighted / uniform): label 0.006 / 0.015, null 0.757 / 0.605
+
+KT L: misfit 8.03 dB (95 % [7.89, 8.18]); open quotient R^2 0.658; label error 0.092; phase error 0.548 amp / 0.925 unif; does not read
+  misfit by f0 third 9.11, 6.96, 7.91; open quotient R^2 by f0 third 0.74, 0.73, 0.49; misfit by family 8.45, 6.91, 8.78
+KT S: misfit 2.67 dB (95 % [2.61, 2.74]); open quotient R^2 0.293; label error 0.177; phase error 0.487 amp / 0.752 unif; does not read
+  misfit by f0 third 3.62, 2.43, 2.28; open quotient R^2 by f0 third 0.00, 0.44, 0.46; misfit by family 2.47, 3.07, 2.41
+KT LS: misfit 3.09 dB (95 % [2.98, 3.19]); open quotient R^2 0.382; label error 0.122; phase error 0.580 amp / 0.931 unif; does not read
+  misfit by f0 third 4.93, 2.57, 2.43; open quotient R^2 by f0 third 0.22, 0.49, 0.45; misfit by family 2.89, 3.27, 3.02
+KT SP: misfit 2.99 dB (95 % [2.89, 3.08]); open quotient R^2 0.092; label error 0.158; phase error 0.358 amp / 0.552 unif; 19 epochs, HB phase 0.358 (Spearman with real 1.000), HB misfit Spearman 0.998, failed 0 / 0; does not read
+  misfit by f0 third 4.42, 2.65, 2.49; open quotient R^2 by f0 third -0.17, 0.26, 0.20; misfit by family 2.70, 3.42, 2.67
+KT LSP: misfit 3.10 dB (95 % [2.98, 3.25]); open quotient R^2 0.443; label error 0.121; phase error 0.330 amp / 0.522 unif; 28 epochs, HB phase 0.331 (Spearman with real 1.000), HB misfit Spearman 0.997, failed 0 / 0; does not read
+  misfit by f0 third 4.38, 2.64, 2.55; open quotient R^2 by f0 third 0.06, 0.72, 0.58; misfit by family 3.10, 3.38, 2.85
+
+H_bi1 L: misfit 9.02 dB (95 % [8.89, 9.2]); open quotient R^2 0.291; label error 0.111; phase error 0.659 amp / 1.009 unif; does not read
+  misfit by f0 third 9.34, 8.46, 9.30; open quotient R^2 by f0 third 0.23, 0.36, 0.29; misfit by family 9.34, 8.30, 9.54
+H_bi1 S: misfit 3.37 dB (95 % [3.26, 3.5]); open quotient R^2 0.066; label error 0.196; phase error 0.605 amp / 0.973 unif; does not read
+  misfit by f0 third 3.84, 3.18, 3.20; open quotient R^2 by f0 third -0.05, 0.12, 0.13; misfit by family 3.12, 3.88, 2.92
+H_bi1 LS: misfit 3.43 dB (95 % [3.3, 3.54]); open quotient R^2 0.262; label error 0.128; phase error 0.469 amp / 0.840 unif; does not read
+  misfit by f0 third 4.20, 3.03, 3.16; open quotient R^2 by f0 third 0.16, 0.33, 0.30; misfit by family 3.29, 3.71, 3.21
+H_bi1 SP: misfit 3.45 dB (95 % [3.34, 3.54]); open quotient R^2 -0.059; label error 0.157; phase error 0.375 amp / 0.541 unif; 30 epochs, HB phase 0.375 (Spearman with real 1.000), HB misfit Spearman 0.998, failed 0 / 0; does not read
+  misfit by f0 third 4.03, 3.11, 3.15; open quotient R^2 by f0 third -0.19, 0.01, 0.00; misfit by family 3.19, 3.90, 2.97
+H_bi1 LSP: misfit 3.39 dB (95 % [3.29, 3.5]); open quotient R^2 0.308; label error 0.119; phase error 0.348 amp / 0.560 unif; 51 epochs, HB phase 0.349 (Spearman with real 1.000), HB misfit Spearman 0.999, failed 0 / 0; does not read
+  misfit by f0 third 4.31, 3.15, 3.03; open quotient R^2 by f0 third 0.19, 0.37, 0.37; misfit by family 3.21, 3.69, 3.04
+
+H_bi2 L: misfit 9.05 dB (95 % [8.9, 9.26]); open quotient R^2 0.269; label error 0.105; phase error 0.675 amp / 1.008 unif; does not read
+  misfit by f0 third 8.99, 8.56, 9.78; open quotient R^2 by f0 third 0.21, 0.33, 0.25; misfit by family 9.50, 8.36, 9.54
+H_bi2 S: misfit 3.34 dB (95 % [3.23, 3.44]); open quotient R^2 0.060; label error 0.177; phase error 0.512 amp / 0.944 unif; does not read
+  misfit by f0 third 3.69, 3.09, 3.13; open quotient R^2 by f0 third -0.03, 0.07, 0.13; misfit by family 3.02, 3.97, 2.87
+H_bi2 LS: misfit 3.54 dB (95 % [3.45, 3.65]); open quotient R^2 0.220; label error 0.131; phase error 0.519 amp / 0.905 unif; does not read
+  misfit by f0 third 4.59, 3.11, 3.31; open quotient R^2 by f0 third 0.20, 0.26, 0.19; misfit by family 3.39, 3.82, 3.34
+H_bi2 SP: misfit 3.36 dB (95 % [3.26, 3.47]); open quotient R^2 -0.033; label error 0.160; phase error 0.368 amp / 0.532 unif; 40 epochs, HB phase 0.368 (Spearman with real 1.000), HB misfit Spearman 0.998, failed 0 / 0; does not read
+  misfit by f0 third 3.96, 3.06, 3.05; open quotient R^2 by f0 third -0.07, -0.03, -0.02; misfit by family 3.01, 4.01, 2.82
+H_bi2 LSP: misfit 3.52 dB (95 % [3.37, 3.68]); open quotient R^2 0.289; label error 0.118; phase error 0.348 amp / 0.581 unif; 47 epochs, HB phase 0.349 (Spearman with real 1.000), HB misfit Spearman 0.996, failed 0 / 0; does not read
+  misfit by f0 third 4.78, 3.10, 3.09; open quotient R^2 by f0 third 0.22, 0.35, 0.29; misfit by family 3.24, 3.96, 3.04
+
+Paired (new minus old): open quotient R^2 difference [95 % bootstrap], misfit difference
+  KT_SP_vs_S: dR^2 -0.201 [-0.285, -0.130], dmisfit +0.31 dB -> fails
+  KT_LSP_vs_LS: dR^2 +0.061 [-0.003, +0.127], dmisfit +0.02 dB -> fails
+  H_bi1_SP_vs_S: dR^2 -0.126 [-0.175, -0.080], dmisfit +0.08 dB -> fails
+  H_bi1_LSP_vs_LS: dR^2 +0.046 [+0.010, +0.079], dmisfit -0.04 dB -> fails
+  H_bi2_SP_vs_S: dR^2 -0.093 [-0.129, -0.056], dmisfit +0.03 dB -> fails
+  H_bi2_LSP_vs_LS: dR^2 +0.069 [+0.035, +0.101], dmisfit -0.02 dB -> fails
+
+READING (registered):
+  K+T: phase helps False; reads the pulse: S+P False, L+S+P False
+  H (both seeds): phase helps False; reads: S+P False, L+S+P False

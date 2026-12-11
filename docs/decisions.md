@@ -9140,3 +9140,21 @@ Evaluation code that every model comparison uses still lives in one-off scripts 
   - M = 512.
 - *Cost*: about 38 s per epoch (three inputs in parallel), two losses each, up to about 80 minutes. Prep a minute. Scoring re-renders 17 pulses per evaluation clip (about 15 minutes).
 - *Script and chain*: `scripts/analysis/d226_phase_pulse_head.py` (imports D-225's), `scripts/analysis/chains/d226.sh`; report `reports/analysis/d226/`.
+- *Result* (2026-12-11; `reports/analysis/d226/d226.{txt,json}`):
+  - No solve failed, in training or evaluation. The harmonic balance's phase error ranks the real renderer's at Spearman 1.000 on every new head (misfit 0.996-0.999). D-225's heads re-scored here reproduce D-225's misfits.
+  - For scale: the label scores 0.43 dB and 0.006 rad (amplitude-weighted; 0.015 uniform), the null 5.04 dB and 0.757 rad.
+  - *Heads* (real misfit median, open-quotient R^2, amplitude-weighted phase error):
+
+    | Input | S | S+P | L+S | L+S+P |
+    |---|---|---|---|---|
+    | K+T | 2.67 dB, 0.29, 0.49 rad | 2.99, 0.09, 0.36 | 3.09, 0.38, 0.58 | 3.10, 0.44, 0.33 |
+    | H seed 1 | 3.37, 0.07, 0.61 | 3.45, -0.06, 0.38 | 3.43, 0.26, 0.47 | 3.39, 0.31, 0.35 |
+    | H seed 2 | 3.34, 0.06, 0.51 | 3.36, -0.03, 0.37 | 3.54, 0.22, 0.52 | 3.52, 0.29, 0.35 |
+
+  - Paired open-quotient R^2 differences (95 % bootstrap):
+    - S+P against S: K+T -0.20 [-0.29, -0.13]; H -0.13 [-0.18, -0.08] and -0.09 [-0.13, -0.06].
+    - L+S+P against L+S: K+T +0.06 [-0.00, +0.13]; H +0.05 [+0.01, +0.08] and +0.07 [+0.04, +0.10].
+    - Misfit changes are 0.31 dB or less.
+  - **Reading** (registered): **phase doesn't help** on K+T (or H), and **no head reads the pulse**. By the rule, the shape isn't recoverable from the radiated harmonics through this head. Before A3, the convention (D-210) and the pulse's identifiability from the steady state need a direct check.
+  - *What the table shows*: the phase loss does what it is asked. The heads' phase error falls by a third to a half (K+T 0.49 -> 0.36 alone, 0.58 -> 0.33 with the labels), but it stays about 50 times the label's 0.006, and the magnitudes don't improve. The open quotient doesn't follow the phases: with S+P it falls further below S, and with the labels it gains 0.05-0.07, under the 0.15 asked. So the heads move towards pulses that are spectrally a little closer and shaped no more like the label. Whether a pulse that matches magnitudes and phases to the label's level must be the label is the identifiability question this run couldn't reach. The low-f0 third is still the worst everywhere (K+T L+S+P misfit 4.38 dB, R^2 0.06).
+  - *Post hoc, descriptive* (`scratchpad/d226_shape.py`, not a record): the labels don't close. Their median minimum is 0.30 of the peak, and the heads match it (0.31-0.35), so the open-quotient gap isn't a difference in leakage or closure level.
