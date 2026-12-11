@@ -1,0 +1,20 @@
+D-227: the L head on the true area against D-225's on the convention label. Evaluation clips 1384.
+Re-render at each clip's true pressure and true peak area: true area 0.47 dB (floor), training-mean true area 7.83 (null), convention label 1.70
+Convention label against the true area: RMS 0.077; open quotient R^2 0.920; minimum / peak R^2 0.667
+
+KT label-trained: RMS to true 0.097 (to label 0.092); open quotient R^2 0.630; minimum / peak R^2 0.497; misfit 8.02 dB (95 % [7.86, 8.19]); RMS to true by f0 third 0.089, 0.092, 0.111
+KT true-trained: RMS to true 0.092 (to label 0.111); open quotient R^2 0.747; minimum / peak R^2 0.572; misfit 7.31 dB (95 % [7.16, 7.49]); RMS to true by f0 third 0.091, 0.089, 0.096
+
+H_bi1 label-trained: RMS to true 0.132 (to label 0.111); open quotient R^2 0.231; minimum / peak R^2 0.314; misfit 8.96 dB (95 % [8.83, 9.14]); RMS to true by f0 third 0.129, 0.130, 0.140
+H_bi1 true-trained: RMS to true 0.124 (to label 0.126); open quotient R^2 0.243; minimum / peak R^2 0.324; misfit 7.27 dB (95 % [7.13, 7.42]); RMS to true by f0 third 0.125, 0.119, 0.126
+
+H_bi2 label-trained: RMS to true 0.124 (to label 0.105); open quotient R^2 0.199; minimum / peak R^2 0.275; misfit 9.09 dB (95 % [8.93, 9.28]); RMS to true by f0 third 0.122, 0.115, 0.131
+H_bi2 true-trained: RMS to true 0.123 (to label 0.129); open quotient R^2 0.261; minimum / peak R^2 0.374; misfit 7.51 dB (95 % [7.38, 7.64]); RMS to true by f0 third 0.124, 0.118, 0.128
+
+Paired KT (true-trained minus label-trained, RMS to true): median -0.001 [-0.005, +0.001] -> fails; under the convention label's own 0.077: False
+Paired H_bi1 (true-trained minus label-trained, RMS to true): median -0.005 [-0.008, -0.001] -> fails; under the convention label's own 0.077: False
+Paired H_bi2 (true-trained minus label-trained, RMS to true): median +0.002 [-0.001, +0.005] -> fails; under the convention label's own 0.077: False
+
+READING (registered):
+  K+T resolves towards the true area: False
+  H (both seeds) resolves towards the true area: False

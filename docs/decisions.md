@@ -9181,3 +9181,16 @@ Evaluation code that every model comparison uses still lives in one-off scripts 
   - seeds of the head beyond D-225's.
 - *Cost*: true areas about 5 minutes (CPU pool); heads a few minutes each (no harmonic balance); scoring about 10 minutes.
 - *Script and chain*: `scripts/analysis/d227_true_area_head.py`, `scripts/analysis/chains/d227.sh`; report `reports/analysis/d227/`.
+- *Result* (2026-12-11; `reports/analysis/d227/d227.{txt,json}`):
+  - At each clip's true pressure and peak area, the true area re-renders at 0.47 dB (floor), the training-mean true area at 7.83 (null), the convention label at 1.70. The label is 0.077 RMS from the true area (open quotient R^2 0.92, minimum / peak 0.67).
+  - *Heads* (against the true area: RMS median, open-quotient R^2, minimum / peak R^2; re-render misfit):
+
+    | Input | label-trained (D-225's L) | true-trained |
+    |---|---|---|
+    | K+T | 0.097, 0.63, 0.50; 8.02 dB | 0.092, **0.75**, 0.57; 7.31 dB |
+    | H seed 1 | 0.132, 0.23, 0.31; 8.96 | 0.124, 0.24, 0.32; 7.27 |
+    | H seed 2 | 0.124, 0.20, 0.28; 9.09 | 0.123, 0.26, 0.37; 7.51 |
+
+  - Paired RMS to the true area (true-trained minus label-trained, median and 95 %): K+T -0.001 [-0.005, +0.001]; H -0.005 [-0.008, -0.001] and +0.002 [-0.001, +0.005]. No head gets under the label's own 0.077.
+  - **Reading** (registered): **no input resolves towards the true area** by the RMS rule. By the rule, the alternative is a hand-built regular-member convention.
+  - *What the rule can and can't see*: the heads' own error against either target (0.09-0.13) is larger than the label's distance from the truth (0.077), so the RMS is dominated by what the heads get wrong regardless of target (D-226's template and ripple), and a change of target can move it little. The true-trained heads do move: away from the label (K+T 0.092 -> 0.111 to the label) more than towards the truth. On K+T the open quotient against the truth rises from 0.63 to 0.75, and the minimum / peak from 0.50 to 0.57; the lowest f0 third's RMS falls from 0.111 to 0.096. On H the gains are small (open quotient +0.01 / +0.06). So the training prior helps where the input carries the information (K+T), on the coarse descriptors. Whether it resolves the ambiguity in the fine shape can't be read until a head's own error is well under 0.077. The misfit at the true pressure stays 7.3-7.5 dB, still dominated by the outputs' ripple (D-226 check iii).
