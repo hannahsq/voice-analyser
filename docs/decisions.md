@@ -9444,3 +9444,33 @@ does the heads' training lose what the inputs carry? D-227's loss normalises eac
     - With all four sets the head on the trunk comes close to the oracle-input head (K+T + flow cycle, 0.055), without knowing the tract. Its closing rate (0.47) and closing timing (0.023 cycles) equal the oracle head's; the open quotient (0.78-0.81 against 0.86) and the minimum (0.61-0.65 against 0.69) remain short. The closure, which D-228 to D-230 couldn't get from the loss, comes from the input's phase.
     - Without the trunk, M + PD (0.073, open quotient 0.82) is better than H + PD on both seeds (by 0.004-0.005 RMS, +0.05-0.08 open quotient). The trunk's features cost the pulse head something against the plain harmonic magnitudes, as in D-231's ridge probes.
   - *Caveats*: stationary synthetic clips with the true f0, which the phase features use; one training run per arm and trunk, with the second seeds as the floor.
+
+## D-233: Does the phase's gain survive the analyser's own f0?
+
+- *Registered* 2026-12-11, the first of D-232's open questions, at Hannah's request.
+- *Seen beforehand*: D-223 to D-232 and their reports; the roadmap item on phase in the trunk's input; two feasibility checks, not a record; and a smoke test of the CPU steps (features on 40 clips, one epoch per head, 12 evaluation clips; numbers not a record). The data step's GPU pass ran first (its output is this entry's data; the frames' mean h equals the cached H exactly on every clip).
+  - (i) *The estimate's error* (`scripts/analysis/d233_err_feas.py`): median |error| 1.3-1.4 cents (about 0.15 Hz), 90th percentile 3.3-3.5, 99th 5.4-5.7; none beyond 1 %; no bias; similar in every f0 band (0.09-0.11 Hz at 80-140 Hz, 0.25-0.29 Hz above 265 Hz); both trunks alike.
+  - (ii) *PD's sensitivity* (`scripts/analysis/d233_sens_feas.py`; 300 training clips; PD at the true f0 equals D-231's exactly): at the trunks' estimates, PD moves by a median 0.25-0.26 RMS, about half its between-clip spread (0.55). At +0.1 % (1.7 cents) it moves by 0.26, at 0.3 % by 0.50, at 1 % by 0.58, as far as a different clip's. So the estimate's error is right at the window's tolerance, and the effect could be anything from small to most of the gain; the outcome isn't foregone.
+- *Why*: every phase feature in D-231 and D-232 used the clips' true f0: the harmonics are measured at k f0 over D-223's 0.55 s window, ST's frames sit at fixed fractions of the true period, and CC's frames are centred a whole number of true periods apart. A real analysis has only an estimate. The features are sensitive to it by construction. Over the window, harmonic k drifts k x df x 0.55 cycles in phase, so an error of 1 Hz moves the 20th harmonic's phase about 11 cycles and averages it away. If the gain only holds at the true f0, it doesn't reach the analyser as built.
+- **Unchanged from D-232**: the clips and split; the targets; the head and its training; the trunks (B+I seeds 1 and 2) and their features H; the measures, bootstrap and thresholds. Unchanged from D-231: every phase feature's definition and its analysis window, and the cepstrum's closure lag (+0.097 cycles, D-231's training value).
+- **The one change**: each clip's f0 is the analyser's own estimate. It is the median of the trunk's f0 output over the frames H averages (voiced and sonorant, inside D-223's inversion window, the same audio and fade as D-224). Each trunk's features get its own f0. Training and evaluation clips both use the estimate, as a shipped head would.
+- **Data step** (GPU, done as feasibility check (i), 3 minutes): one pass of each trunk over the 7,500 clips, keeping per-frame f0 and the median. Then the phase features are recomputed with it (CPU): the harmonics (`P.harm_db`'s measurement at the estimated k f0), M's magnitudes, RPS, PD, ST and CC.
+- **Arms** (on each H seed; heads as D-232's):
+  - *PDe*: H + PD from the estimated f0;
+  - *ALLe*: H + all four sets from the estimated f0;
+  - *PDe2*: PDe with the second initialisation seed (its floor).
+  
+  They are compared with D-232's A (H alone), PD and ALL (true f0), whose heads are reused.
+- **Measures**: D-232's. Also, reported:
+  - the estimate's error against the true f0 (median and 90th percentile of |error| in cents, and the share of clips beyond 1 %, by f0 band);
+  - the share of D-232's gain kept, (A - PDe) / (A - PD) in RMS and in open-quotient R^2;
+  - PDe's RMS change by f0-error tercile.
+- **Reading**:
+  - The gain *survives* if PDe still helps against A by D-232's rule (thresholds from D-232's A2 seed gaps) on both seeds.
+  - It is *kept* if PDe is no more than max(0.005, twice |PDe2 - PDe|) worse than PD in RMS, and no more than 0.05 lower in open-quotient R^2, on both seeds. ALLe is read the same way, against A and against ALL.
+  - Survives and kept: f0 estimation isn't a limit on these clips. The next step is moving f0 and real voices.
+  - Survives, not kept: the gain is real but sensitive to the f0 estimate. Before real voices, the framing should change to short, period-synchronous windows, which tolerate a small f0 error because a few periods drift little. That is the framing a per-frame trunk would use anyway.
+  - Doesn't survive: the features only work with the true f0, and the trunk item waits on a robust framing.
+- *Leaves out*: short-window framing (the follow-up if not kept); the oracle references; training on true f0 and testing on the estimate; moving f0, real voices; v3.1's f0 (the B+I trunks are the ones H comes from).
+- *Cost*: the GPU pass is done (3 minutes); features about 5 minutes on the CPU, six heads a few minutes each, scoring a minute. About 15 minutes in all.
+- *Script and chain*: `scripts/analysis/d233_estimated_f0.py`, `scripts/analysis/chains/d233.sh`; report `reports/analysis/d233/`.
