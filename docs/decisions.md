@@ -9282,3 +9282,23 @@ does the heads' training lose what the inputs carry? D-227's loss normalises eac
   - Reported: K+T's Apc against D-228's PCmae (the flow cycle added to MAE) is -0.008 [-0.011, -0.005], with open quotient +0.09. That makes K+T + flow, PCA output and MAE the best head so far: 0.055 RMS, open quotient 0.86, minimum / peak 0.69, mean level 0.84. Af against Apc: +0.003 on K+T and H seed 2, +0.001 on H seed 1.
   - **Reading** (registered): the derivative fit **helps neither the shape nor the closure**, on any input. The area fit stays.
   - *Why, probably*: D's closing rate falls further below the truth (ratio 0.81-0.88 against Af's 0.95-1.03), more than the seed gaps on H, borderline on K+T. The closing peak of the derivative is a short spike whose timing is uncertain given the input, and the pointwise median of spikes at uncertain times shrinks towards the slope elsewhere. The area's closure is a step, and the median of shifted steps stays a step (D-228's MAE gain). So MAE on the derivative undoes the advantage MAE has on the area. The registered alternative names the input's information as the closure's limit. This suggests the loss's treatment of timing uncertainty is part of it too, and a loss that aligns before comparing (the timing as its own output, or a shift-tolerant loss) would test that. The mean level as a separate output doesn't read better (0.81 against 0.82 on K+T).
+
+## D-230 (registered 2026-12-11, Hannah: "Could you try the shift tolerant loss?", offered after D-229's result; seen beforehand: D-223 to D-229 and their reports; a test of the soft-DTW code against a plain double loop (equal to 2e-15; `scratchpad/d230_sdtw_test.py`, not a record), in which a step shifted by 3 points costs 0.0002 with a band of 4 (MAE 0.047) and shifted by 12 costs 0.127 / 0.064 (bands 4 / 8; MAE 0.19); and a smoke test (1 epoch per arm, 12 clips; numbers not a record), after which the open-quotient guard below was added): does a loss that tolerates small timing errors let the head keep the closure sharp?
+- *Why*: D-229 found that MAE on the derivative shrinks the closing rate, probably because the pointwise median of a spike at uncertain timing shrinks it. Every head so far also underestimates the closing rate (D-229: ratio 0.81-1.08). If timing uncertainty given the input is what rounds the closure, a loss that lets a sharp closure land a few points early or late at little cost should keep it sharper.
+- **Unchanged from D-229**: D-229's Apc in everything but the loss. That is the true-area targets, clips and split; the inputs (K+T with D-228's flow cycle; H seeds 1 and 2); the PCA output (8 components); the MLP trunk, optimiser, batches, batch order, at most 60 epochs, patience 8, relative improvement 1e-4.
+- **Arms**:
+  - *A*: D-229's Apc (MAE on the area), retrained here;
+  - *A2*: A with a second initialisation seed, the noise floor;
+  - *S4* and *S8*: as A, with the loss the soft-DTW divergence (sdtw(x, y) - (sdtw(x, x) + sdtw(y, y)) / 2) between the pulse and the target. Absolute-difference local costs, gamma 0.01, a Sakoe-Chiba band of +-4 or +-8 points (3 % or 6 % of the cycle; D-229's closure timing errors are 0.023-0.047), divided by 128.
+- **Measures**: D-229's, against the true area: RMS; R^2 of the open quotient, minimum / peak, mean level and log peak closing rate; closing timing error; closing-rate ratio. The re-render misfit at the true pressure and peak is reported.
+- **Reading**: S4 or S8 *helps the closure* if, against A, all of these hold:
+  - the log closing-rate R^2 rises by at least max(0.05, twice |A2 - A|'s change in it);
+  - the bootstrap 95 % interval of the rise (1,000 resamples of clips) is above 0;
+  - the median RMS is no more than 0.005 worse;
+  - the open-quotient R^2 is no more than 0.05 lower.
+  H must pass on both seeds. Reported as well: the closing-rate ratio and timing error, which say whether a gain comes with timing traded away.
+  - Helps: timing uncertainty was rounding the closure, and a shift-tolerant loss is the way to train the pulse's closure.
+  - Doesn't: the closure is limited by the input's information, not the loss's handling of timing.
+- *Leaves out*: other gammas and bands; a learned closure time; a combination with MAE; the harmonic-balance losses; real voices.
+- *Cost*: the soft-DTW arms take about 50 s per epoch (six in parallel), up to about an hour; the MAE arms seconds; scoring about 10 minutes.
+- *Script and chain*: `scripts/analysis/d230_shift_tolerant_head.py`, `scripts/analysis/chains/d230.sh`; report `reports/analysis/d230/`.
