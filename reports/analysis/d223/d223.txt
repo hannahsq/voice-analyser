@@ -1,0 +1,39 @@
+D-223 (A2): the area-pulse probe. Training clips 6000 (seed 5223), 405 without a valid member; evaluation clips 1500 (seed 5224), 116 without.
+Misfit: RMS over harmonics below 5 kHz of the dB difference from the clip's audio, gain matched, 0.3-0.85 s; medians over the evaluation clips, a failed re-render or missing estimate counted as the worst.
+
+Floor (the 128-point label re-rendered): median 0.43 dB (95 % [0.38891481733475586, 0.4853753028006021]); 90th 2.62
+Null (the training labels' mean pulse): median 5.04 dB (95 % [4.895838315289069, 5.181983220527867]); 90th 8.39
+Bar (halfway): 2.74 dB
+Reported: the label projected onto the same components re-renders at median 2.84 dB, 90th 7.64
+
+bi1 (d211_bi_s1_b20k, decides): 6 epochs, 352513 training frames; 0 evaluation clips without frames, 0 failed re-renders
+  misfit median 7.25 dB (95 % [7.035638874928211, 7.420887901852858]), 90th 12.14; -0.48 of the way from the null to the floor (estimate projected onto the labels' 48 leading components; unprojected, reported: median 8.12, 90th 14.32)
+  R^2 open quotient 0.188, closing slope -0.001; does not read the pulse (misfit <= 2.74 and open quotient R^2 >= 0.6)
+  by band (median dB, estimate / floor / null): 0-1000 Hz 8.05 / 0.38 / 7.77; 1000-2500 Hz 6.31 / 0.28 / 3.60; 2500-5000 Hz 7.12 / 0.50 / 3.52
+  by family: Rosenberg (n 454) 7.63 / 0.44 / 6.00, OQ R^2 0.27; LF-derived (n 464) 6.51 / 0.36 / 3.31, OQ R^2 -0.39; CHIMERA (n 466) 7.81 / 0.51 / 5.59, OQ R^2 -1.44
+  by f0: 80-157 Hz (n 491) 9.33 / 1.70 / 5.15; 157-307 Hz (n 439) 6.95 / 0.41 / 5.13; 307-600 Hz (n 454) 5.60 / 0.10 / 4.93
+  by length: 10.0-13.3 cm (n 460) 7.14 / 0.41 / 4.97; 13.3-16.7 cm (n 450) 7.24 / 0.43 / 5.02; 16.7-20.0 cm (n 474) 7.36 / 0.47 / 5.16
+  label error (RMS over the 128 normalised points) against misfit: Spearman -0.01 (bands: 0.15, -0.11, -0.05); clips with a label error at most the median (0.170) but a misfit over the bar: 49.1 % of clips, 50.0 % of those over the bar
+  by f0: 80-157 Hz Spearman -0.01, small error / large misfit 49.7 %; 157-307 Hz Spearman -0.05, small error / large misfit 50.1 %; 307-600 Hz Spearman 0.05, small error / large misfit 47.6 %
+
+bi2 (d211_bi_s2_b20k, decides): 6 epochs, 352478 training frames; 0 evaluation clips without frames, 0 failed re-renders
+  misfit median 7.65 dB (95 % [7.490289545948753, 7.882110846558387]), 90th 12.35; -0.57 of the way from the null to the floor (estimate projected onto the labels' 48 leading components; unprojected, reported: median 8.69, 90th 14.55)
+  R^2 open quotient 0.149, closing slope 0.011; does not read the pulse (misfit <= 2.74 and open quotient R^2 >= 0.6)
+  by band (median dB, estimate / floor / null): 0-1000 Hz 8.43 / 0.38 / 7.77; 1000-2500 Hz 6.62 / 0.28 / 3.60; 2500-5000 Hz 7.46 / 0.50 / 3.52
+  by family: Rosenberg (n 454) 7.95 / 0.44 / 6.00, OQ R^2 0.32; LF-derived (n 464) 7.00 / 0.36 / 3.31, OQ R^2 -0.54; CHIMERA (n 466) 8.21 / 0.51 / 5.59, OQ R^2 -1.46
+  by f0: 80-157 Hz (n 491) 9.70 / 1.70 / 5.15; 157-307 Hz (n 439) 7.29 / 0.41 / 5.13; 307-600 Hz (n 454) 6.15 / 0.10 / 4.93
+  by length: 10.0-13.3 cm (n 460) 7.65 / 0.41 / 4.97; 13.3-16.7 cm (n 450) 7.85 / 0.43 / 5.02; 16.7-20.0 cm (n 474) 7.56 / 0.47 / 5.16
+  label error (RMS over the 128 normalised points) against misfit: Spearman -0.01 (bands: 0.15, -0.09, -0.06); clips with a label error at most the median (0.169) but a misfit over the bar: 49.3 % of clips, 49.9 % of those over the bar
+  by f0: 80-157 Hz Spearman 0.01, small error / large misfit 49.9 %; 157-307 Hz Spearman -0.05, small error / large misfit 51.9 %; 307-600 Hz Spearman 0.07, small error / large misfit 46.3 %
+
+v31 (d040_5b_s2_b20k, reported): 6 epochs, 352515 training frames; 0 evaluation clips without frames, 0 failed re-renders
+  misfit median 7.19 dB (95 % [7.028212905416939, 7.388303943187746]), 90th 12.24; -0.47 of the way from the null to the floor (estimate projected onto the labels' 48 leading components; unprojected, reported: median 8.26, 90th 14.53)
+  R^2 open quotient 0.180, closing slope -0.007; does not read the pulse (misfit <= 2.74 and open quotient R^2 >= 0.6)
+  by band (median dB, estimate / floor / null): 0-1000 Hz 8.08 / 0.38 / 7.77; 1000-2500 Hz 6.06 / 0.28 / 3.60; 2500-5000 Hz 7.23 / 0.50 / 3.52
+  by family: Rosenberg (n 454) 7.47 / 0.44 / 6.00, OQ R^2 0.22; LF-derived (n 464) 6.59 / 0.36 / 3.31, OQ R^2 -0.33; CHIMERA (n 466) 7.63 / 0.51 / 5.59, OQ R^2 -1.57
+  by f0: 80-157 Hz (n 491) 9.68 / 1.70 / 5.15; 157-307 Hz (n 439) 7.00 / 0.41 / 5.13; 307-600 Hz (n 454) 5.64 / 0.10 / 4.93
+  by length: 10.0-13.3 cm (n 460) 7.17 / 0.41 / 4.97; 13.3-16.7 cm (n 450) 7.22 / 0.43 / 5.02; 16.7-20.0 cm (n 474) 7.19 / 0.47 / 5.16
+  label error (RMS over the 128 normalised points) against misfit: Spearman 0.04 (bands: 0.17, -0.08, -0.01); clips with a label error at most the median (0.165) but a misfit over the bar: 49.1 % of clips, 49.7 % of those over the bar
+  by f0: 80-157 Hz Spearman 0.02, small error / large misfit 50.5 %; 157-307 Hz Spearman 0.03, small error / large misfit 52.4 %; 307-600 Hz Spearman 0.15, small error / large misfit 44.5 %
+
+RULE (B+I seeds 1 and 2): does NOT read the pulse -> A3 trains it with the trunk unfrozen, as a branch
