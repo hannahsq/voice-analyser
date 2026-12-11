@@ -1,0 +1,66 @@
+D-224: where the pulse goes missing. D-223's clips (evaluation 1384 valid of 1500); labels centred on their peak.
+Floor 0.43 dB, null (re-centred mean pulse) 9.80, bar 5.12; lower two f0 thirds (< 307 Hz): floor 0.93, null 9.54, bar 5.23
+Dropped clips (no valid member) by family: Rosenberg 179, LF-derived 137, CHIMERA 205; by f0 third: 80-157 Hz 88, 157-307 Hz 202, 307-600 Hz 231
+
+H_bi1: deciding probe mlp (held-out loss ridge 0.657 at penalty 10, MLP 0.518 after 32 epochs); 0 without input, 0 failed re-renders; controls: F1-F3 R^2 0.921, 0.935, 0.951, log f0 0.896 (pass)
+  misfit median 8.66 dB (95 % [8.49, 8.78]), 90th 12.54; open quotient R^2 0.293 (ridge 0.204, MLP 0.293), closing slope -0.003, speed quotient 0.049, gap 0.451; does not read the pulse
+  lower two f0 thirds: misfit 9.06, open quotient R^2 0.292 (does not read)
+  label error 0.109 (mirror-invariant 0.102); Spearman against misfit 0.03
+  misfit by band 10.24, 8.22, 7.99; by family 8.96, 7.88, 9.29; by f0 third 9.78, 8.47, 7.76; by length third 8.56, 8.62, 8.78
+
+H_bi2: deciding probe mlp (held-out loss ridge 0.604 at penalty 10, MLP 0.500 after 26 epochs); 0 without input, 0 failed re-renders; controls: F1-F3 R^2 0.932, 0.942, 0.963, log f0 0.910 (pass)
+  misfit median 8.52 dB (95 % [8.36, 8.67]), 90th 13.20; open quotient R^2 0.300 (ridge 0.245, MLP 0.300), closing slope 0.008, speed quotient -0.033, gap 0.518; does not read the pulse
+  lower two f0 thirds: misfit 9.05, open quotient R^2 0.295 (does not read)
+  label error 0.104 (mirror-invariant 0.096); Spearman against misfit 0.04
+  misfit by band 9.78, 8.01, 7.93; by family 8.83, 7.73, 9.06; by f0 third 9.92, 8.10, 7.47; by length third 8.21, 8.62, 8.63
+
+V: deciding probe mlp (held-out loss ridge 0.663 at penalty 100, MLP 0.459 after 28 epochs); 0 without input, 0 failed re-renders; controls: F1-F3 R^2 0.924, 0.892, 0.894, log f0 0.990 (pass)
+  misfit median 8.42 dB (95 % [8.27, 8.57]), 90th 13.27; open quotient R^2 0.502 (ridge 0.198, MLP 0.502), closing slope 0.012, speed quotient 0.135, gap 0.439; does not read the pulse
+  lower two f0 thirds: misfit 8.94, open quotient R^2 0.648 (does not read)
+  label error 0.106 (mirror-invariant 0.101); Spearman against misfit -0.04
+  misfit by band 9.11, 7.97, 7.94; by family 8.86, 7.67, 9.06; by f0 third 9.80, 8.01, 7.31; by length third 8.17, 8.45, 8.62
+
+K: deciding probe mlp (held-out loss ridge 0.647 at penalty 10, MLP 0.456 after 31 epochs); 0 without input, 0 failed re-renders; controls: F1-F3 R^2 0.855, 0.788, 0.722, log f0 0.995 (FAIL: broken)
+  misfit median 8.36 dB (95 % [8.24, 8.55]), 90th 12.31; open quotient R^2 0.574 (ridge 0.311, MLP 0.574), closing slope 0.015, speed quotient 0.192, gap 0.441; does not read the pulse
+  lower two f0 thirds: misfit 8.55, open quotient R^2 0.716 (does not read)
+  label error 0.101 (mirror-invariant 0.094); Spearman against misfit 0.12
+  misfit by band 9.72, 7.76, 7.88; by family 9.05, 7.35, 8.87; by f0 third 9.44, 7.77, 8.11; by length third 8.29, 8.46, 8.39
+
+VT: deciding probe mlp (held-out loss ridge 0.496 at penalty 100, MLP 0.374 after 30 epochs); 0 without input, 0 failed re-renders; controls: F1-F3 R^2 0.993, 0.993, 0.992, log f0 0.987 (pass)
+  misfit median 8.01 dB (95 % [7.84, 8.13]), 90th 12.47; open quotient R^2 0.573 (ridge 0.315, MLP 0.573), closing slope -0.002, speed quotient 0.190, gap 0.625; does not read the pulse
+  lower two f0 thirds: misfit 8.48, open quotient R^2 0.673 (does not read)
+  label error 0.088 (mirror-invariant 0.084); Spearman against misfit -0.05
+  misfit by band 8.34, 7.72, 7.71; by family 8.37, 7.07, 8.61; by f0 third 9.32, 7.61, 7.11; by length third 7.89, 7.98, 8.13
+
+KT: deciding probe mlp (held-out loss ridge 0.410 at penalty 100, MLP 0.355 after 45 epochs); 0 without input, 0 failed re-renders; controls: F1-F3 R^2 0.975, 0.972, 0.980, log f0 0.994 (pass)
+  misfit median 8.12 dB (95 % [7.95, 8.22]), 90th 11.89; open quotient R^2 0.742 (ridge 0.737, MLP 0.742), closing slope -0.023, speed quotient 0.272, gap 0.507; does not read the pulse
+  lower two f0 thirds: misfit 8.33, open quotient R^2 0.809 (does not read)
+  label error 0.089 (mirror-invariant 0.085); Spearman against misfit 0.12
+  misfit by band 8.97, 7.49, 7.68; by family 8.78, 6.94, 8.54; by f0 third 8.93, 7.84, 7.60; by length third 7.99, 8.12, 8.15
+
+Haug_bi1: deciding probe mlp (held-out loss ridge 0.737 at penalty 10, MLP 0.688 after 17 epochs); 0 without input, 0 failed re-renders; controls: F1-F3 R^2 0.867, 0.867, 0.862, log f0 0.842 (pass)
+  misfit median 8.93 dB (95 % [8.8, 9.12]), 90th 13.49; open quotient R^2 0.169 (ridge 0.122, MLP 0.169), closing slope 0.006, speed quotient 0.020, gap 0.253; does not read the pulse
+  lower two f0 thirds: misfit 9.64, open quotient R^2 0.166 (does not read)
+  label error 0.131 (mirror-invariant 0.122); Spearman against misfit -0.05
+  misfit by band 10.48, 8.56, 8.33; by family 8.95, 8.28, 9.76; by f0 third 10.55, 8.83, 7.66; by length third 8.83, 8.89, 9.12
+
+Haug_bi2: deciding probe mlp (held-out loss ridge 0.730 at penalty 100, MLP 0.660 after 24 epochs); 0 without input, 0 failed re-renders; controls: F1-F3 R^2 0.868, 0.878, 0.876, log f0 0.872 (pass)
+  misfit median 8.79 dB (95 % [8.65, 8.94]), 90th 13.20; open quotient R^2 0.155 (ridge 0.111, MLP 0.155), closing slope 0.002, speed quotient -0.068, gap 0.291; does not read the pulse
+  lower two f0 thirds: misfit 9.30, open quotient R^2 0.199 (does not read)
+  label error 0.124 (mirror-invariant 0.116); Spearman against misfit -0.00
+  misfit by band 9.96, 8.30, 8.21; by family 8.94, 8.02, 9.51; by f0 third 10.05, 8.78, 7.63; by length third 8.71, 8.87, 8.81
+
+Vaug: deciding probe mlp (held-out loss ridge 0.850 at penalty 1000, MLP 0.682 after 17 epochs); 0 without input, 0 failed re-renders; controls: F1-F3 R^2 0.773, 0.687, 0.610, log f0 0.937 (FAIL: broken)
+  misfit median 8.89 dB (95 % [8.67, 9.06]), 90th 14.11; open quotient R^2 0.255 (ridge 0.001, MLP 0.255), closing slope 0.011, speed quotient 0.078, gap 0.212; does not read the pulse
+  lower two f0 thirds: misfit 9.73, open quotient R^2 0.371 (does not read)
+  label error 0.131 (mirror-invariant 0.122); Spearman against misfit -0.03
+  misfit by band 9.77, 8.43, 8.36; by family 9.21, 8.01, 9.77; by f0 third 10.68, 8.67, 7.51; by length third 8.84, 8.81, 8.98
+
+H (seeds' mean): open quotient R^2 0.296, misfit 8.59; augmented 0.162, 8.86
+
+READING (registered; not exclusive):
+  (1) the channel destroys the cues (clean H reads more than augmented H): False
+  (2) the trunk discards the pulse (V or K reads more than H): False
+  (3) source-tract separation is the hard part (V+T or K+T reads more than both V and K): False
+  (4) the magnitude representation is the limit (K+T doesn't read the pulse): True
+  reads the pulse: H False, Haug False, V False, K False, VT False, KT False, Vaug False
