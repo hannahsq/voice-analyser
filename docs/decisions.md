@@ -9424,3 +9424,23 @@ does the heads' training lose what the inputs carry? D-227's loss normalises eac
 - *Leaves out*: other phase sets alone (ST, CC, RPS); reduced phase inputs (D-231's principal components); the trunk-input question; moving f0, estimated f0 and real voices; K+T arms (the flow cycle already carries what the phase would add).
 - *Cost*: CPU only. Ten heads (5 arms on 2 seeds) plus M+PD, in parallel at about 2-3 minutes each; scoring about a minute; about 15 minutes in all.
 - *Script and chain*: `scripts/analysis/d232_phase_input_head.py`, `scripts/analysis/chains/d232.sh`; report `reports/analysis/d232/`.
+- *Result* (2026-12-11; `reports/analysis/d232/d232.{txt,json}`; 1,384 evaluation clips; A reproduces D-230's A exactly on both seeds):
+  - *Heads* (against the true area: RMS median; R^2 of open quotient, minimum / peak, mean level, log closing rate; closing timing error, cycles; closing-rate ratio):
+
+    | Input | A | A2 | PD | PD2 | ALL |
+    |---|---|---|---|---|---|
+    | H seed 1 | 0.112, 0.29, 0.34, 0.38, 0.16; 0.039; 0.86 | 0.112, 0.28, 0.36, 0.39, 0.15; 0.043; 0.86 | 0.081, 0.74, 0.47, 0.69, 0.40; 0.023; 0.96 | 0.085, 0.76, 0.44, 0.67, 0.34; 0.023; 0.89 | **0.065**, 0.78, 0.61, 0.80, 0.47; 0.023; 0.95 |
+    | H seed 2 | 0.107, 0.31, 0.42, 0.43, 0.20; 0.039; 0.87 | 0.110, 0.28, 0.39, 0.41, 0.15; 0.047; 0.84 | 0.078, 0.76, 0.51, 0.71, 0.40; 0.023; 0.94 | 0.083, 0.72, 0.48, 0.70, 0.38; 0.031; 0.92 | **0.060**, 0.81, 0.65, 0.80, 0.47; 0.023; 0.97 |
+
+    Reported: M+PD (no trunk) 0.073, 0.82, 0.54, 0.75, 0.44; 0.031; 0.92. K+T's best head (D-229's Apc, the oracle flow cycle as input) 0.055, 0.86, 0.69, 0.84, 0.47; 0.023; 0.94.
+  - Paired gains (RMS, open-quotient R^2, log closing-rate R^2), thresholds 0.005 RMS and 0.05 / 0.06 open quotient:
+    - PD vs A: seed 1 +0.024, +0.45, +0.24; seed 2 +0.021, +0.46, +0.20.
+    - ALL vs A: seed 1 +0.037, +0.49, +0.31; seed 2 +0.037, +0.50, +0.27.
+    - ALL vs PD: seed 1 +0.014, +0.04, +0.07; seed 2 +0.016, +0.04, +0.07.
+    - Every interval is above 0, except ALL vs PD's open quotient on seed 1.
+  - **Reading** (registered): phase distortion **helps the head** on both seeds, all four sets **help**, and all four **help beyond phase distortion** (on RMS; the open quotient's gain is under the threshold).
+  - *What it shows*:
+    - The heads use the phase better than the ridge did. H + PD goes from ridge 0.100-0.102 to head 0.078-0.081; H + ALL from 0.082 to 0.060-0.065.
+    - With all four sets the head on the trunk comes close to the oracle-input head (K+T + flow cycle, 0.055), without knowing the tract. Its closing rate (0.47) and closing timing (0.023 cycles) equal the oracle head's; the open quotient (0.78-0.81 against 0.86) and the minimum (0.61-0.65 against 0.69) remain short. The closure, which D-228 to D-230 couldn't get from the loss, comes from the input's phase.
+    - Without the trunk, M + PD (0.073, open quotient 0.82) is better than H + PD on both seeds (by 0.004-0.005 RMS, +0.05-0.08 open quotient). The trunk's features cost the pulse head something against the plain harmonic magnitudes, as in D-231's ridge probes.
+  - *Caveats*: stationary synthetic clips with the true f0, which the phase features use; one training run per arm and trunk, with the second seeds as the floor.

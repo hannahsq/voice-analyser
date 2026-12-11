@@ -1,0 +1,47 @@
+D-232: D-229's best head (PCA output, MAE) on H with D-231's phase features. Evaluation clips 1384 of 1384.
+Against the true area: RMS (median); R^2 of open quotient, minimum / peak, mean level, log peak closing rate; closing timing error (median, cycles); closing-rate ratio (median); re-render misfit at the true pressure and peak (reported); [inputs, epochs]
+
+H_bi1_A: RMS 0.1117; R^2 OQ 0.287, min 0.343, level 0.378, closing rate 0.161; timing 0.039; rate ratio 0.86; misfit 7.88 dB [128, 48]
+H_bi1_A2: RMS 0.1118; R^2 OQ 0.279, min 0.358, level 0.391, closing rate 0.151; timing 0.043; rate ratio 0.86; misfit 8.03 dB [128, 32]
+H_bi1_PD: RMS 0.0811; R^2 OQ 0.737, min 0.472, level 0.687, closing rate 0.403; timing 0.023; rate ratio 0.96; misfit 6.45 dB [250, 32]
+H_bi1_PD2: RMS 0.0851; R^2 OQ 0.759, min 0.440, level 0.670, closing rate 0.337; timing 0.023; rate ratio 0.89; misfit 7.37 dB [250, 20]
+H_bi1_ALL: RMS 0.0645; R^2 OQ 0.781, min 0.611, level 0.795, closing rate 0.469; timing 0.023; rate ratio 0.95; misfit 6.82 dB [1007, 17]
+H_bi2_A: RMS 0.1065; R^2 OQ 0.306, min 0.417, level 0.431, closing rate 0.195; timing 0.039; rate ratio 0.87; misfit 7.30 dB [128, 41]
+H_bi2_A2: RMS 0.1098; R^2 OQ 0.276, min 0.391, level 0.407, closing rate 0.152; timing 0.047; rate ratio 0.84; misfit 7.44 dB [128, 37]
+H_bi2_PD: RMS 0.0783; R^2 OQ 0.763, min 0.514, level 0.713, closing rate 0.397; timing 0.023; rate ratio 0.94; misfit 6.49 dB [250, 32]
+H_bi2_PD2: RMS 0.0828; R^2 OQ 0.718, min 0.482, level 0.699, closing rate 0.380; timing 0.031; rate ratio 0.92; misfit 6.68 dB [250, 32]
+H_bi2_ALL: RMS 0.0601; R^2 OQ 0.808, min 0.645, level 0.798, closing rate 0.470; timing 0.023; rate ratio 0.97; misfit 6.30 dB [1007, 30]
+M_M_PD: RMS 0.0733; R^2 OQ 0.817, min 0.540, level 0.748, closing rate 0.436; timing 0.031; rate ratio 0.92; misfit 7.18 dB [185, 40]
+H_bi1_d230_A: RMS 0.1117; R^2 OQ 0.287, min 0.343, level 0.378, closing rate 0.161; timing 0.039; rate ratio 0.86
+H_bi2_d230_A: RMS 0.1065; R^2 OQ 0.306, min 0.417, level 0.431, closing rate 0.195; timing 0.039; rate ratio 0.87
+KT_d229_Apc: RMS 0.0554; R^2 OQ 0.859, min 0.685, level 0.842, closing rate 0.468; timing 0.023; rate ratio 0.94
+
+D-231's ridge probes on the same inputs (RMS; R^2 OQ, closing rate), for comparison:
+  H_bi1 alone: 0.1347; 0.155, -0.040
+  H_bi1 PD: 0.1020; 0.654, 0.221
+  H_bi1 ALL: 0.0817; 0.741, 0.316
+  H_bi2 alone: 0.1275; 0.186, -0.011
+  H_bi2 PD: 0.1004; 0.682, 0.267
+  H_bi2 ALL: 0.0818; 0.733, 0.323
+  M PD: 0.0983; 0.723, 0.266
+
+Paired gains (RMS: base - test, median [95 %]; R^2 OQ and log closing rate: test - base [95 %]); thresholds; passes on; helps
+  H_bi1: A2 vs A (floor): RMS +0.0010 [-0.0008, +0.0027]; OQ -0.008 [-0.042, +0.022]; close -0.010 [-0.040, +0.020]
+  H_bi1: PD2 vs PD (floor): RMS -0.0009 [-0.0030, +0.0011]; OQ +0.022 [-0.003, +0.048]; close -0.066 [-0.086, -0.047]
+  H_bi1: PD vs A: RMS +0.0236 [+0.0196, +0.0279]; OQ +0.450 [+0.392, +0.500]; close +0.242 [+0.186, +0.300]; thresholds 0.0050 / 0.050; rms,oq; True
+  H_bi1: ALL vs A: RMS +0.0373 [+0.0330, +0.0443]; OQ +0.494 [+0.434, +0.557]; close +0.308 [+0.248, +0.379]; thresholds 0.0050 / 0.050; rms,oq; True
+  H_bi1: ALL vs PD: RMS +0.0140 [+0.0104, +0.0171]; OQ +0.044 [-0.003, +0.089]; close +0.066 [+0.040, +0.094]; thresholds 0.0050 / 0.050; rms; True
+  H_bi1: M_PD vs PD (reported): RMS +0.0047 [+0.0021, +0.0072]; OQ +0.080 [+0.049, +0.121]; close +0.033 [+0.008, +0.060]
+  H_bi1: A vs D-230's A (reproduction): RMS +0.0000 [+0.0000, +0.0000]; OQ +0.000 [+0.000, +0.000]; close +0.000 [+0.000, +0.000]
+  H_bi2: A2 vs A (floor): RMS -0.0006 [-0.0040, +0.0013]; OQ -0.030 [-0.061, -0.003]; close -0.043 [-0.070, -0.018]
+  H_bi2: PD2 vs PD (floor): RMS -0.0015 [-0.0033, +0.0000]; OQ -0.045 [-0.083, -0.012]; close -0.017 [-0.033, +0.001]
+  H_bi2: PD vs A: RMS +0.0211 [+0.0159, +0.0256]; OQ +0.458 [+0.409, +0.512]; close +0.201 [+0.143, +0.267]; thresholds 0.0050 / 0.060; rms,oq; True
+  H_bi2: ALL vs A: RMS +0.0370 [+0.0337, +0.0422]; OQ +0.502 [+0.449, +0.560]; close +0.274 [+0.221, +0.340]; thresholds 0.0050 / 0.060; rms,oq; True
+  H_bi2: ALL vs PD: RMS +0.0156 [+0.0129, +0.0186]; OQ +0.044 [+0.004, +0.083]; close +0.073 [+0.041, +0.107]; thresholds 0.0050 / 0.090; rms; True
+  H_bi2: M_PD vs PD (reported): RMS +0.0042 [+0.0011, +0.0065]; OQ +0.054 [+0.023, +0.088]; close +0.040 [+0.012, +0.066]
+  H_bi2: A vs D-230's A (reproduction): RMS +0.0000 [+0.0000, +0.0000]; OQ +0.000 [+0.000, +0.000]; close +0.000 [+0.000, +0.000]
+
+READING (registered): helps the head (both H seeds)
+  PD vs A: True
+  ALL vs A: True
+  ALL vs PD: True
