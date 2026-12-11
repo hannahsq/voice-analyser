@@ -9496,3 +9496,37 @@ does the heads' training lose what the inputs carry? D-227's loss normalises eac
     - The analyser's f0 is good (about 1.3 cents), but phase distortion over a 0.55 s window still loses a third of its gain to that error. The loss rises with the f0 error, as the feasibility check's drift estimate predicted.
     - All four sets together are much less sensitive. Their RMS is unchanged, perhaps because the short-time and cepstral sets work on one- and two-period frames. What they lose is mainly the open quotient and the closing timing (0.023 → 0.031 cycles on seed 1).
   - *Caveats*: stationary synthetic clips; heads trained and tested at the estimated f0, with one training run per arm and trunk and the second seeds as the floor. ALLe's failure is a single measure on a single seed, just over the limit.
+
+## D-234: Does reading the phase a few cycles at a time make it robust to the f0 estimate?
+
+- *Registered* 2026-12-12, D-233's registered follow-up (survives, not kept), at Hannah's request.
+- *Seen beforehand*: D-223 to D-233 and their reports; a smoke test of every step (features on 40 clips, one epoch per head, 12 evaluation clips; numbers not a record); and one feasibility check, not a record (`scripts/analysis/d234_feas.py`; 300 training clips, as D-233's check (ii)). Phase distortion (PD) was computed from short frames of N estimated periods (hop one period, inside D-223's measurement window), with each frame's phasors e^{j(phi_(k+1) - phi_k - phi_1)} averaged over the frames:
+
+  | Framing | PD's spread between clips | Distance from long-window PD at the true f0 | Moved at the trunks' estimates | at +0.3 % | at +1 % |
+  |---|---|---|---|---|---|
+  | D-231's window (0.55 s) | 0.55 | - | 0.26 (0.47 of spread) | 0.49 | 0.56 |
+  | N = 1 | 0.57 | 0.089 | 0.09 (0.16) | 0.13 | 0.15 |
+  | N = 2 | 0.56 | 0.049 | 0.06 (0.11) | 0.09 | 0.14 |
+  | N = 3 | 0.56 | 0.031 | 0.04 (0.07) | 0.06 | 0.14 |
+  | N = 4 | 0.56 | 0.024 | 0.03 (0.05) | 0.05 | 0.15 |
+  | N = 8 | 0.55 | 0.013 | 0.02 (0.04) | 0.05 | 0.21 |
+
+  - Short frames keep what the long window measures at the true f0 (from N = 3 they are within 0.03 of it, against a spread of 0.55). At the trunks' estimates they move about a tenth as much as the long window does. The per-frame phasors agree almost exactly from frame to frame (mean length 1.00), as expected on stationary synthetic clips.
+  - N = 4 is chosen here, on training clips: near the smallest movement at the estimates, and among the most tolerant of a 1 % error (0.15, against 0.21 at N = 8). A larger error is what moving f0 and real voices will bring.
+  - So the hypothesis can hold: on the measure D-233's loss came from, short frames remove most of the f0 sensitivity.
+- *Why*: in D-233 phase distortion kept only about two thirds of its RMS gain at the trunks' f0 (about 1.3 cents error), and the loss grew with the error. Over the 0.55 s window, harmonic k's phase drifts by k x df x 0.55 cycles. The phase of the window's average is unaffected by a linear drift (PD cancels a time shift), but the average's magnitude collapses once the drift passes about half a cycle. With 1.3 cents that happens above about 1.2 kHz, so the upper harmonics' phases become leakage and noise. Over four periods the drift is only k x (df / f0) x 4 cycles: at 1.3 cents and 5 kHz, 0.15 cycles for a 100 Hz voice and 0.04 for a 400 Hz one.
+- **Unchanged from D-233**: the clips and split; the targets; the head and its training; the trunks (B+I seeds 1 and 2), their features H and their f0 estimates (cache/d233); the harmonics' mask (k f0 below 5 kHz); PD's definition as a phase difference; the measures, bootstrap and thresholds.
+- **The one change**: PD is measured over short frames instead of the whole window. Frames are N = 4 estimated periods long (rectangular, so the harmonics stay orthogonal at the estimate), with a hop of one period, inside D-223's measurement window (0.3-0.85 s). Each frame's complex harmonics 1..K are taken at k times the estimated f0, then its PD phasors are formed and averaged over frames. The features are the average's real and imaginary parts: 122, as before, masked the same way. Training and evaluation clips both use the estimate, as in D-233.
+- **Arms** (on each H seed; heads as D-232's):
+  - *PDs*: H + short-frame PD at the estimated f0;
+  - *PDs2*: PDs with the second initialisation seed (its floor).
+
+  They are compared with D-232's A (H alone) and PD (true f0, long window), and with D-233's PDe (estimated f0, long window). All those heads are reused.
+- **Measures**: D-232's. Also, reported: the share of D-232's gain kept, (A - PDs) / (A - PD), in RMS and open-quotient R^2; PDs's RMS change against PD by f0-error tercile (D-233's edges); and the median distance of PDe's and PDs's features from D-232's PD (true f0, long window), against its between-clip spread.
+- **Reading** (both seeds):
+  - *Robust* if PDs is kept by D-233's rule: no more than max(0.005, twice |PDs2 - PDs|) worse than PD in RMS, and no more than 0.05 lower in open-quotient R^2. Then short frames fix the f0 sensitivity on these clips. The next step is the same framing for the other sets (ST's frame grid drifts across the window in the same way, which may explain ALLe's open-quotient and timing loss), then moving f0 and real voices.
+  - *Better but not robust* if PDs beats PDe by D-232's rule (thresholds from D-233's PDe2 gaps) but isn't kept. Then the framing helps and something else is still lost. The next step is training at the true f0 and testing at the estimate, to separate the features' noise from a train-test mismatch.
+  - *No better*: the loss isn't the window's drift. Look at the estimate's error on the clips where PDe lost most before going further.
+- *Leaves out*: RPS, ST, CC and ALL in the short framing (next, if robust); other N (chosen above on training clips); per-frame f0 (the clips are stationary, and the trunk's per-frame f0 is the natural follow-up with moving f0); weighting the frames' phasors by amplitude; moving f0, real voices.
+- *Cost*: CPU only. Features about 2 minutes in a pool, four heads a few minutes each in parallel, scoring and report a minute. About 10 minutes in all.
+- *Script and chain*: `scripts/analysis/d234_short_frames.py`, `scripts/analysis/chains/d234.sh`; report `reports/analysis/d234/`.
