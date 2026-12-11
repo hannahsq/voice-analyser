@@ -37,6 +37,7 @@ LAMBDAS = (0.1, 0.3, 1.0, 3.0)
 BAR_MED, BAR_P99 = 3.0, 30.0
 BAR_R2, BAR_AUC, BAR_CEIL, BAR_GAIN, BAR_KEEP = 0.20, 0.75, 0.10, 0.20, 0.02
 N_BOOT = 2000
+USE_E1 = os.environ.get("D220_USE_E1") == "1"  # D-221: the formant arm runs whatever E1's bar said
 HEAD_SEED = 218  # D-218's
 NULL_SEED = 220
 N_SEC = 44
@@ -521,7 +522,7 @@ def heads():
     lab_e = _ext(d218._labels(d218.D203, d218.N_EVAL), dict(np.load(CACHE / "labels_eval.npz")))
     tr_c, va_c = d218._split(lab)
     bar = json.load(open(CACHE / "emu_bar.json"))
-    emu = Emu(dev) if bar["passes"] else None
+    emu = Emu(dev) if (bar["passes"] or USE_E1) else None
     eval_ids = np.arange(len(lab_e["q1"]))
     for tk in TRUNKS:
         Xtr, Ytr, Ftr, _ = _frames(d218, "train", tk, tr_c, lab)
@@ -639,6 +640,12 @@ def report():
                                              f"validity agrees {bar[name][f'F{i}']['validity_agree']:.4f}" for i in range(1, 5)))
     Xd, _, nf, nb = _emu_load("train")
     L.append(f"  E1's draws: {len(Xd)} training, {nf} failed pole searches dropped ({nb} of them a non-positive pole)")
+    if USE_E1:
+        t = bar["D-203's true shapes"]
+        ok3 = all(t[f"F{i}"]["median"] <= BAR_MED and t[f"F{i}"]["p99"] <= BAR_P99 for i in range(1, 5))
+        L.append(f"D-221: the formant arm runs with E1 as trained; E1's bar on D-203's true shapes only: "
+                 + ("passes" if ok3 else "FAILS"))
+        res["E1_bar_eval_shapes"] = ok3
     L.append("")
 
     # evaluation clips (D-218's filter) and validation clips
@@ -659,12 +666,12 @@ def report():
     L.append("")
 
     H = {(tk, arm): dict(np.load(CACHE / f"head_{tk}_{arm}.npz")) for tk in TRUNKS
-         for arm in ["L", "null"] + ([f"LF{lam:g}" for lam in LAMBDAS] if bar["passes"] else [])}
+         for arm in ["L", "null"] + ([f"LF{lam:g}" for lam in LAMBDAS] if (bar["passes"] or USE_E1) else [])}
     ix = {t: i for i, t in enumerate(OUT_T)}
 
     # lambda on the early-stopping clips
     chosen = {}
-    if bar["passes"]:
+    if bar["passes"] or USE_E1:
         L.append("Lambda (early-stopping clips, C and U frames together): exact-pole error (mean over F1-F3 of medians, "
                  "against the closed poles) and q1 / q2 / pharynx R^2 against arm L's")
         for tk in TRUNKS:
@@ -809,11 +816,12 @@ def report():
     b_out = all(verdict_b[(tk, "C")] is not None and verdict_b[(tk, "C")]["holds"] for tk in DECIDE_SEEDS)
     res["outcome"] = {"a": a_out, "b": b_out}
     L.append("OUTCOME (both B+I seeds, C): (a) " + ", ".join(f"{k} {v}" for k, v in a_out.items()) +
-             f"; (b) formant gradients help: {'HOLDS' if b_out else 'does not hold' if bar['passes'] else 'not run (E1 failed its bar)'}")
+             f"; (b) formant gradients help: {'HOLDS' if b_out else 'does not hold' if (bar['passes'] or USE_E1) else 'not run (E1 failed its bar)'}")
     txt = "\n".join(L)
     print(txt)
-    (REP / "d220.txt").write_text(txt + "\n", encoding="utf-8")
-    json.dump({k: v for k, v in res.items()}, open(REP / "d220.json", "w"), indent=1, default=_plain)
+    stem = "d221" if USE_E1 else "d220"
+    (REP / f"{stem}.txt").write_text(txt + "\n", encoding="utf-8")
+    json.dump({k: v for k, v in res.items()}, open(REP / f"{stem}.json", "w"), indent=1, default=_plain)
 
 
 def torch_load_meta():
