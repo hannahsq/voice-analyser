@@ -1,0 +1,33 @@
+D-229: derivative + level against the area (MAE). Evaluation clips 1384.
+Against the true area: RMS (median); R^2 of open quotient, minimum / peak, mean level, log peak closing rate; closing timing error (median, cycles); closing-rate ratio (median); re-render misfit at the true pressure and peak (reported)
+
+KT_Apc: RMS 0.0554; R^2 OQ 0.859, min 0.685, level 0.842, closing rate 0.468; timing 0.023; rate ratio 0.94; misfit 6.25 dB
+KT_Af: RMS 0.0608; R^2 OQ 0.848, min 0.646, level 0.821, closing rate 0.488; timing 0.031; rate ratio 1.03; misfit 6.10 dB
+KT_Af2: RMS 0.0628; R^2 OQ 0.855, min 0.651, level 0.824, closing rate 0.429; timing 0.023; rate ratio 1.08; misfit 5.81 dB
+KT_D: RMS 0.0645; R^2 OQ 0.861, min 0.610, level 0.813, closing rate 0.417; timing 0.023; rate ratio 0.88; misfit 6.11 dB
+H_bi1_Apc: RMS 0.1117; R^2 OQ 0.287, min 0.343, level 0.378, closing rate 0.161; timing 0.039; rate ratio 0.86; misfit 7.88 dB
+H_bi1_Af: RMS 0.1122; R^2 OQ 0.306, min 0.380, level 0.410, closing rate 0.232; timing 0.047; rate ratio 0.95; misfit 6.72 dB
+H_bi1_Af2: RMS 0.1229; R^2 OQ 0.241, min 0.325, level 0.347, closing rate 0.218; timing 0.047; rate ratio 0.95; misfit 6.92 dB
+H_bi1_D: RMS 0.1180; R^2 OQ 0.243, min 0.278, level 0.356, closing rate 0.110; timing 0.047; rate ratio 0.84; misfit 8.32 dB
+H_bi2_Apc: RMS 0.1065; R^2 OQ 0.306, min 0.417, level 0.431, closing rate 0.195; timing 0.039; rate ratio 0.87; misfit 7.30 dB
+H_bi2_Af: RMS 0.1127; R^2 OQ 0.266, min 0.389, level 0.401, closing rate 0.228; timing 0.047; rate ratio 0.95; misfit 6.85 dB
+H_bi2_Af2: RMS 0.1119; R^2 OQ 0.317, min 0.407, level 0.442, closing rate 0.220; timing 0.047; rate ratio 0.94; misfit 6.77 dB
+H_bi2_D: RMS 0.1148; R^2 OQ 0.250, min 0.332, level 0.378, closing rate 0.099; timing 0.039; rate ratio 0.81; misfit 7.75 dB
+KT_d228_PCmae: RMS 0.0662; R^2 OQ 0.770, min 0.636, level 0.789, closing rate 0.445; timing 0.031; rate ratio 0.90 (D-228)
+KT_d228_PCflow: RMS 0.0699; R^2 OQ 0.844, min 0.623, level 0.811, closing rate 0.387; timing 0.031; rate ratio 0.85 (D-228)
+
+Paired RMS to the true area (median, 95 %), R^2 changes (open quotient; log closing rate, 95 %)
+  KT_seed: +0.0002 [-0.0013, +0.0015], dOQ +0.007, dclose -0.059 [-0.087, -0.030] (threshold 0.0050)
+  KT_D_vs_Af: +0.0030 [+0.0002, +0.0049], dOQ +0.013, dclose -0.070 [-0.100, -0.041] -> shape False, closure False
+  KT_Af_vs_Apc: +0.0031 [+0.0013, +0.0046], dOQ -0.011, dclose +0.020 [-0.011, +0.052]
+  H_bi1_seed: +0.0042 [+0.0020, +0.0060], dOQ -0.065, dclose -0.015 [-0.037, +0.007] (threshold 0.0084)
+  H_bi1_D_vs_Af: +0.0030 [-0.0001, +0.0058], dOQ -0.062, dclose -0.122 [-0.158, -0.088] -> shape False, closure False
+  H_bi1_Af_vs_Apc: +0.0005 [-0.0019, +0.0035], dOQ +0.019, dclose +0.071 [+0.040, +0.101]
+  H_bi2_seed: -0.0010 [-0.0035, +0.0009], dOQ +0.051, dclose -0.008 [-0.029, +0.014] (threshold 0.0050)
+  H_bi2_D_vs_Af: +0.0026 [-0.0005, +0.0054], dOQ -0.016, dclose -0.128 [-0.167, -0.095] -> shape False, closure False
+  H_bi2_Af_vs_Apc: +0.0039 [+0.0014, +0.0058], dOQ -0.040, dclose +0.032 [+0.005, +0.061]
+  KT_Apc_vs_d228_PCmae: -0.0082 [-0.0106, -0.0048], dOQ +0.089, dclose +0.022 [-0.002, +0.048]
+
+READING (registered): the derivative fit helps the shape / the closure
+  K+T: shape False, closure False
+  H (both seeds): shape False, closure False

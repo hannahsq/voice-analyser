@@ -9269,3 +9269,16 @@ does the heads' training lose what the inputs carry? D-227's loss normalises eac
 - *Leaves out*: the harmonic-balance losses; real voices; derivative weights other than k (MAE on the first difference); head seeds beyond Af2.
 - *Cost*: heads a few minutes (12, three inputs in parallel); scoring about 10 minutes.
 - *Script and chain*: `scripts/analysis/d229_derivative_head.py`, `scripts/analysis/chains/d229.sh`; report `reports/analysis/d229/`.
+- *Result* (2026-12-11; `reports/analysis/d229/d229.{txt,json}`):
+  - *Heads* (against the true area: RMS median; R^2 of open quotient, minimum / peak, mean level, log closing rate; closing-rate ratio):
+
+    | Input | Apc | Af | Af2 | D |
+    |---|---|---|---|---|
+    | K+T (+ flow) | **0.055**, 0.86, 0.69, 0.84, 0.47; 0.94 | 0.061, 0.85, 0.65, 0.82, 0.49; 1.03 | 0.063, 0.86, 0.65, 0.82, 0.43; 1.08 | 0.065, 0.86, 0.61, 0.81, 0.42; 0.88 |
+    | H seed 1 | 0.112, 0.29, 0.34, 0.38, 0.16; 0.86 | 0.112, 0.31, 0.38, 0.41, 0.23; 0.95 | 0.123, 0.24, 0.33, 0.35, 0.22; 0.95 | 0.118, 0.24, 0.28, 0.36, 0.11; 0.84 |
+    | H seed 2 | 0.107, 0.31, 0.42, 0.43, 0.20; 0.87 | 0.113, 0.27, 0.39, 0.40, 0.23; 0.95 | 0.112, 0.32, 0.41, 0.44, 0.22; 0.94 | 0.115, 0.25, 0.33, 0.38, 0.10; 0.81 |
+
+  - Paired, D - Af: RMS +0.003 on every input (K+T [+0.000, +0.005]). Log closing-rate R^2: K+T -0.070 [-0.100, -0.041], H -0.122 and -0.128. The seed gaps (Af2 - Af) are 0.0002 / 0.0042 / -0.0010 in RMS and -0.059 / -0.015 / -0.008 in closing rate.
+  - Reported: K+T's Apc against D-228's PCmae (the flow cycle added to MAE) is -0.008 [-0.011, -0.005], with open quotient +0.09. That makes K+T + flow, PCA output and MAE the best head so far: 0.055 RMS, open quotient 0.86, minimum / peak 0.69, mean level 0.84. Af against Apc: +0.003 on K+T and H seed 2, +0.001 on H seed 1.
+  - **Reading** (registered): the derivative fit **helps neither the shape nor the closure**, on any input. The area fit stays.
+  - *Why, probably*: D's closing rate falls further below the truth (ratio 0.81-0.88 against Af's 0.95-1.03), more than the seed gaps on H, borderline on K+T. The closing peak of the derivative is a short spike whose timing is uncertain given the input, and the pointwise median of spikes at uncertain times shrinks towards the slope elsewhere. The area's closure is a step, and the median of shifted steps stays a step (D-228's MAE gain). So MAE on the derivative undoes the advantage MAE has on the area. The registered alternative names the input's information as the closure's limit. This suggests the loss's treatment of timing uncertainty is part of it too, and a loss that aligns before comparing (the timing as its own output, or a shift-tolerant loss) would test that. The mean level as a separate output doesn't read better (0.81 against 0.82 on K+T).
