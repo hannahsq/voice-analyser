@@ -9388,3 +9388,8 @@ does the heads' training lose what the inputs carry? D-227's loss normalises eac
     - MPflow matches flow on every input. A minimum-phase tract is all the oracle needs, so the K+T rows' gap to the oracle is the ridge's inability to divide, not missing phase.
     - H alone is worse than the plain magnitudes M (0.128-0.135 against 0.122), and with ALL the two inputs are about level. The trunk contributes little to the pulse beyond what the harmonics carry.
   - *Caveats*: ridge probes, not heads; stationary synthetic clips with the true f0 (the harmonics, ST's frames and CC's closures all use it); ALL has about 1,000 features, though its shuffle floor is 0.
+  - *Dated note* (2026-12-11, after the result; Hannah asked whether the gains scale with feature count): a matched-dimension check (`scripts/analysis/d231_matched_k.py`; each set standardised and reduced to its first k training principal components before being added to the input). It qualifies "ALL reaches the oracle". On H seed 1, RMS / open-quotient R^2:
+    - PD at k = 8 is 0.108 / 0.61 (full set 0.102 / 0.65). It is the most compact set; RPS at k = 8 is 0.132 / 0.17 and needs about 64 components to reach its full value. So the purpose-built ranking holds at equal dimensions.
+    - ALL at k = 64 is 0.090 / 0.70, still ahead of PD from k = 16 on. Its full 0.082 / 0.74 uses about 880 features.
+    - The oracle flow cycle at k = 8 is already 0.082 / 0.70.
+    - The audio's phase carries the information, but far less compactly than the inverse-filtered cycle. Seed 2 and M show the same pattern. PCA keeps variance, not relevance, so the curves are if anything pessimistic for the large sets.
