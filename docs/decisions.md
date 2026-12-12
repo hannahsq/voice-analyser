@@ -9704,3 +9704,30 @@ does the heads' training lose what the inputs carry? D-227's loss normalises eac
     - The phase track is what carries the four sets through moving f0. On fast glides, the clip-median framing loses most of what the sets add over the trunk alone. With the trunk's own per-frame f0, the heads trained on stationary clips are as good on moving clips as on their twins.
     - Harmonic balance's quasi-steady error grows with slew but stays small: about 0.2 dB median at the fastest inflections, which are the frames A3's loss would see on lexical tone and fast sung intervals. A few frames and clips are off by several dB. A training loss could weight frames by slew if that matters on real voices.
   - *Caveats*: synthetic clips with the true tract fixed through each clip and no jitter, shimmer or source drift; clip-level heads, so the fast glide's frames are averaged with steady ones (the per-frame representation is tested only at the feature level, in the feasibility check); (B) uses the true cycle, so it tests the steady-state assumption, not training through it.
+
+## D-237: Do the phase heads learn to ignore a microphone's phase response when they're trained through one?
+
+*Status*: **registered 2026-12-12** (Hannah: "Could you try the synth retrain with the highpass channel augmentation?"), before anything below was run. Prompted by the pre-registration checks for the real-voice test (D-238, drafted, not registered; `scripts/analysis/d238_prereg.py channel`). Seen beforehand:
+- On 300 synthetic evaluation clips, a causal high-pass like a microphone's or preamp's shifts the phase heads' open quotient upward: by a median +0.01-0.02 at first order and 20 Hz, +0.04 at second order and 50 Hz (worst tenth 0.14-0.15) and +0.06 at second order and 80 Hz (worst tenth 0.21-0.23), with D-235's ALLs (PDs alike). That's as large as the heads' own error (about 0.07 RMS in open quotient). A zero-phase high-pass moves it by 0.00-0.01, so the shift is the filter's phase, carried by the phase sets' reference to the first harmonic.
+- The six heads (D-232's A, D-234's PDs, D-235's ALLs on both trunks), retrained by the unchanged recipe, reproduce their cached estimates to within 1e-9 (`cache/d238/heads`, weights saved).
+- D-238's EGG pilot on five healthy Saarbrücken dev speakers, including the heads' open quotient on them (five speakers, decides nothing).
+- A smoke test of this script on 40 clips (two epochs, not a record).
+
+Saarbrücken's recording chain's phase response is unknown, so the real-voice test can't be read while a plausible high-pass moves the estimate this much.
+
+- *Change (one thing)*: each training clip's audio passes one random causal Butterworth high-pass before the phase sets are read: none with probability 0.2, otherwise order 1 or 2 (equally likely) and a cutoff log-uniform over 10-150 Hz, seeded per clip (`[237, i, 0]`). The sets, framing and f0 are D-234 / D-235's (4-cycle frames at each trunk's estimated f0, D-233's pass). The trunk's pooled features H stay those of the unfiltered clip, so only the phase input changes. The heads are D-232's recipe, unchanged.
+- *Arms* (both trunks, H_bi1 and H_bi2): aug_PD (H + PD), aug_ALL (H + the four sets), aug_ALL2 (aug_ALL with the second initialisation seed, the floor). Compared with the current heads cur_PD and cur_ALL (D-234's PDs and D-235's ALLs, as retrained in `cache/d238/heads`).
+- *Evaluation*: D-223's evaluation clips with a valid draw and both trunks' f0 estimates (D-233). Every head is evaluated under three conditions:
+  - *clean*: D-234 / D-235's cached sets;
+  - *rand*: each clip through one random filter from the training distribution, seeded separately (`[237, i, 1]`);
+  - *a fixed grid*: first and second order at 20, 50 and 80 Hz, plus a zero-phase first-order 80 Hz control.
+- *Measures*: D-232's against the true area: cycle RMS (median), R² of the open quotient and of the log closing rate, closing timing; and the open quotient's shift from the clean input (median, median absolute, 90th percentile of the absolute shift).
+- *Rule* (each trunk; both for the reading):
+  - **Robust**: on *rand*, aug_ALL's paired median RMS gain over cur_ALL is above zero with its bootstrap interval (1,000 resamples over clips) clear of zero, *and* its median |OQ shift| at second order, 50 Hz is at most half cur_ALL's.
+  - **Kept on clean audio** (D-233's rule): aug_ALL's clean RMS is no more than max(0.005, 2 × |seed gap|) worse than cur_ALL's, the seed gap being aug_ALL2 against aug_ALL on clean clips, and its R² of the open quotient drops by no more than 0.05.
+- *Reading*:
+  - Robust and kept: D-238 uses the augmented heads (the current ones reported beside them), and the phase input's design includes the augmentation.
+  - Robust, not kept: the augmentation costs accuracy on clean audio; the trade-off goes to Hannah, with a narrower range as a candidate.
+  - Not robust: the heads can't learn to discount the filter from these sets; the next step is phase sets that don't hinge on the first harmonic's phase (e.g. measured against a higher harmonic, or with the lowest harmonics left out).
+- *Caveats*: synthetic clips; H is held unfiltered (on real audio the trunk hears the filter too); one random filter per training clip; Butterworth high-passes stand in for a recording chain, which may also have low-pass and other phase distortions.
+- Script `scripts/analysis/d237_channel_aug.py`; chain `scripts/analysis/chains/d237.sh`; report `reports/analysis/d237/`. CPU only, about 15 minutes.
