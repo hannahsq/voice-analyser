@@ -170,9 +170,10 @@ flowchart TD
     A1["A1: area-pulse identifiability<br/>exact inversion of the coupled loop<br/>true tract (D-209, done: needs a convention), then S1's tract"]
     A2["A2: area-pulse probe<br/>dry run on B+I's frozen trunk (D-223 to D-236): shape read<br/>with the phase input; re-render limited by the output (D-240)<br/>still to do on T2's trunk; body-cover eval set"]
     PH["PH: phase in the trunk's input (D-231 to D-239, parked)<br/>synthetic: 4-cycle framing, moving f0, high-passes settled;<br/>real voices: reads OQ across speakers once polarity matched;<br/>next: polarity from audio, within-speaker sensitivity"]
-    A3["A3: area-pulse head + peak area re the epilarynx<br/>an output that carries the closure, trained on the<br/>re-rendered spectrum; tested on moving f0 (a training entry)"]
+    A3["A3: area-pulse head (D-243 to D-248, adopted)<br/>256-point cycle, phase input, shape + harmonic balance,<br/>AdamW/WSD 80 epochs, path-length penalty (KT);<br/>fresh draws 2.1-2.45 dB on moving f0; peak area still a convention"]
     R1["R1: render loop<br/>per-frame shapes → tube responses, area pulse,<br/>gain matched to the recording"]
-    E1["E1: evaluation<br/>synthetic round trip; identity resynthesis (D-026);<br/>realness probe (D-045, D-188; body-cover scored, D-214)"]
+    E1["E1: evaluation<br/>synthetic round trip passes (D-245); real sustained vowels<br/>transfer partly (D-246: 5.2-5.5 dB beyond floor vs 3.87):<br/>the tract prior lacks close and rounded vowels"]
+    TP["TP: tract prior covers close/rounded vowels<br/>/i/ and /u/ F1 too high by 100+ Hz (D-246 diagnosis);<br/>the tube reaches them outside the prior"]
     N1["N1: noise level<br/>the next mix's noise decision (D-194 vs D-201)"]
     G1["G1: nasal gate on the trunk (D-170 AUC 0.96)<br/>render non-nasal frames first"]
     G2["G2: nasal branch in the tube, or murmurs via KL<br/>(D-170: KL's murmurs too vowel-like)"]
@@ -190,6 +191,8 @@ flowchart TD
     PH --> A3
     PH -.-> T2
     S1 --> R1
+    TP --> H1
+    E1 -.-> TP
     A3 --> R1
     R1 --> E1
     N1 -.-> R1
@@ -202,7 +205,7 @@ flowchart TD
     classDef done fill:#dbe9fa,stroke:#257de0
     classDef tried fill:#fde6d9,stroke:#f47230
     classDef parked fill:#fdf0d0,stroke:#f2a600
-    class P1,A1,H1,S1,A2 done
+    class P1,A1,H1,S1,A2,A3 done
     class T2 tried
     class PH parked
     class N1,G1,G2,Z1,D1 side
@@ -211,6 +214,8 @@ flowchart TD
 Blue: done (A1's true-tract arm, its tracked-tract arm still to run; H1, S1 and A2 as exploratory dry runs on B+I's frozen trunk, to be redone on the adopted trunk). Orange: tried, not adopted (T2's first attempt, D-211). Yellow: parked with partial results (PH, the phase input: it came out of A2's dry run on B+I's frozen trunk, feeds A3's pulse head, and is an input change for the next teacher, the dashed edge to T2). Dashed: side branches; none blocks R1 for voiced oral vowels.
 
 - **Critical path**: T2 → H1 → S1 → A2 → A3 → R1, with the phase input (PH) between A2 and A3 for the pulse head. T2 is the bottleneck: the only full retrain on the path, and its first attempt didn't qualify. H1 and S1 have run on B+I's frozen trunk (below), so A2 can run there as a dry run too (not registered, Hannah 2026-12-11). **Testing whether resynthesis works (2026-12-12)** doesn't need T2: on the frozen trunk the tract is settled for synthetic moving-f0 clips (D-240 to D-242), so the short path is A3's pulse head, then R1's round trip with both estimates on moving-f0 clips (E1's synthetic leg), then real sustained vowels.
+- **E1's real-voice leg (D-246, 2026-12-13): transfers partly.** On 870 Saarbrücken healthy dev vowels, re-rendering with both estimates (KT's pulse, D-222's tract, nominal glottis) beats the mean pulse by 1.4-1.8 dB and the neutral tract by 5.4 dB, but sits 5.2-5.5 dB beyond the repeatability floor against a bar of 3.87. /a/ is about 3.8 dB beyond the floor; /i/ and /u/ fail because the tract head puts F1 100-130 Hz too high (and /u/'s F2 about 280 Hz too high). Those shapes are almost absent from the tract prior, though the tube can make them with q1, q2, minimum areas and constrictions outside it. **Next on the path (needs sign-off):** widen the tract sampler's prior to cover close and rounded vowels (TP), relabel and retrain the tract head, and rerun E1; T2 waits for that.
+- **A3 adopted (D-247, D-248, 2026-12-13)**: recipe KT, i.e. W1L's (AdamW 0.01, clipping 1.0, WSD peak 1e-3, 80 epochs, LS1) with the output normalised and an excess-path-length penalty (0.25), which removes the peak spikes and gains 0.17-0.21 dB (D-247; dropping the normalisation doesn't help). On 1,379 fresh evaluation draws it re-renders at 2.06-2.45 dB on every moving contour with open-quotient R^2 0.77-0.78, within 0.1 dB of the clips it was chosen on (D-248). Checkpoints in `runs/d247/ckpt/`. The glottis's level and the phase-aware loss (below) stay open for real voices.
 - **A3's pulse head as a dry run on B+I's frozen trunk (D-243, D-244, 2026-12-12)**: a direct 256-point cycle (D-243's screening: components and parametric pulses can't carry the closure), the phase input, and shape plus harmonic-balance spectrum losses (LS1). At a constant rate the two losses seemed to pull apart (D-243); with the teacher's recipe (AdamW, clipping, WSD) LS1 re-renders at 2.4-2.75 dB on moving f0 with open-quotient R^2 0.73-0.76, and at 80 epochs (3e-4 or 1e-4) it meets A3's bars on both trunks (2.2-2.65 dB, D-244 amendment 1; reported only, adoption needs an entry confirmed on fresh evaluation draws). What's left is the lowest f0 third. Still open for A3:
   - *the glottis's level*: every result used the clip's true glottis; at the nominal glottis the true pulse already costs about 1.3 dB, almost all of it the peak area (D-245's feasibility), so either pulse labels at the convention level (D-210) or a peak-area head;
   - *a phase-aware spectral loss* for real voices, where there's no true pulse for the shape term (`considering.md`, 2026-12-12; needs polarity from audio alone, D-238 and D-239, and the recording chain's phase, D-237);

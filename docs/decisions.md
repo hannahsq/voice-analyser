@@ -10264,6 +10264,29 @@ The budget curve (40 / 60 / 80 epochs: about 3.1 / 3.0 / 2.2 dB for KT) again sh
 
 *Cost*: CPU, about 30-45 minutes (870 recordings, about 15 renders each per trunk, plus the f0 refinement), after D-247.
 
+*Result* (2026-12-13, `reports/analysis/d246/d246.txt`; pulse heads D-247's KT; 870 recordings, 100 speakers; seed means per recording, medians, harmonics below 2.5 kHz):
+
+| | PP (both estimates) | MP (mean pulse) | PN (neutral tract) | null (other speaker) | PP beyond floor |
+|---|---|---|---|---|---|
+| bi1 | 6.23 | 8.13 | 12.89 | 7.77 | **5.50** [5.11, 5.84] |
+| bi2 | 5.86 | 8.21 | 12.74 | 7.55 | **5.16** [4.86, 5.53] |
+
+1. **The estimates explain the voice: yes.** PP − MP is −1.42 / −1.81 dB and PP − PN −5.40 / −5.47 dB, all intervals excluding zero. The polarity flip helps (unflipped 6.87 / 6.38) and the trunk's f0 beats the EGG's mean (7.14 / 6.84).
+2. **Within the bar: no.** 5.50 / 5.16 dB beyond the floor against 3.87.
+
+**Verdict: the round trip transfers partly.** The open quotient against the EGG's: Spearman 0.33 / 0.32 (reported).
+
+By vowel the misfit is 4.4-4.5 dB for /a/, 5.6-6.1 for /i/ and 9.8-10.0 for /u/; by recorded sex, women's recordings 5.1-5.3, men's 6.8-7.0.
+
+*Diagnosis* (exploratory, after the result; not registered; `scripts/analysis/d246_diag_tilt.py`, `d246_diag_formants.py`; every third kept recording, seed 243):
+- **Not mainly tilt.** Removing a per-recording linear tilt in log frequency lowers the median from 6.1 / 6.0 to 5.0 / 4.8 dB (median tilt +2 dB per octave, the re-render too bright); a quadratic, to 4.3 / 4.4.
+- **It's the tract's close vowels.** The mean error spectrum (mean removed) is flat within about ±3 dB for /a/, but for /i/ the re-render is 8 dB short below 250 Hz, and for /u/ 12-14 dB short below 500 Hz and 5-7 dB over at 1-1.5 kHz.
+- **The predicted tract's F1 (and /u/'s F2) is far too high**, against Praat's Burg formants on the same cuts (medians, men / women): /i/ F1 385 / 398 Hz against 275 / 322; /u/ F1 446 / 440 against 313 / 352, F2 1016 / 1025 against 733 / 772. /a/ is close (F1 623 against 620 for men; women's 737 against 817).
+- **Out of the prior.** In D-220's emulator draws, 10 % wider than the sampler in q1 and q2, F1 < 330 Hz with F2 < 850 Hz (a real /u/) occurs in 0.1 % of draws, and F1 < 300 Hz with F2 > 2 kHz (a close /i/) in 0.2 %. The tract head is being asked for shapes its training prior almost never produced.
+- **But the tube can make them** (`scripts/analysis/d246_diag_reach.py`: Nelder-Mead from 40 starts over q1, q2, length, pharynx ratio, area scale and one constriction). Each of the four targets (men's and women's /i/ and /u/ F1-F3) is matched to within 1 cent, but only outside the prior: q2 down to -3.4 to -3.5 for /u/ (tube's range starts at -2.69), q1 -5.6 for men's /i/ (range from -5.18), minimum areas 0.02-0.06 cm² (the prior rejects shapes under 0.1), and constrictions outside the sampled location or area ranges. Three formants under-determine nine parameters, so these shapes are existence proofs, not estimates.
+
+*Then*: E1 doesn't pass, so T2 waits (Hannah's instruction of 2026-12-13 made the next steps conditional on E1 passing). The next step on the path is the tract prior's coverage of close and rounded vowels (lip rounding and protrusion, narrower constrictions) in the sampler that labels the tract head, a synthesis change that needs Hannah's sign-off; then E1 rerun. The pulse leg isn't the limit here: on /a/ the round trip is 4.4 dB, about 3.8 beyond the floor (the bar is 3.87).
+
 ## D-248: Does the chosen pulse recipe hold up on evaluation clips nothing was chosen on?
 
 *Status*: **registered 2026-12-13**, after D-247's result and before any head was applied to these clips. D-247's stage 2, as its entry set out ("fresh evaluation draws ..., with new trunk and feature passes. The stage-1 choice's checkpoints are scored there with no retraining. A3's recipe is adopted if it meets A3's bars on the fresh draws"). Run autonomously overnight under Hannah's instruction of 2026-12-13 (keep working along the critical path to a phase-aware v3.2 candidate).

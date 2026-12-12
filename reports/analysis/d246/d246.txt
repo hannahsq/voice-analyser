@@ -1,0 +1,19 @@
+D-246: E1's real-voice leg (dry run) - Saarbrücken healthy dev sustained vowels, 870 recordings, 100 speakers; pulse heads: D-247 KT; median misfit (dB) along the refined f0 phase over P.MEAS, harmonics below 2.5 kHz (gain-matched there) unless marked.
+Repeatability floor (first half against second half): median 2.15 (q25 1.24, q75 3.64); all harmonics below 5 kHz 4.42
+
+bi1 (seed means per recording): PP 6.23; MP 8.13; PN 12.89; null 7.77; PP unflipped 6.87; PP at the EGG's mean f0 7.14
+   PP - MP -1.42 [-1.85, -1.12]; PP - PN -5.40 [-5.73, -4.99] (paired by recording, 95 % over speakers); PP beyond the floor, sqrt(PP^2 - floor^2), 5.50 [5.11, 5.84]
+   all harmonics below 5 kHz: PP 9.60, MP 9.29; PP by band 0-1 / 1-2.5 / 2.5-5 kHz 9.72 / 6.79 / 9.81
+   PP by vowel a 4.36, i 6.05, u 9.75; by pitch h 5.92, l 6.65, n 6.26; by recorded sex m 7.04, w 5.32
+bi2 (seed means per recording): PP 5.86; MP 8.21; PN 12.74; null 7.55; PP unflipped 6.38; PP at the EGG's mean f0 6.84
+   PP - MP -1.81 [-2.09, -1.42]; PP - PN -5.47 [-5.86, -5.15] (paired by recording, 95 % over speakers); PP beyond the floor, sqrt(PP^2 - floor^2), 5.16 [4.86, 5.53]
+   all harmonics below 5 kHz: PP 9.60, MP 9.42; PP by band 0-1 / 1-2.5 / 2.5-5 kHz 9.03 / 6.51 / 9.83
+   PP by vowel a 4.49, i 5.57, u 9.97; by pitch h 5.56, l 6.13, n 5.94; by recorded sex m 6.77, w 5.13
+
+bi1: pulse open quotient against the EGG's, Spearman 0.33 (n 847; reported)
+bi2: pulse open quotient against the EGG's, Spearman 0.32 (n 847; reported)
+
+Readings (both trunks):
+1. The estimates explain the voice (PP beats MP and PN by >= 0.3 dB, intervals excluding zero): True
+2. PP beyond the repeatability floor (in quadrature, median) at most 3.87 dB: False
+Verdict: the round trip transfers partly
