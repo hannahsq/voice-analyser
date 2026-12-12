@@ -9737,3 +9737,40 @@ Saarbrücken's recording chain's phase response is unknown, so the real-voice te
   - *The clean cost is near the initialisation noise*: aug_ALL2 (the second initialisation) differs from aug_ALL on clean clips by 0.0012 / 0.0025 RMS and by 0.013 / 0.068 in R² of the open quotient, as large as the R² drop that fails bi2; the two trunks' open-quotient changes point opposite ways. The RMS cost is consistent: +0.003 to +0.005 (5-9 %) on both trunks and both initialisations.
   - *Reported*: PD alone gains likewise but less (aug_PD on randomly filtered clips 0.098 / 0.096 RMS against 0.104 / 0.105). The zero-phase control moves no head by more than 0.008 (median).
   - *Caveats* as registered; in particular H stays unfiltered, so the trunk's own reaction to the filter is untested.
+- *Decision* (2026-12-12, after the result; Hannah): use the augmented heads, averaged over both initialisations, for the real-voice test (D-238), with the current heads reported beside them, and rethink the approach if that result is unclear.
+
+## D-238: Does the phase input read the open quotient of real voices?
+
+*Status*: **registered 2026-12-12**, before the test ran. Prompted by the roadmap's phase-input item: after D-233 to D-236 the 4-cycle phase input reads the pulse at the analyser's own f0, with f0 moving up to 50 semitones/s, but only on synthetic clips. Hannah chose healthy dev speakers only for now. After D-237 she chose to use the high-pass-augmented heads, averaged over both initialisations, with the current ones reported beside them, and to "rethink our approach if the result is unclear".
+
+Seen beforehand:
+- D-095's allocation (counts only) and Saarbrücken's file listing.
+- The pre-registration checks (`scripts/analysis/d238_prereg.py`, `d238_unpack.py`):
+  - *Unpacking*: the healthy dev persons' vowels only, into `C:\github\datasets\saarbruecken\healthy_dev`: 100 persons (50 women, 50 men), 103 recordings (three women recorded twice), 2,678 files, about 1 GB. Two dev persons also in a disorder group were left out (their stratum isn't healthy), as were the sentences and the free-text remarks. The files are Kay CSL (`.nsp` speech, `.egg` EGG, 50 kHz); the reader skips the header's timestamp, so recording dates never leave it.
+  - *Durations*: of the 927 vowel files at low, normal and high pitch, 288 are under 1 s (minimum 0.50 s, median 1.2 s). The heads were trained on 1 s clips, so shorter recordings are zero-padded (below).
+  - *EGG pilot* on five speakers (seeded, two women): about 100 accepted cycles per 0.55 s span; split-half r 1.00 (odd against even cycles, median difference 0.001); OQ_EGG median 0.53, between-speaker SD 0.09, within-speaker 0.05; 3 of 45 files under 20 cycles (one man's low-pitch vowels, irregular EGG).
+  - *End to end* on the same five: the trunks' f0 within a median 2.9-3.5 cents of the EGG's. The heads' open quotient against OQ_EGG, raw Spearman from -0.49 to +0.36, and with this entry's measures (the smoke run) mostly negative, within the five-speaker permutation null (95th percentile about 0.31-0.35).
+  - *Padding check* (30 recordings of at least 1 s, central second against a padded 0.65 s cut): open quotient r 0.97 for ALLs, 0.86-0.90 for PDs, 0.81-0.90 for the trunk-only head.
+  - *The channel's phase* on synthetic clips, which led to D-237: a microphone-like high-pass shifts the phase heads' open quotient by +0.02 to +0.07 (median). D-237's augmented heads halve that and keep it robust on filtered clips, at +0.003 to +0.005 RMS on clean ones.
+  - The current heads retrained by the unchanged recipe reproduce their cached estimates (to 3e-8), weights now saved (`cache/d238/heads`).
+
+- *Why EGG*: real voices have no true glottal area. The electroglottograph's contact signal gives each cycle's closure and opening (dEGG peak and trough, the bench's `eval/closed_phase.egg_instants`, D-019), so an open quotient per cycle: OQ_EGG = (next closure - opening) / period. dEGG-based OQ follows the flow-derived OQ in non-pathological phonation (Henrich, d'Alessandro, Doval & Castellengo 2004, JASA 115(3), DOI 10.1121/1.1646401). It isn't the area's OQ (our OQ counts the area above 10 % of its range, `oq128`), so the test is agreement in rank and in change beyond f0; the offset is reported, not tested.
+- *Data*: Saarbrücken dev, healthy adults (D-095 amendment 1), each person's first recording: /a/, /i/, /u/ at low, normal and high pitch, 900 files. Left out (counted): recordings under 0.6 s, and files with fewer than 20 accepted EGG cycles in the measured span.
+- *Clips*: as the pre-registration. A recording of at least 1 s gives its central second. A shorter one is faded in and out (20 ms), centred on the heads' measurement span (0.3-0.85 s) and zero-padded to 1 s. Resampled to 16 kHz, scaled to the synthetic evaluation clips' median RMS over the measured span. Both trunks (H_bi1, H_bi2) give per-frame f0, voicing and the pooled features H (D-236's pass); the four phase sets are read on each trunk's phase track (D-236). OQ_EGG is the median over cycles in the same span, shifted by the acoustic delay (`speech_lag`).
+- *Heads* (open quotient by `oq128` of the estimated cycle):
+  - deciding: **T**, D-232's trunk-only head, and **ALLs_aug**, D-235's four sets in the 4-cycle framing trained through D-237's random high-passes; each averaged over its two initialisations;
+  - reported: ALLs_cur (D-235's, averaged over two initialisations), PDs_aug and PDs_cur (one initialisation each).
+- *Measures* (each trunk; 95 % intervals from 2,000 bootstraps over speakers):
+  1. *Beyond f0*: partial Spearman of the head's OQ with OQ_EGG across recordings, with the ranks of log f0 (the EGG's) and sex regressed out.
+  2. *Within speaker*: the same on values centred on each speaker's mean, controlling centred log f0. This is the quantity the outcomes aim needs.
+  3. *Phase against trunk*: ALLs_aug - T in 1 and 2 (paired over the same bootstraps); also ALLs_cur - T, PDs_aug - T and ALLs_aug - ALLs_cur, reported.
+  - Reported: raw Spearman, mean OQ and its offset from OQ_EGG, means by sex and pitch, the raw Spearman of log f0 with OQ_EGG; OQ_EGG's split-half reliability (the ceiling); permutation nulls for ALLs_aug (1,000; OQ_EGG shuffled within sex × pitch × vowel for 1, within speaker for 2); a sensitivity rerun on recordings of at least 1 s (no padding).
+- *Rule* (both trunks):
+  - **Reads real voices**: ALLs_aug's measures 1 and 2 both above zero with their intervals clear of zero.
+  - **Phase helps on real voices**: ALLs_aug - T above zero with its interval clear of zero, in measure 1 or 2.
+- *Reading*:
+  - Both: the phase input carries to real voices; the item goes on to the per-frame representation and the formant heads' non-regression, then design.
+  - Reads, doesn't help: the trunk's own features already carry what transfers; the next step finds what differs on real audio.
+  - Doesn't read, or the trunks disagree (unclear): per Hannah, rethink the approach. Candidates: what differs between synthetic and real (jitter and shimmer, the recording chain beyond a high-pass, the trunk hearing the filter), the OQ definitions (area against contact), and phase sets that don't hinge on the first harmonic.
+- *Caveats*: one corpus and recording chain; OQ_EGG is a proxy with its own definition; clip-level heads trained on synthetic voices without jitter or shimmer; padded clips for a third of the files; dev only (semi-private confirms if this decides anything). PTDB-TUG's read speech and the disorder groups are left for later.
+- Script `scripts/analysis/d238_real_voice_oq.py` (with `d238_prereg.py`); chain `scripts/analysis/chains/d238.sh`; report `reports/analysis/d238/`. A few minutes on the GPU, the rest on the CPU.

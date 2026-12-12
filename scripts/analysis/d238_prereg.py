@@ -4,7 +4,8 @@ r"""D-238 pre-registration checks (draft entry; nothing here is the test).
                 reliability, its spread within and between speakers, the EGG's f0
     pilot-trunk both trunks over the pilot clips (GPU)
     pilot-feats the phase sets on each trunk's phase track; the EGG reference over the measurement span
-    heads       D-232's heads (A, PD, ALL) retrained deterministically, weights saved this time
+    heads       D-232's heads (A, PD, ALL; A2, ALL2 the second initialisations) retrained deterministically,
+                weights saved this time
     pilot-apply the heads on the pilot clips: runs end to end (five speakers decide nothing)
     channel     the heads' OQ on synthetic evaluation clips through microphone-like high-passes
 
@@ -117,7 +118,7 @@ def pilot_egg() -> None:
 
 # ---------------------------------------------------------------- the heads on real audio (pilot)
 
-MAX_S = float(__import__("os").environ["D237_MAX_S"]) if "D237_MAX_S" in __import__("os").environ else None
+MAX_S = float(__import__("os").environ["D238_MAX_S"]) if "D238_MAX_S" in __import__("os").environ else None
 SUF = "" if MAX_S is None else f"_cut{MAX_S:g}"  # the padding check: every recording cut to MAX_S
 CLIP_S = 1.0  # the heads' clips: 1 s at 16 kHz, measured over P.MEAS (0.3-0.85 s) and pooled over P.WIN
 MIN_S = 0.6  # s: P.MEAS (0.55 s) and a fade at each end
@@ -171,16 +172,18 @@ def _files(recs):
 
 
 def pilot_trunk() -> None:
-    """Both trunks over the pilot clips (GPU), as D-236's pass: fade, per-frame f0 / voicing / sonorance, H."""
+    trunk_pass(_files(pilot_set()), CACHE / f"pilot_trunk{SUF}.npz")
+
+
+def trunk_pass(files, out) -> None:
+    """Both trunks over the clips of `files` (GPU), as D-236's pass: fade, per-frame f0 / voicing / sonorance, H."""
     import os
     import torch
     P = _mods()
     from vocal_analysis.device import DeviceConfig, setup_device
-    out = CACHE / f"pilot_trunk{SUF}.npz"
     if out.exists():
         return
     dev = setup_device(DeviceConfig(device=os.environ.get("VA_DEVICE", "cuda")))
-    files = _files(pilot_set())
     nf_ = int(P.FADE * P.FS)
     fade = 0.5 - 0.5 * np.cos(np.pi * np.arange(nf_) / nf_)
     lo, hi = int(P.WIN[0] * 100), int(P.WIN[1] * 100)
@@ -213,10 +216,14 @@ def pilot_trunk() -> None:
         torch.cuda.empty_cache()
         R.update({f"f0_{tk}": F, f"voiced_{tk}": V, f"sonorant_{tk}": S, f"med_{tk}": med, f"h_{tk}": h})
     np.savez(out, **R)
-    print(f"pilot trunk pass: {int(R['keep'].sum())}/{len(files)} clips of {CLIP_S} s")
+    print(f"trunk pass: {int(R['keep'].sum())}/{len(files)} clips usable (>= {MIN_S} s)")
 
 
 def pilot_feats() -> None:
+    feature_pass(_files(pilot_set()), CACHE / f"pilot_trunk{SUF}.npz", CACHE / f"pilot_feats{SUF}.npz")
+
+
+def feature_pass(files, trunk_path, out) -> None:
     """The four phase sets on each trunk's phase track (D-236's `all_sets`), and the EGG reference over the same
     measurement span (shifted by the acoustic delay)."""
     _mods()
@@ -226,13 +233,11 @@ def pilot_feats() -> None:
     import d236_phase_track as PF
     from voice_analyser_bench.eval.closed_phase import egg_instants, speech_lag
     P = _mods()
-    out = CACHE / f"pilot_feats{SUF}.npz"
     if out.exists():
         return
     lag = float(np.load(D31.CACHE / "feat_train.npz")["lag"])
-    T = np.load(CACHE / f"pilot_trunk{SUF}.npz")
-    files = _files(pilot_set())
-    res = {k: [] for k in ("oq_egg", "n_egg", "f0_egg", "lag_ms")}
+    T = np.load(trunk_path)
+    res = {k: [] for k in ("oq_egg", "oq_odd", "oq_even", "n_egg", "f0_egg", "lag_ms")}
     sets = {f"{s}_{tk}": [] for s in ("rps", "pd", "st", "cc") for tk in TRUNKS}
     for j, (a, person, sex, v, p) in enumerate(files):
         c = cut(a, v, p, MAX_S)
@@ -250,6 +255,8 @@ def pilot_feats() -> None:
         Tc = (e["next_gci"][k] - e["gci"][k]).astype(float)
         oq = (e["next_gci"][k] - e["goi"][k]) / Tc
         res["oq_egg"].append(float(np.median(oq)) if len(oq) else np.nan)
+        res["oq_odd"].append(float(np.median(oq[0::2])) if len(oq) > 1 else np.nan)
+        res["oq_even"].append(float(np.median(oq[1::2])) if len(oq) > 1 else np.nan)
         res["n_egg"].append(int(k.sum()))
         res["f0_egg"].append(float(np.median(fs / Tc)) if len(Tc) else np.nan)
         res["lag_ms"].append(1000 * d / fs)
@@ -261,7 +268,7 @@ def pilot_feats() -> None:
     dims = {k: next(len(v) for v in vs if v is not None) for k, vs in sets.items()}
     arr = {k: np.array([np.full(dims[k], np.nan) if v is None else v for v in vs]) for k, vs in sets.items()}
     np.savez(out, **{k: np.array(v, float) for k, v in res.items()}, **arr)
-    print(f"pilot features: EGG cycles in the span median {np.nanmedian(res['n_egg']):.0f}; lag median"
+    print(f"features: EGG cycles in the span median {np.nanmedian(res['n_egg']):.0f}; lag median"
           f" {np.nanmedian(res['lag_ms']):.2f} ms")
 
 
@@ -293,8 +300,9 @@ def heads() -> None:
     Tt = T7._truth("train")["area"]
     for tk in TRUNKS:
         inp = f"H_{tk}"
-        for arm in ARMS:
-            outp = CACHE / "heads" / f"{inp}_{arm}.pt"
+        for arm2 in ARMS + ("A2", "ALL2"):
+            arm = arm2.rstrip("2")
+            outp = CACHE / "heads" / f"{inp}_{arm2}.pt"
             if outp.exists():
                 continue
             ok_t = mt["valid"] & np.all(np.isfinite(Q._arm_X("train", inp)), 1) & np.all(np.isfinite(Tt), 1)
@@ -306,7 +314,7 @@ def heads() -> None:
             Xt = _train_X(inp, arm)
             mx, sx = Q._std(Xt[tr])
             XT = torch.from_numpy(np.nan_to_num((Xt - mx) / sx).astype(np.float64))
-            torch.manual_seed(R.SEED)
+            torch.manual_seed(R.SEED + 1 if arm2.endswith("2") else R.SEED)
             net = torch.nn.Sequential(torch.nn.Linear(XT.shape[1], 256), torch.nn.ReLU(), torch.nn.Dropout(0.1),
                                       torch.nn.Linear(256, 256), torch.nn.ReLU(), torch.nn.Dropout(0.1),
                                       torch.nn.Linear(256, D32.NPC)).double()
@@ -346,13 +354,14 @@ def heads() -> None:
             with torch.no_grad():
                 est = (M0 + net(torch.from_numpy(np.nan_to_num((np.where(ok_e[:, None], Xe, 0) - mx) / sx))) @ V).numpy()
             cached = {"A": D32.CACHE / f"head_{inp}_A.npz", "PD": D34.CACHE / f"head_{inp}_PD.npz",
-                      "ALL": D35.CACHE / f"head_{inp}_ALL.npz"}[arm]
+                      "ALL": D35.CACHE / f"head_{inp}_ALL.npz", "A2": D32.CACHE / f"head_{inp}_A2.npz",
+                      "ALL2": D35.CACHE / f"head_{inp}_ALL2.npz"}[arm2]
             c = np.load(cached)["est"]
             fin = ok_e & np.isfinite(c[:, 0])
             diff = float(np.max(np.abs(c[fin] - est[fin])))
             torch.save({"state": state, "mx": mx, "sx": sx, "V": V, "M0": M0, "epochs": n_ep, "cached_max_diff": diff},
                        outp)
-            print(f"head {inp} {arm}: {n_ep} epochs ({time.time() - t0:.0f} s); against the cached estimates max |diff|"
+            print(f"head {inp} {arm2}: {n_ep} epochs ({time.time() - t0:.0f} s); against the cached estimates max |diff|"
                   f" {diff:.2e}", flush=True)
 
 
