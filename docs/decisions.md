@@ -10191,6 +10191,22 @@ Added:
 
 Script `scripts/analysis/d247_norm_tv.py` (`prep`, `heads ARM TK SEED`, `score`, `report`); chain `scripts/analysis/chains/d247.sh`; report `reports/analysis/d247/`. Smoke-tested end to end on 40 clips with 3 epochs for all 16 heads (exit codes and report structure read only). Correction to the D-246 draft (2026-12-13): D-244's heads did save their weights (`head_*.pt` beside the estimates), so E1 needs no retraining.
 
+*Result* (2026-12-13, `reports/analysis/d247/d247.txt`; seed means, moving-f0 mean, bi1 / bi2):
+
+| Arm | Moving mean (dB) | Vibrato / drift / fast, bi1 | OQ R² | Excess TV (median) |
+|---|---|---|---|---|
+| K (W1L, normalised) | 2.36 / 2.33 | 2.24 / 2.24 / 2.59 | 0.77 / 0.73 | 0.22 |
+| **KT** (normalised + penalty) | **2.19 / 2.13** | 2.07 / 2.08 / 2.41 | 0.76 / 0.77 | **0.000** |
+| U (not normalised) | 2.57 / 2.52 | 2.44 / 2.46 / 2.80 | 0.57 / 0.51 | 0.12 |
+| UT (not normalised + penalty) | 2.30 / 2.40 | 2.18 / 2.19 / 2.52 | 0.69 / 0.66 | 0.003 |
+
+1. **Control:** K reproduces W1L on all four heads (within 0.14 dB and 0.02 in OQ R²).
+2. **Normalisation: dropping it doesn't help, and it hurts somewhat.** U − K is +0.21 / +0.19 dB and UT − KT +0.11 / +0.27 dB, with lower OQ R² (U misses A3's 0.6 bar). U halves the spikes (excess TV 0.12 against 0.22), but by less than the penalty does. So D-228's finding doesn't carry over: with harmonic balance in the loss, the normalised output is the better parameterisation.
+3. **Path length: helps.** KT − K is −0.17 / −0.21 dB with the excess TV at zero (median 0.000, 90th percentile 0.02-0.04); UT − U is −0.27 / −0.12 dB. Neither is 0.3 dB on both trunks, but both remove the spikes, which meets the rule's second limb. The gain is largest in the lowest f0 third (2.74 → 2.34 dB on bi1), the gap D-244 left. OQ R² is unchanged; the spike-robust closing rate is unchanged (Spearman about 0.6); the raw closing-rate Spearman falls slightly, as expected once the spikes that dominated it are gone.
+4. **Choice for stage 2: KT** (arms meeting A3's bars: K, KT and UT; moving means 2.34, 2.16 and 2.35).
+
+The budget curve (40 / 60 / 80 epochs: about 3.1 / 3.0 / 2.2 dB for KT) again shows the decay doing most of the work.
+
 ## D-246: Does the area-function round trip re-render real sustained vowels?
 
 *Status*: **registered 2026-12-13**. E1's real-voice leg, as a dry run on B+I's frozen trunk (Hannah, 2026-12-12: "Could you please draft E1 while we wait?"), after D-245 found the synthetic round trip works and the nominal glottis adds only 0.1-0.2 dB. The draft's first feasibility check failed its own condition (below); Hannah approved the three revisions proposed then and asked for E1 to run with sensible amendments as necessary.
@@ -10247,3 +10263,25 @@ Script `scripts/analysis/d247_norm_tv.py` (`prep`, `heads ARM TK SEED`, `score`,
 *Leaves out*: disordered voices; running speech; semi-private and lockbox; any training.
 
 *Cost*: CPU, about 30-45 minutes (870 recordings, about 15 renders each per trunk, plus the f0 refinement), after D-247.
+
+## D-248: Does the chosen pulse recipe hold up on evaluation clips nothing was chosen on?
+
+*Status*: **registered 2026-12-13**, after D-247's result and before any head was applied to these clips. D-247's stage 2, as its entry set out ("fresh evaluation draws ..., with new trunk and feature passes. The stage-1 choice's checkpoints are scored there with no retraining. A3's recipe is adopted if it meets A3's bars on the fresh draws"). Run autonomously overnight under Hannah's instruction of 2026-12-13 (keep working along the critical path to a phase-aware v3.2 candidate).
+
+*Why*: D-243 to D-247 compared recipes on the same 1,384 evaluation clips, with every score seen, and chose after seeing them. A recipe that meets a bar by a few hundredths of a dB on clips it was chosen on may not meet it elsewhere. Synthetic draws are cheap, so the adoption is confirmed on draws nothing has been chosen on.
+
+*Data*: D-223's renderer with a new evaluation seed (5248), 1,500 draws, no training split, in D-244's four versions (stationary; D-236's vibrato, slow drift and fast glides with their own contours). Rendered 2026-12-13 (`scripts/analysis/chains/d248_render.sh`).
+
+*Pipeline* (`scripts/analysis/d248_fresh_confirm.py`; chains `d248_prep.sh`, then `d248.sh`): every feature and trunk pass is the existing one, unchanged, with its cache redirected under `cache/d248/` (D-224's trunk features and inputs, D-233's f0 pass, D-234's and D-235's short-frame features, D-225's prep, D-236's moving-f0 trunk pass and features, D-243's truth). D-231's lag is the training split's, as before. Two code changes, neither altering a default: D-234's and D-235's scripts take their D-233 and D-234 cache paths from the environment (`D233_CACHE`, `D234_CACHE`).
+
+*Feasibility* (before registering): every pass ran on the fresh draws with exit 0; counts of clips with features per pass are in `runs/d248/stage_*.log`. No head had been applied and nothing scored.
+
+*Heads*: D-247's chosen arm, **KT** (normalised output with the excess-path-length penalty, λ = 0.25), its 80-epoch checkpoints for both trunks and seeds (`runs/d247/ckpt/{tk}_{arm}_s{seed}_e080.pt`), with the training split's input standardisation stored in each checkpoint. No retraining.
+
+*Measures*: D-247's: the median re-render misfit per version with a 95 % bootstrap interval, per head; the open-quotient R² from the stationary estimates; seed means per trunk.
+
+*Rule*: A3's recipe is **adopted** if, for both trunks, the seed means are ≤ 2.74 dB on every moving contour (vibrato, drift, fast) and the open-quotient R² is ≥ 0.6. Otherwise it's not adopted, and the report says which bar it misses and by how much. No second look on other draws.
+
+*Then*: adopted, A3's recipe is what the pulse head trains with on T2's trunk; R1's real-voice leg (D-246) is read with this head. Not adopted: the stage-1 margins were selection, and A3 goes back to the remaining gap (the lowest f0 third).
+
+*Limits*: D-247's. The fresh draws come from the same generator, so this confirms against selection on particular clips, not against the synthesiser.

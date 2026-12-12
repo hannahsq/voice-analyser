@@ -1,0 +1,42 @@
+D-247: output normalisation x excess-path-length penalty (W1L's recipe). 1384 evaluation clips; median re-render misfit (dB), stationary / vibrato / drift / fast; OQ R^2 coefficient of determination, rho Spearman; xtv the estimates' excess path length (peak-normalised; 0 for any single-peaked cycle).
+truth (floor): 0.15 / 0.18 / 0.18 / 0.65
+bi1_K_s243 (held 0.5956): 2.36 / 2.23 / 2.25 / 2.59; OQ R^2 0.79 (rho 0.90); closing R^2 -1.28 (rho 0.44), smoothed R^2 0.49 (rho 0.77); xtv 0.242 / 0.487; budget curve (moving mean, epochs 40 / 60 / 80) 3.16 / 3.10 / 2.36; stationary by f0 third 2.68 / 2.01 / 2.57
+bi1_K_s244 (held 0.5903): 2.36 / 2.25 / 2.22 / 2.59; OQ R^2 0.74 (rho 0.88); closing R^2 -1.64 (rho 0.44), smoothed R^2 0.18 (rho 0.48); xtv 0.201 / 0.455; budget curve (moving mean, epochs 40 / 60 / 80) 3.26 / 3.11 / 2.35; stationary by f0 third 2.80 / 2.08 / 2.29
+bi2_K_s243 (held 0.6045): 2.35 / 2.22 / 2.23 / 2.59; OQ R^2 0.76 (rho 0.88); closing R^2 -1.73 (rho 0.43), smoothed R^2 0.48 (rho 0.81); xtv 0.236 / 0.564; budget curve (moving mean, epochs 40 / 60 / 80) 3.19 / 3.08 / 2.35; stationary by f0 third 2.59 / 2.07 / 2.42
+bi2_K_s244 (held 0.6032): 2.35 / 2.19 / 2.21 / 2.55; OQ R^2 0.69 (rho 0.86); closing R^2 -2.04 (rho 0.42), smoothed R^2 0.27 (rho 0.54); xtv 0.206 / 0.561; budget curve (moving mean, epochs 40 / 60 / 80) 3.30 / 3.20 / 2.32; stationary by f0 third 2.72 / 2.05 / 2.34
+bi1_KT_s243 (held 0.5732): 2.19 / 2.05 / 2.07 / 2.45; OQ R^2 0.78 (rho 0.89); closing R^2 -0.61 (rho 0.36), smoothed R^2 0.39 (rho 0.80); xtv 0.001 / 0.019; budget curve (moving mean, epochs 40 / 60 / 80) 3.08 / 2.95 / 2.19; stationary by f0 third 2.31 / 1.89 / 2.49
+bi1_KT_s244 (held 0.5840): 2.24 / 2.08 / 2.09 / 2.38; OQ R^2 0.73 (rho 0.88); closing R^2 -0.09 (rho 0.33), smoothed R^2 0.20 (rho 0.45); xtv 0.000 / 0.037; budget curve (moving mean, epochs 40 / 60 / 80) 3.04 / 3.21 / 2.18; stationary by f0 third 2.37 / 1.92 / 2.39
+bi2_KT_s243 (held 0.5813): 2.18 / 2.05 / 2.05 / 2.41; OQ R^2 0.80 (rho 0.90); closing R^2 0.08 (rho 0.66), smoothed R^2 0.49 (rho 0.79); xtv 0.000 / 0.019; budget curve (moving mean, epochs 40 / 60 / 80) 3.19 / 2.99 / 2.17; stationary by f0 third 2.20 / 1.91 / 2.44
+bi2_KT_s244 (held 0.5939): 2.11 / 1.99 / 1.97 / 2.29; OQ R^2 0.75 (rho 0.88); closing R^2 -0.30 (rho 0.21), smoothed R^2 0.13 (rho 0.37); xtv 0.000 / 0.017; budget curve (moving mean, epochs 40 / 60 / 80) 2.94 / 3.07 / 2.08; stationary by f0 third 2.21 / 1.89 / 2.24
+bi1_U_s243 (held 0.6571): 2.69 / 2.53 / 2.54 / 2.91; OQ R^2 0.58 (rho 0.80); closing R^2 -0.32 (rho 0.82), smoothed R^2 0.46 (rho 0.83); xtv 0.133 / 0.592; budget curve (moving mean, epochs 40 / 60 / 80) 3.80 / 3.68 / 2.66; stationary by f0 third 2.83 / 2.61 / 2.67
+bi1_U_s244 (held 0.6162): 2.42 / 2.35 / 2.37 / 2.69; OQ R^2 0.56 (rho 0.76); closing R^2 -0.83 (rho 0.67), smoothed R^2 0.29 (rho 0.58); xtv 0.108 / 0.586; budget curve (moving mean, epochs 40 / 60 / 80) 3.43 / 3.31 / 2.47; stationary by f0 third 2.76 / 2.19 / 2.32
+bi2_U_s243 (held 0.6484): 2.54 / 2.39 / 2.43 / 2.75; OQ R^2 0.47 (rho 0.69); closing R^2 -0.72 (rho 0.64), smoothed R^2 0.43 (rho 0.74); xtv 0.130 / 0.686; budget curve (moving mean, epochs 40 / 60 / 80) 3.55 / 3.48 / 2.52; stationary by f0 third 2.93 / 2.35 / 2.51
+bi2_U_s244 (held 0.6418): 2.53 / 2.38 / 2.41 / 2.76; OQ R^2 0.54 (rho 0.75); closing R^2 -0.21 (rho 0.66), smoothed R^2 0.26 (rho 0.57); xtv 0.123 / 0.561; budget curve (moving mean, epochs 40 / 60 / 80) 3.67 / 3.34 / 2.52; stationary by f0 third 3.00 / 2.30 / 2.35
+bi1_UT_s243 (held 0.6145): 2.33 / 2.22 / 2.23 / 2.53; OQ R^2 0.69 (rho 0.88); closing R^2 -0.27 (rho 0.32), smoothed R^2 0.15 (rho 0.45); xtv 0.004 / 0.050; budget curve (moving mean, epochs 40 / 60 / 80) 3.26 / 3.17 / 2.33; stationary by f0 third 2.67 / 2.11 / 2.41
+bi1_UT_s244 (held 0.6064): 2.31 / 2.15 / 2.14 / 2.50; OQ R^2 0.69 (rho 0.87); closing R^2 -0.01 (rho 0.48), smoothed R^2 0.13 (rho 0.48); xtv 0.002 / 0.056; budget curve (moving mean, epochs 40 / 60 / 80) 3.24 / 3.31 / 2.26; stationary by f0 third 2.56 / 1.99 / 2.37
+bi2_UT_s243 (held 0.6594): 2.59 / 2.43 / 2.48 / 2.84; OQ R^2 0.62 (rho 0.85); closing R^2 0.33 (rho 0.73), smoothed R^2 0.49 (rho 0.79); xtv 0.010 / 0.061; budget curve (moving mean, epochs 40 / 60 / 80) 3.56 / 3.45 / 2.58; stationary by f0 third 2.58 / 2.39 / 2.83
+bi2_UT_s244 (held 0.6021): 2.26 / 2.09 / 2.10 / 2.44; OQ R^2 0.70 (rho 0.88); closing R^2 -0.09 (rho 0.37), smoothed R^2 0.10 (rho 0.39); xtv 0.000 / 0.034; budget curve (moving mean, epochs 40 / 60 / 80) 3.17 / 3.20 / 2.21; stationary by f0 third 2.47 / 2.01 / 2.36
+
+Seed means (moving-f0 mean; stationary / vibrato / drift / fast; OQ R^2; xtv; closing rho raw / smoothed; budget curve 40 / 60 / 80):
+  K bi1: 2.36; 2.36 / 2.24 / 2.24 / 2.59; OQ 0.77; xtv 0.221; closing rho 0.44 / 0.63; curve 3.21 / 3.11 / 2.36; thirds 2.74 / 2.04 / 2.43
+  K bi2: 2.33; 2.35 / 2.21 / 2.22 / 2.57; OQ 0.73; xtv 0.221; closing rho 0.43 / 0.68; curve 3.24 / 3.14 / 2.33; thirds 2.65 / 2.06 / 2.38
+  KT bi1: 2.19; 2.21 / 2.07 / 2.08 / 2.41; OQ 0.76; xtv 0.000; closing rho 0.34 / 0.62; curve 3.06 / 3.08 / 2.19; thirds 2.34 / 1.91 / 2.44
+  KT bi2: 2.13; 2.15 / 2.02 / 2.01 / 2.35; OQ 0.77; xtv 0.000; closing rho 0.43 / 0.58; curve 3.07 / 3.03 / 2.13; thirds 2.20 / 1.90 / 2.34
+  U bi1: 2.57; 2.56 / 2.44 / 2.46 / 2.80; OQ 0.57; xtv 0.121; closing rho 0.74 / 0.70; curve 3.62 / 3.49 / 2.57; thirds 2.80 / 2.40 / 2.49
+  U bi2: 2.52; 2.53 / 2.39 / 2.42 / 2.75; OQ 0.51; xtv 0.127; closing rho 0.65 / 0.65; curve 3.61 / 3.41 / 2.52; thirds 2.96 / 2.33 / 2.43
+  UT bi1: 2.30; 2.32 / 2.18 / 2.19 / 2.52; OQ 0.69; xtv 0.003; closing rho 0.40 / 0.46; curve 3.25 / 3.24 / 2.30; thirds 2.61 / 2.05 / 2.39
+  UT bi2: 2.40; 2.42 / 2.26 / 2.29 / 2.64; OQ 0.66; xtv 0.005; closing rho 0.55 / 0.59; curve 3.36 / 3.32 / 2.40; thirds 2.52 / 2.20 / 2.59
+
+Readings:
+  Control bi1 seed 243: K - W1L +0.05 / +0.06 / +0.08 / +0.11 dB, OQ +0.00: within
+  Control bi1 seed 244: K - W1L -0.13 / -0.02 / -0.07 / -0.00 dB, OQ +0.01: within
+  Control bi2 seed 243: K - W1L -0.03 / -0.06 / -0.04 / +0.04 dB, OQ -0.01: within
+  Control bi2 seed 244: K - W1L +0.14 / +0.08 / +0.08 / +0.02 dB, OQ -0.02: within
+1. Control: reproduces W1L
+  U - K: +0.21 / +0.19 dB; xtv ratio 0.55 / 0.57: no clear effect
+  UT - KT: +0.11 / +0.27 dB; xtv ratio 5.56 / 12.84: no clear effect
+2. Normalisation dropped: no clear effect
+  KT - K: -0.17 / -0.21 dB; xtv ratio 0.00 / 0.00: helps
+  UT - U: -0.27 / -0.12 dB; xtv ratio 0.02 / 0.04: helps
+3. Penalty added: helps
+4. Choice for stage 2: KT (arms meeting A3's bars: K, KT, UT; moving means K 2.34, KT 2.16, UT 2.35)

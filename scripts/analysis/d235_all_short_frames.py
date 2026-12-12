@@ -27,8 +27,8 @@ import d231_phase_feature_probe as D31  # noqa: E402
 
 CACHE = Path(os.environ.get("D235_CACHE", ROOT / "cache/d235"))
 REP = Path(os.environ.get("D235_REP", ROOT / "reports/analysis/d235"))
-D233 = ROOT / "cache/d233"
-D234 = ROOT / "cache/d234"
+D233 = Path(os.environ.get("D233_CACHE", ROOT / "cache/d233"))
+D234 = Path(os.environ.get("D234_CACHE", ROOT / "cache/d234"))
 WORKERS = int(os.environ.get("D235_WORKERS", "16"))
 SMOKE_N = int(os.environ["D235_SMOKE_N"]) if "D235_SMOKE_N" in os.environ else None
 TRUNKS = ("bi1", "bi2")

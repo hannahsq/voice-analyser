@@ -25,7 +25,7 @@ import d224_pulse_sources as Q  # noqa: E402
 
 CACHE = Path(os.environ.get("D234_CACHE", ROOT / "cache/d234"))
 REP = Path(os.environ.get("D234_REP", ROOT / "reports/analysis/d234"))
-D233 = ROOT / "cache/d233"
+D233 = Path(os.environ.get("D233_CACHE", ROOT / "cache/d233"))
 WORKERS = int(os.environ.get("D234_WORKERS", "16"))
 SMOKE_N = int(os.environ["D234_SMOKE_N"]) if "D234_SMOKE_N" in os.environ else None
 TRUNKS = ("bi1", "bi2")
