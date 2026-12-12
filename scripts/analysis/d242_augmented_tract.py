@@ -158,7 +158,7 @@ def report():
         L.append(f"  {name} ({int(fired.sum())}): " + "; ".join(parts))
     J["channel_keys"] = sorted({k for c in C for k in c})
     (REP / "d242.json").write_text(json.dumps(J, indent=1), encoding="utf-8")
-    txt = (REP / "d242.txt").read_text(encoding="utf-8").replace("D-241:", "D-242 (teacher v3's channel on the trunk's input; D-241's design):", 1)
+    txt = (REP / "d242.txt").read_text(encoding="utf-8").replace("D-241:", "D-242 (teacher v3's channel on the trunk's input; D-241's design):", 1).replace("on clip-mean h, unaugmented)", "on clip-mean h, with teacher v3's channel)", 1)
     (REP / "d242.txt").write_text(txt + "\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L))
 
