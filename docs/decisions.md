@@ -9613,3 +9613,66 @@ does the heads' training lose what the inputs carry? D-227's loss normalises eac
     - Being better than the true-f0 head may come from ST's fractional rotation rather than the f0, since ST is now aligned to the closure to within a frame. That isn't separated here, because the true-f0 heads used D-231's whole-frame rotation.
     - The other sets add to PD at the estimate (RMS 0.084-0.085 → 0.059-0.061), as they did at the true f0 in D-232.
   - *Caveats*: stationary synthetic clips with a small f0 error (median 1.3 cents); one training run per arm and trunk, with the second seeds as the floor (ALLs2's open quotient differs from ALLs's by 0.04 on seed 1); block length and the fractional rotation chosen on training clips.
+
+## D-236: Do the phase input and the harmonic-balance loss hold up when f0 moves?
+
+- *Registered* 2026-12-12, at Hannah's request: the moving-f0 step on the roadmap's phase-input item (D-235's next step) together with D-225's open "moving f0 and quasi-steady use" check, sharing one set of renders. The design choices are Hannah's:
+  - the moving clips are D-223's evaluation draws with a contour added, so each has a stationary twin that's already scored;
+  - only evaluation clips are rendered, so the existing heads, trained on stationary clips, are tested on moving ones;
+  - fast glides at physiological slew rates are included, because fast pitch inflections (lexical tone, singing) are where a corpus's reliability would depend on it.
+- *Seen beforehand*: D-223 to D-235 and their reports; a smoke test of every step (12 clips, one epoch per head; numbers not a record), and one full retraining of H seed 1's ALLs head, whose stationary estimates equal D-235's exactly; and three feasibility checks, not a record (`scripts/analysis/d236_feas_render.py`, `d236_feas_features.py`, `d236_feas_hb.py`, with the phase-track features in `d236_phase_track.py`), on the first 12-24 valid evaluation draws. Each draw was given vibrato (±100 cents at 5.5 Hz; peak slew about 35 semitones/s), a slow drift (±1.5 semitones across the clip, 3 semitones/s) and a fast glide (as registered below).
+  - (i) *Rendering*: the contour goes through D-209's `make_clip` path; a constant contour reproduces its audio exactly. About 0.03 s per clip for all three pulse families.
+  - (ii) *The trunk's f0 and the four phase sets*:
+    - The trunk's per-frame f0 (B+I seed 1) is a median 2.8 cents from the truth on vibrato, 1.5 on drift and 2.1 on fast glides. By the frame's true slew: 1.5-2.2 cents below 5 semitones/s, 2.0-2.7 at 5-15, 2.8-3.3 at 15-30 and 2.8-3.9 above 30 (90th percentiles 7.2 at most).
+    - The true pulse is unchanged by the contour (the true cycle moves 0.0004 RMS from the twin's), so the features are compared with the twin's D-235 features. Each column is standardised by D-235's evaluation spread; random clip pairs are about 1.4 apart.
+    - With the clip's median f0 (D-235 as it is), the sets move 0.34-0.94 on vibrato, 0.19-0.81 on drift and 0.29-0.93 on fast glides.
+    - On a phase track (phi(t), the integral of the f0 track, used wherever D-235 uses f0 t; with a constant f0 it is D-235's features), with the trunk's own per-frame track:
+      - 0.19-0.34 on vibrato, 0.18-0.33 on drift, 0.26-0.53 on fast glides;
+      - with the true track: 0.18-0.27, 0.19-0.33 and 0.24-0.54;
+      - on the stationary twins, the trunk's track moves them about as much as its clip median does (0.003-0.18 against 0.006-0.23).
+    - So tracking isn't the limit; what remains is the moving f0 changing the signal itself, most on fast glides. The exception is ST on fast glides and vibrato, where the trunk's track costs a little over the true one (0.48 against 0.34, 0.34 against 0.24). Smoothing the track gained nothing.
+  - (iii) *Harmonic balance per frame*:
+    - Each frame of 4 true periods: harmonic balance at the frame's f0, with the clip's true glottis and pressure and the twin's whole-window true cycle, against the frame's audio harmonics (Hann-weighted over the frame's phase).
+    - Stationary frames: 0.35 dB median (90th percentile 2.3).
+    - Per clip, the moving contours add a median of +0.03 dB on vibrato (max +0.49), -0.00 on drift (+0.26) and +0.02 on fast glides (+0.52).
+    - Per frame, against the twin's clip median, by the frame's mean slew: +0.00 to +0.02 dB below 5 semitones/s, +0.05 at 5-15, +0.05-0.10 at 15-30, and +0.15-0.17 above 30 (90th percentiles up to +1.0). D-225's (E) bar was 0.3 dB.
+    - Two things that didn't work, for the record. A cycle binned from the frame's own 4 periods gave 6 dB even on stationary frames: too few samples per bin, and the loop is very sensitive to point noise (D-226 (iii)). Rectangular frames gave 0.74 dB on stationary frames.
+- *Why*: D-233 to D-235 settled the phase input's framing at the analyser's f0, but only on stationary clips. D-225 left its harmonic-balance loss's quasi-steady use untested. Both have to hold on moving voices, including fast inflections, before real ones.
+- **Unchanged**:
+  - D-223's evaluation draws (tract, glottis, pulse family and parameters, base f0);
+  - D-235's ALLs heads and D-232's A heads, both trunks, trained on stationary clips and not retrained;
+  - D-235's four sets and framing, except that f0 t becomes the phase track;
+  - D-227's truth, from each draw's stationary twin;
+  - D-232's measures, bootstrap and thresholds;
+  - harmonic balance as D-225's (M = 256, 62 harmonics).
+- **The one change**: f0 moves. Each valid evaluation draw is rendered three more times, with draws seeded per clip:
+  - *Vibrato*: rate drawn from 4.5-6.5 Hz, extent from ±25 to ±100 cents, random starting phase. Peak slew 5-41 semitones/s.
+  - *Drift*: 1-4 semitones in total, linear in cents across the clip, centred on the draw's f0, either direction (1-4 semitones/s; declination, slow portamento).
+  - *Fast glide*: one raised-cosine transition of d semitones, drawn from 1 to 7, rising or falling with equal chance, centred on the draw's f0 in cents. Its peak slew is a fraction, drawn from 0.3 to 1.0, of Xu & Sun's maximum speed of pitch change for that size and direction (10.8 + 5.6 d semitones/s for rises, 8.9 + 6.2 d for falls; Xu & Sun, J. Acoust. Soc. Am. 111(3), 2002, DOI 10.1121/1.1445789). That is 5-55 semitones/s, over 80-400 ms. It is centred within ±0.1 s of the measurement window's middle. Xu & Sun's speeds are treated as peak slew; if they are mean speeds, real peaks are higher than these.
+  
+  The control-rate f0 follows the contour; the CHIMERA family gets the same contour per sample. There's no jitter, shimmer or drift of the source's own (their own step later).
+- **(A) The phase input on moving clips**:
+  - Each trunk (B+I seeds 1 and 2) runs over the moving clips (GPU, as D-233's pass), keeping its per-frame f0 and the clip-mean H over the frames D-224 uses.
+  - The four sets are computed on the phase track from that trunk's per-frame f0 (log f0 interpolated between voiced frames).
+  - D-235's ALLs and ALLs2 heads and D-232's A heads are applied unchanged. Their weights weren't kept, so each is retrained by the same deterministic recipe (same seeds and threads), and its stationary estimates are checked against the cached ones; equal estimates mean the same network.
+  - Reported: ALLs on D-235's clip-median framing (the cost of not tracking); the A heads (whether H itself moves); the trunk's f0 error by slew.
+- **(B) Harmonic balance's quasi-steady use**: as feasibility check (iii), on every moving clip and its twin. Frames are of 4 true periods, hop 4 periods (non-overlapping, to keep the cost down).
+- **Measures**:
+  - (A): D-232's measures, per contour, on the moving clips and on their stationary twins (D-235's scores), with the paired change per clip; for fast glides also by the glide's peak-slew tercile.
+  - (B): the per-clip median misfit, moving and twin, and its paired change; per frame, the change against the twin's clip median by the frame's mean slew (below 5, 5-15, 15-30 and above 30 semitones/s); also by f0 third and pulse family.
+- **Reading** (per contour; both trunks for A):
+  - (A) *holds* if ALLs on the moving clips is no more than max(0.005, twice |ALLs2 - ALLs| on the moving clips) worse than on the twins in RMS, and no more than 0.05 lower in open-quotient R^2.
+  - (B) *holds* if the median paired per-clip increase is at most 0.3 dB (D-225's (E) bar), and so is the median per-frame increase in every slew band with at least 50 frames.
+  - Both hold: moving f0, fast inflections included, isn't a limit on the synthetic side for either. What's left before the phase-input item is the real-voice comparison (open quotient against EGG on dev speakers) and jitter and shimmer.
+  - (A) fails: the stationary-trained heads don't carry over. Render moving training clips (cheap: 0.03 s each, the trunk pass a few minutes) and retrain, before anything else. If it fails only on fast glides, the per-frame representation at high slew is the next trunk's question (per-frame heads, not these clip-level ones).
+  - (B) fails: harmonic balance needs a non-steady treatment for moving voices, e.g. using only frames below a slew limit, or a slowly varying periodic solution. A3's training on real voices waits on that.
+- *Leaves out*:
+  - training on moving clips (the follow-up if (A) fails);
+  - per-frame pulse heads (the clip-level heads see the fast glide's frames averaged with steady ones; the per-frame representation is tested at the feature level here and is the next trunk's design question);
+  - jitter, shimmer and source drift;
+  - Hann-weighted frames for the phase features (harmonic balance's target is better with them, but the features stay D-235's);
+  - moving tracts;
+  - harmonic balance with a predicted pulse (the cycle is the truth here, so only the steady-state assumption is tested);
+  - real voices.
+- *Cost*: renders a few minutes; the trunk pass a few minutes on the GPU; features about 8 minutes on the CPU; (B) about 50 minutes on the CPU (12 workers, beside the trunk pass and the features); the six heads retrained in parallel, a few minutes. About an hour and a quarter in all. The re-render misfit (reported in D-232 to D-235) isn't computed.
+- *Script and chain*: `scripts/analysis/d236_moving_f0.py`, `scripts/analysis/chains/d236.sh`; report `reports/analysis/d236/`.
