@@ -9676,3 +9676,31 @@ does the heads' training lose what the inputs carry? D-227's loss normalises eac
   - real voices.
 - *Cost*: renders a few minutes; the trunk pass a few minutes on the GPU; features about 8 minutes on the CPU; (B) about 50 minutes on the CPU (12 workers, beside the trunk pass and the features); the six heads retrained in parallel, a few minutes. About an hour and a quarter in all. The re-render misfit (reported in D-232 to D-235) isn't computed.
 - *Script and chain*: `scripts/analysis/d236_moving_f0.py`, `scripts/analysis/chains/d236.sh`; report `reports/analysis/d236/`.
+- *Result* (2026-12-12; `reports/analysis/d236/d236.{txt,json}`; all 1,384 evaluation clips, every head finite on every contour):
+  - *Retrained heads*: all six reproduce their cached stationary estimates exactly (max difference 0), so they are D-232's and D-235's networks.
+  - *Contours drawn* (median [range]): vibrato 5.5 Hz [4.5, 6.5], ±62 cents [25, 100], peak slew 21 semitones/s [7, 40]; drift 2.5 semitones/s [1, 4]; fast glides 1.1 semitones in median size [up to 7], peak slew 20 semitones/s [5, 50], lasting 0.26 s [0.10, 0.72].
+  - *Trunk f0 per frame* (cents; voiced frames in the window; every frame was voiced):
+    - Drift: median 1.3-1.4 (90th percentile 3.2-3.3).
+    - Vibrato: 1.8-3.6 by slew band (90th up to 8.1).
+    - Fast glides: 1.5-1.6 below 5 semitones/s, rising to 3.1-4.6 above 30 (90th 6.8-10.8).
+  - **(A) The phase input** (ALLs; RMS, open-quotient R^2; stationary twin → moving):
+
+    | Trunk | Twin | Vibrato | Drift | Fast glide | Fast glide, clip-median framing (reported) |
+    |---|---|---|---|---|---|
+    | H seed 1 | 0.059, 0.77 | 0.061, 0.79 | 0.059, 0.79 | 0.057, 0.80 | 0.081, 0.65 |
+    | H seed 2 | 0.061, 0.84 | 0.059, 0.84 | 0.059, 0.85 | 0.059, 0.85 | 0.081, 0.66 |
+
+    - The paired change per clip is within ±0.002 RMS on every contour and trunk (threshold 0.005), and the open quotient changes by -0.00 to +0.02. The heads **hold** on all six.
+    - There's no trend with the fast glide's peak slew (by tercile: +0.002, -0.000 / +0.001, +0.003 / +0.003).
+    - Without the phase track, D-235's clip-median framing loses 0.016-0.017 RMS and 0.13-0.18 open quotient on fast glides, and 0.003 on vibrato.
+    - The trunk-only A heads move by up to 0.005 RMS. Their open quotient drops 0.10-0.20 on vibrato, so H itself shifts with vibrato. The phase sets cover for it.
+  - **(B) Harmonic balance per frame** (47,911 stationary frames; 179-221 per contour didn't converge, the stationary frames included, so not a moving-f0 effect):
+    - The stationary twins' per-clip median misfit is 0.48 dB (90th percentile 2.7).
+    - The per-clip increase is +0.04 dB on vibrato [+0.03, +0.05], +0.00 on drift and +0.02 on fast glides [+0.01, +0.03]. The 90th percentiles are +0.15-0.23 dB; the worst clips are +1.9 and +3.7 dB.
+    - Per frame by slew, the increase is +0.00 below 5 semitones/s, +0.03 at 5-15, +0.09 at 15-30 and +0.16-0.19 above 30 (90th percentiles +0.34 to +0.78). The bar is 0.3 dB, so it **holds** on every contour.
+    - The increase is similar across f0 thirds and pulse families (+0.00 to +0.06).
+  - **Reading** (registered): (A) and (B) **both hold** on every contour. Moving f0, fast inflections included, isn't a limit on the synthetic side for either. What's left before the phase-input item is the real-voice comparison (open quotient against EGG on dev speakers) and jitter and shimmer.
+  - *What it shows*:
+    - The phase track is what carries the four sets through moving f0. On fast glides, the clip-median framing loses most of what the sets add over the trunk alone. With the trunk's own per-frame f0, the heads trained on stationary clips are as good on moving clips as on their twins.
+    - Harmonic balance's quasi-steady error grows with slew but stays small: about 0.2 dB median at the fastest inflections, which are the frames A3's loss would see on lexical tone and fast sung intervals. A few frames and clips are off by several dB. A training loss could weight frames by slew if that matters on real voices.
+  - *Caveats*: synthetic clips with the true tract fixed through each clip and no jitter, shimmer or source drift; clip-level heads, so the fast glide's frames are averaged with steady ones (the per-frame representation is tested only at the feature level, in the feasibility check); (B) uses the true cycle, so it tests the steady-state assumption, not training through it.

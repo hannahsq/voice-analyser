@@ -1,0 +1,98 @@
+D-236: moving f0 (vibrato, drift, fast glide) on D-223's evaluation draws, against their stationary twins. Evaluation clips 1384 of 1384 (every head finite on every contour).
+
+Retrained heads against the cached stationary estimates (max |difference|): H_bi1_A 0.0e+00, H_bi1_ALL 0.0e+00, H_bi1_ALL2 0.0e+00, H_bi2_A 0.0e+00, H_bi2_ALL 0.0e+00, H_bi2_ALL2 0.0e+00
+
+Contours (median [min, max]): vibrato: rate 5.49 [4.50, 6.50], extent_cents 62.18 [25.00, 99.87], peak_slew 21.33 [7.29, 40.14]; drift: semitones 1.12 [-3.99, 4.00], peak_slew 2.52 [1.01, 4.00]; fast: semitones -1.09 [-6.99, 7.00], peak_slew 20.06 [4.94, 49.89], duration 0.26 [0.10, 0.72], centre 0.58 [0.48, 0.67]
+Trunk per-frame f0 error (cents, voiced frames in the measurement window) by true slew (semitones/s):
+  vibrato bi1: unvoiced 0.000; 0-5 n 13236 median 2.4 90 % 6.1; 5-15 n 31805 median 2.7 90 % 6.0; 15-30 n 27862 median 3.2 90 % 6.6; 30-1e+09 n 3217 median 3.6 90 % 7.4
+  vibrato bi2: unvoiced 0.000; 0-5 n 13236 median 2.8 90 % 8.1; 5-15 n 31805 median 2.3 90 % 6.6; 15-30 n 27862 median 1.8 90 % 5.0; 30-1e+09 n 3217 median 2.2 90 % 5.9
+  drift bi1: unvoiced 0.000; 0-5 n 76120 median 1.4 90 % 3.3
+  drift bi2: unvoiced 0.000; 0-5 n 76120 median 1.3 90 % 3.2
+  fast bi1: unvoiced 0.000; 0-5 n 43054 median 1.5 90 % 3.9; 5-15 n 18471 median 2.4 90 % 5.7; 15-30 n 11846 median 4.0 90 % 7.8; 30-1e+09 n 2749 median 4.6 90 % 10.8
+  fast bi2: unvoiced 0.000; 0-5 n 43054 median 1.6 90 % 4.0; 5-15 n 18471 median 1.8 90 % 4.7; 15-30 n 11846 median 2.1 90 % 5.1; 30-1e+09 n 2749 median 3.1 90 % 6.8
+
+(A) Against the true area (the twin's): RMS (median); R^2 of open quotient, minimum / peak, mean level, log peak closing rate; closing timing error (median, cycles); closing-rate ratio (median)
+
+bi1_stationary_A: RMS 0.1117; R^2 OQ 0.287, min 0.343, level 0.378, closing rate 0.161; timing 0.039; rate ratio 0.86
+bi1_vibrato_A: RMS 0.1186; R^2 OQ 0.185, min 0.258, level 0.284, closing rate 0.056; timing 0.039; rate ratio 0.85
+bi1_drift_A: RMS 0.1067; R^2 OQ 0.318, min 0.386, level 0.432, closing rate 0.141; timing 0.039; rate ratio 0.83
+bi1_fast_A: RMS 0.1076; R^2 OQ 0.322, min 0.386, level 0.427, closing rate 0.142; timing 0.039; rate ratio 0.84
+bi1_stationary_ALLs: RMS 0.0588; R^2 OQ 0.774, min 0.648, level 0.807, closing rate 0.485; timing 0.023; rate ratio 0.97
+bi1_vibrato_ALLs: RMS 0.0609; R^2 OQ 0.787, min 0.659, level 0.813, closing rate 0.466; timing 0.023; rate ratio 0.94
+bi1_vibrato_ALLs_median: RMS 0.0669; R^2 OQ 0.754, min 0.658, level 0.787, closing rate 0.439; timing 0.023; rate ratio 0.92
+bi1_drift_ALLs: RMS 0.0586; R^2 OQ 0.793, min 0.661, level 0.818, closing rate 0.482; timing 0.023; rate ratio 0.96
+bi1_drift_ALLs_median: RMS 0.0613; R^2 OQ 0.787, min 0.670, level 0.803, closing rate 0.455; timing 0.023; rate ratio 0.94
+bi1_fast_ALLs: RMS 0.0571; R^2 OQ 0.797, min 0.681, level 0.821, closing rate 0.485; timing 0.023; rate ratio 0.96
+bi1_fast_ALLs_median: RMS 0.0806; R^2 OQ 0.649, min 0.558, level 0.661, closing rate 0.424; timing 0.039; rate ratio 0.95
+bi1_stationary_ALLs2: RMS 0.0605; R^2 OQ 0.815, min 0.652, level 0.804, closing rate 0.489; timing 0.023; rate ratio 0.98
+bi1_vibrato_ALLs2: RMS 0.0613; R^2 OQ 0.838, min 0.676, level 0.823, closing rate 0.484; timing 0.023; rate ratio 0.95
+bi1_vibrato_ALLs2_median: RMS 0.0640; R^2 OQ 0.812, min 0.673, level 0.802, closing rate 0.456; timing 0.031; rate ratio 0.93
+bi1_drift_ALLs2: RMS 0.0585; R^2 OQ 0.832, min 0.671, level 0.821, closing rate 0.497; timing 0.023; rate ratio 0.96
+bi1_drift_ALLs2_median: RMS 0.0592; R^2 OQ 0.832, min 0.675, level 0.809, closing rate 0.476; timing 0.031; rate ratio 0.95
+bi1_fast_ALLs2: RMS 0.0596; R^2 OQ 0.842, min 0.692, level 0.827, closing rate 0.504; timing 0.023; rate ratio 0.96
+bi1_fast_ALLs2_median: RMS 0.0815; R^2 OQ 0.692, min 0.509, level 0.614, closing rate 0.451; timing 0.039; rate ratio 0.98
+bi2_stationary_A: RMS 0.1065; R^2 OQ 0.306, min 0.417, level 0.431, closing rate 0.195; timing 0.039; rate ratio 0.87
+bi2_vibrato_A: RMS 0.1146; R^2 OQ 0.109, min 0.320, level 0.293, closing rate 0.036; timing 0.039; rate ratio 0.81
+bi2_drift_A: RMS 0.1023; R^2 OQ 0.316, min 0.448, level 0.463, closing rate 0.193; timing 0.039; rate ratio 0.86
+bi2_fast_A: RMS 0.1080; R^2 OQ 0.280, min 0.428, level 0.439, closing rate 0.145; timing 0.039; rate ratio 0.84
+bi2_stationary_ALLs: RMS 0.0611; R^2 OQ 0.836, min 0.653, level 0.811, closing rate 0.478; timing 0.023; rate ratio 0.96
+bi2_vibrato_ALLs: RMS 0.0591; R^2 OQ 0.842, min 0.674, level 0.825, closing rate 0.469; timing 0.023; rate ratio 0.94
+bi2_vibrato_ALLs_median: RMS 0.0655; R^2 OQ 0.802, min 0.661, level 0.796, closing rate 0.435; timing 0.031; rate ratio 0.92
+bi2_drift_ALLs: RMS 0.0586; R^2 OQ 0.845, min 0.668, level 0.825, closing rate 0.479; timing 0.023; rate ratio 0.95
+bi2_drift_ALLs_median: RMS 0.0623; R^2 OQ 0.822, min 0.661, level 0.805, closing rate 0.449; timing 0.031; rate ratio 0.93
+bi2_fast_ALLs: RMS 0.0586; R^2 OQ 0.847, min 0.677, level 0.823, closing rate 0.480; timing 0.031; rate ratio 0.94
+bi2_fast_ALLs_median: RMS 0.0810; R^2 OQ 0.655, min 0.504, level 0.617, closing rate 0.421; timing 0.039; rate ratio 0.96
+bi2_stationary_ALLs2: RMS 0.0626; R^2 OQ 0.830, min 0.650, level 0.808, closing rate 0.424; timing 0.023; rate ratio 0.89
+bi2_vibrato_ALLs2: RMS 0.0612; R^2 OQ 0.828, min 0.670, level 0.816, closing rate 0.402; timing 0.023; rate ratio 0.87
+bi2_vibrato_ALLs2_median: RMS 0.0642; R^2 OQ 0.781, min 0.666, level 0.793, closing rate 0.383; timing 0.031; rate ratio 0.87
+bi2_drift_ALLs2: RMS 0.0608; R^2 OQ 0.840, min 0.668, level 0.822, closing rate 0.420; timing 0.023; rate ratio 0.89
+bi2_drift_ALLs2_median: RMS 0.0614; R^2 OQ 0.811, min 0.670, level 0.807, closing rate 0.400; timing 0.023; rate ratio 0.88
+bi2_fast_ALLs2: RMS 0.0595; R^2 OQ 0.836, min 0.676, level 0.819, closing rate 0.418; timing 0.023; rate ratio 0.89
+bi2_fast_ALLs2_median: RMS 0.0780; R^2 OQ 0.677, min 0.540, level 0.662, closing rate 0.396; timing 0.039; rate ratio 0.91
+
+Comparisons (RMS: base - test, paired median [95 %]; R^2 OQ and closing rate: test - base [95 %])
+  bi1 vibrato: ALLs2 vs ALLs (floor, moving): RMS -0.0012 [-0.0026, +0.0002]; OQ +0.051 [+0.029, +0.078]; close +0.018 [+0.004, +0.033]
+  bi1 vibrato: ALLs moving vs twin (holds): RMS +0.0002 [-0.0008, +0.0012]; OQ +0.012 [-0.009, +0.040]; close -0.019 [-0.030, -0.008]; RMS threshold 0.0050; holds True
+  bi1 vibrato: ALLs on the clip median vs twin (reported): RMS -0.0030 [-0.0048, -0.0017]; OQ -0.020 [-0.046, +0.010]; close -0.046 [-0.065, -0.028]
+  bi1 vibrato: A moving vs twin (reported): RMS -0.0048 [-0.0084, -0.0019]; OQ -0.102 [-0.149, -0.056]; close -0.105 [-0.150, -0.065]
+  bi1 drift: ALLs2 vs ALLs (floor, moving): RMS -0.0021 [-0.0036, -0.0006]; OQ +0.039 [+0.010, +0.068]; close +0.015 [+0.000, +0.029]
+  bi1 drift: ALLs moving vs twin (holds): RMS +0.0011 [+0.0002, +0.0020]; OQ +0.019 [+0.001, +0.040]; close -0.003 [-0.013, +0.007]; RMS threshold 0.0050; holds True
+  bi1 drift: ALLs on the clip median vs twin (reported): RMS -0.0007 [-0.0022, +0.0009]; OQ +0.013 [-0.014, +0.042]; close -0.030 [-0.045, -0.017]
+  bi1 drift: A moving vs twin (reported): RMS +0.0034 [+0.0014, +0.0052]; OQ +0.031 [-0.002, +0.063]; close -0.020 [-0.051, +0.010]
+  bi1 fast: ALLs2 vs ALLs (floor, moving): RMS -0.0008 [-0.0022, +0.0007]; OQ +0.045 [+0.020, +0.072]; close +0.019 [+0.006, +0.031]
+  bi1 fast: ALLs moving vs twin (holds): RMS +0.0015 [+0.0003, +0.0026]; OQ +0.023 [-0.004, +0.052]; close +0.000 [-0.013, +0.016]; RMS threshold 0.0050; holds True
+  bi1 fast: ALLs on the clip median vs twin (reported): RMS -0.0158 [-0.0198, -0.0129]; OQ -0.125 [-0.164, -0.085]; close -0.061 [-0.094, -0.030]
+  bi1 fast: A moving vs twin (reported): RMS +0.0029 [+0.0003, +0.0049]; OQ +0.035 [-0.002, +0.074]; close -0.019 [-0.051, +0.013]
+  bi1 fast: ALLs RMS change (twin - moving) by peak-slew tercile (reported): {"edges_st_per_s": [15.97072604213732, 25.613683179855627], "median_change": [0.0020556798958593255, -2.945243985901652e-05, 0.0025443904859189653]}
+  bi2 vibrato: ALLs2 vs ALLs (floor, moving): RMS -0.0001 [-0.0015, +0.0015]; OQ -0.014 [-0.026, +0.001]; close -0.067 [-0.086, -0.050]
+  bi2 vibrato: ALLs moving vs twin (holds): RMS +0.0006 [-0.0003, +0.0014]; OQ +0.005 [-0.007, +0.017]; close -0.009 [-0.019, +0.001]; RMS threshold 0.0050; holds True
+  bi2 vibrato: ALLs on the clip median vs twin (reported): RMS -0.0025 [-0.0038, -0.0013]; OQ -0.034 [-0.048, -0.018]; close -0.043 [-0.059, -0.025]
+  bi2 vibrato: A moving vs twin (reported): RMS -0.0053 [-0.0085, -0.0020]; OQ -0.196 [-0.247, -0.143]; close -0.160 [-0.209, -0.113]
+  bi2 drift: ALLs2 vs ALLs (floor, moving): RMS +0.0002 [-0.0015, +0.0016]; OQ -0.005 [-0.018, +0.010]; close -0.059 [-0.075, -0.041]
+  bi2 drift: ALLs moving vs twin (holds): RMS +0.0008 [+0.0001, +0.0015]; OQ +0.009 [-0.007, +0.022]; close +0.001 [-0.009, +0.011]; RMS threshold 0.0050; holds True
+  bi2 drift: ALLs on the clip median vs twin (reported): RMS -0.0011 [-0.0024, +0.0002]; OQ -0.014 [-0.025, +0.001]; close -0.029 [-0.042, -0.015]
+  bi2 drift: A moving vs twin (reported): RMS +0.0010 [-0.0008, +0.0027]; OQ +0.010 [-0.024, +0.043]; close -0.002 [-0.038, +0.029]
+  bi2 fast: ALLs2 vs ALLs (floor, moving): RMS -0.0007 [-0.0026, +0.0006]; OQ -0.012 [-0.022, -0.001]; close -0.062 [-0.082, -0.042]
+  bi2 fast: ALLs moving vs twin (holds): RMS +0.0020 [+0.0012, +0.0032]; OQ +0.011 [-0.002, +0.025]; close +0.002 [-0.009, +0.016]; RMS threshold 0.0050; holds True
+  bi2 fast: ALLs on the clip median vs twin (reported): RMS -0.0165 [-0.0203, -0.0139]; OQ -0.181 [-0.208, -0.157]; close -0.057 [-0.087, -0.027]
+  bi2 fast: A moving vs twin (reported): RMS -0.0016 [-0.0049, +0.0006]; OQ -0.026 [-0.066, +0.014]; close -0.050 [-0.085, -0.015]
+  bi2 fast: ALLs RMS change (twin - moving) by peak-slew tercile (reported): {"edges_st_per_s": [15.97072604213732, 25.613683179855627], "median_change": [0.0022286754609781093, 0.0009208189191681829, 0.0026190734708869123]}
+
+(B) Harmonic balance per frame (4 true periods, hop 4; the twin's whole-window true cycle; true glottis and pressure; Hann-weighted frame harmonics): misfit dB
+  not converged (frames): {'stationary': 208, 'vibrato': 185, 'drift': 179, 'fast': 221}; stationary per-clip median 0.480 dB (90 % 2.723)
+  vibrato: per-clip increase median +0.037 dB [+0.032, +0.046], 90 % +0.232, max +1.925; by f0 third [0.029, 0.033, 0.057]; by family (rosenberg, lf, chimera) [0.021, 0.036, 0.054]; per frame by slew: 0-5 n 8509 median +0.002 90 % +0.364; 5-15 n 20574 median +0.030 90 % +0.388; 15-30 n 16784 median +0.093 90 % +0.489; 30-1e+09 n 1802 median +0.162 90 % +0.646; holds True
+  drift: per-clip increase median +0.002 dB [-0.002, +0.006], 90 % +0.145, max +1.899; by f0 third [0.003, -0.002, 0.005]; by family (rosenberg, lf, chimera) [-0.002, 0.001, 0.009]; per frame by slew: 0-5 n 47713 median +0.004 90 % +0.337; holds True
+  fast: per-clip increase median +0.015 dB [+0.009, +0.025], 90 % +0.231, max +3.712; by f0 third [0.007, 0.016, 0.019]; by family (rosenberg, lf, chimera) [0.008, 0.016, 0.023]; per frame by slew: 0-5 n 26757 median -0.002 90 % +0.390; 5-15 n 12007 median +0.033 90 % +0.433; 15-30 n 7650 median +0.087 90 % +0.514; 30-1e+09 n 1606 median +0.194 90 % +0.783; holds True
+
+READING (registered)
+  (A) holds, bi1 vibrato: True
+  (A) holds, bi1 drift: True
+  (A) holds, bi1 fast: True
+  (A) holds, bi2 vibrato: True
+  (A) holds, bi2 drift: True
+  (A) holds, bi2 fast: True
+  (B) holds, vibrato: True
+  (B) holds, drift: True
+  (B) holds, fast: True
+  (A) holds on every contour, both trunks: True
+  (B) holds on every contour: True
