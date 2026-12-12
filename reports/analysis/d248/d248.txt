@@ -1,0 +1,9 @@
+D-248: D-247's chosen arm (KT, 80-epoch checkpoints, no retraining) on fresh evaluation draws (seed 5248). 1379 clips; median re-render misfit (dB) with 95 % bootstrap intervals; OQ R^2 from the stationary estimates.
+truth (floor): stationary 0.16 / vibrato 0.18 / drift 0.19 / fast 0.68
+bi1_KT_s243: stationary 2.20 [2.12, 2.30] (n 1379), vibrato 2.10 [2.02, 2.19] (n 1379), drift 2.09 [2.00, 2.18] (n 1379), fast 2.45 [2.37, 2.53] (n 1379); OQ R^2 0.80
+bi1_KT_s244: stationary 2.20 [2.11, 2.29] (n 1379), vibrato 2.06 [1.98, 2.14] (n 1379), drift 2.07 [1.99, 2.14] (n 1379), fast 2.44 [2.34, 2.52] (n 1379); OQ R^2 0.75
+bi2_KT_s243: stationary 2.25 [2.15, 2.36] (n 1379), vibrato 2.13 [2.04, 2.22] (n 1379), drift 2.14 [2.07, 2.23] (n 1379), fast 2.49 [2.40, 2.55] (n 1379); OQ R^2 0.81
+bi2_KT_s244: stationary 2.19 [2.09, 2.30] (n 1379), vibrato 2.00 [1.93, 2.10] (n 1379), drift 2.03 [1.92, 2.13] (n 1379), fast 2.40 [2.30, 2.49] (n 1379); OQ R^2 0.75
+bi1 seed mean: stationary 2.20, vibrato 2.08, drift 2.08, fast 2.44; OQ R^2 0.77 -> meets A3's bars
+bi2 seed mean: stationary 2.22, vibrato 2.06, drift 2.09, fast 2.45; OQ R^2 0.78 -> meets A3's bars
+Reading: A3's recipe (KT) is adopted (meets the bars on both trunks).

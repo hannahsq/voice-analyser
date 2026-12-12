@@ -10285,3 +10285,13 @@ The budget curve (40 / 60 / 80 epochs: about 3.1 / 3.0 / 2.2 dB for KT) again sh
 *Then*: adopted, A3's recipe is what the pulse head trains with on T2's trunk; R1's real-voice leg (D-246) is read with this head. Not adopted: the stage-1 margins were selection, and A3 goes back to the remaining gap (the lowest f0 third).
 
 *Limits*: D-247's. The fresh draws come from the same generator, so this confirms against selection on particular clips, not against the synthesiser.
+
+*Result* (2026-12-13, `reports/analysis/d248/d248.txt`; 1,379 valid fresh clips; seed means, bi1 / bi2):
+
+| | Stationary | Vibrato | Drift | Fast | OQ R² |
+|---|---|---|---|---|---|
+| KT, fresh draws | 2.20 / 2.22 | 2.08 / 2.06 | 2.08 / 2.09 | 2.44 / 2.45 | 0.77 / 0.78 |
+| KT, D-247 (clips chosen on) | 2.21 / 2.15 | 2.07 / 2.02 | 2.08 / 2.01 | 2.41 / 2.35 | 0.76 / 0.77 |
+| Bar | | ≤ 2.74 | ≤ 2.74 | ≤ 2.74 | ≥ 0.6 |
+
+**Adopted.** KT meets A3's bars on both trunks, with every head's 95 % interval below 2.74 dB (the widest, fast on bi2 seed 243, reaches 2.55). The fresh draws score within 0.1 dB of the stage-1 clips (bi2 slightly worse, by 0.05-0.1), so the stage-1 margins weren't selection. A3 is done: KT is the pulse head's recipe on T2's trunk, and D-246 (E1) is read with KT's heads.
