@@ -223,6 +223,12 @@ A reading of every entry below against the changed direction (D-091: the F1 leve
   - *The bigger risk is a hidden decision*: a head that silently gets the sign wrong reads the pulse inverted with no warning, as in D-238. An explicit polarity output beside the pulse keeps the decision visible and checkable against an EGG where there is one.
   - *Pool over the recording*: a recording's or session's sign is almost always constant (one microphone, one chain), so an estimate pooled over it is far more reliable than one per clip, and a weak cue on one clip matters less.
   - *Test*: as D-237: training clips with a random sign (labels unchanged), then the clean synthetic accuracy against the fixed-sign heads, and D-239's measures on Saarbrücken without the manual flip.
+- **Live training curves** (Hannah, during D-243; most useful for long runs, and more so for rented ones). D-243's heads log only the combined loss per epoch, so mid-run it couldn't be told whether LS1's progress came from the shape term or the spectrum term.
+  - *Per-term logs first*: every training script writes one JSON line per epoch: each loss term separately, failed solves or other health counts, learning rate, epoch time. Worth doing on its own, for the record and for reading results afterwards.
+  - *A live plot*: a small script that watches `runs/<entry>/*.jsonl` and redraws one panel per measure, one line per arm, every minute or so. It only reads the logs, so it can be started and stopped at will without touching the run. A local HTML page that polls the files (hover readouts, arms toggled) is the nicer version to leave open.
+  - *Remote runs*: the instance writes the same JSON lines to `/work`; the plot either runs there behind an SSH tunnel or reads a periodically synced copy (rsync, or the results bucket), so progress is visible without a shell on the box. Nothing beyond training-split losses leaves the instance this way.
+  - *What may be shown*: training and held-out losses on the training split only. Evaluation scores stay out of any live view, since seeing them mid-run would count as seeing results.
+  - *Not TensorBoard*, for now: another dependency and logging format, where a home-made plot covers runs this size.
 
 ## Models
 
