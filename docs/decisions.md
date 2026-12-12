@@ -9813,6 +9813,11 @@ Seen beforehand:
   - *The sexes now separate*: ALLs_aug's mean OQ is 0.57-0.59 for men and 0.66-0.67 for women (bi1), against OQ_EGG's 0.52-0.53 and 0.58-0.60: the same difference of about 0.07-0.08, with an offset of about +0.07. T stays at 0.64-0.66 for both.
   - *Sensitivity* (recordings of at least 1 s): measure 1 +0.29 and +0.21, measure 2 +0.10 and +0.07.
   - *Caveats* as registered; the sign comes from the EGG here.
+- *Note* (2026-12-13, exploratory, not registered; for T2's design): **polarity can be read from audio alone.** A logistic regression on phase distortion (D-234's 4-period frames at the trunk's clip f0, 122 numbers), trained only on D-223's synthetic training clips at both signs (5,595 clips x 2), with no real recording used in fitting (`scripts/analysis/d239_polarity_detector.py`, `d239_polarity_detector_corpora.py`; cache `cache/d239_pol/`).
+  - *Synthetic evaluation clips* (1,384 x 2): 95.5 % correct (an MLP on all three sign-dependent sets, 97.6 %; the short-time group delay is sign-invariant).
+  - *Saarbrücken's dev vowels* (870 recordings, raw polarity; inverted by the EGG): 91-92 % of recordings called inverted, either trunk's f0.
+  - *ARCTIC's and PTDB-TUG's dev speakers* (D-238's steady stretches, 452; not inverted by the EGG): 94 % of stretches called normal; pooled per speaker, 18 of 19 right (the miss, PTDB-TUG F10, had one stretch at p 0.48). PTDB-TUG's men run lower per stretch (0.73-0.98).
+  - So a tiny detector, pooled over a recording or session, can set the sign before the phase features are used; the per-clip error rate (5-10 %) argues for pooling rather than per-clip flips. Not yet tested: disordered voices, singing, codecs and heavy reverberation, and per-frame use in running speech.
 
 ## D-240: Is the frozen trunk's tract estimate good enough to re-render a voice?
 
