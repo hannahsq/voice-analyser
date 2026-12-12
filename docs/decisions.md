@@ -9790,7 +9790,7 @@ Seen beforehand:
 
 ## D-239: Was the recordings' polarity why the phase input failed on real voices?
 
-*Status*: **registered 2026-12-12** (Hannah: "Please do"), before the test ran. Prompted by D-238's result and its exploratory notes. Seen beforehand:
+*Status*: **registered 2026-12-12** (Hannah: "Please do"), before the test ran; **done 2026-12-12: the phase helps, but by the rule doesn't read (within speaker short; see Result)**. Prompted by D-238's result and its exploratory notes. Seen beforehand:
 - D-238's result in full: no head reads OQ_EGG, and the phase heads are anti-correlated with it.
 - The polarity checks (D-238's notes): the phase heads depend on polarity entirely (inverting synthetic clips takes the augmented ALLs head's R² of the open quotient from 0.84 to -0.59). By the first harmonic, Saarbrücken's recordings are inverted (median +148 degrees, 279 of 287 vowels beyond 90), while the synthetic clips (-32 degrees), ARCTIC's and PTDB-TUG's dev recordings (medians -47 to +53 degrees) are not.
 - That inverting the clips leaves the trunk pass bit-identical (VQT power is sign-invariant; checked on the pilot clips).
@@ -9806,3 +9806,10 @@ Seen beforehand:
   - Doesn't read: polarity wasn't the main cause; the broader rethink D-238's reading named (the synthetic-real gap, area against contact, sets not hinging on the first harmonic).
 - *Caveats*: D-238's. And the sign is known here from the EGG; on a recording without one it would have to be estimated.
 - Script `scripts/analysis/d238_real_voice_oq.py` with `D238_POLARITY=-1` (`d238_prereg.py`'s switch); chain `scripts/analysis/chains/d239.sh`; report `reports/analysis/d239/`. CPU only, a few minutes.
+- *Result* (2026-12-12; `reports/analysis/d239/d239.{txt,json}`; the same 829 files from 100 speakers): **by the rule, doesn't read real voices (measure 2 isn't clear of zero), but the phase helps, on both trunks**. Inverting the polarity turns the phase heads' anti-correlation into a positive one, so polarity was a large part of D-238's failure; what's left short is the within-speaker reading. The registered reading has no branch for "helps without reading"; this is the "doesn't read" branch by the letter, and the next step goes to Hannah.
+  - *Across recordings (measure 1)*: ALLs_aug +0.247 [+0.155, +0.335] (bi1) and +0.178 [+0.083, +0.270] (bi2), beyond the nulls (95th percentiles 0.09 and 0.10); in D-238 -0.140 and -0.141. Raw Spearman +0.38 and +0.33.
+  - *Within speaker (measure 2)*: ALLs_aug +0.072 [-0.020, +0.159] and +0.026 [-0.062, +0.114], not clear of zero (nulls 0.07). Reported only: the unaugmented ALLs_cur is clear of zero on both trunks (+0.116 [+0.031, +0.202], +0.099 [+0.018, +0.184]), as are PDs_cur's (+0.160, +0.102); the augmentation lowers measure 2 by 0.045 and 0.073 (the latter clear of zero).
+  - *Phase against trunk*: ALLs_aug - T is +0.297 [+0.208, +0.383] and +0.220 [+0.111, +0.331] in measure 1, and +0.143 [+0.060, +0.230] and +0.131 [+0.028, +0.225] in measure 2: clear of zero on both trunks and both measures. T is unchanged from D-238 (it has no phase input).
+  - *The sexes now separate*: ALLs_aug's mean OQ is 0.57-0.59 for men and 0.66-0.67 for women (bi1), against OQ_EGG's 0.52-0.53 and 0.58-0.60: the same difference of about 0.07-0.08, with an offset of about +0.07. T stays at 0.64-0.66 for both.
+  - *Sensitivity* (recordings of at least 1 s): measure 1 +0.29 and +0.21, measure 2 +0.10 and +0.07.
+  - *Caveats* as registered; the sign comes from the EGG here.

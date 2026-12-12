@@ -1,0 +1,47 @@
+D-239 (D-238 with the recordings' polarity inverted): the phase heads' open quotient against the EGG's, Saarbrücken healthy dev (first recording per person), /a/ /i/ /u/ at low, normal and high pitch.
+Files 900; under 0.6 s 30; fewer than 20 EGG cycles in the span 41; other missing 0; used 829 from 100 speakers (428 women's files, 401 men's).
+Heads: T = D-232's trunk-only head, ALLs = D-235's four sets in the 4-cycle framing; aug = trained through D-237's random high-passes, cur = without; T and ALLs averaged over two initialisations, PDs one.
+
+EGG reference: OQ_EGG median 0.549 (IQR 0.142); split-half r 0.931 (Spearman-Brown 0.964); cycles per span median 105; acoustic delay median 0.66 ms.
+Raw Spearman of log f0 with OQ_EGG +0.320.
+
+Per head: measure 1 = partial Spearman with OQ_EGG across recordings, controlling log f0 (ranks) and sex; measure 2 = the same within speaker (values centred per speaker, controlling centred log f0); 95 % intervals from 2,000 speaker bootstraps; raw Spearman; mean OQ and its offset from OQ_EGG.
+bi1:
+  T        : m1 -0.050 [-0.128, +0.028]; m2 -0.071 [-0.140, -0.002]; raw -0.066; mean 0.651, offset +0.096
+  ALLs_aug : m1 +0.247 [+0.155, +0.335]; m2 +0.072 [-0.020, +0.159]; raw +0.375; mean 0.624, offset +0.069
+  ALLs_cur : m1 +0.232 [+0.135, +0.318]; m2 +0.116 [+0.031, +0.202]; raw +0.323; mean 0.675, offset +0.120
+  PDs_aug  : m1 +0.137 [+0.040, +0.229]; m2 +0.068 [-0.019, +0.157]; raw +0.111; mean 0.666, offset +0.111
+  PDs_cur  : m1 +0.179 [+0.085, +0.273]; m2 +0.160 [+0.068, +0.255]; raw +0.079; mean 0.715, offset +0.160
+  ALLs_aug - T: m1 +0.297 [+0.208, +0.383]; m2 +0.143 [+0.060, +0.230]
+  ALLs_cur - T: m1 +0.282 [+0.192, +0.366]; m2 +0.188 [+0.101, +0.277]
+  PDs_aug - T: m1 +0.186 [+0.102, +0.270]; m2 +0.139 [+0.053, +0.224]
+  ALLs_aug - ALLs_cur: m1 +0.015 [-0.040, +0.068]; m2 -0.045 [-0.094, +0.004]
+
+bi2:
+  T        : m1 -0.042 [-0.128, +0.042]; m2 -0.105 [-0.182, -0.024]; raw +0.010; mean 0.680, offset +0.125
+  ALLs_aug : m1 +0.178 [+0.083, +0.270]; m2 +0.026 [-0.062, +0.114]; raw +0.330; mean 0.642, offset +0.087
+  ALLs_cur : m1 +0.206 [+0.118, +0.292]; m2 +0.099 [+0.018, +0.184]; raw +0.328; mean 0.675, offset +0.120
+  PDs_aug  : m1 +0.091 [+0.010, +0.168]; m2 -0.001 [-0.078, +0.074]; raw +0.146; mean 0.685, offset +0.130
+  PDs_cur  : m1 +0.182 [+0.097, +0.268]; m2 +0.102 [+0.023, +0.177]; raw +0.118; mean 0.725, offset +0.170
+  ALLs_aug - T: m1 +0.220 [+0.111, +0.331]; m2 +0.131 [+0.028, +0.225]
+  ALLs_cur - T: m1 +0.248 [+0.148, +0.351]; m2 +0.204 [+0.114, +0.290]
+  PDs_aug - T: m1 +0.133 [+0.046, +0.215]; m2 +0.104 [+0.023, +0.184]
+  ALLs_aug - ALLs_cur: m1 -0.028 [-0.081, +0.022]; m2 -0.073 [-0.123, -0.026]
+
+Nulls (1,000 permutations of OQ_EGG; 95th percentile of |measure|): m1 within sex x pitch x vowel, m2 within speaker.
+  bi1 ALLs_aug: m1 null 95th 0.087; m2 null 95th 0.074
+  bi2 ALLs_aug: m1 null 95th 0.101; m2 null 95th 0.068
+
+Sensitivity, recordings of >= 1.0 s only (579 files):
+  bi1: T m1 -0.026, m2 -0.025; ALLs_aug m1 +0.285, m2 +0.099
+  bi2: T m1 -0.017, m2 -0.096; ALLs_aug m1 +0.212, m2 +0.066
+
+Mean OQ by sex and pitch (EGG; T; ALLs_aug), trunk bi1:
+  women l: EGG 0.582; T 0.643; ALLs_aug 0.656 (140 files)
+  women n: EGG 0.577; T 0.647; ALLs_aug 0.663 (142 files)
+  women h: EGG 0.599; T 0.652; ALLs_aug 0.672 (146 files)
+  men l: EGG 0.515; T 0.649; ALLs_aug 0.566 (127 files)
+  men n: EGG 0.517; T 0.659; ALLs_aug 0.584 (131 files)
+  men h: EGG 0.530; T 0.655; ALLs_aug 0.593 (143 files)
+
+Rule (both trunks): reads real voices no; phase helps on real voices yes.
