@@ -122,6 +122,7 @@ MAX_S = float(__import__("os").environ["D238_MAX_S"]) if "D238_MAX_S" in __impor
 SUF = "" if MAX_S is None else f"_cut{MAX_S:g}"  # the padding check: every recording cut to MAX_S
 CLIP_S = 1.0  # the heads' clips: 1 s at 16 kHz, measured over P.MEAS (0.3-0.85 s) and pooled over P.WIN
 MIN_S = 0.6  # s: P.MEAS (0.55 s) and a fade at each end
+POLARITY = float(__import__("os").environ.get("D238_POLARITY", "1"))  # D-239: -1 inverts the clips
 LEVEL_RMS = 8.2  # the synthetic evaluation clips' median RMS (unnormalised synthesiser units); real clips scaled to it
 ARMS = ("A", "PD", "ALL")  # D-232's trunk-only head, D-234's PDs, D-235's ALLs
 TRUNKS = ("bi1", "bi2")
@@ -163,7 +164,7 @@ def cut(a: str, v: str, p: str, max_s: float | None = None):
         s0 = r0 - start
     g = np.gcd(16000, fs)
     y = resample_poly(seg, 16000 // g, fs // g)[:16000]
-    y = y * (LEVEL_RMS / max(y[int(P.MEAS[0] * 16000):int(P.MEAS[1] * 16000)].std(), 1e-9))
+    y = POLARITY * y * (LEVEL_RMS / max(y[int(P.MEAS[0] * 16000):int(P.MEAS[1] * 16000)].std(), 1e-9))
     return y, x, egg, fs, s0
 
 

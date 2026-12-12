@@ -9787,3 +9787,22 @@ Seen beforehand:
   - *By the first harmonic, the recordings are inverted* (`d238_polarity_h1.py`, figure `reports/analysis/d238/polarity_h1.png`). Below F1 the tract adds little phase, so the integrated pressure's first harmonic should be in phase with the glottal flow: with the area on synthetic clips, and with the negated EGG contact on recordings. Synthetic: median -32 degrees, 40 of 45 within 90 degrees. Saarbrücken (healthy dev, /a/ /i/ /u/ at normal pitch): median +148 degrees, 279 of 287 beyond 90 degrees. The offsets mirror each other (-32 and 180 - 32).
   - Next: the same check on ARCTIC's and PTDB-TUG's EGG (if they also sit near 180 degrees, the reasoning is suspect rather than Saarbrücken's chain), then a registered rerun of D-238's measures with the polarity matched.
   - *The other EGG corpora are not inverted* (`d238_polarity_corpora.py`; steady stretches of at least 15 EGG cycles with period CV under 5 %, the first 25 files per voice): ARCTIC's orig/ recordings median -27 (bdl), -1 (jmk) and -47 degrees (slt); PTDB-TUG's 15 dev speakers medians -44 to +53 degrees; beyond 90 degrees, 2 of ARCTIC's 176 stretches and 4 of PTDB-TUG's 276. So the reasoning holds and Saarbrücken's recording chain inverts the signal (ARCTIC's 16 kHz release is itself inverted against its originals, per the bench's loader notes).
+
+## D-239: Was the recordings' polarity why the phase input failed on real voices?
+
+*Status*: **registered 2026-12-12** (Hannah: "Please do"), before the test ran. Prompted by D-238's result and its exploratory notes. Seen beforehand:
+- D-238's result in full: no head reads OQ_EGG, and the phase heads are anti-correlated with it.
+- The polarity checks (D-238's notes): the phase heads depend on polarity entirely (inverting synthetic clips takes the augmented ALLs head's R² of the open quotient from 0.84 to -0.59). By the first harmonic, Saarbrücken's recordings are inverted (median +148 degrees, 279 of 287 vowels beyond 90), while the synthetic clips (-32 degrees), ARCTIC's and PTDB-TUG's dev recordings (medians -47 to +53 degrees) are not.
+- That inverting the clips leaves the trunk pass bit-identical (VQT power is sign-invariant; checked on the pilot clips).
+- A smoke run of this entry's script on the five pilot speakers, inverted, run to completion without its numbers being read.
+
+- *Change (one thing)*: every Saarbrücken clip is inverted (multiplied by -1) before the phase sets are read. It is one fixed sign for the whole corpus, set by the corpus-level check above, not estimated per recording. Everything else is D-238's: data, exclusions, clips, trunk pass (reused, since it's unchanged by the sign), heads, measures, nulls, sensitivity and rule.
+- *Rule* (D-238's, both trunks):
+  - **Reads real voices**: ALLs_aug's measures 1 and 2 both above zero with their intervals clear of zero.
+  - **Phase helps on real voices**: ALLs_aug - T above zero with its interval clear of zero, in measure 1 or 2.
+- *Reading*:
+  - Reads (with or without helping): polarity was the cause, or a large part of it. The phase input's design needs a polarity step, since recordings in general don't come with an EGG: a roadmap item for estimating polarity from audio alone (e.g. the glottal pulse's asymmetry) or for making the heads polarity-aware. Then the per-frame representation and the formant heads' non-regression, as D-238's reading had it.
+  - Reads, doesn't help: as above for polarity; the trunk's own features carry what transfers, so the phase input's value on real voices is in doubt.
+  - Doesn't read: polarity wasn't the main cause; the broader rethink D-238's reading named (the synthetic-real gap, area against contact, sets not hinging on the first harmonic).
+- *Caveats*: D-238's. And the sign is known here from the EGG; on a recording without one it would have to be estimated.
+- Script `scripts/analysis/d238_real_voice_oq.py` with `D238_POLARITY=-1` (`d238_prereg.py`'s switch); chain `scripts/analysis/chains/d239.sh`; report `reports/analysis/d239/`. CPU only, a few minutes.

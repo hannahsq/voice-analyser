@@ -22,7 +22,7 @@ import d238_prereg as G  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 CACHE = ROOT / "cache/d238"
-REP = Path(os.environ.get("D238_REP", ROOT / "reports/analysis/d238"))
+REP = Path(os.environ.get("D238_REP", ROOT / ("reports/analysis/d239" if G.POLARITY < 0 else "reports/analysis/d238")))
 SMOKE_N = int(os.environ["D238_SMOKE_N"]) if "D238_SMOKE_N" in os.environ else None  # speakers
 SEED = 238
 N_BOOT = 2000
@@ -50,12 +50,20 @@ def _suffix():
     return "_smoke" if SMOKE_N else ""
 
 
+def _fsuffix():
+    """Features and reports follow the polarity (D-239); the trunk pass doesn't (VQT power is sign-invariant)."""
+    return _suffix() + ("_flip" if G.POLARITY < 0 else "")
+
+
+NAME = "d239" if G.POLARITY < 0 else "d238"
+
+
 def trunk():
     G.trunk_pass(files(), CACHE / f"trunk{_suffix()}.npz")
 
 
 def feats():
-    G.feature_pass(files(), CACHE / f"trunk{_suffix()}.npz", CACHE / f"feats{_suffix()}.npz")
+    G.feature_pass(files(), CACHE / f"trunk{_suffix()}.npz", CACHE / f"feats{_fsuffix()}.npz")
 
 
 def _estimate(paths, X):
@@ -113,7 +121,7 @@ def report():
     import d228_unnormalised_head as D8
     REP.mkdir(parents=True, exist_ok=True)
     fl = files()
-    T, F = np.load(CACHE / f"trunk{_suffix()}.npz"), dict(np.load(CACHE / f"feats{_suffix()}.npz"))
+    T, F = np.load(CACHE / f"trunk{_suffix()}.npz"), dict(np.load(CACHE / f"feats{_fsuffix()}.npz"))
     spk = np.array([f[1] for f in fl])
     sex = np.array([f[2] == "w" for f in fl])
     pitch = np.array([f[4] for f in fl])
@@ -135,7 +143,7 @@ def report():
             oq[(tk, h)] = v
     ok = enough & np.all([np.isfinite(v) for v in oq.values()], 0) & np.isfinite(lf0)
     n_spk = len(np.unique(spk[ok]))
-    lines = [f"D-238: the phase heads' open quotient against the EGG's, Saarbrücken healthy dev (first recording per person),"
+    lines = [("D-239 (D-238 with the recordings' polarity inverted): " if G.POLARITY < 0 else "D-238: ") + f"the phase heads' open quotient against the EGG's, Saarbrücken healthy dev (first recording per person),"
              f" /a/ /i/ /u/ at low, normal and high pitch.",
              f"Files {len(fl)}; under {G.MIN_S} s {int((~usable).sum())}; fewer than {G.MIN_CYCLES} EGG cycles in the span "
              f"{int((usable & ~enough).sum())}; other missing {int((enough & ~ok).sum())}; used {int(ok.sum())} from {n_spk} "
@@ -228,9 +236,9 @@ def report():
                 or (res[(tk, "ALLs_aug-T")]["d2"] > 0 and res[(tk, "ALLs_aug-T")]["ci2"][0] > 0) for tk in TRUNKS)
     lines.append(f"Rule (both trunks): reads real voices {'yes' if reads else 'no'}; phase helps on real voices {'yes' if helps else 'no'}.")
     txt = "\n".join(lines)
-    (REP / f"d238{_suffix()}.txt").write_text(txt + "\n", encoding="utf-8")
+    (REP / f"{NAME}{_suffix()}.txt").write_text(txt + "\n", encoding="utf-8")
     js = {f"{k[0]}|{k[1]}": {a: b for a, b in v.items() if not a.startswith("_")} for k, v in res.items()}
-    (REP / f"d238{_suffix()}.json").write_text(json.dumps({"rows": js, "reads": reads, "helps": helps,
+    (REP / f"{NAME}{_suffix()}.json").write_text(json.dumps({"rows": js, "reads": reads, "helps": helps,
                                                          "n_files": int(ok.sum()), "n_speakers": n_spk}, indent=1))
     print(txt)
 
