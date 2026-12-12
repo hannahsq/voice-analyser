@@ -10374,3 +10374,33 @@ Script `scripts/analysis/d249_close_prior.py`; chain `scripts/analysis/chains/d2
 - **Formants against Praat** (`formants.txt`, medians, bi1 / bi2): /u/ men F1 369 / 381 Hz against 313 (D-246: 446), F2 842 / 793 against 733 (1016); women's /u/ F1 370 / 401 against 352. /i/ men F1 367 / 335 against 275 (385), women 380 / 370 against 322 (398), and /i/'s F3 is now about 140 cents low. /a/ unchanged.
 - **Exploratory, not registered** (`scripts/analysis/d249_diag_synth_close.py`, `diag_synth_close.json`): on the 939 synthetic training clips held out for early stopping, the head overreads F1 on /i/-like shapes too (F1 < 350 Hz, F2 > 1900; n 36): median +182 / +177 cents (true 312 Hz, predicted 345-351), and on /u/-like ones (n 58) +106 / +72, against +10 to +23 cents over all clips. So /i/'s F1 error is there in distribution, with the shapes in the prior; on real voices it is larger (+255 to +455 cents).
 - **Reading**, per *Then*: not fixed, so the head and trunk are the suspects. B+I's frozen trunk never heard close shapes, and an F1 near 300 Hz sits among the lowest harmonics, where its representation may not separate it. The /u/ gain is worth keeping: the close prior stays opt-in, and goes into T2's tract-head recipe if T2 goes ahead.
+
+## D-250: Is the misread of close vowels' F1 in the trunk's features or in the tract head?
+
+*Registered* 2026-12-13, after D-249's result (Hannah: option 1, "1 determines if 2 is needed at this stage"). D-249's close prior fixed /u/ but not /i/: its tract head overreads /i/'s F1 on real voices (+255 to +455 cents against Praat) and, in an unregistered check, on held-out synthetic clips from its own prior too (+177 to +182 cents, n 36, against +10 to +23 over all clips). The shapes are in the prior, so either B+I's frozen features don't carry close-vowel F1 (then T2's retrained trunk, with the close prior, is needed now) or the head can't get it out of them through its shape parameters and the emulator's poles (then the head is fixed first and T2 can wait).
+
+*Design*: readers trained per frame on D-249's training frames (C and U arms, its training/held-out split, early stopping on the held-out speakers) to predict log2 F1-F3 (the clip's true closed poles) directly, loss in cents; D-220's loop (Adam 1e-3, batch 4096, patience 5, at most 100 epochs); two seeds each.
+- **R**: MLP 128-256-256-3 on the trunk's h, the tract head's size; bi1 and bi2.
+- **W**: MLP 128-512-512-512-3 on h (capacity); bi1 and bi2.
+- **S**: MLP 129-256-256-3 on a plain level-free log spectrum of the same augmented audio (1024-sample Hann window, 0-2 kHz, voiced frames), no trunk.
+- **H**: D-249's tract heads, F1-F3 as the exact closed poles of the clip-mean shape (no training).
+
+*Data*: fresh evaluation clips from D-249's prior (D-203's renderer, close prior, seed 5250, 2,000 speaker draws, 4,000 clips), trunk features and spectra as D-218 made them (its channel augmentation, seed 5218). Never used in training or stopping.
+
+*Measures*: per clip, the mean of its frames' predictions (H: the poles of its mean shape); |cents| against the true closed poles for F1-F3, on /i/-like clips (true F1 < 350 Hz, F2 > 1900), /u/-like (F1 < 400, F2 < 1000) and all; median, 95 % interval resampling speaker draws, seed means.
+
+*Rule* (/i/-like F1 median |cents|, per trunk; S is shared):
+1. **The trunk carries it** if the better of R and W is at most 90 cents and at most half of H's: the head is the bottleneck; fix the head first, and T2 isn't needed for this.
+2. **The trunk loses it** if the better of R and W is above 0.75 × H's and S is at most half of it: the audio carries what the frozen features don't; T2's retrained trunk (with the close prior) is needed.
+3. **Neither reads it** if R, W and S are all above 0.75 × H's: a single frame's spectrum doesn't readily give a close vowel's F1 near the lowest harmonics; T2 isn't obviously the fix, and the measure and target get a rethink.
+4. Otherwise **unclear**: reported, and the next step is discussed. Trunks disagreeing is reported as such.
+
+*Reported*: all three formants on all three subsets, per seed; /u/-like as a second view.
+
+*Limits*: a reader that predicts F directly shows the features carry it, not that a shape head can use it; synthetic clips only, so the real-voice part of the error (larger than the synthetic one) isn't addressed here. The bar of 90 cents is near H's error over all clips (70-75) and the thresholds are set before any reader is trained.
+
+*Cost*: render about 8 minutes (CPU), features about 10 (GPU), spectra about 15 (CPU, alongside), readers about 15 (GPU), scoring about 5: under an hour.
+
+*Feasibility*: the whole chain ran end to end with 30 fresh clips, 200 training clips and 2 epochs (exit codes and the report's structure read; no numbers).
+
+Script `scripts/analysis/d250_close_f1_probe.py`; chain `scripts/analysis/chains/d250.sh`; report `reports/analysis/d250/`.
