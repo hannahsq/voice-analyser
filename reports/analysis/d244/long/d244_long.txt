@@ -1,0 +1,27 @@
+D-244 amendment 1: long-budget learning-rate arms (80 epochs; REPORTED ONLY, D-244's decision stands).
+Long arm minus D-244's 40-epoch arm, LS1, seed-mean moving-f0 misfit (mean of vibrato / drift / fast), dB, bi1 / bi2;
+'better' / 'worse' at 0.3 dB on both trunks, as D-244's rule:
+  W3L - W1: -0.22 / -0.18 dB; OQ R^2 +0.02 / +0.02: W3L no clear difference
+  W3L - W3: -0.22 / -0.23 dB; OQ R^2 +0.01 / +0.02: W3L no clear difference
+  W10L - W1: -0.16 / -0.14 dB; OQ R^2 +0.03 / +0.01: W10L no clear difference
+  W10L - W10: -0.30 / -0.28 dB; OQ R^2 +0.08 / +0.09: W10L no clear difference
+
+Per head (D-244's report layout; its comparison lines don't apply here):
+D-244: was the pulse head held back by how it was optimised? 1384 evaluation clips; median re-render misfit (dB) on stationary / vibrato / drift / fast; OQ R^2 is the coefficient of determination (no lower bound), rho Spearman.
+Stage 2 selection: not run
+truth (floor): 0.15 / 0.18 / 0.18 / 0.65
+bi1_W3L_LS1_s243 (80 ep, held 0.6020): 2.32 / 2.15 / 2.17 / 2.50; OQ R^2 0.78 (rho 0.89); closing rate R^2 -0.66 (rho 0.70); timing 0.078; stationary by f0 third 2.75 / 2.01 / 2.31
+bi1_W3L_LS1_s244 (80 ep, held 0.6143): 2.45 / 2.31 / 2.28 / 2.64; OQ R^2 0.71 (rho 0.86); closing rate R^2 -0.83 (rho 0.72); timing 0.094; stationary by f0 third 2.80 / 2.17 / 2.47
+bi2_W3L_LS1_s243 (80 ep, held 0.6084): 2.33 / 2.17 / 2.18 / 2.51; OQ R^2 0.78 (rho 0.88); closing rate R^2 -0.18 (rho 0.71); timing 0.090; stationary by f0 third 2.78 / 1.97 / 2.39
+bi2_W3L_LS1_s244 (80 ep, held 0.6336): 2.53 / 2.28 / 2.29 / 2.66; OQ R^2 0.73 (rho 0.87); closing rate R^2 -0.95 (rho 0.60); timing 0.113; stationary by f0 third 3.05 / 2.20 / 2.46
+bi1_W10L_LS1_s243 (80 ep, held 0.6270): 2.37 / 2.25 / 2.25 / 2.59; OQ R^2 0.78 (rho 0.89); closing rate R^2 -0.53 (rho 0.72); timing 0.082; stationary by f0 third 2.81 / 1.97 / 2.48
+bi1_W10L_LS1_s244 (80 ep, held 0.6376): 2.55 / 2.32 / 2.33 / 2.69; OQ R^2 0.73 (rho 0.87); closing rate R^2 -0.89 (rho 0.67); timing 0.098; stationary by f0 third 3.00 / 2.15 / 2.57
+bi2_W10L_LS1_s243 (80 ep, held 0.6290): 2.36 / 2.24 / 2.22 / 2.61; OQ R^2 0.78 (rho 0.89); closing rate R^2 -0.73 (rho 0.65); timing 0.086; stationary by f0 third 2.87 / 2.07 / 2.35
+bi2_W10L_LS1_s244 (80 ep, held 0.6477): 2.53 / 2.28 / 2.31 / 2.69; OQ R^2 0.72 (rho 0.86); closing rate R^2 -0.98 (rho 0.66); timing 0.098; stationary by f0 third 2.93 / 2.18 / 2.58
+Seed means (moving-f0 mean; stationary / vibrato / drift / fast; OQ R^2; stationary by f0 third):
+  W3L LS1 bi1: 2.34; 2.38 / 2.23 / 2.22 / 2.57; OQ 0.75; thirds 2.77 / 2.09 / 2.39
+  W3L LS1 bi2: 2.35; 2.43 / 2.23 / 2.23 / 2.59; OQ 0.76; thirds 2.91 / 2.08 / 2.43
+  W10L LS1 bi1: 2.40; 2.46 / 2.29 / 2.29 / 2.64; OQ 0.76; thirds 2.90 / 2.06 / 2.53
+  W10L LS1 bi2: 2.39; 2.44 / 2.26 / 2.26 / 2.65; OQ 0.75; thirds 2.90 / 2.12 / 2.47
+Comparisons, LS1:
+5. A3's bars (moving-f0 <= 2.74 dB on every contour, OQ R^2 >= 0.6, seed means, both trunks): W3L meets A3's bars (LS1, both trunks): A3's training recipe
