@@ -1,0 +1,124 @@
+D-237: phase heads trained through random microphone-like high-passes (none 20%; else order 1 or 2, cutoff log-uniform 10-150 Hz). Evaluation clips: 1384.
+Per head and condition: cycle RMS against the true area (median); R^2 of open quotient and log closing rate; closing timing (median, cycles); OQ shift from the clean input (median, median |.|, 90th of |.|).
+
+bi1:
+  clean:
+    cur_PD   : RMS 0.0840; R^2 OQ 0.750, closing 0.391; timing 0.031
+    cur_ALL  : RMS 0.0588; R^2 OQ 0.774, closing 0.485; timing 0.023
+    aug_PD   : RMS 0.0921; R^2 OQ 0.684, closing 0.397; timing 0.031
+    aug_ALL  : RMS 0.0641; R^2 OQ 0.834, closing 0.464; timing 0.031
+    aug_ALL2 : RMS 0.0626; R^2 OQ 0.821, closing 0.497; timing 0.023
+  rand:
+    cur_PD   : RMS 0.1040; R^2 OQ 0.389, closing 0.122; timing 0.039; shift +0.016, |0.016|, 90th 0.125
+    cur_ALL  : RMS 0.0793; R^2 OQ 0.514, closing 0.338; timing 0.031; shift +0.016, |0.016|, 90th 0.125
+    aug_PD   : RMS 0.0980; R^2 OQ 0.589, closing 0.299; timing 0.031; shift +0.016, |0.016|, 90th 0.099
+    aug_ALL  : RMS 0.0669; R^2 OQ 0.791, closing 0.440; timing 0.031; shift +0.008, |0.008|, 90th 0.055
+    aug_ALL2 : RMS 0.0677; R^2 OQ 0.811, closing 0.483; timing 0.023; shift +0.000, |0.008|, 90th 0.047
+  hp1_20:
+    cur_PD   : RMS 0.0941; R^2 OQ 0.681, closing 0.328; timing 0.031; shift +0.016, |0.016|, 90th 0.055
+    cur_ALL  : RMS 0.0652; R^2 OQ 0.769, closing 0.464; timing 0.023; shift +0.008, |0.016|, 90th 0.047
+    aug_PD   : RMS 0.0900; R^2 OQ 0.718, closing 0.394; timing 0.031; shift +0.008, |0.008|, 90th 0.031
+    aug_ALL  : RMS 0.0631; R^2 OQ 0.824, closing 0.458; timing 0.031; shift +0.008, |0.008|, 90th 0.029
+    aug_ALL2 : RMS 0.0626; R^2 OQ 0.824, closing 0.497; timing 0.023; shift +0.000, |0.008|, 90th 0.031
+  hp1_50:
+    cur_PD   : RMS 0.1108; R^2 OQ 0.503, closing 0.186; timing 0.039; shift +0.031, |0.031|, 90th 0.117
+    cur_ALL  : RMS 0.0842; R^2 OQ 0.650, closing 0.380; timing 0.031; shift +0.023, |0.031|, 90th 0.094
+    aug_PD   : RMS 0.0922; R^2 OQ 0.706, closing 0.363; timing 0.031; shift +0.023, |0.023|, 90th 0.070
+    aug_ALL  : RMS 0.0648; R^2 OQ 0.821, closing 0.453; timing 0.031; shift +0.008, |0.016|, 90th 0.047
+    aug_ALL2 : RMS 0.0650; R^2 OQ 0.848, closing 0.493; timing 0.023; shift +0.008, |0.016|, 90th 0.039
+  hp1_80:
+    cur_PD   : RMS 0.1216; R^2 OQ 0.321, closing 0.055; timing 0.047; shift +0.047, |0.047|, 90th 0.164
+    cur_ALL  : RMS 0.0992; R^2 OQ 0.497, closing 0.303; timing 0.039; shift +0.039, |0.047|, 90th 0.133
+    aug_PD   : RMS 0.0968; R^2 OQ 0.659, closing 0.326; timing 0.031; shift +0.031, |0.031|, 90th 0.102
+    aug_ALL  : RMS 0.0692; R^2 OQ 0.826, closing 0.443; timing 0.031; shift +0.016, |0.016|, 90th 0.055
+    aug_ALL2 : RMS 0.0666; R^2 OQ 0.842, closing 0.491; timing 0.023; shift +0.016, |0.016|, 90th 0.055
+  hp2_20:
+    cur_PD   : RMS 0.1003; R^2 OQ 0.632, closing 0.287; timing 0.031; shift +0.016, |0.016|, 90th 0.078
+    cur_ALL  : RMS 0.0716; R^2 OQ 0.750, closing 0.440; timing 0.031; shift +0.016, |0.016|, 90th 0.062
+    aug_PD   : RMS 0.0905; R^2 OQ 0.727, closing 0.386; timing 0.031; shift +0.016, |0.016|, 90th 0.047
+    aug_ALL  : RMS 0.0643; R^2 OQ 0.826, closing 0.459; timing 0.031; shift +0.008, |0.008|, 90th 0.031
+    aug_ALL2 : RMS 0.0630; R^2 OQ 0.833, closing 0.495; timing 0.023; shift +0.008, |0.008|, 90th 0.031
+  hp2_50:
+    cur_PD   : RMS 0.1226; R^2 OQ 0.288, closing 0.039; timing 0.047; shift +0.039, |0.047|, 90th 0.172
+    cur_ALL  : RMS 0.0992; R^2 OQ 0.464, closing 0.283; timing 0.039; shift +0.039, |0.047|, 90th 0.141
+    aug_PD   : RMS 0.0978; R^2 OQ 0.645, closing 0.314; timing 0.031; shift +0.031, |0.031|, 90th 0.102
+    aug_ALL  : RMS 0.0700; R^2 OQ 0.810, closing 0.431; timing 0.031; shift +0.016, |0.023|, 90th 0.062
+    aug_ALL2 : RMS 0.0684; R^2 OQ 0.835, closing 0.485; timing 0.023; shift +0.016, |0.016|, 90th 0.055
+  hp2_80:
+    cur_PD   : RMS 0.1351; R^2 OQ -0.063, closing -0.224; timing 0.055; shift +0.070, |0.070|, 90th 0.234
+    cur_ALL  : RMS 0.1179; R^2 OQ 0.084, closing 0.097; timing 0.047; shift +0.055, |0.070|, 90th 0.211
+    aug_PD   : RMS 0.1099; R^2 OQ 0.487, closing 0.191; timing 0.039; shift +0.047, |0.055|, 90th 0.164
+    aug_ALL  : RMS 0.0765; R^2 OQ 0.773, closing 0.386; timing 0.031; shift +0.023, |0.031|, 90th 0.086
+    aug_ALL2 : RMS 0.0743; R^2 OQ 0.796, closing 0.450; timing 0.023; shift +0.023, |0.023|, 90th 0.086
+  zero_phase_hp1_80:
+    cur_PD   : RMS 0.0832; R^2 OQ 0.751, closing 0.390; timing 0.031; shift +0.000, |0.000|, 90th 0.000
+    cur_ALL  : RMS 0.0604; R^2 OQ 0.781, closing 0.490; timing 0.023; shift +0.000, |0.008|, 90th 0.016
+    aug_PD   : RMS 0.0920; R^2 OQ 0.685, closing 0.398; timing 0.031; shift +0.000, |0.000|, 90th 0.008
+    aug_ALL  : RMS 0.0664; R^2 OQ 0.794, closing 0.464; timing 0.031; shift -0.008, |0.008|, 90th 0.031
+    aug_ALL2 : RMS 0.0687; R^2 OQ 0.789, closing 0.491; timing 0.023; shift -0.008, |0.008|, 90th 0.023
+
+bi2:
+  clean:
+    cur_PD   : RMS 0.0850; R^2 OQ 0.740, closing 0.404; timing 0.023
+    cur_ALL  : RMS 0.0611; R^2 OQ 0.836, closing 0.478; timing 0.023
+    aug_PD   : RMS 0.0889; R^2 OQ 0.697, closing 0.413; timing 0.031
+    aug_ALL  : RMS 0.0643; R^2 OQ 0.734, closing 0.478; timing 0.039
+    aug_ALL2 : RMS 0.0671; R^2 OQ 0.802, closing 0.472; timing 0.023
+  rand:
+    cur_PD   : RMS 0.1052; R^2 OQ 0.404, closing 0.182; timing 0.031; shift +0.016, |0.023|, 90th 0.148
+    cur_ALL  : RMS 0.0790; R^2 OQ 0.603, closing 0.370; timing 0.039; shift +0.008, |0.016|, 90th 0.117
+    aug_PD   : RMS 0.0960; R^2 OQ 0.579, closing 0.289; timing 0.031; shift +0.016, |0.016|, 90th 0.086
+    aug_ALL  : RMS 0.0660; R^2 OQ 0.746, closing 0.443; timing 0.039; shift +0.000, |0.008|, 90th 0.055
+    aug_ALL2 : RMS 0.0694; R^2 OQ 0.786, closing 0.447; timing 0.023; shift +0.008, |0.008|, 90th 0.055
+  hp1_20:
+    cur_PD   : RMS 0.0922; R^2 OQ 0.720, closing 0.337; timing 0.023; shift +0.016, |0.016|, 90th 0.062
+    cur_ALL  : RMS 0.0670; R^2 OQ 0.821, closing 0.456; timing 0.031; shift +0.008, |0.008|, 90th 0.039
+    aug_PD   : RMS 0.0885; R^2 OQ 0.706, closing 0.392; timing 0.031; shift +0.008, |0.008|, 90th 0.031
+    aug_ALL  : RMS 0.0634; R^2 OQ 0.767, closing 0.472; timing 0.039; shift +0.000, |0.008|, 90th 0.031
+    aug_ALL2 : RMS 0.0643; R^2 OQ 0.812, closing 0.474; timing 0.023; shift +0.008, |0.008|, 90th 0.031
+  hp1_50:
+    cur_PD   : RMS 0.1094; R^2 OQ 0.545, closing 0.203; timing 0.031; shift +0.031, |0.031|, 90th 0.133
+    cur_ALL  : RMS 0.0829; R^2 OQ 0.709, closing 0.388; timing 0.039; shift +0.023, |0.023|, 90th 0.078
+    aug_PD   : RMS 0.0909; R^2 OQ 0.677, closing 0.343; timing 0.031; shift +0.023, |0.023|, 90th 0.070
+    aug_ALL  : RMS 0.0646; R^2 OQ 0.787, closing 0.457; timing 0.039; shift +0.008, |0.016|, 90th 0.047
+    aug_ALL2 : RMS 0.0660; R^2 OQ 0.824, closing 0.470; timing 0.023; shift +0.008, |0.016|, 90th 0.047
+  hp1_80:
+    cur_PD   : RMS 0.1221; R^2 OQ 0.341, closing 0.091; timing 0.039; shift +0.047, |0.047|, 90th 0.185
+    cur_ALL  : RMS 0.0976; R^2 OQ 0.586, closing 0.337; timing 0.047; shift +0.031, |0.039|, 90th 0.117
+    aug_PD   : RMS 0.0934; R^2 OQ 0.620, closing 0.290; timing 0.031; shift +0.031, |0.031|, 90th 0.102
+    aug_ALL  : RMS 0.0640; R^2 OQ 0.774, closing 0.447; timing 0.039; shift +0.016, |0.016|, 90th 0.055
+    aug_ALL2 : RMS 0.0697; R^2 OQ 0.811, closing 0.458; timing 0.023; shift +0.016, |0.016|, 90th 0.055
+  hp2_20:
+    cur_PD   : RMS 0.0979; R^2 OQ 0.678, closing 0.299; timing 0.031; shift +0.016, |0.023|, 90th 0.086
+    cur_ALL  : RMS 0.0720; R^2 OQ 0.795, closing 0.437; timing 0.031; shift +0.016, |0.016|, 90th 0.047
+    aug_PD   : RMS 0.0898; R^2 OQ 0.705, closing 0.379; timing 0.031; shift +0.016, |0.016|, 90th 0.047
+    aug_ALL  : RMS 0.0636; R^2 OQ 0.768, closing 0.466; timing 0.039; shift +0.008, |0.008|, 90th 0.031
+    aug_ALL2 : RMS 0.0654; R^2 OQ 0.815, closing 0.471; timing 0.023; shift +0.008, |0.008|, 90th 0.031
+  hp2_50:
+    cur_PD   : RMS 0.1200; R^2 OQ 0.302, closing 0.094; timing 0.039; shift +0.047, |0.047|, 90th 0.188
+    cur_ALL  : RMS 0.0972; R^2 OQ 0.553, closing 0.313; timing 0.047; shift +0.031, |0.039|, 90th 0.125
+    aug_PD   : RMS 0.0942; R^2 OQ 0.606, closing 0.280; timing 0.031; shift +0.031, |0.031|, 90th 0.102
+    aug_ALL  : RMS 0.0666; R^2 OQ 0.807, closing 0.431; timing 0.039; shift +0.016, |0.016|, 90th 0.062
+    aug_ALL2 : RMS 0.0711; R^2 OQ 0.812, closing 0.447; timing 0.023; shift +0.023, |0.023|, 90th 0.062
+  hp2_80:
+    cur_PD   : RMS 0.1372; R^2 OQ -0.101, closing -0.085; timing 0.047; shift +0.070, |0.070|, 90th 0.266
+    cur_ALL  : RMS 0.1104; R^2 OQ 0.232, closing 0.201; timing 0.055; shift +0.055, |0.062|, 90th 0.195
+    aug_PD   : RMS 0.1043; R^2 OQ 0.450, closing 0.155; timing 0.039; shift +0.047, |0.047|, 90th 0.156
+    aug_ALL  : RMS 0.0720; R^2 OQ 0.763, closing 0.381; timing 0.039; shift +0.023, |0.031|, 90th 0.086
+    aug_ALL2 : RMS 0.0781; R^2 OQ 0.758, closing 0.396; timing 0.031; shift +0.031, |0.031|, 90th 0.094
+  zero_phase_hp1_80:
+    cur_PD   : RMS 0.0844; R^2 OQ 0.742, closing 0.404; timing 0.023; shift +0.000, |0.000|, 90th 0.000
+    cur_ALL  : RMS 0.0617; R^2 OQ 0.834, closing 0.485; timing 0.023; shift -0.008, |0.008|, 90th 0.023
+    aug_PD   : RMS 0.0889; R^2 OQ 0.698, closing 0.414; timing 0.031; shift +0.000, |0.000|, 90th 0.000
+    aug_ALL  : RMS 0.0691; R^2 OQ 0.655, closing 0.485; timing 0.039; shift -0.008, |0.008|, 90th 0.031
+    aug_ALL2 : RMS 0.0715; R^2 OQ 0.762, closing 0.470; timing 0.031; shift -0.008, |0.008|, 90th 0.031
+
+bi1 rule:
+  robust: on randomly filtered clips aug_ALL against cur_ALL, RMS gain +0.0070 [+0.0033, +0.0109], R^2 OQ gain +0.277 [+0.235, +0.321]; |OQ shift| at hp2_50 0.023 against 0.047 (needs <= 0.023): yes
+  kept on clean clips: RMS worse +0.0053 (threshold 0.0050; seed gap -0.0012), R^2 OQ +0.060 (threshold -0.05): no
+
+bi2 rule:
+  robust: on randomly filtered clips aug_ALL against cur_ALL, RMS gain +0.0066 [+0.0038, +0.0093], R^2 OQ gain +0.143 [+0.090, +0.198]; |OQ shift| at hp2_50 0.016 against 0.039 (needs <= 0.020): yes
+  kept on clean clips: RMS worse +0.0031 (threshold 0.0050; seed gap -0.0025), R^2 OQ -0.102 (threshold -0.05): no
+
+Reading: robust on both trunks yes; kept on both no.
