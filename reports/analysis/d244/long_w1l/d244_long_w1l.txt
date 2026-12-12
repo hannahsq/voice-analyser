@@ -1,0 +1,20 @@
+D-244 amendment 2: W1L, 1e-3 at 80 epochs (REPORTED ONLY, D-244's decision stands).
+Difference, LS1, seed-mean moving-f0 misfit (mean of vibrato / drift / fast), dB, bi1 / bi2;
+'better' / 'worse' at 0.3 dB on both trunks, as D-244's rule:
+  W1L - W1: -0.23 / -0.22 dB; OQ R^2 +0.03 / +0.00: W1L no clear difference
+  W3L - W1L: +0.01 / +0.04 dB; OQ R^2 -0.01 / +0.01: W3L no clear difference
+  W10L - W1L: +0.07 / +0.08 dB; OQ R^2 -0.00 / +0.01: W10L no clear difference
+
+Per head (D-244's report layout; its comparison lines don't apply here):
+D-244: was the pulse head held back by how it was optimised? 1384 evaluation clips; median re-render misfit (dB) on stationary / vibrato / drift / fast; OQ R^2 is the coefficient of determination (no lower bound), rho Spearman.
+Stage 2 selection: not run
+truth (floor): 0.15 / 0.18 / 0.18 / 0.65
+bi1_W1L_LS1_s243 (80 ep, held 0.5859): 2.31 / 2.18 / 2.18 / 2.48; OQ R^2 0.79 (rho 0.90); closing rate R^2 -1.59 (rho 0.45); timing 0.125; stationary by f0 third 2.45 / 2.03 / 2.53
+bi1_W1L_LS1_s244 (80 ep, held 0.6068): 2.49 / 2.27 / 2.28 / 2.59; OQ R^2 0.73 (rho 0.87); closing rate R^2 -1.27 (rho 0.32); timing 0.105; stationary by f0 third 2.76 / 2.25 / 2.39
+bi2_W1L_LS1_s243 (80 ep, held 0.6003): 2.38 / 2.28 / 2.28 / 2.56; OQ R^2 0.77 (rho 0.89); closing rate R^2 -1.32 (rho 0.48); timing 0.117; stationary by f0 third 2.71 / 2.07 / 2.50
+bi2_W1L_LS1_s244 (80 ep, held 0.5847): 2.21 / 2.11 / 2.13 / 2.52; OQ R^2 0.71 (rho 0.87); closing rate R^2 -1.09 (rho 0.53); timing 0.105; stationary by f0 third 2.44 / 2.00 / 2.21
+Seed means (moving-f0 mean; stationary / vibrato / drift / fast; OQ R^2; stationary by f0 third):
+  W1L LS1 bi1: 2.33; 2.40 / 2.22 / 2.23 / 2.54; OQ 0.76; thirds 2.60 / 2.14 / 2.46
+  W1L LS1 bi2: 2.31; 2.30 / 2.19 / 2.20 / 2.54; OQ 0.74; thirds 2.58 / 2.03 / 2.35
+Comparisons, LS1:
+5. A3's bars (moving-f0 <= 2.74 dB on every contour, OQ R^2 >= 0.6, seed means, both trunks): W1L meets A3's bars (LS1, both trunks): A3's training recipe
