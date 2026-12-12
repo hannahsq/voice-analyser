@@ -169,6 +169,7 @@ flowchart TD
     S1["S1: tract shape from audio, per frame<br/>D-219: tracks a moving tract; its poles<br/>need fitting before R1"]
     A1["A1: area-pulse identifiability<br/>exact inversion of the coupled loop<br/>true tract (D-209, done: needs a convention), then S1's tract"]
     A2["A2: area-pulse probe on T2's trunk<br/>labels under a stated convention (D-209, D-210)<br/>(tube, KL, body-cover); body-cover eval set"]
+    PH["PH: phase in the trunk's input (D-231 to D-239, parked)<br/>synthetic: 4-cycle framing, moving f0, high-passes settled;<br/>real voices: reads OQ across speakers once polarity matched;<br/>next: polarity from audio, within-speaker sensitivity"]
     A3["A3: area-pulse head + peak area re the epilarynx<br/>(a training entry)"]
     R1["R1: render loop<br/>per-frame shapes → tube responses, area pulse,<br/>gain matched to the recording"]
     E1["E1: evaluation<br/>synthetic round trip; identity resynthesis (D-026);<br/>realness probe (D-045, D-188; body-cover scored, D-214)"]
@@ -185,6 +186,9 @@ flowchart TD
     T2 --> A2
     A1 --> A2
     A2 --> A3
+    A2 --> PH
+    PH --> A3
+    PH -.-> T2
     S1 --> R1
     A3 --> R1
     R1 --> E1
@@ -197,14 +201,16 @@ flowchart TD
     classDef side fill:#f4f4f4,stroke:#999999,stroke-dasharray: 4 3
     classDef done fill:#dbe9fa,stroke:#257de0
     classDef tried fill:#fde6d9,stroke:#f47230
+    classDef parked fill:#fdf0d0,stroke:#f2a600
     class P1,A1,H1,S1 done
     class T2 tried
+    class PH parked
     class N1,G1,G2,Z1,D1 side
 ```
 
-Blue: done (A1's true-tract arm, its tracked-tract arm still to run; H1 and S1 as exploratory heads on B+I's frozen trunk, to be redone on the adopted trunk). Orange: tried, not adopted (T2's first attempt, D-211). Dashed: side branches; none blocks R1 for voiced oral vowels.
+Blue: done (A1's true-tract arm, its tracked-tract arm still to run; H1 and S1 as exploratory heads on B+I's frozen trunk, to be redone on the adopted trunk). Orange: tried, not adopted (T2's first attempt, D-211). Yellow: parked with partial results (PH, the phase input: it came out of A2's dry run on B+I's frozen trunk, feeds A3's pulse head, and is an input change for the next teacher, the dashed edge to T2). Dashed: side branches; none blocks R1 for voiced oral vowels.
 
-- **Critical path**: T2 → H1 → S1 → A2 → A3 → R1. T2 is the bottleneck: the only full retrain on the path, and its first attempt didn't qualify. H1 and S1 have run on B+I's frozen trunk (below), so A2 can run there as a dry run too (not registered, Hannah 2026-12-11).
+- **Critical path**: T2 → H1 → S1 → A2 → A3 → R1, with the phase input (PH) between A2 and A3 for the pulse head. T2 is the bottleneck: the only full retrain on the path, and its first attempt didn't qualify. H1 and S1 have run on B+I's frozen trunk (below), so A2 can run there as a dry run too (not registered, Hannah 2026-12-11).
 - **H1 and S1 on B+I's frozen trunk (D-218 to D-221, 2026-12-10 to 11)**: D-218: a per-frame head reads q1, q2 and the pharynx within 0.05 of the formant ceiling. D-219: run per frame it tracks articulated clips with no lag, but its shape's poles are 2-6 times further from the formants than the model's readings (part of that is the interaction shift a closed tube can't show). An oracle on D-219's frames (scratchpad, not a record) found warp the main missing parameter. D-220: an extended head also reads area scale (R^2 0.78) and constriction presence (AUC 0.79), but not warp (0.13, against a ceiling of 0.29 from exact formants: warp is confounded with q1, q2 and length) or perimeter. D-221: training the head through a tube emulator (an MLP standing in for `tube.poles`, about 1-2 cents median) cuts the shape's pole error about 40 % on coupled clips and 55 % on uncoupled, keeping q1, q2 and the pharynx; warp stays unread, so the finer shape is a fit, not anatomy.
 - **T2's first attempt (D-211, 2026-12-08 to 10)**: B+I, train_v3b plus source-interactive tube clips with CHIMERA's and Rosenberg's area pulses, acoustic-formant labels on coupled clips, two seeds at full length. It didn't qualify: on D-203's coupled clips F1 improved 13.1 cents against a bar of 15, and on uncoupled tube clips it reads the closed poles high (F3 and F4 by about 11 and 15-19 cents). D-215 found the pulse family carries only about a quarter of that excess, so the trunk adds some interaction shift to uncoupled tube clips from cues both pulses share. B+I's length head also leans on f0 five times as much (D-216). v3.1 stays the single model.
   - **Next for T2**: separate closed-pole and acoustic formant heads, so the closed head never has to guess which meaning a clip's label has (D-215's follow-up; a training entry, not registered), after a look at the bandwidth cue. H1's labels are the closed poles and the drawn tract either way. D-221 adds a design option: the closed formants derived from the tract head through the tube emulator, with the acoustic formants read separately. Open before it's used in training: how derived formants behave on cascade and KL clips, which no tube made (D-222), and an interaction-strength label on every tube clip (0 on uncoupled ones; train_v3bi stores it) so the trunk learns when the interaction is present.
