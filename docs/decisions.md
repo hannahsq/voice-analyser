@@ -10125,3 +10125,63 @@ Script `scripts/analysis/d245_round_trip.py` (`score`, `report`); chain `scripts
 - *The nominal glottis* (fully estimated, no true glottis at all) adds only 0.1-0.2 dB to PP (PP-nominal 2.84-3.54 on the moving contours, still under the bar), although on its own the convention costs the true pulse 1.1-1.7 dB. So in the composed system the level matters much less than the feasibility check suggested; it isn't a blocker for the real-voice leg.
 - Fast glides and stationary clips are the hardest (3.2-3.6 dB); vibrato and drift 2.7-2.9. By f0 third (stationary) there's no single worst third once both legs are estimated (bi1 W3L 3.55 / 3.11 / 3.75, bi2 3.69 / 3.02 / 3.41); by family all within 0.25 dB.
 - *Next (rule 3)*: E1's real-voice leg. The glottis's level can start at the nominal convention (this result); polarity from audio alone (D-238, D-239) and the recording chain (D-237) are the open preconditions for real recordings, and Saarbrücken's sustained vowels the natural first set. A recipe adopted for A3 still needs its entry on fresh evaluation draws.
+
+## D-247: Do the output normalisation and a path-length penalty cause or cure the pulse head's peak artefacts?
+
+*Status*: **registered 2026-12-13** (Hannah: "Could you please register and start D-247?"), before the run. A3's training recipe on B+I's frozen trunk, stage 1 of its adoption (Hannah, 2026-12-13: "Could you draft the run as above but with saved checkpoints every ~10 epochs? I'm guessing that we'd use the same training data and eval set for the report, with a subsequent confirmation on fresh data?", then "can you make that the full set by including normalisation plus L1 regularisation?": a 2 × 2 of normalisation and the penalty).
+
+*Seen beforehand*:
+- D-243, D-244 and its amendments, and D-245, including all their evaluation scores on D-223's 1,384 evaluation clips.
+- The figure of nine typical clips' estimates against the truth (`reports/analysis/d247/before_pulses_vs_truth.png`, `scripts/analysis/d247_feas_plot.py`). It shows narrow spikes at the cycle's peak in both W1L's and the spectrum-only head's estimates.
+- The closing-rate check (`scripts/analysis/d247_feas_closing.py`):
+  - the closing-rate reading is unrelated to the re-render misfit, across heads (Spearman +0.03) and per clip (-0.25 to +0.08);
+  - the heads overestimate the peak closing rate 1.6-2 times, consistent with the spikes dominating the steepest-step measure.
+- **Excess total variation** (TV minus twice the range, zero for any single-peaked cycle), as a feasibility check (`scripts/analysis/d247_feas_tv.py`):
+  - the true cycles: exactly 0 on all evaluation and training clips;
+  - W1L bi1 seed 243 (vibrato): median 0.23, 90th percentile 0.58;
+  - the spectrum-only head: 0.46 and 2.48.
+
+*Why*:
+- D-228 found that normalising each output by its own maximum inside the loss routes the gradient at the peak through a single point, and dropping it helped (arm N). D-243 reintroduced it: both losses use `c / c.amax`, and harmonic balance's `pulse_to_area` normalises again. The spikes sit exactly at the peak.
+- Hannah's path-length (L1) idea from D-228 was never tested. Its excess form penalises nothing a single-peaked cycle must have. It's zero for any rise and fall however steep, so a sharp closure costs nothing, and only wiggles and spikes are penalised. It's also zero on every true cycle, so it can't pull the head away from the truth.
+- Every arm saves checkpoints, so the retrained heads can be reused (E1, the fresh-draw confirmation) and the budget curve can be read without retraining.
+
+*Data*: D-243's training clips and split. Scored on D-223's 1,384 evaluation clips in D-244's four versions (stationary, vibrato, drift, fast), so the arms are directly comparable with D-244. These clips' scores have all been seen, so this stage compares designs. Adoption is confirmed on fresh draws in stage 2.
+
+*Arms* (all W1L's recipe: AdamW with weight decay 0.01, clipping at 1.0, WSD with a 5 % warmup and a 1−√ decay over the last 20 %, peak 1e-3, 80 epochs, LS1, seeds 243 and 244, both trunks, on the GPU):
+- **K:** W1L as it stands, with the output normalised in both losses. This reruns amendment 2's heads, now with checkpoints. It passes as a reproduction if each head is within 0.2 dB and 0.05 in open-quotient R² of its amendment-2 twin; dropout streams make it not bit-exact.
+- **U:** no output normalisation.
+  - The shape term is the MSE of the raw softplus output against the peak-normalised truth (D-228's N).
+  - Harmonic balance takes the raw output times the true peak area, through a local interpolation without `pulse_to_area`'s renormalisation. Shared code is unchanged.
+  - The head learns a peak of about 1 from the shape term.
+- **KT:** K plus the penalty below, on the normalised output.
+- **UT:** U plus a light excess-path-length penalty: 0.25 × the batch mean of (Σ|Δc| − 2(max c − min c)) on the raw output, circular differences. At W1L's current excess (0.23), 0.25 is about a tenth of its final LS1 loss.
+
+*Checkpoints*: every 10 epochs and at the end, the network's weights, the optimiser's state, the input standardisation and the arm's configuration (`runs/d247/ckpt/{head}_e{epoch:03d}.pt`); the training loss is logged per epoch beside the held-out terms. The final weights are the head.
+
+*Measures* (evaluation clips; D-244's):
+- The moving-f0 misfit per contour and its mean.
+- Open-quotient R² and Spearman.
+- The closing rate (R² and Spearman).
+- The f0 thirds.
+
+Added:
+- **The estimates' excess TV:** median and 90th percentile, after peak normalisation.
+- **A spike-robust closing rate:** the steepest drop on the cycle smoothed over 5 points, reported beside the original.
+- **The budget curve** from the checkpoints at epochs 40, 60 and 80, moving-f0 mean only (reported).
+
+*Reading* (seed means, both trunks, the 0.3 dB rule on the moving-f0 mean as D-244's):
+1. **The control:** K reproduces W1L, or the comparisons below stand on their own and the gap is reported.
+2. **Normalisation:** U against K, and UT against KT. Dropping it *helps* if, in both pairs, the misfit is lower by at least 0.3 dB on both trunks, or within 0.3 dB with the excess TV at least halved. If it helps in only one pair, the two interact, and that's reported as such.
+3. **Path length:** KT against K, and UT against U, by the same rule.
+4. **Choice for stage 2:** the arm with the lowest moving-f0 mean among those meeting A3's bars (≤ 2.74 dB on every moving contour, open-quotient R² ≥ 0.6, both trunks). On a tie within 0.1 dB, the arm with the lower excess TV goes forward.
+
+*Stage 2, a separate entry*: fresh evaluation draws (D-223's renderer with a new seed, 1,500 draws, in the same four versions), with new trunk and feature passes. The stage-1 choice's checkpoints are scored there with no retraining. A3's recipe is adopted if it meets A3's bars on the fresh draws. Stage 2's pipeline gets its own feasibility check: each step accepts a new seed and cache path. That's drafted after stage 1.
+
+*Limits*: D-244's (synthetic clips, clip-level pulses, the true tract and glottis in the loss and scoring). One penalty weight. A single-peaked prior suits these three families, but real pulses may carry ripple (D-210), which the penalty would smooth away; that's reported on real voices in E1.
+
+*Leaves out*: other penalty weights; a phase-aware loss; real voices.
+
+*Cost*: GPU, 16 heads at 80 epochs, three at a time, at about 11-20 s per epoch: about 2-2.5 hours. Scoring about 15 minutes on the CPU pool (the 40- and 60-epoch estimates are scored on the moving versions too).
+
+Script `scripts/analysis/d247_norm_tv.py` (`prep`, `heads ARM TK SEED`, `score`, `report`); chain `scripts/analysis/chains/d247.sh`; report `reports/analysis/d247/`. Smoke-tested end to end on 40 clips with 3 epochs for all 16 heads (exit codes and report structure read only). Correction to the D-246 draft (2026-12-13): D-244's heads did save their weights (`head_*.pt` beside the estimates), so E1 needs no retraining.
