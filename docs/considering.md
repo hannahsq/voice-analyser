@@ -228,6 +228,7 @@ A reading of every entry below against the changed direction (D-091: the F1 leve
   - *A live plot*: a small script that watches `runs/<entry>/*.jsonl` and redraws one panel per measure, one line per arm, every minute or so. It only reads the logs, so it can be started and stopped at will without touching the run. A local HTML page that polls the files (hover readouts, arms toggled) is the nicer version to leave open.
   - *Remote runs*: the instance writes the same JSON lines to `/work`; the plot either runs there behind an SSH tunnel or reads a periodically synced copy (rsync, or the results bucket), so progress is visible without a shell on the box. Nothing beyond training-split losses leaves the instance this way.
   - *What may be shown*: training and held-out losses on the training split only. Evaluation scores stay out of any live view, since seeing them mid-run would count as seeing results.
+  - *Distributions, not just means*: log the held-out loss's median and 90th percentile beside its mean, especially for experimental losses. D-243's spectrum-only heads jumped by about 1 dB every few epochs (3.69 → 4.74 on bi1), then recovered; from a mean alone it can't be told whether the whole set moved (overshooting at a constant learning rate) or a few clips blew up. A plot would have shown the spikes at a glance.
   - *Not TensorBoard*, for now: another dependency and logging format, where a home-made plot covers runs this size.
 
 ## Models
