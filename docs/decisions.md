@@ -9958,3 +9958,47 @@ Seen beforehand:
     - Seed noise grew: LS1b - LS1 is +0.09 to +0.12 dB (bi1) and -0.24 to -0.43 dB (bi2), so differences under about 0.4 dB between decayed arms are within run-to-run variation.
     - The per-term held-out logs show the constant-rate spikes were in the spectrum term alone (bi2 LS1 decay epoch 2: shape 0.0106 → 0.0103 while the spectrum went 4.75 → 5.22 dB), and their size shrank with the learning rate (about ±1 dB at 1e-3, about ±0.3 dB below 3e-4). Together with the decay's gains this points at 1e-3 being too high for the spectrum term, though a decay helps any schedule; the optimiser (plain Adam with L2 weight decay here, AdamW in the teacher) is the other open difference.
     - *Correction* (2026-12-12, same day, from the full table): the L line above is wrong for bi2. bi1's shape head is about unchanged (6.93 / 6.83 / 6.79 / 6.82 → 7.19 / 6.80 / 6.94 / 6.75 dB), but bi2's got about 0.7-0.9 dB worse (6.21 / 6.19 / 6.17 / 6.16 → 7.13 / 7.01 / 7.02 / 6.90), while its closing rate improved. A better shape fit does not by itself mean a better re-render. The decay's gains for the spectrum arms are largest in the lowest f0 third (LS1 5.04 → 4.18 and 5.46 → 4.94; LS3 5.62 → 4.28 and 5.03 → 3.52 dB, stationary), and LS1's top third is now 2.63 / 2.71.
+
+## D-244: Was the pulse head held back by how it was optimised?
+
+*Status*: **registered 2026-12-12** (Hannah: "Please go ahead"), before the run. Follows D-243 and its amendment 1 (Hannah, 2026-12-12: "it might be worth running a separate run to test Adam vs AdamW. The other possibility is that the learning rate is just too high for these heads", then "draft D-244 along those lines and also include a control arm to account for the numerical precision changes").
+
+*Seen beforehand*: D-243's result and amendment 1's (all ten heads, constant rate and decayed, on the evaluation clips); the per-epoch held-out logs of both; the feasibility checks below. D-244 reuses D-243's evaluation clips, so its arms are compared on data whose D-243 scores are known.
+
+*Why*: D-243's heads trained at a constant 1e-3 with plain Adam (L2 weight decay 1e-4) and early stopping. Decaying the rate to zero from each head's best weights (amendment 1) cut the moving-f0 misfit by 0.2-0.7 dB and raised the open-quotient fit, for every head with a spectrum term, most at low f0 (LS1's lowest f0 third 5.04 → 4.18 dB on bi1). The held-out spectrum term spiked by about ±1 dB at 1e-3 and about ±0.3 dB below 3e-4, while the shape term barely moved: the spectrum loss is steep in the few directions that move the closure, and Adam's steps are about the size of the rate there. Open: whether a lower peak rate does better than a high rate then a decay, and whether the optimiser matters. The teacher, where the real A3 heads will train, uses AdamW with weight decay 0.01, gradient clipping at 1.0, a 1,000-step warmup and WSD with a 1 − √ decay over the last 20 % (`vocal_analysis/train/teacher.py`, `runs/conformer_v2r2_s1/config.json`), none of which D-243's heads had.
+
+*Feasibility* (2026-12-12; `scripts/analysis/d244_feas_*.py`):
+- *GPU against CPU*: one training batch (64 clips, D-243's head with a fresh initialisation, pulse → harmonic balance → misfit → backward), in float64 on the Radeon 8060S and the CPU: the same clips converge (63 / 64 / 63 of 64 on three batches); per-clip misfits agree to 1.4e-12 dB, losses to 10 digits, gradients to 4.5e-13 relative. The GPU computes the same thing; whole runs still won't be bit-identical (reduction order, accumulated over thousands of steps), which the control arm measures.
+- *Speed*: the same batch takes 1.46 s cold / 0.68 s warm-started on 2 CPU threads, 0.63 / 0.12 s on 16, and 0.09 / 0.02 s on the GPU (after a one-off 12 s warm-up). Each batch is under a tenth of a second, within the iGPU's short-burst limit.
+
+*Design*: D-243's data, split, input (D-235's phase sets at the trunk's own f0), head (MLP 256-256-256, dropout 0.1, last layer started at the mean cycle), 256-point output, losses (L = shape MSE; S = harmonic-balance misfit at the true pressure and peak; LS1 = L / L0 + S / S0) and float64, on the GPU. One thing changes per comparison:
+
+| Arm | Optimiser (weight decay) | Peak rate | Schedule | Stopping |
+|---|---|---|---|---|
+| **C** (control) | Adam (L2 1e-4), no clipping | 1e-3 | constant | D-243's: early stopping (patience 8, ≤ 60 epochs), best epoch |
+| **W1** (teacher's recipe) | AdamW (0.01), clip 1.0 | 1e-3 | WSD | fixed 40 epochs, final weights |
+| **W3** | AdamW (0.01), clip 1.0 | 3e-4 | WSD | fixed 40 epochs, final weights |
+| **W10** | AdamW (0.01), clip 1.0 | 1e-4 | WSD | fixed 40 epochs, final weights |
+| **A\*** (stage 2) | Adam (L2 1e-4), clip 1.0 | the selected W arm's | WSD | fixed 40 epochs, final weights |
+
+- *WSD*, as the teacher's: linear warmup over the first 5 % of steps (2 epochs), constant, then 1 − √ over the last 20 % (8 epochs) to 0.
+- *Losses*: LS1 (deciding) and S (the ceiling, reported) for W1, W3, W10 and A\*; C is LS1 only.
+- *Seeds*: two per arm, 243 and 244 (initialisation and batch order); C uses D-243's two LS1 seeds (243 for LS1, 244 for LS1b), so each C head has a CPU twin with the same initial weights and batch order. Dropout masks come from the GPU's own random stream, so they differ from D-243's (the smoke test's GPU and CPU control heads part from the first epoch, 1.642 against 1.616 held-out loss on 40 clips): the control measures the device and the dropout stream together, which is what any GPU rerun of a CPU recipe would differ by.
+- *Stage 2*: A\* runs at the peak rate of the W arm with the lowest final held-out LS1 loss on the training split (mean over seeds and trunks), chosen automatically by the chain. Selecting on the training split's held-out clips, not the evaluation clips, keeps the selected W arm's evaluation score from being flattered by the choice when A\* is compared with it. A\* differs from that W arm only in the optimiser and its weight-decay convention.
+- 36 heads: C 4; W1, W3, W10 24; A\* 8.
+
+*Measures*: D-243's, unchanged (median re-render misfit along each clip's f0 phase on stationary / vibrato / drift / fast clips, with bootstrap intervals; open-quotient R² stationary and moving; RMS; closing-rate R²; closure timing; by f0 third and pulse family). Added, reported only: Spearman correlations for the open quotient and closing rate (so "moves with the truth" is separated from "the right size"; R² here is the coefficient of determination, which has no lower bound). Per-epoch logs (JSON lines): held-out shape and spectrum terms separately, each as mean, median and 90th percentile; failed solves; learning rate; gradient norm before clipping.
+
+*Reading* (seed means, both trunks; 0.3 dB is about the two-seed-mean spread implied by amendment 1's seed differences of up to 0.43 dB):
+1. *Control*: the GPU reproduces D-243 if each C head is within 0.2 dB of its CPU twin on every contour and within 0.05 in open-quotient R² (D-243's own seed differences were up to 0.16 dB and 0.04). If not, D-244's comparisons stand (all its arms run on the GPU), and comparisons with D-243 are reported only.
+2. *The teacher's recipe*: W1 against C, LS1. Better if W1's moving-f0 misfit is lower by ≥ 0.3 dB on both trunks.
+3. *The learning rate*: W3 and W10 against W1, LS1. A lower peak rate helps if it beats W1 by ≥ 0.3 dB on both trunks, hurts if it's worse by ≥ 0.3 dB on both, otherwise no clear effect.
+4. *The optimiser*: A\* against its W arm, LS1, by the same 0.3 dB rule.
+5. *A3's bars*: any LS1 arm meeting D-243's bars (moving-f0 misfit ≤ 2.74 dB on every contour and stationary open-quotient R² ≥ 0.6, both trunks, both seeds' mean) becomes A3's training recipe, and R1's round trip with the predicted tract is next. If none does, the f0-third breakdown locates the remaining gap; if it's still the lowest third, the next candidates are the input at low f0, the head's capacity and the loss itself, not the optimisation.
+- The S arms get the same comparisons, reported only: they show whether the ceiling moved.
+
+*Limits*: D-243's (synthetic, clip-level pulses, the true tract, pressure and peak in the loss and scoring; the harmonic-balance solver as D-225's). The fixed 40-epoch budget is about where D-243's heads stopped (20-45 epochs); one budget, one decay fraction. Two seeds resolve about 0.3 dB, not less.
+
+*Leaves out*: the predicted tract (R1); per-frame pulses; real voices; Muon and the teacher's other optimisers; float32.
+
+Script `scripts/analysis/d244_optimisation.py` (`prep`, `heads ARM LOSS TK SEED`, `select`, `score`, `report`); per-epoch JSON logs in `cache/d244/logs/`; chain `scripts/analysis/chains/d244.sh`: stage 1 (C and the W arms) on the GPU, two heads at a time; `select`; stage 2 (A\*); scoring on the CPU pool; report `reports/analysis/d244/`. Smoke-tested end to end on 40 clips with 3 epochs per head (all 36 heads, selection, scoring, report); only training logs, exit codes and the report's structure were read. Cost: about 5-10 s per epoch on the GPU (to be confirmed by the smoke test), so 4-7 minutes per head and about 2-3 hours for the 36; scoring about 10 minutes.
