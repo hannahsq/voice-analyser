@@ -1,0 +1,19 @@
+D-240: the trunk's tract estimate, re-rendered with each clip's exact glottal area. 1384 clips; misfit (dB, median and 95 % interval). Bar 2.74 dB.
+TT (pipeline check, must be 0): max 0.00e+00 dB, 0 failed
+null: 9.79 [9.60, 9.92] (n 1384); bands 10.24 / 10.26 / 8.32; f0 thirds 9.61 / 9.96 / 9.68; families chimera 9.88, lf 9.89, rosenberg 9.48; failed or no frames 0
+neutral_true: 6.98 [6.71, 7.29] (n 1384); bands 7.06 / 8.68 / 4.57; f0 thirds 6.85 / 6.95 / 7.08; families chimera 7.11, lf 7.04, rosenberg 6.63; failed or no frames 0
+bi1_LF: 2.88 [2.78, 2.99] (n 1384); bands 2.36 / 2.39 / 2.74; f0 thirds 2.37 / 2.70 / 3.69; families chimera 2.81, lf 2.93, rosenberg 2.92; failed or no frames 0
+bi1_L: 3.87 [3.72, 3.96] (n 1383); bands 2.92 / 3.45 / 3.61; f0 thirds 3.22 / 3.60 / 5.01; families chimera 3.87, lf 3.77, rosenberg 3.92; failed or no frames 0
+bi1_neutral: 7.39 [7.16, 7.62] (n 1384); bands 7.14 / 8.82 / 5.32; f0 thirds 7.24 / 7.26 / 7.75; families chimera 7.58, lf 7.45, rosenberg 7.26; failed or no frames 0
+bi2_LF: 2.81 [2.71, 2.90] (n 1384); bands 2.47 / 2.29 / 2.67; f0 thirds 2.36 / 2.70 / 3.52; families chimera 2.75, lf 2.85, rosenberg 2.84; failed or no frames 0
+bi2_L: 3.66 [3.54, 3.82] (n 1384); bands 3.05 / 3.43 / 3.40; f0 thirds 3.35 / 3.60 / 4.24; families chimera 3.58, lf 3.60, rosenberg 3.81; failed or no frames 0
+bi2_neutral: 7.38 [7.15, 7.61] (n 1384); bands 7.23 / 8.92 / 5.13; f0 thirds 7.25 / 7.39 / 7.69; families chimera 7.70, lf 7.21, rosenberg 7.19; failed or no frames 0
+bi1 PT - neutral (predicted length): -3.62 [-3.88, -3.36]
+bi1 PT-L - PT: +0.70 [+0.63, +0.80]
+bi1 PT closed poles against the true shape's, median cents F1-F3: 103 / 60 / 38; Spearman (mean pole error, misfit) 0.77; length error median 0.35 cm
+bi1: PT 2.88 dB > 2.74; beats neutral at predicted length: yes -> needs work alongside A3
+bi2 PT - neutral (predicted length): -3.74 [-4.01, -3.50]
+bi2 PT-L - PT: +0.66 [+0.60, +0.75]
+bi2 PT closed poles against the true shape's, median cents F1-F3: 122 / 50 / 37; Spearman (mean pole error, misfit) 0.76; length error median 0.35 cm
+bi2: PT 2.81 dB > 2.74; beats neutral at predicted length: yes -> needs work alongside A3
+Reading (both trunks): needs work alongside A3
