@@ -9591,3 +9591,25 @@ does the heads' training lose what the inputs carry? D-227's loss normalises eac
 - *Leaves out*: per-set heads (only if not robust); per-frame f0; other block lengths (D-234's 4 periods); re-estimating CC's lag at the estimated f0; moving f0, real voices.
 - *Cost*: CPU only. Features about 3 minutes in a pool, four heads in parallel a few minutes, scoring and report a minute. About 10 minutes in all.
 - *Script and chain*: `scripts/analysis/d235_all_short_frames.py`, `scripts/analysis/chains/d235.sh`; report `reports/analysis/d235/`.
+- *Result* (2026-12-12; `reports/analysis/d235/d235.{txt,json}`; 1,384 evaluation clips; the reused heads reproduce D-232's, D-233's and D-234's exactly):
+  - *Features* (each set standardised by its long-window, true-f0 spread; seeds 1 / 2 alike): at the trunks' estimates, the long window moves RPS by 0.68-0.70 (spread 1.17), ST by 0.23 (1.31) and CC by 0.02 (1.10-1.13). Against their own true-f0 values, the short framing moves them by 0.06-0.07, 0.06 and 0.01. The short framing's ST is 0.11 from D-231's at the true f0, from the fractional rotation, as in the feasibility check.
+  - *Heads* (D-232's measures: RMS median; R^2 of open quotient, minimum / peak, mean level, log closing rate; closing timing error, cycles; closing-rate ratio):
+
+    | Input | ALL (true f0) | ALLe (D-233) | PDs (D-234) | ALLs | ALLs2 |
+    |---|---|---|---|---|---|
+    | H seed 1 | 0.065, 0.78, 0.61, 0.80, 0.47; 0.023; 0.95 | 0.062, 0.72, 0.59, 0.77, 0.46; 0.031; 0.99 | 0.084, 0.75, 0.45, 0.68, 0.39; 0.031; 0.92 | **0.059**, 0.77, 0.65, 0.81, 0.49; 0.023; 0.97 | 0.061, 0.82, 0.65, 0.80, 0.49; 0.023; 0.98 |
+    | H seed 2 | 0.060, 0.81, 0.65, 0.80, 0.47; 0.023; 0.97 | 0.063, 0.77, 0.61, 0.77, 0.46; 0.023; 0.95 | 0.085, 0.74, 0.49, 0.69, 0.40; 0.023; 0.94 | **0.061**, 0.84, 0.65, 0.81, 0.48; 0.023; 0.96 | 0.063, 0.83, 0.65, 0.81, 0.42; 0.023; 0.89 |
+
+  - Paired comparisons (RMS, open-quotient R^2, log closing-rate R^2; positive = ALLs is better):
+    - ALLs vs ALL: seed 1 +0.004, -0.01, +0.02; seed 2 -0.001, +0.03, +0.01. RMS threshold 0.005 on both seeds; kept on both.
+    - ALLs vs PDs: seed 1 +0.020, +0.03, +0.09; seed 2 +0.017, +0.10, +0.07. Passes on RMS on both seeds (and on the open quotient on seed 2).
+    - ALLs vs ALLe (reported): seed 1 +0.004, +0.05, +0.03; seed 2 +0.002, +0.07, +0.02. Under the thresholds on seed 1 (0.005 / 0.081), above on seed 2's open quotient.
+    - ALLs vs A (reported): seed 1 +0.044, +0.49, +0.32; seed 2 +0.039, +0.53, +0.28.
+    - Share of D-232's gain kept (RMS, open quotient): seed 1 1.17 and 0.99; seed 2 1.06 and 1.06.
+    - ALLs's RMS change against ALL by f0-error tercile: seed 1 -0.003, -0.005, -0.004; seed 2 +0.001, -0.000, +0.003. No trend with the error.
+  - **Reading** (registered): ALLs is **robust** on both seeds and goes **beyond phase distortion**. The four sets on the short framing are the phase input at the analyser's f0 on these clips. The next step is moving f0 and real voices, and the roadmap item is updated with the framing.
+  - *What it shows*:
+    - At the analyser's f0, the four sets on the short framing do as well as at the true f0 on the long window, and on seed 1 a little better in RMS (0.059 against 0.065). The closing timing is back to 0.023 cycles on both seeds, the open quotient to 0.77-0.84 and the closing rate to 0.48-0.49.
+    - Being better than the true-f0 head may come from ST's fractional rotation rather than the f0, since ST is now aligned to the closure to within a frame. That isn't separated here, because the true-f0 heads used D-231's whole-frame rotation.
+    - The other sets add to PD at the estimate (RMS 0.084-0.085 → 0.059-0.061), as they did at the true f0 in D-232.
+  - *Caveats*: stationary synthetic clips with a small f0 error (median 1.3 cents); one training run per arm and trunk, with the second seeds as the floor (ALLs2's open quotient differs from ALLs's by 0.04 on seed 1); block length and the fractional rotation chosen on training clips.

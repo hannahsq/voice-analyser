@@ -1,0 +1,47 @@
+D-235: D-233's ALLe arm with all four phase sets on D-234's short framing (4 estimated periods). Evaluation clips 1384 of 1384.
+
+Features (reported; standardised by each set's long-window, true-f0 spread; median distance from the long window at the true f0)
+  RPS: bi1 spread 1.17, long window at the estimate 0.68, short framing 0.04 (at the true f0 0.04; from it 0.07); bi2 spread 1.17, long window at the estimate 0.70, short framing 0.04 (at the true f0 0.04; from it 0.06)
+  ST: bi1 spread 1.31, long window at the estimate 0.23, short framing 0.15 (at the true f0 0.11; from it 0.06); bi2 spread 1.31, long window at the estimate 0.23, short framing 0.15 (at the true f0 0.11; from it 0.06)
+  CC: bi1 spread 1.10, long window at the estimate 0.02, short framing 0.01 (at the true f0 0.00; from it 0.01); bi2 spread 1.13, long window at the estimate 0.02, short framing 0.01 (at the true f0 0.00; from it 0.01)
+
+Against the true area: RMS (median); R^2 of open quotient, minimum / peak, mean level, log peak closing rate; closing timing error (median, cycles); closing-rate ratio (median); misfit (reported, short-frame arms)
+
+H_bi1_A: RMS 0.1117; R^2 OQ 0.287, min 0.343, level 0.378, closing rate 0.161; timing 0.039; rate ratio 0.86
+H_bi1_A2: RMS 0.1118; R^2 OQ 0.279, min 0.358, level 0.391, closing rate 0.151; timing 0.043; rate ratio 0.86
+H_bi1_ALL: RMS 0.0645; R^2 OQ 0.781, min 0.611, level 0.795, closing rate 0.469; timing 0.023; rate ratio 0.95
+H_bi1_ALLe: RMS 0.0621; R^2 OQ 0.721, min 0.585, level 0.770, closing rate 0.459; timing 0.031; rate ratio 0.99
+H_bi1_PDs: RMS 0.0840; R^2 OQ 0.750, min 0.452, level 0.676, closing rate 0.391; timing 0.031; rate ratio 0.92
+H_bi1_ALLs: RMS 0.0588; R^2 OQ 0.774, min 0.648, level 0.807, closing rate 0.485; timing 0.023; rate ratio 0.97; misfit 6.54 dB
+H_bi1_ALLs2: RMS 0.0605; R^2 OQ 0.815, min 0.652, level 0.804, closing rate 0.489; timing 0.023; rate ratio 0.98; misfit 6.49 dB
+H_bi2_A: RMS 0.1065; R^2 OQ 0.306, min 0.417, level 0.431, closing rate 0.195; timing 0.039; rate ratio 0.87
+H_bi2_A2: RMS 0.1098; R^2 OQ 0.276, min 0.391, level 0.407, closing rate 0.152; timing 0.047; rate ratio 0.84
+H_bi2_ALL: RMS 0.0601; R^2 OQ 0.808, min 0.645, level 0.798, closing rate 0.470; timing 0.023; rate ratio 0.97
+H_bi2_ALLe: RMS 0.0629; R^2 OQ 0.771, min 0.612, level 0.770, closing rate 0.462; timing 0.023; rate ratio 0.95
+H_bi2_PDs: RMS 0.0850; R^2 OQ 0.740, min 0.487, level 0.686, closing rate 0.404; timing 0.023; rate ratio 0.94
+H_bi2_ALLs: RMS 0.0611; R^2 OQ 0.836, min 0.653, level 0.811, closing rate 0.478; timing 0.023; rate ratio 0.96; misfit 6.54 dB
+H_bi2_ALLs2: RMS 0.0626; R^2 OQ 0.830, min 0.650, level 0.808, closing rate 0.424; timing 0.023; rate ratio 0.89; misfit 6.60 dB
+
+Comparisons (RMS: base - test, paired median [95 %]; R^2 OQ and closing rate: test - base [95 %])
+  H_bi1: A2 vs A (D-232's floor): RMS +0.0010 [-0.0008, +0.0028]; OQ -0.008 [-0.039, +0.022]; close -0.010 [-0.038, +0.019]
+  H_bi1: ALLs2 vs ALLs (floor): RMS -0.0024 [-0.0043, -0.0006]; OQ +0.040 [+0.011, +0.070]; close +0.004 [-0.014, +0.021]
+  H_bi1: ALLs vs ALL (robust): RMS +0.0037 [+0.0026, +0.0054]; OQ -0.007 [-0.029, +0.014]; close +0.016 [+0.003, +0.031]; RMS threshold 0.0050; kept True
+  H_bi1: ALLs vs ALLe (better): RMS +0.0038 [+0.0012, +0.0060]; OQ +0.053 [+0.015, +0.095]; close +0.026 [+0.004, +0.048]; thresholds 0.0050 / 0.081; -; False
+  H_bi1: ALLs vs PDs (beyond phase distortion): RMS +0.0195 [+0.0166, +0.0223]; OQ +0.025 [-0.016, +0.063]; close +0.094 [+0.068, +0.121]; thresholds 0.0050 / 0.050; rms; True
+  H_bi1: ALLs vs A (reported): RMS +0.0435 [+0.0381, +0.0482]; OQ +0.487 [+0.425, +0.544]; close +0.324 [+0.254, +0.396]; thresholds 0.0050 / 0.050; rms,oq; True
+  H_bi1: ALLs share of ALL's gain (reported): {"rms": 1.1672519690276741, "oq": 0.9867191410767613}
+  H_bi1: ALLs - ALL RMS by f0-error tercile (reported): {"edges_cents": [0.7993352980615749, 1.936841465264477], "median_change": [-0.00272730923013886, -0.005418676123692248, -0.004078778562288565]}
+  H_bi2: A2 vs A (D-232's floor): RMS -0.0006 [-0.0036, +0.0013]; OQ -0.030 [-0.061, -0.001]; close -0.043 [-0.069, -0.020]
+  H_bi2: ALLs2 vs ALLs (floor): RMS +0.0002 [-0.0010, +0.0012]; OQ -0.007 [-0.020, +0.006]; close -0.053 [-0.070, -0.037]
+  H_bi2: ALLs vs ALL (robust): RMS -0.0013 [-0.0034, +0.0004]; OQ +0.029 [+0.001, +0.061]; close +0.008 [-0.010, +0.025]; RMS threshold 0.0050; kept True
+  H_bi2: ALLs vs ALLe (better): RMS +0.0024 [+0.0002, +0.0043]; OQ +0.066 [+0.033, +0.103]; close +0.015 [-0.004, +0.036]; thresholds 0.0050 / 0.050; oq; True
+  H_bi2: ALLs vs PDs (beyond phase distortion): RMS +0.0174 [+0.0143, +0.0208]; OQ +0.097 [+0.066, +0.131]; close +0.073 [+0.050, +0.099]; thresholds 0.0050 / 0.060; rms,oq; True
+  H_bi2: ALLs vs A (reported): RMS +0.0391 [+0.0345, +0.0428]; OQ +0.531 [+0.481, +0.582]; close +0.282 [+0.223, +0.346]; thresholds 0.0050 / 0.060; rms,oq; True
+  H_bi2: ALLs share of ALL's gain (reported): {"rms": 1.057392951333357, "oq": 1.0571491630165362}
+  H_bi2: ALLs - ALL RMS by f0-error tercile (reported): {"edges_cents": [0.8680665926326936, 1.990037299297697], "median_change": [0.0014955016668737608, -0.00013654288063877362, 0.0030879780340899096]}
+
+READING (registered; both H seeds)
+  robust (ALLs kept against ALL): True
+  better than ALLe (reported): False
+  beyond phase distortion (ALLs against PDs): True
+  ALLs helps against A (reported): True
