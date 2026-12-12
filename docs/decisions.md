@@ -10185,3 +10185,60 @@ Added:
 *Cost*: GPU, 16 heads at 80 epochs, three at a time, at about 11-20 s per epoch: about 2-2.5 hours. Scoring about 15 minutes on the CPU pool (the 40- and 60-epoch estimates are scored on the moving versions too).
 
 Script `scripts/analysis/d247_norm_tv.py` (`prep`, `heads ARM TK SEED`, `score`, `report`); chain `scripts/analysis/chains/d247.sh`; report `reports/analysis/d247/`. Smoke-tested end to end on 40 clips with 3 epochs for all 16 heads (exit codes and report structure read only). Correction to the D-246 draft (2026-12-13): D-244's heads did save their weights (`head_*.pt` beside the estimates), so E1 needs no retraining.
+
+## D-246: Does the area-function round trip re-render real sustained vowels?
+
+*Status*: **registered 2026-12-13**. E1's real-voice leg, as a dry run on B+I's frozen trunk (Hannah, 2026-12-12: "Could you please draft E1 while we wait?"), after D-245 found the synthetic round trip works and the nominal glottis adds only 0.1-0.2 dB. The draft's first feasibility check failed its own condition (below); Hannah approved the three revisions proposed then and asked for E1 to run with sensible amendments as necessary.
+
+*Seen beforehand*:
+- D-245's result, and D-240 to D-244's on synthetic clips.
+- D-238 and D-239 on the same recordings: the phase heads' open-quotient readings against the EGG, the polarity finding, and the cached trunk and feature passes (`cache/d238/`).
+- D-237's channel finding.
+- The feasibility checks below: the repeatability floor on every kept recording (three versions), its breakdown by band, and refinement variants on 120 recordings. No re-render misfit of any arm was printed; the smoke test (24 recordings) was read for errors and structure only.
+
+*Why*:
+- On synthetic clips the round trip re-renders within 2.7-3.5 dB with nothing true about the clip used (D-245's nominal-glottis arm).
+- Real voices add what the synthesiser lacks: jitter, shimmer, aspiration noise, a real recording chain, and tracts and pulses outside the training families.
+- This is the first test of whether the estimates explain a real voice's harmonics better than generic stand-ins, and the first measure of how far real voices sit from synthetic ones on this scale.
+
+*Data*: Saarbrücken's healthy-stratum dev speakers (D-237's unpacking): sustained /a/, /i/ and /u/ at low, normal and high pitch, D-238's clips with the trunk pass and every input finite: 870 recordings.
+- **Window:** D-238's 1 s clips, measured over the central 0.55 s (D-223's MEAS).
+- **Polarity:** D-239's fixed corpus flip. **Level:** D-238's scaling.
+- Dev only. Semi-private only to confirm, with a logged use. Evaluation set: never trained on.
+
+*Estimates* (all from audio; the EGG only scores open-quotient readings):
+- **Tract:** D-222's L+F head on the clip-mean trunk state.
+- **Pulse:** LS1 at 256 points from D-235's ALL input on D-238's flipped feature pass, from saved weights (no retraining): D-247's chosen arm (its 80-epoch checkpoints) if D-247 chooses one, else W1L (D-244 amendment 2). The chain runs after D-247 and takes its choice automatically; the report names the heads used.
+- **f0 track:** the trunk's own f0 (no EGG), **refined**: every 50 ms, the trunk's track is scaled by the factor in [0.98, 1.02] (81 steps) that maximises the recording's harmonic energy (harmonics below 5 kHz) over a 150 ms window centred there; factors interpolated between centres. The same refined track drives the re-render and the scoring. (Trunk against EGG f0 on these recordings: median ±1 cent, 2-2.5 % octave errors.)
+- **Glottis:** the nominal glottis for the predicted length (D-245's PP-nominal).
+
+*Arms* (coupled renderer; misfit along the refined f0 phase, D-241's measure):
+- **PP: both estimates at the nominal glottis. This is the measure.**
+- **Baselines** (paired by recording): MP, the training-mean pulse with the predicted tract; PN, the predicted pulse with a neutral tract at the predicted length; null, another speaker's estimates for the same vowel and pitch level.
+- **Repeatability floor:** the recording's own harmonic profile, first half of the window against the second (0.275 s each), on the same scale and track.
+- **Reported:** PP with the unflipped pulse input; PP at the EGG's mean f0 (refined the same way); the pulse's open quotient against the EGG's (Spearman).
+
+*Measures*:
+- **Decision measure: harmonics below 2.5 kHz,** gain-matched over those. The 2.5-5 kHz band is reported, as is the all-harmonics figure (D-241's measure).
+- Median per arm; breakdown by vowel, pitch level and recorded sex.
+- Paired PP − MP and PP − PN with 95 % bootstrap intervals over speakers.
+- **PP beyond the floor, in quadrature:** √max(PP² − floor², 0) per recording, median with a bootstrap interval. The voice's own variability is treated as independent of the re-render's error; a plain difference would be too lenient where the floor is large.
+- D-245's synthetic PP-nominal (2.8-3.5 dB, all harmonics) beside it.
+
+*Reading* (dev, both trunks, seed means):
+1. **The estimates explain the voice:** PP beats both MP and PN by at least 0.3 dB, intervals excluding zero. If not, the round trip doesn't transfer to real voices yet.
+2. **Works on real sustained vowels** if, in addition, PP beyond the floor is at most 3.87 dB (D-245's bar; kept conservative, Hannah 2026-12-12, though the measure here covers only harmonics below 2.5 kHz). Beating the baselines but missing it: **transfers partly**.
+3. **Next:** if it works, the per-frame round trip on running speech, a semi-private confirmation with one logged use, and T2 (the phase-aware trunk, v3.2). If not, the breakdowns, the polarity and f0 arms and the floor show where to work: the pulse head's synthetic-real gap (jitter, shimmer and recording-chain augmentation), the phase-aware loss, the tract head on real formants.
+
+*Feasibility checks* (run before registration; script `scripts/analysis/d246_real_round_trip.py feas`, variants `scripts/analysis/d246_feas_refine.py`):
+- **The draft's floor failed:** with the trunk's unrefined track and all harmonics below 5 kHz, the floor was a median of 5.82 dB over 870 recordings (q25 4.55, q75 7.10), above the draft's 3 dB limit. By band on 120 recordings: 2.98 / 4.99 / 6.19 dB (0-1 / 1-2.5 / 2.5-5 kHz): the top band is mostly aspiration, and the 10 ms trunk track isn't precise enough to read high harmonics' phase.
+- **Refinement variants** (120 recordings, floor below 2.5 kHz): none 4.04; 50 ms hop and window 3.69; **50 ms hop, 150 ms window 2.18**; 100/250 ms 2.30; one factor per half 2.16. The 50/150 ms version was adopted (per-half refinement fits only the floor's own windows).
+- **Revised floor, 870 recordings:** below 2.5 kHz median **2.15 dB** (q25 1.24, q75 3.64, q90 5.24); all harmonics 4.42; by band 1.98 / 2.88 / 5.25.
+- **Renderer:** PP finite on 40 of 40 (recording, head) pairs (values not printed).
+- **Saved heads:** W1L's reloaded weights reproduce their cached synthetic estimates exactly (max diff 0).
+
+*Limits*: sustained vowels only; healthy dev speakers only; B+I's frozen trunk with no phase channel; pulse heads trained unaugmented (the recording chain unmodelled beyond the polarity flip); the nominal glottis is a convention; no ground truth for the tract or the pulse (the EGG checks only the open quotient); the refined track is fitted to the recording's harmonics, which helps every arm alike.
+
+*Leaves out*: disordered voices; running speech; semi-private and lockbox; any training.
+
+*Cost*: CPU, about 30-45 minutes (870 recordings, about 15 renders each per trunk, plus the f0 refinement), after D-247.
