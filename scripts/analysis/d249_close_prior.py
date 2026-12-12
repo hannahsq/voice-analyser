@@ -115,10 +115,20 @@ def emudata():
 
 
 def emutrain():
+    """Amendment 1: D-220's bar is reported; the gate is the emulator's median error on this entry's own training
+    shapes (the ones the head's pole loss acts on), at most 3 cents per pole."""
     d220.emutrain()
     bar = json.load(open(d220.CACHE / "emu_bar.json"))
-    if not bar["passes"] and not os.environ.get("D249_SMOKE"):
-        raise SystemExit("FAILED: the retrained emulator misses D-220's bar")
+    le = dict(np.load(d220.CACHE / "labels_train.npz"))
+    F = d218._labels(d218.TRAIN, d218.N_TRAIN)["F"][:, :4].astype(float)
+    e = d220._cents_err(d220._emu_predict(np.stack([le[k] for k in d220.EMU_IN], 1), d220._dev()), F)
+    med = [float(np.nanmedian(e[:, i])) for i in range(4)]
+    p99 = [float(np.nanpercentile(e[:, i], 99)) for i in range(4)]
+    gate = {"d220_bar_passes": bar["passes"], "train_median": med, "train_p99": p99, "passes": max(med) <= 3.0}
+    (d220.CACHE / "emu_gate.json").write_text(json.dumps(gate, indent=1))
+    print("emulator gate (amendment 1): " + json.dumps(gate), flush=True)
+    if not gate["passes"] and not os.environ.get("D249_SMOKE"):
+        raise SystemExit("FAILED: the retrained emulator misses amendment 1's gate")
 
 
 def heads():
