@@ -1,0 +1,47 @@
+D-241: the trunk's tract (D-222's L+F head on clip-mean h, unaugmented) re-rendered with each clip's exact glottal area, stationary and with f0 moving. 1384 clips; misfit along the f0 phase (dB, median and 95 % interval). Bar 2.74 dB.
+
+stationary: TT (pipeline check, must be 0) max 0.00e+00 dB, 0 failed
+  null: 9.80 [9.61, 9.95] (n 1384); bands 10.21 / 10.28 / 8.32; f0 thirds 9.67 / 10.01 / 9.67
+  neutral_true: 6.97 [6.68, 7.29] (n 1384); bands 7.06 / 8.67 / 4.59; f0 thirds 6.85 / 6.95 / 7.07
+  bi1_PT: 2.38 [2.27, 2.50] (n 1384); bands 2.01 / 2.05 / 2.16; f0 thirds 1.87 / 2.37 / 3.20
+  bi1_neutral: 7.23 [6.95, 7.42] (n 1384); bands 7.03 / 8.85 / 5.06; f0 thirds 7.01 / 7.07 / 7.42
+  bi2_PT: 2.31 [2.24, 2.40] (n 1384); bands 2.02 / 1.95 / 2.08; f0 thirds 1.95 / 2.21 / 2.89
+  bi2_neutral: 7.14 [6.89, 7.41] (n 1384); bands 7.06 / 8.65 / 4.91; f0 thirds 7.01 / 7.11 / 7.29
+  bi1_PT with D-223's fixed-f0 misfit: 2.38; D-240's (augmented, per-frame) 2.88
+  bi2_PT with D-223's fixed-f0 misfit: 2.31; D-240's (augmented, per-frame) 2.81
+
+vibrato: TT (pipeline check, must be 0) max 0.00e+00 dB, 0 failed
+  null: 9.09 [8.83, 9.25] (n 1384); bands 10.14 / 9.59 / 7.16; f0 thirds 8.86 / 9.21 / 9.09
+  neutral_true: 6.50 [6.26, 6.72] (n 1384); bands 6.88 / 7.99 / 3.76; f0 thirds 6.45 / 6.42 / 6.65
+  bi1_PT: 1.54 [1.49, 1.60] (n 1384); bands 1.44 / 1.34 / 1.33; f0 thirds 1.26 / 1.51 / 1.84
+  bi1_neutral: 6.59 [6.34, 6.76] (n 1384); bands 6.86 / 8.07 / 3.85; f0 thirds 6.47 / 6.50 / 6.71
+  bi2_PT: 1.50 [1.45, 1.55] (n 1384); bands 1.50 / 1.28 / 1.25; f0 thirds 1.32 / 1.48 / 1.74
+  bi2_neutral: 6.55 [6.34, 6.75] (n 1384); bands 6.89 / 8.03 / 3.90; f0 thirds 6.49 / 6.50 / 6.65
+
+drift: TT (pipeline check, must be 0) max 0.00e+00 dB, 0 failed
+  null: 9.14 [8.95, 9.36] (n 1384); bands 10.17 / 9.78 / 7.32; f0 thirds 9.01 / 9.39 / 9.04
+  neutral_true: 6.55 [6.36, 6.83] (n 1384); bands 6.90 / 8.10 / 3.84; f0 thirds 6.46 / 6.53 / 6.71
+  bi1_PT: 1.55 [1.49, 1.62] (n 1384); bands 1.50 / 1.35 / 1.36; f0 thirds 1.28 / 1.55 / 1.86
+  bi1_neutral: 6.63 [6.40, 6.86] (n 1384); bands 6.93 / 8.11 / 4.00; f0 thirds 6.47 / 6.62 / 6.77
+  bi2_PT: 1.55 [1.50, 1.61] (n 1384); bands 1.53 / 1.32 / 1.33; f0 thirds 1.41 / 1.56 / 1.71
+  bi2_neutral: 6.61 [6.39, 6.85] (n 1384); bands 6.90 / 8.19 / 4.00; f0 thirds 6.53 / 6.53 / 6.82
+
+fast: TT (pipeline check, must be 0) max 0.00e+00 dB, 0 failed
+  null: 8.59 [8.42, 8.82] (n 1384); bands 8.81 / 8.24 / 7.58; f0 thirds 8.54 / 8.65 / 8.57
+  neutral_true: 6.27 [6.04, 6.49] (n 1384); bands 6.10 / 6.61 / 4.77; f0 thirds 6.24 / 6.09 / 6.45
+  bi1_PT: 1.87 [1.78, 1.97] (n 1384); bands 1.27 / 1.44 / 1.90; f0 thirds 1.63 / 1.75 / 2.24
+  bi1_neutral: 6.34 [6.15, 6.58] (n 1384); bands 6.13 / 6.61 / 5.06; f0 thirds 6.20 / 6.25 / 6.59
+  bi2_PT: 1.80 [1.74, 1.86] (n 1384); bands 1.28 / 1.46 / 1.84; f0 thirds 1.69 / 1.70 / 2.09
+  bi2_neutral: 6.29 [6.12, 6.55] (n 1384); bands 6.11 / 6.58 / 4.97; f0 thirds 6.14 / 6.19 / 6.53
+
+Paired, moving - stationary (median and 95 % interval):
+  bi1 vibrato: PT -0.68 [-0.73, -0.63]; neutral -0.36 [-0.40, -0.33]; PT's change beyond neutral's -0.23 [-0.30, -0.17]; PT - neutral on vibrato -4.63 [-4.93, -4.41]; PT 1.54 dB
+  bi1 drift: PT -0.64 [-0.69, -0.59]; neutral -0.32 [-0.34, -0.28]; PT's change beyond neutral's -0.28 [-0.33, -0.22]; PT - neutral on drift -4.78 [-5.02, -4.53]; PT 1.55 dB
+  bi1 fast: PT -0.41 [-0.48, -0.35]; neutral -0.74 [-0.80, -0.68]; PT's change beyond neutral's +0.23 [+0.15, +0.30]; PT - neutral on fast -4.00 [-4.16, -3.80]; PT 1.87 dB
+  bi1: (1) steadiness inflates the cost: no; (2) within the bar on every moving contour: yes
+  bi2 vibrato: PT -0.69 [-0.75, -0.64]; neutral -0.38 [-0.41, -0.35]; PT's change beyond neutral's -0.25 [-0.30, -0.20]; PT - neutral on vibrato -4.80 [-5.04, -4.59]; PT 1.50 dB
+  bi2 drift: PT -0.63 [-0.68, -0.56]; neutral -0.31 [-0.34, -0.28]; PT's change beyond neutral's -0.24 [-0.29, -0.20]; PT - neutral on drift -4.86 [-5.06, -4.64]; PT 1.55 dB
+  bi2 fast: PT -0.45 [-0.53, -0.38]; neutral -0.72 [-0.80, -0.65]; PT's change beyond neutral's +0.13 [+0.08, +0.25]; PT - neutral on fast -4.15 [-4.38, -3.96]; PT 1.80 dB
+  bi2: (1) steadiness inflates the cost: no; (2) within the bar on every moving contour: yes
+
+Reading (both trunks): (2) without (1): within the bar, but not because of the steadiness

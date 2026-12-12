@@ -1,0 +1,14 @@
+D-249: the close-vowel tract prior. E1 (D-246) rerun with the new tract heads; 870 recordings paired with D-246's; PP seed means, harmonics below 2.5 kHz (dB).
+
+New E1 report: reports/analysis/d249/e1/d246.txt
+bi1 a: PP 4.36 -> 4.10; paired median change -0.32 [-0.45, -0.22] (95 % over speakers)
+bi1 i: PP 6.05 -> 5.72; paired median change -0.24 [-0.33, -0.15] (95 % over speakers)
+bi1 u: PP 9.72 -> 6.39; paired median change -2.31 [-2.74, -2.13] (95 % over speakers)
+bi1 all: PP 6.22 -> 5.36; paired median change -0.54 [-0.61, -0.44] (95 % over speakers)
+bi2 a: PP 4.49 -> 4.55; paired median change +0.03 [-0.04, +0.11] (95 % over speakers)
+bi2 i: PP 5.57 -> 5.55; paired median change -0.18 [-0.21, -0.08] (95 % over speakers)
+bi2 u: PP 9.95 -> 7.00; paired median change -2.01 [-2.50, -1.44] (95 % over speakers)
+bi2 all: PP 5.86 -> 5.56; paired median change -0.21 [-0.27, -0.17] (95 % over speakers)
+1. Close vowels fixed (median change <= -1.0 dB on /i/ and /u/, both trunks, intervals below zero): False
+2. /a/ costs more than 0.3 dB on either trunk: False
+3. E1 with the new heads: PP beyond the floor 4.50 / 4.62 dB (bar 3.87); verdict: the round trip transfers partly
