@@ -9550,3 +9550,44 @@ does the heads' training lose what the inputs carry? D-227's loss normalises eac
     - On seed 1, short frames restore the true-f0 head completely; the open quotient and closing rate come back, and only the closing timing stays at 0.031.
     - On seed 2, the open quotient and closing measures come back, and the RMS is within the threshold but 0.004 short of PD. That remainder is the same in every f0-error tercile, so it isn't the f0. It may be the short framing itself (the features are 0.02 from PD's) or a training run's variation; PDs2 is 0.0841.
   - *Caveats*: stationary synthetic clips with a small f0 error (median 1.3 cents); one training run per arm and trunk, with the second seeds as the floor; N chosen on training clips.
+
+## D-235: Do all four phase sets hold up at the analyser's f0 when read a few cycles at a time?
+
+- *Registered* 2026-12-12, D-234's registered next step, at Hannah's request.
+- *Seen beforehand*: D-223 to D-234 and their reports; a smoke test of every step (features on 40 clips, one epoch per head, 12 evaluation clips; numbers not a record); and one feasibility check, not a record (`scripts/analysis/d235_feas.py`; D-234's 300 training clips; each set standardised by its long-window, true-f0 spread over the clips, so distances are in units of that spread):
+
+  | Set | Between-clip spread | Long window: moved at the trunks' estimates | Short framing: moved at the estimates | Short framing at the true f0: distance from the long window |
+  |---|---|---|---|---|
+  | RPS | 1.20 | 0.74-0.78 | 0.07 | 0.04 |
+  | ST | 1.30 | 0.24 | 0.05 | 0.11 |
+  | CC | 1.08 | 0.02 | 0.01 | 0.00 |
+
+  - RPS behaves like PD in D-234: the long window loses its upper harmonics at the estimate, and short frames remove that.
+  - ST first used blocks rotated to D-231's whole-frame closure; that moved 0.16-0.17 at the estimates. Most of ST's sensitivity was the rotation's rounding to one of 32 frames, which flips when the closure estimate moves a little. With the final rotation by the fractional closure it moves 0.05. That rotation also changes ST's convention slightly, which is the 0.11 against the long window at the true f0.
+  - CC was already insensitive. Its eight closures sit near the window's middle, where the drift is smallest.
+  - So the hypothesis can hold: each set's movement at the estimates falls to under a tenth of its spread.
+- *Why*: in D-233, all four sets at the estimated f0 kept their RMS, but seed 1's open quotient fell by 0.059 (limit 0.05) and the closing timing worsened (0.023 → 0.031 cycles). In D-234, the short framing made PD robust. The other three sets are next, so that the trunk item's input can be specified at the analyser's f0.
+- **Unchanged from D-233**: the clips and split; the targets; the head and its training; the trunks (B+I seeds 1 and 2), their features H and their f0 estimates; the four sets' definitions and their order (RPS, PD, ST, CC); CC's closure lag (+0.097 cycles, D-231's training value); the measures, bootstrap and thresholds.
+- **The one change**: all four sets are read on D-234's short framing at the estimated f0.
+  - *RPS* and *PD* (D-234's features, reused): frames of 4 estimated periods, hop one period; per-frame unit phasors averaged.
+  - *ST*: D-231's half-period frames (32 per cycle), with the cycle average taken over consecutive blocks of 4 periods instead of the whole window. Each block's closure is estimated as in D-231. The blocks are shifted onto the blocks' circular-mean closure (circular linear interpolation over the 32 frames) and averaged. The average is rotated by that closure's fractional value, so the closure frame comes first.
+  - *CC*: D-231's eight closures nearest the window's middle, each placed at the closure estimate of its nearest block, less the lag.
+- **Arms** (on each H seed; heads as D-232's):
+  - *ALLs*: H + all four sets on the short framing at the estimated f0;
+  - *ALLs2*: ALLs with the second initialisation seed (its floor; only the network's initialisation changes, as for D-232's A2 and PD2).
+
+  They are compared with D-232's A and ALL (true f0, long window), D-233's ALLe (estimated f0, long window) and D-234's PDs. All those heads are reused.
+- **Measures**: D-232's. Also, reported:
+  - per set, the median distance from D-231's long window at the true f0, for the long window and the short framing at the estimate, and the short framing at the estimate from the short framing at the true f0 (the evaluation clips' short framing at the true f0 is computed for this only);
+  - the share of D-232's gain kept, (A - ALLs) / (A - ALL), in RMS and open-quotient R^2;
+  - ALLs's RMS change against ALL by f0-error tercile;
+  - ALLs against ALLe, by D-232's rule with thresholds from the ALLs2 gaps. D-233's ALLe was only 0.037-0.059 short of ALL in open quotient, so this can't pass on the open quotient even if ALL is fully restored, and is reported only.
+- **Reading** (both seeds):
+  - *Robust* if ALLs is kept against ALL: no more than max(0.005, twice |ALLs2 - ALLs|) worse in RMS, and no more than 0.05 lower in open-quotient R^2.
+  - *Beyond phase distortion* if ALLs helps against D-234's PDs by D-232's rule (thresholds from D-232's A2 gaps, as for D-232's ALL against PD).
+  - Robust and beyond PD: the four sets on the short framing are the phase input at the analyser's f0 on these clips. The next step is moving f0 and real voices, and the roadmap item is updated with the framing.
+  - Robust, not beyond PD: at the estimate, the other sets add nothing to PD. The trunk item can use PD alone (122 features against about 880).
+  - Not robust: the short framing doesn't carry the other sets over. Per-set heads come before going further.
+- *Leaves out*: per-set heads (only if not robust); per-frame f0; other block lengths (D-234's 4 periods); re-estimating CC's lag at the estimated f0; moving f0, real voices.
+- *Cost*: CPU only. Features about 3 minutes in a pool, four heads in parallel a few minutes, scoring and report a minute. About 10 minutes in all.
+- *Script and chain*: `scripts/analysis/d235_all_short_frames.py`, `scripts/analysis/chains/d235.sh`; report `reports/analysis/d235/`.
