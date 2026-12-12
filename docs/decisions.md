@@ -10042,7 +10042,7 @@ Script `scripts/analysis/d244_optimisation.py` (`prep`, `heads ARM LOSS TK SEED`
 
 ## D-245: Does the voice still re-render when both the tract and the pulse are estimated?
 
-*Status*: **registered 2026-12-13**, before the run. R1's round trip as a dry run on B+I's frozen trunk (Hannah, 2026-12-12: "would you be able to start on the work for R1?", after D-244 amendment 1's long arms met A3's bars). The bar stays at 3.87 dB rather than a stricter 3.2 (Hannah: "leave the bar conservative since this is only exploratory to begin with (We don't even have a phase-aware trunk yet) and it's derived from values that were set before we had seen any results").
+*Status*: **registered 2026-12-13**, before the run; **done 2026-12-13: the round trip works on synthetic clips for both pulse recipes, and the two errors don't compound**. R1's round trip as a dry run on B+I's frozen trunk (Hannah, 2026-12-12: "would you be able to start on the work for R1?", after D-244 amendment 1's long arms met A3's bars). The bar stays at 3.87 dB rather than a stricter 3.2 (Hannah: "leave the bar conservative since this is only exploratory to begin with (We don't even have a phase-aware trunk yet) and it's derived from values that were set before we had seen any results").
 
 *Seen beforehand*:
 - D-240 to D-242's tract re-renders and D-243, D-244 and D-244 amendment 1's pulse re-renders, all on the same 1,384 evaluation clips (each leg alone, the other leg true).
@@ -10107,3 +10107,17 @@ Script `scripts/analysis/d244_optimisation.py` (`prep`, `heads ARM LOSS TK SEED`
 *Cost*: CPU only. 39 renders per clip and version (TT, TT-nominal, null; PT and MP per trunk; TP, PP, PP-nominal and PN per pulse head); about 45 minutes on the 16-worker pool. The pulse and tract estimates are already cached.
 
 Script `scripts/analysis/d245_round_trip.py` (`score`, `report`); chain `scripts/analysis/chains/d245.sh`; report `reports/analysis/d245/`. Smoke-tested on 16 clips: all 2,496 scores present, and the report runs (structure read only, no values).
+
+*Result* (2026-12-13; `reports/analysis/d245/d245.txt` and `.json`; seed-mean medians, dB, stationary / vibrato / drift / fast):
+
+| bi1 / bi2 | PP (both predicted) | Independent-error prediction | TP (pulse only) | PT (tract only) | PP at the nominal glottis |
+|---|---|---|---|---|---|
+| W1 | 3.59 / 2.90 / 2.94 / 3.39 and 3.47 / 2.87 / 2.85 / 3.38 | 3.91 / 3.14 / 3.21 / 3.62 and 3.78 / 3.06 / 3.08 / 3.54 | 2.64 / 2.45 / 2.49 / 2.75 and 2.58 / 2.41 / 2.42 / 2.75 | 2.45 / 1.53 / 1.57 / 1.87 and 2.30 / 1.47 / 1.55 / 1.74 | 3.82 / 3.06 / 3.11 / 3.54 and 3.60 / 2.96 / 3.00 / 3.51 |
+| W3L | 3.46 / 2.75 / 2.74 / 3.23 and 3.36 / 2.74 / 2.74 / 3.21 | 3.79 / 2.95 / 3.01 / 3.48 and 3.68 / 2.91 / 2.95 / 3.42 | 2.38 / 2.23 / 2.22 / 2.57 and 2.43 / 2.23 / 2.23 / 2.59 | (same) | 3.67 / 2.94 / 2.97 / 3.43 and 3.48 / 2.84 / 2.89 / 3.35 |
+
+- Floor (TT) 0.15 / 0.18 / 0.18 / 0.65; null (another clip's tract and pulse) 9.9-10.8; the convention's own cost (TT-nominal) 1.37 / 1.13 / 1.18 / 1.67.
+- *1. Composition: the errors don't compound* for either recipe. PP sits 0.16-0.27 dB *below* the median independent-error prediction on every moving contour and trunk: the two estimates' errors partly cancel rather than add.
+- *2. The round trip works on synthetic clips* for both recipes: PP 2.74-3.39 dB on the moving contours, under the 3.87 bar everywhere, and far better than either baseline (training-mean pulse with the predicted tract 7.1-7.4; predicted pulse with a neutral tract 6.7-7.2). W3L is 0.1-0.2 dB better than W1 throughout. Both legs matter: replacing either estimate with its baseline costs about 4 dB.
+- *The nominal glottis* (fully estimated, no true glottis at all) adds only 0.1-0.2 dB to PP (PP-nominal 2.84-3.54 on the moving contours, still under the bar), although on its own the convention costs the true pulse 1.1-1.7 dB. So in the composed system the level matters much less than the feasibility check suggested; it isn't a blocker for the real-voice leg.
+- Fast glides and stationary clips are the hardest (3.2-3.6 dB); vibrato and drift 2.7-2.9. By f0 third (stationary) there's no single worst third once both legs are estimated (bi1 W3L 3.55 / 3.11 / 3.75, bi2 3.69 / 3.02 / 3.41); by family all within 0.25 dB.
+- *Next (rule 3)*: E1's real-voice leg. The glottis's level can start at the nominal convention (this result); polarity from audio alone (D-238, D-239) and the recording chain (D-237) are the open preconditions for real recordings, and Saarbrücken's sustained vowels the natural first set. A recipe adopted for A3 still needs its entry on fresh evaluation draws.

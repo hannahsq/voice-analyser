@@ -1,0 +1,35 @@
+D-245: R1's round trip (dry run) - both the tract and the pulse estimated. 1384 evaluation clips; median re-render misfit (dB), stationary / vibrato / drift / fast.
+
+TT: 0.15 / 0.18 / 0.18 / 0.65
+TT_nom: 1.37 / 1.13 / 1.18 / 1.67
+null: 10.84 / 10.29 / 10.39 / 9.88
+bi1 PT: 2.45 / 1.53 / 1.57 / 1.87
+bi1 MP: 7.42 / 7.23 / 7.11 / 7.41
+bi2 PT: 2.30 / 1.47 / 1.55 / 1.74
+bi2 MP: 7.36 / 7.14 / 7.06 / 7.34
+
+Per pulse head (TP / PT / PP / independent-error prediction sqrt(TP^2 + PT^2) / PP_nom / PN), per version:
+bi1_W1_s243: TP 2.59 / 2.41 / 2.43 / 2.71; PP 3.58 / 2.86 / 2.93 / 3.36; pred 3.87 / 3.10 / 3.20 / 3.56; PP_nom 3.78 / 3.03 / 3.06 / 3.50; PN 7.58 / 7.02 / 7.13 / 6.83
+bi1_W1_s244: TP 2.69 / 2.48 / 2.55 / 2.79; PP 3.60 / 2.93 / 2.96 / 3.42; pred 3.95 / 3.18 / 3.22 / 3.68; PP_nom 3.86 / 3.08 / 3.16 / 3.57; PN 7.66 / 7.01 / 7.18 / 6.92
+bi1_W3L_s243: TP 2.32 / 2.15 / 2.17 / 2.50; PP 3.42 / 2.69 / 2.72 / 3.16; pred 3.76 / 2.87 / 2.98 / 3.38; PP_nom 3.67 / 2.88 / 2.94 / 3.36; PN 7.58 / 6.92 / 7.07 / 6.73
+bi1_W3L_s244: TP 2.45 / 2.31 / 2.28 / 2.64; PP 3.49 / 2.81 / 2.76 / 3.29; pred 3.81 / 3.02 / 3.04 / 3.57; PP_nom 3.67 / 3.00 / 3.01 / 3.49; PN 7.58 / 6.91 / 7.00 / 6.73
+bi2_W1_s243: TP 2.49 / 2.35 / 2.36 / 2.68; PP 3.43 / 2.83 / 2.83 / 3.31; pred 3.70 / 3.03 / 3.04 / 3.48; PP_nom 3.56 / 2.95 / 2.97 / 3.45; PN 7.51 / 6.96 / 7.04 / 6.80
+bi2_W1_s244: TP 2.67 / 2.48 / 2.49 / 2.82; PP 3.52 / 2.92 / 2.86 / 3.45; pred 3.87 / 3.09 / 3.12 / 3.60; PP_nom 3.64 / 2.97 / 3.03 / 3.57; PN 7.59 / 7.04 / 7.11 / 6.87
+bi2_W3L_s243: TP 2.33 / 2.17 / 2.18 / 2.51; PP 3.28 / 2.69 / 2.67 / 3.17; pred 3.60 / 2.87 / 2.90 / 3.38; PP_nom 3.40 / 2.78 / 2.84 / 3.29; PN 7.43 / 6.91 / 6.99 / 6.71
+bi2_W3L_s244: TP 2.53 / 2.28 / 2.29 / 2.66; PP 3.44 / 2.79 / 2.81 / 3.25; pred 3.75 / 2.95 / 3.00 / 3.46; PP_nom 3.55 / 2.90 / 2.95 / 3.41; PN 7.53 / 6.93 / 7.00 / 6.65
+
+Seed means (stationary / vibrato / drift / fast):
+  W1_bi1: PP 3.59 / 2.90 / 2.94 / 3.39; pred 3.91 / 3.14 / 3.21 / 3.62; TP 2.64 / 2.45 / 2.49 / 2.75; PT 2.45 / 1.53 / 1.57 / 1.87; PP_nom 3.82 / 3.06 / 3.11 / 3.54; MP 7.42 / 7.23 / 7.11 / 7.41; PN 7.62 / 7.02 / 7.15 / 6.88
+     PP stationary by f0 third 3.72 / 3.35 / 3.77; by family chimera 3.51, lf 3.65, rosenberg 3.65
+  W3L_bi1: PP 3.46 / 2.75 / 2.74 / 3.23; pred 3.79 / 2.95 / 3.01 / 3.48; TP 2.38 / 2.23 / 2.22 / 2.57; PT 2.45 / 1.53 / 1.57 / 1.87; PP_nom 3.67 / 2.94 / 2.97 / 3.43; MP 7.42 / 7.23 / 7.11 / 7.41; PN 7.58 / 6.91 / 7.03 / 6.73
+     PP stationary by f0 third 3.55 / 3.11 / 3.75; by family chimera 3.34, lf 3.47, rosenberg 3.54
+  W1_bi2: PP 3.47 / 2.87 / 2.85 / 3.38; pred 3.78 / 3.06 / 3.08 / 3.54; TP 2.58 / 2.41 / 2.42 / 2.75; PT 2.30 / 1.47 / 1.55 / 1.74; PP_nom 3.60 / 2.96 / 3.00 / 3.51; MP 7.36 / 7.14 / 7.06 / 7.34; PN 7.55 / 7.00 / 7.07 / 6.83
+     PP stationary by f0 third 3.88 / 3.16 / 3.37; by family chimera 3.46, lf 3.39, rosenberg 3.55
+  W3L_bi2: PP 3.36 / 2.74 / 2.74 / 3.21; pred 3.68 / 2.91 / 2.95 / 3.42; TP 2.43 / 2.23 / 2.23 / 2.59; PT 2.30 / 1.47 / 1.55 / 1.74; PP_nom 3.48 / 2.84 / 2.89 / 3.35; MP 7.36 / 7.14 / 7.06 / 7.34; PN 7.48 / 6.92 / 6.99 / 6.68
+     PP stationary by f0 third 3.69 / 3.02 / 3.41; by family chimera 3.31, lf 3.31, rosenberg 3.52
+
+Readings (seed means, both trunks, moving contours = vibrato / drift / fast):
+  W1: 1. composition: do not compound (PP - pred, bi1 / bi2: -0.25 / -0.18; -0.27 / -0.23; -0.23 / -0.16)
+      2. round trip: PP <= 3.87 on every moving contour: True; beats MP and PN by >= 0.3 dB: True; WORKS on synthetic clips
+  W3L: 1. composition: do not compound (PP - pred, bi1 / bi2: -0.20 / -0.18; -0.27 / -0.21; -0.25 / -0.21)
+      2. round trip: PP <= 3.87 on every moving contour: True; beats MP and PN by >= 0.3 dB: True; WORKS on synthetic clips
