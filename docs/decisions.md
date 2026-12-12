@@ -9961,7 +9961,7 @@ Seen beforehand:
 
 ## D-244: Was the pulse head held back by how it was optimised?
 
-*Status*: **registered 2026-12-12** (Hannah: "Please go ahead"), before the run. Follows D-243 and its amendment 1 (Hannah, 2026-12-12: "it might be worth running a separate run to test Adam vs AdamW. The other possibility is that the learning rate is just too high for these heads", then "draft D-244 along those lines and also include a control arm to account for the numerical precision changes").
+*Status*: **registered 2026-12-12** (Hannah: "Please go ahead"), before the run; **done 2026-12-12: the teacher's recipe beats D-243's by about 1.25 dB; no clear effect of a lower peak rate (at 40 epochs) or of Adam against AdamW; no LS1 arm meets A3's bars on both trunks, missing only on fast glides by 0.01-0.04 dB**. Follows D-243 and its amendment 1 (Hannah, 2026-12-12: "it might be worth running a separate run to test Adam vs AdamW. The other possibility is that the learning rate is just too high for these heads", then "draft D-244 along those lines and also include a control arm to account for the numerical precision changes").
 
 *Seen beforehand*: D-243's result and amendment 1's (all ten heads, constant rate and decayed, on the evaluation clips); the per-epoch held-out logs of both; the feasibility checks below. D-244 reuses D-243's evaluation clips, so its arms are compared on data whose D-243 scores are known.
 
@@ -10006,3 +10006,23 @@ Script `scripts/analysis/d244_optimisation.py` (`prep`, `heads ARM LOSS TK SEED`
   - *Design*: W3L and W10L, D-244's W3 and W10 (AdamW 0.01, clip 1.0, WSD with the same 5 % warmup and 20 % 1 - sqrt decay) at 80 epochs, LS1 only, seeds 243 and 244, both trunks: 8 heads, on the GPU three at a time, after D-244's chain finishes, with their own cache and scoring directory (`cache/d244/long`), so D-244's own scores are untouched.
   - *Reading* (reported only; D-244's registered readings stand): each long arm against D-244's W1 and its own 40-epoch arm, by the same 0.3 dB rule on the LS1 seed-mean moving-f0 misfit. If W10 is worse than W1 at 40 epochs but W10L isn't at 80, the low rate needed more training rather than being worse. If a long arm beats W1 clearly, 1e-3 is too high given enough steps, and A3's training entry should consider a lower peak rate with a longer schedule.
   - Script `scripts/analysis/d244_long.py` (reuses D-244's `heads`, `score` and per-head report); chain `scripts/analysis/chains/d244_long.sh`, which waits for D-244's; report `reports/analysis/d244/long/d244_long.txt`. Smoke-tested on 40 clips with 2 epochs. About 1-1.5 hours.
+
+*Result* (2026-12-12; `reports/analysis/d244/d244.txt` and `.json`; seed means, median re-render misfit in dB, stationary / vibrato / drift / fast; truth floor 0.15 / 0.18 / 0.18 / 0.65):
+
+| Arm, LS1 (bi1 / bi2) | Stationary | Vibrato | Drift | Fast | OQ R² | Stationary by f0 third |
+|---|---|---|---|---|---|---|
+| C (D-243's recipe, GPU) | 3.92 / 3.90 | 3.71 / 3.70 | 3.69 / 3.66 | 4.03 / 4.01 | 0.52 / 0.62 | 5.72 / 3.52 / 3.06 and 5.54 / 3.70 / 2.91 |
+| W1 (teacher's recipe, 1e-3) | 2.64 / 2.58 | 2.45 / 2.41 | 2.49 / 2.42 | **2.75 / 2.75** | 0.73 / 0.74 | 3.16 / 2.42 / 2.43 and 3.11 / 2.27 / 2.42 |
+| W3 (3e-4) | 2.64 / 2.65 | 2.45 / 2.46 | 2.46 / 2.49 | 2.76 / 2.78 | 0.74 / 0.74 | 3.34 / 2.30 / 2.56 and 3.42 / 2.27 / 2.44 |
+| W10 (1e-4) | 2.74 / 2.76 | 2.59 / 2.55 | 2.59 / 2.56 | 2.92 / 2.90 | 0.67 / 0.66 | 3.43 / 2.36 / 2.56 and 3.48 / 2.36 / 2.62 |
+| A\* (Adam, 1e-3, selected from W1) | 2.50 / 2.58 | 2.30 / 2.43 | 2.35 / 2.44 | **2.61** / **2.75** | 0.75 / 0.76 | 3.05 / 2.13 / 2.45 and 3.19 / 2.28 / 2.43 |
+
+- *1. Control: does not reproduce D-243* (three of four heads outside 0.2 dB / 0.05: -0.37, +0.61, +0.21, -0.08 dB on stationary clips; OQ -0.28 to +0.05), so comparisons with D-243 are reported only. The differences have both signs and the GPU's per-batch computation agrees with the CPU's to ~1e-12 (feasibility), so this is the constant-rate recipe's own run-to-run spread (GPU C's two bi1 seeds differ by 1.06 dB; its runs stopped after 19-34 epochs) plus the different dropout stream, not a device offset.
+- *2. The teacher's recipe is better*: W1 - C = -1.25 / -1.26 dB (moving-f0 mean). Seed spread within W1 is 0.1-0.2 dB, against up to 1 dB within C.
+- *3. The learning rate: no clear effect at 40 epochs*: W3 - W1 = -0.01 / +0.05 dB, W10 - W1 = +0.14 / +0.14 dB. Reported beside it: W3 reads the closing rate far better than W1 (R² -0.26 to -0.63 against -1.28 to -3.54; Spearman about 0.70 against 0.52), with the same misfit and open quotient. Whether 1e-4 merely needed more steps is amendment 1's question.
+- *4. The optimiser: no clear effect*: A\* - W1 = -0.14 / +0.01 dB, OQ +0.02.
+- *5. A3's bars: not met on both trunks.* A\* on bi1 meets every bar (2.50 / 2.30 / 2.35 / 2.61 dB, OQ 0.75); on bi2 its fast glides are 2.75 dB, and W1's are 2.75 on both trunks, against the 2.74 bar. Vibrato and drift are 2.30-2.49 dB for every W and A\* arm, and OQ 0.66-0.76. The lowest f0 third still carries the misfit (stationary 3.05-3.48 dB against 2.13-2.62 in the other two), so by the rule the next candidates are the input at low f0, the head's capacity and the loss. The miss is 0.01-0.04 dB on one contour, well inside two-seed noise; by the letter it is a miss.
+- *The S arms (reported only)*: the ceiling moved: moving-f0 means 2.40-2.47 dB at 1e-3 and 3e-4 (D-243's constant-rate S: 2.88-2.95 on vibrato and drift), fast glides 2.67-2.76. W10 S is 0.18 dB worse than W1 S, with OQ 0.27 against 0.50.
+- *What the shape term costs*: LS1 against S at the same recipe, the misfit is about 0.1 dB higher on average and that is all in the lowest f0 third (stationary 3.1 against 2.65 at W1); the middle and top thirds are equal. In exchange LS1's open-quotient fit is 0.73-0.76 against S's 0.41-0.54. So D-243's "pull apart" was mostly the optimisation: with a decayed schedule the conflict is confined to low f0.
+- *The early-epoch order* (in the logs: a high rate learns the shape first, a low rate the spectrum): it does not survive to the end at 40 epochs. W10 finishes worse than W1 on both the misfit and the open quotient, LS1 and S alike; W3 matches W1. Amendment 1's 80-epoch arms test whether the low rate was simply short of steps.
+- *The closing rate* is still unread in R² by every arm (-0.26 to -12), while Spearman is 0.38-0.75: the estimates move with the truth but at the wrong scale, worst in the S arms.

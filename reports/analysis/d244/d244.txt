@@ -1,0 +1,73 @@
+D-244: was the pulse head held back by how it was optimised? 1384 evaluation clips; median re-render misfit (dB) on stationary / vibrato / drift / fast; OQ R^2 is the coefficient of determination (no lower bound), rho Spearman.
+Stage 2 selection: {"from": "W1", "peak": 0.001, "held_ls1": {"W1": 0.6518339600965053, "W3": 0.6713915870475616, "W10": 0.7147572522972029}}
+truth (floor): 0.15 / 0.18 / 0.18 / 0.65
+bi1_C_LS1_s243 (33 ep, held 0.8848): 3.39 / 3.21 / 3.23 / 3.58; OQ R^2 0.70 (rho 0.87); closing rate R^2 -2.61 (rho 0.38); timing 0.125; stationary by f0 third 5.08 / 2.91 / 2.83
+bi1_C_LS1_s244 (19 ep, held 1.0577): 4.45 / 4.21 / 4.16 / 4.49; OQ R^2 0.33 (rho 0.79); closing rate R^2 -4.73 (rho 0.49); timing 0.086; stationary by f0 third 6.37 / 4.14 / 3.30
+bi2_C_LS1_s243 (29 ep, held 0.9640): 4.11 / 3.92 / 3.89 / 4.25; OQ R^2 0.58 (rho 0.83); closing rate R^2 -2.60 (rho 0.51); timing 0.102; stationary by f0 third 5.86 / 3.96 / 3.01
+bi2_C_LS1_s244 (34 ep, held 0.9295): 3.70 / 3.47 / 3.43 / 3.76; OQ R^2 0.65 (rho 0.84); closing rate R^2 -3.46 (rho 0.39); timing 0.152; stationary by f0 third 5.23 / 3.44 / 2.82
+bi1_W1_LS1_s243 (40 ep, held 0.6458): 2.59 / 2.41 / 2.43 / 2.71; OQ R^2 0.75 (rho 0.88); closing rate R^2 -1.60 (rho 0.53); timing 0.113; stationary by f0 third 3.01 / 2.39 / 2.47
+bi1_W1_LS1_s244 (40 ep, held 0.6638): 2.69 / 2.48 / 2.55 / 2.79; OQ R^2 0.70 (rho 0.85); closing rate R^2 -1.28 (rho 0.52); timing 0.113; stationary by f0 third 3.30 / 2.44 / 2.40
+bi2_W1_LS1_s243 (40 ep, held 0.6423): 2.49 / 2.35 / 2.36 / 2.68; OQ R^2 0.77 (rho 0.88); closing rate R^2 -1.46 (rho 0.45); timing 0.117; stationary by f0 third 2.94 / 2.27 / 2.43
+bi2_W1_LS1_s244 (40 ep, held 0.6555): 2.67 / 2.48 / 2.49 / 2.82; OQ R^2 0.71 (rho 0.86); closing rate R^2 -3.54 (rho 0.58); timing 0.113; stationary by f0 third 3.27 / 2.27 / 2.41
+bi1_W1_S_s243 (40 ep, held 2.7784): 2.43 / 2.27 / 2.30 / 2.73; OQ R^2 0.50 (rho 0.72); closing rate R^2 -8.44 (rho 0.54); timing 0.113; stationary by f0 third 2.67 / 2.21 / 2.43
+bi1_W1_S_s244 (40 ep, held 2.8171): 2.50 / 2.34 / 2.35 / 2.78; OQ R^2 0.52 (rho 0.74); closing rate R^2 -8.52 (rho 0.55); timing 0.156; stationary by f0 third 2.64 / 2.23 / 2.59
+bi2_W1_S_s243 (40 ep, held 2.7738): 2.42 / 2.28 / 2.30 / 2.69; OQ R^2 0.51 (rho 0.70); closing rate R^2 -8.60 (rho 0.53); timing 0.141; stationary by f0 third 2.63 / 2.20 / 2.49
+bi2_W1_S_s244 (40 ep, held 2.8132): 2.52 / 2.36 / 2.38 / 2.82; OQ R^2 0.44 (rho 0.67); closing rate R^2 -7.64 (rho 0.52); timing 0.164; stationary by f0 third 2.67 / 2.32 / 2.54
+bi1_W3_LS1_s243 (40 ep, held 0.6539): 2.53 / 2.38 / 2.37 / 2.63; OQ R^2 0.78 (rho 0.89); closing rate R^2 -0.32 (rho 0.68); timing 0.082; stationary by f0 third 3.31 / 2.14 / 2.49
+bi1_W3_LS1_s244 (40 ep, held 0.6740): 2.76 / 2.52 / 2.54 / 2.90; OQ R^2 0.69 (rho 0.85); closing rate R^2 -0.38 (rho 0.71); timing 0.094; stationary by f0 third 3.38 / 2.46 / 2.62
+bi2_W3_LS1_s243 (40 ep, held 0.6775): 2.62 / 2.43 / 2.47 / 2.73; OQ R^2 0.76 (rho 0.88); closing rate R^2 -0.26 (rho 0.69); timing 0.082; stationary by f0 third 3.44 / 2.23 / 2.42
+bi2_W3_LS1_s244 (40 ep, held 0.6802): 2.69 / 2.48 / 2.51 / 2.83; OQ R^2 0.72 (rho 0.86); closing rate R^2 -0.63 (rho 0.70); timing 0.094; stationary by f0 third 3.40 / 2.31 / 2.46
+bi1_W3_S_s243 (40 ep, held 2.7095): 2.39 / 2.25 / 2.24 / 2.67; OQ R^2 0.42 (rho 0.65); closing rate R^2 -8.54 (rho 0.56); timing 0.115; stationary by f0 third 2.49 / 2.21 / 2.50
+bi1_W3_S_s244 (40 ep, held 2.7707): 2.44 / 2.29 / 2.30 / 2.73; OQ R^2 0.40 (rho 0.66); closing rate R^2 -11.16 (rho 0.55); timing 0.137; stationary by f0 third 2.59 / 2.28 / 2.55
+bi2_W3_S_s243 (40 ep, held 2.6986): 2.42 / 2.29 / 2.25 / 2.65; OQ R^2 0.46 (rho 0.70); closing rate R^2 -8.82 (rho 0.58); timing 0.141; stationary by f0 third 2.54 / 2.19 / 2.55
+bi2_W3_S_s244 (40 ep, held 2.7541): 2.45 / 2.25 / 2.26 / 2.68; OQ R^2 0.44 (rho 0.71); closing rate R^2 -9.81 (rho 0.49); timing 0.125; stationary by f0 third 2.58 / 2.21 / 2.53
+bi1_W10_LS1_s243 (40 ep, held 0.7079): 2.68 / 2.55 / 2.54 / 2.85; OQ R^2 0.71 (rho 0.87); closing rate R^2 -1.67 (rho 0.66); timing 0.105; stationary by f0 third 3.37 / 2.32 / 2.51
+bi1_W10_LS1_s244 (40 ep, held 0.7221): 2.79 / 2.63 / 2.64 / 3.00; OQ R^2 0.64 (rho 0.84); closing rate R^2 -2.90 (rho 0.63); timing 0.113; stationary by f0 third 3.49 / 2.40 / 2.60
+bi2_W10_LS1_s243 (40 ep, held 0.7049): 2.70 / 2.51 / 2.47 / 2.87; OQ R^2 0.71 (rho 0.86); closing rate R^2 -1.22 (rho 0.65); timing 0.098; stationary by f0 third 3.52 / 2.28 / 2.57
+bi2_W10_LS1_s244 (40 ep, held 0.7241): 2.82 / 2.59 / 2.66 / 2.93; OQ R^2 0.62 (rho 0.84); closing rate R^2 -1.69 (rho 0.62); timing 0.113; stationary by f0 third 3.44 / 2.43 / 2.67
+bi1_W10_S_s243 (40 ep, held 3.0257): 2.69 / 2.50 / 2.49 / 2.91; OQ R^2 0.31 (rho 0.60); closing rate R^2 -10.35 (rho 0.63); timing 0.145; stationary by f0 third 2.93 / 2.45 / 2.80
+bi1_W10_S_s244 (40 ep, held 3.0883): 2.71 / 2.54 / 2.52 / 2.89; OQ R^2 0.22 (rho 0.53); closing rate R^2 -10.22 (rho 0.60); timing 0.133; stationary by f0 third 2.97 / 2.48 / 2.85
+bi2_W10_S_s243 (40 ep, held 3.0705): 2.67 / 2.48 / 2.48 / 2.95; OQ R^2 0.35 (rho 0.64); closing rate R^2 -9.83 (rho 0.58); timing 0.137; stationary by f0 third 3.01 / 2.43 / 2.72
+bi2_W10_S_s244 (40 ep, held 3.0305): 2.71 / 2.52 / 2.53 / 2.93; OQ R^2 0.21 (rho 0.54); closing rate R^2 -9.83 (rho 0.65); timing 0.168; stationary by f0 third 2.95 / 2.47 / 2.75
+bi1_A_LS1_s243 (40 ep, held 0.6252): 2.47 / 2.26 / 2.34 / 2.57; OQ R^2 0.78 (rho 0.89); closing rate R^2 -1.59 (rho 0.48); timing 0.117; stationary by f0 third 2.88 / 2.09 / 2.51
+bi1_A_LS1_s244 (40 ep, held 0.6213): 2.54 / 2.33 / 2.37 / 2.66; OQ R^2 0.72 (rho 0.87); closing rate R^2 -1.58 (rho 0.51); timing 0.113; stationary by f0 third 3.23 / 2.17 / 2.39
+bi2_A_LS1_s243 (40 ep, held 0.6471): 2.59 / 2.44 / 2.46 / 2.74; OQ R^2 0.79 (rho 0.89); closing rate R^2 -1.11 (rho 0.50); timing 0.105; stationary by f0 third 3.35 / 2.23 / 2.43
+bi2_A_LS1_s244 (40 ep, held 0.6345): 2.58 / 2.42 / 2.42 / 2.75; OQ R^2 0.74 (rho 0.88); closing rate R^2 -1.95 (rho 0.42); timing 0.117; stationary by f0 third 3.03 / 2.34 / 2.43
+bi1_A_S_s243 (40 ep, held 2.7585): 2.43 / 2.32 / 2.33 / 2.73; OQ R^2 0.56 (rho 0.75); closing rate R^2 -9.18 (rho 0.54); timing 0.152; stationary by f0 third 2.60 / 2.25 / 2.56
+bi1_A_S_s244 (40 ep, held 2.7371): 2.43 / 2.26 / 2.26 / 2.75; OQ R^2 0.52 (rho 0.76); closing rate R^2 -8.84 (rho 0.55); timing 0.141; stationary by f0 third 2.63 / 2.22 / 2.50
+bi2_A_S_s243 (40 ep, held 2.6897): 2.41 / 2.26 / 2.28 / 2.71; OQ R^2 0.54 (rho 0.77); closing rate R^2 -11.20 (rho 0.58); timing 0.176; stationary by f0 third 2.53 / 2.29 / 2.45
+bi2_A_S_s244 (40 ep, held 2.7397): 2.44 / 2.31 / 2.33 / 2.78; OQ R^2 0.55 (rho 0.77); closing rate R^2 -12.13 (rho 0.75); timing 0.168; stationary by f0 third 2.53 / 2.30 / 2.53
+Seed means (moving-f0 mean; stationary / vibrato / drift / fast; OQ R^2; stationary by f0 third):
+  C LS1 bi1: 3.81; 3.92 / 3.71 / 3.69 / 4.03; OQ 0.52; thirds 5.72 / 3.52 / 3.06
+  C LS1 bi2: 3.79; 3.90 / 3.70 / 3.66 / 4.01; OQ 0.62; thirds 5.54 / 3.70 / 2.91
+  W1 LS1 bi1: 2.56; 2.64 / 2.45 / 2.49 / 2.75; OQ 0.73; thirds 3.16 / 2.42 / 2.43
+  W1 LS1 bi2: 2.53; 2.58 / 2.41 / 2.42 / 2.75; OQ 0.74; thirds 3.11 / 2.27 / 2.42
+  W1 S bi1: 2.46; 2.46 / 2.30 / 2.33 / 2.76; OQ 0.51; thirds 2.66 / 2.22 / 2.51
+  W1 S bi2: 2.47; 2.47 / 2.32 / 2.34 / 2.76; OQ 0.48; thirds 2.65 / 2.26 / 2.51
+  W3 LS1 bi1: 2.56; 2.64 / 2.45 / 2.46 / 2.76; OQ 0.74; thirds 3.34 / 2.30 / 2.56
+  W3 LS1 bi2: 2.58; 2.65 / 2.46 / 2.49 / 2.78; OQ 0.74; thirds 3.42 / 2.27 / 2.44
+  W3 S bi1: 2.41; 2.41 / 2.27 / 2.27 / 2.70; OQ 0.41; thirds 2.54 / 2.24 / 2.52
+  W3 S bi2: 2.40; 2.44 / 2.27 / 2.25 / 2.67; OQ 0.45; thirds 2.56 / 2.20 / 2.54
+  W10 LS1 bi1: 2.70; 2.74 / 2.59 / 2.59 / 2.92; OQ 0.67; thirds 3.43 / 2.36 / 2.56
+  W10 LS1 bi2: 2.67; 2.76 / 2.55 / 2.56 / 2.90; OQ 0.66; thirds 3.48 / 2.36 / 2.62
+  W10 S bi1: 2.64; 2.70 / 2.52 / 2.51 / 2.90; OQ 0.27; thirds 2.95 / 2.46 / 2.83
+  W10 S bi2: 2.65; 2.69 / 2.50 / 2.51 / 2.94; OQ 0.28; thirds 2.98 / 2.45 / 2.73
+  A LS1 bi1: 2.42; 2.50 / 2.30 / 2.35 / 2.61; OQ 0.75; thirds 3.05 / 2.13 / 2.45
+  A LS1 bi2: 2.54; 2.58 / 2.43 / 2.44 / 2.75; OQ 0.76; thirds 3.19 / 2.28 / 2.43
+  A S bi1: 2.44; 2.43 / 2.29 / 2.30 / 2.74; OQ 0.54; thirds 2.61 / 2.24 / 2.53
+  A S bi2: 2.45; 2.43 / 2.28 / 2.30 / 2.75; OQ 0.54; thirds 2.53 / 2.29 / 2.49
+Control bi1 seed 243 (GPU) - D-243 LS1 (CPU): -0.37 / -0.39 / -0.40 / -0.33 dB, OQ R^2 +0.05: outside
+Control bi1 seed 244 (GPU) - D-243 LS1b (CPU): +0.61 / +0.60 / +0.47 / +0.62 dB, OQ R^2 -0.28: outside
+Control bi2 seed 243 (GPU) - D-243 LS1 (CPU): +0.21 / +0.20 / +0.19 / +0.24 dB, OQ R^2 -0.07: outside
+Control bi2 seed 244 (GPU) - D-243 LS1b (CPU): -0.08 / -0.18 / -0.17 / -0.10 dB, OQ R^2 +0.03: within
+1. Control: does not reproduce D-243 (comparisons with D-243 reported only)
+Comparisons, LS1:
+   2. teacher's recipe [LS1] W1 - C: -1.25 / -1.26 dB (bi1 / bi2): W1 better
+   3. learning rate 3e-4 [LS1] W3 - W1: -0.01 / +0.05 dB (bi1 / bi2): W3 no clear difference
+   3. learning rate 1e-4 [LS1] W10 - W1: +0.14 / +0.14 dB (bi1 / bi2): W10 no clear difference
+   4. optimiser (Adam - AdamW) [LS1] A - W1: -0.14 / +0.01 dB (bi1 / bi2): A no clear difference
+Comparisons, S (reported only):
+   3. learning rate 3e-4 [S] W3 - W1: -0.05 / -0.08 dB (bi1 / bi2): W3 no clear difference
+   3. learning rate 1e-4 [S] W10 - W1: +0.18 / +0.18 dB (bi1 / bi2): W10 no clear difference
+   4. optimiser (Adam - AdamW) [S] A - W1: -0.02 / -0.03 dB (bi1 / bi2): A no clear difference
+5. A3's bars (moving-f0 <= 2.74 dB on every contour, OQ R^2 >= 0.6, seed means, both trunks): no LS1 arm meets A3's bars on both trunks
