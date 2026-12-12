@@ -18,6 +18,7 @@ run_pairs() {  # run "arm loss tk seed" jobs two at a time
   local rc=0 pids=() j
   for j in "$@"; do
     set -- $j
+    [ -f cache/d244/head_$3_$1_$2_s$4.npz ] && continue  # finished: skip, so its log isn't truncated
     $PY -u $S heads $1 $2 $3 $4 < /dev/null > runs/d244/heads_$3_$1_$2_s$4.log 2>&1 &
     pids+=($!)
     if [ ${#pids[@]} -ge 2 ]; then
