@@ -10039,3 +10039,71 @@ Script `scripts/analysis/d244_optimisation.py` (`prep`, `heads ARM LOSS TK SEED`
   - The gain is largest in the lowest f0 third (stationary 2.77-2.91 dB against W1's 3.11-3.16 and W3's 3.34-3.42); the open-quotient fit rises slightly (0.75-0.76). The closing rate's R² improves to -0.18 to -0.98 (Spearman 0.60-0.72).
   - The report's bar line names only W3L (printed twice); W10L meets the bars by the same numbers. Whether the rate matters at 80 epochs waits for amendment 2's W1L.
   - Reported only: D-244's decision stands. Adopting a long recipe for A3 needs a follow-up entry, confirmed on freshly drawn evaluation clips, since D-243, D-244 and both amendments have all been scored on the same 1,384.
+
+## D-245: Does the voice still re-render when both the tract and the pulse are estimated?
+
+*Status*: **registered 2026-12-13**, before the run. R1's round trip as a dry run on B+I's frozen trunk (Hannah, 2026-12-12: "would you be able to start on the work for R1?", after D-244 amendment 1's long arms met A3's bars). The bar stays at 3.87 dB rather than a stricter 3.2 (Hannah: "leave the bar conservative since this is only exploratory to begin with (We don't even have a phase-aware trunk yet) and it's derived from values that were set before we had seen any results").
+
+*Seen beforehand*:
+- D-240 to D-242's tract re-renders and D-243, D-244 and D-244 amendment 1's pulse re-renders, all on the same 1,384 evaluation clips (each leg alone, the other leg true).
+- Three feasibility checks (`scripts/analysis/d245_feas_*.py`):
+  - **Combined path:** on 12 clips × 4 versions, the exact area through the true tract reproduces each clip (0 dB). Predicted tract with the true area, and predicted pulse with the true tract, both reproduce D-241's and D-244's cached scores exactly. Both predicted runs and is finite on all 48; its values weren't printed.
+  - **The level convention's cost:** the true 256-point cycle with the true tract, re-rendered at the nominal glottis for the true length (`d202.nominal_glottis`) instead of the clip's own glottis. On 60 clips × 4 versions this costs a median of 1.30 dB (90th percentile 3.50) against 0.25 at the true glottis. By family: CHIMERA 2.10, LF 1.28, Rosenberg 1.06. It's about the same in every f0 third and contour.
+  - **Which part costs:** on 30 clips, stationary and drift, swapping one part of the true glottis for the nominal one:
+    - peak area: 0.99 dB median, 90th percentile 3.72;
+    - lung pressure: 0.34;
+    - geometry (glottal length, depth, subglottal scale, gap offset): 0.30;
+    - all of them: 1.06;
+    - none (the true glottis): 0.12.
+
+*Why*:
+- Each leg has now been measured with the other leg true. The tract alone re-renders at 1.8-2.2 dB on moving-f0 clips under the trunk's training channel (D-242), and 1.5-1.9 without it (D-241). The pulse alone, with the long recipe, re-renders at 2.2-2.6 dB (D-244 amendment 1).
+- What R1 needs to know is what happens when both are estimated. Do the two errors add like independent errors, or compound? For example, a tract error might push the interaction somewhere the pulse head has never seen.
+- Separately, every result so far used each clip's true glottis. The feasibility check shows the glottis's peak area matters on its own, at about 1 dB, so real use needs either that level estimated or pulse labels defined at a convention level. That's measured here, but not decided.
+
+*Data*: D-223's 1,384 evaluation clips, in the same four versions as D-241 and D-244: stationary, vibrato, drift and fast glides. All inputs are unaugmented: the tract estimates come from D-241's trunk states, and the pulse estimates from D-244's moving-f0 inputs.
+
+*Estimates*:
+- **Tract:** D-222's L+F head, per trunk, on the clip-mean trunk state (as D-241).
+- **Pulse:** two recipes, both LS1, both seeds:
+  - W1: the teacher's recipe at 40 epochs (D-244);
+  - W3L: 3e-4 at 80 epochs (D-244 amendment 1).
+
+  Amendment 2's W1L, if it comes out clearly better, is scored in an amendment.
+- **Pairing:** the pulse and tract heads are always from the same trunk.
+
+*Arms* (each clip and version is re-rendered by the real coupled renderer and scored with D-241's phase-tracked misfit):
+- **TT:** true pulse (256 points) with the true tract, at the true glottis. This is the floor.
+- **TP:** predicted pulse with the true tract (reproduces D-244).
+- **PT:** the exact area with the predicted tract (reproduces D-241).
+- **PP: both predicted, at the true glottis. This is the measure.**
+- **PP-nominal** (reported): both predicted, at the nominal glottis for the predicted length. Peak area, pressure and geometry all come from the length, so nothing about the clip's true glottis is used. This is how R1 would run on a recording today.
+- **TT-nominal** (reported): the true pulse and true tract at the nominal glottis for the true length, the convention's own cost.
+- **Baselines** (reported):
+  - the training-mean pulse with the predicted tract;
+  - the predicted pulse with the neutral tract at the predicted length;
+  - another clip's tract and pulse (D-240's permutation scheme, over this entry's clip list).
+
+*Measures*:
+- The median misfit per version, as seed means for each trunk and recipe.
+- The f0-third and family breakdowns.
+- **The independent-error prediction:** per clip, √(TP² + PT²). The composition is read from PP against this prediction, paired by clip.
+
+*Reading* (seed means, both trunks, each recipe):
+1. **Composition:** the errors *compound* if PP's median exceeds the median independent-error prediction by at least 0.3 dB on every moving contour, both trunks. Otherwise they *don't compound*. 0.3 dB is D-244's resolution.
+2. **The round trip:** R1's dry run *works on synthetic clips* if PP is at most **3.87 dB** on every moving contour, both trunks. 3.87 dB is what two independent legs each exactly at the 2.74 dB bar would give (√2 × 2.74). It also has to beat both baselines by at least 0.3 dB.
+3. **What happens next:**
+   - **Both hold:** E1's real-voice leg is next. It first needs the glottis's level settled, since PP-nominal shows the cost. The candidates are pulse labels at the convention level (D-210, D-223), or a head for the peak area.
+   - **The errors compound:** a joint training or refinement step is needed, such as fine-tuning the pulse head on predicted tracts.
+   - **PP misses the bar without compounding:** the larger leg (by TP and PT) is where to work.
+
+*Limits*:
+- Synthetic clips; clip-level pulses (one cycle shape per clip); clip-mean tract shapes.
+- The deciding arms use the true glottis, which real use won't have (hence PP-nominal).
+- The same evaluation clips as D-240 to D-244, whose scores have been seen. So this measures composition, not generalisation. A recipe adopted for A3 is confirmed on fresh draws in its own entry.
+
+*Leaves out*: the trunk's training channel; per-frame pulses and tracts; real voices; any training.
+
+*Cost*: CPU only. 39 renders per clip and version (TT, TT-nominal, null; PT and MP per trunk; TP, PP, PP-nominal and PN per pulse head); about 45 minutes on the 16-worker pool. The pulse and tract estimates are already cached.
+
+Script `scripts/analysis/d245_round_trip.py` (`score`, `report`); chain `scripts/analysis/chains/d245.sh`; report `reports/analysis/d245/`. Smoke-tested on 16 clips: all 2,496 scores present, and the report runs (structure read only, no values).
