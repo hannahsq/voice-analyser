@@ -25,6 +25,7 @@ A register of every hypothesis tested for the upward F1 bias that synthetically 
 | Real-voice resynthesis in training | D-025 | VocalSet + Zeroth resynthesis (30 %): women's closed-phase bias −5.7 / −5.9 Hz, replicated on semi-private (teacher v3) | Partial fix, adopted |
 | Training length | D-019, D-025 | Bias grows with training on synthetic data (Hillenbrand women +21 → +30 Hz, d06k → d16k); longer M3 runs lowered closed-phase bias | Interacts with data |
 | Harmonic locking (steady excitation samples the envelope at harmonics) | D-034 sweeps, VocalSet locking | Total staircase on steady, noise-free synthetic vowels; none on real singing (locking excess ≤ 0) | Not the cause on real voices |
+| Harmonic locking in the tract head (B+I's frozen trunk, D-222's L+F head) | D-240 exploratory note | On perfectly steady, noise-free tube clips the shape's F1 sits nearer a harmonic than the truth (0.30 against 0.23 within 0.1 of a harmonic above 350 Hz) and its error doubles (103-122 cents); none on D-203's clips with train_v2's voice draws and turbulence (54); moving f0 on the same draws cuts F1 error by 22-31 cents | Artefact of steady test clips; synthetic only |
 | Context length / long inputs | D-028 | Signed bias moves ≤ 1.6 Hz | No |
 | Aspiration *level* | D-047 | Paired renders 5–60 dB: women 40 − 5 dB +0.7 [+0.1, +1.3] Hz | No |
 | Aspiration *shape* (real band periodic fraction) | D-048 | −6 dB/oct at 10 dB matches real women's profile; shape-matched − reference −2.0 [−2.7, −1.4] Hz | No |
