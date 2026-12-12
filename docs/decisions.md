@@ -10318,3 +10318,49 @@ By vowel the misfit is 4.4-4.5 dB for /a/, 5.6-6.1 for /i/ and 9.8-10.0 for /u/;
 | Bar | | ≤ 2.74 | ≤ 2.74 | ≤ 2.74 | ≥ 0.6 |
 
 **Adopted.** KT meets A3's bars on both trunks, with every head's 95 % interval below 2.74 dB (the widest, fast on bi2 seed 243, reaches 2.55). The fresh draws score within 0.1 dB of the stage-1 clips (bi2 slightly worse, by 0.05-0.1), so the stage-1 margins weren't selection. A3 is done: KT is the pulse head's recipe on T2's trunk, and D-246 (E1) is read with KT's heads.
+
+## D-249: Does a tract prior that covers the close vowels fix the round trip's /i/ and /u/?
+
+*Status*: **registered 2026-12-13** (Hannah, after D-246's diagnosis: "Please go ahead"), before any new clip was rendered at scale or any head trained.
+
+*Seen beforehand*: D-246's result and its exploratory diagnosis (`scripts/analysis/d246_diag_*.py`): on Saarbrücken's dev vowels the round trip fails on /i/ and /u/, where D-222's tract head puts F1 100-130 Hz above Praat's (and /u/'s F2 about 280 Hz above). In D-218's training labels F1 < 330 Hz with F2 < 850 Hz occurs in 0.01 % of clips and F1 < 300 Hz with F2 > 2 kHz in 0.05 %. The tube reaches both, but only with q outside Story's box and minimum areas under the prior's 0.1 cm².
+
+*Why*: the tract head can't be expected to read shapes its prior almost never drew. D-218's clips draw q1 and q2 uniformly over Story's box with every substrate area at least 0.1 cm² (`tube.sample_target`'s default); the PB-fitted vowel centres (D-022) exist but weren't used, and they were themselves fitted to open shapes, which is why the model's /u/ F2 bottoms out near 950 Hz.
+
+*Change* (one thing: the tract prior of the head's training clips):
+- **Synth** (voice-analyser-synth 4fe4a84, opt-in, defaults and goldens unchanged, `tests/test_d249.py`): `vowel_dist="close"` draws tube targets from `tube.CLOSE_VOWELS` around the PB-fitted centres for the speaker's length (every vowel equally likely, /i/ and /u/ three times, /I/ and /U/ twice, 30 % uniform cover as before), with `vowel_jitter` 0.10 and `tube_min_area_cm2` 0.02.
+- **Training set**: D-218's design (5,000 speaker draws × 2 steady targets, arms C and U, 1.5 s, teacher v3's channel) with the close prior, seed 5249.
+- **Emulator**: D-220's tube emulator retrained on draws that are half D-220's prior and half the same with q from the close prior (minimum area 0.02); it must meet D-220's bar (median ≤ 3 cents and 99th percentile ≤ 30 cents per pole, on held-out draws and on D-203's true shapes).
+- **Heads**: D-222's L+F (λ = 1, D-221's recipe, D-218's split rule), bi1 and bi2.
+- Everything else is D-246's (KT's pulse heads, the refined f0, the nominal glottis, the floor).
+
+*How the prior was chosen* (before registration; `scratchpad` checks, PB's means only, never Saarbrücken's): the share of draws within ±10 % of Peterson & Barney's (1952) mean F1 and F2 for men's and women's /i/ and /u/ (and /I/, /U/ for comparison), 6,000 draws per variant, speaker lengths resampled from D-218's labels:
+- box, 0.1 cm² (D-218's): /i/ 0.1-0.2 %, /u/ 0.2-0.3 %;
+- conversational, 0.1: 0.3-0.4 %, 0.1 %;
+- conversational, 0.03: 1.6-2.6 %, 0.9-1.1 %;
+- **close weights, 0.02, jitter 0.10 (chosen)**: /i/ 2.2-3.2 %, /u/ 2.3-3.5 %, against /I/ 5.7 % and /U/ 4.9-6.2 %.
+
+In 400 rendered clips (D-203's renderer, seed 5249), F1 < 350 Hz is 12.5 % with the close prior against 1.8 % without; /u/-like (F1 < 400, F2 < 1000) 5.5 % against 0.5 %; /i/-like (F1 < 350, F2 > 1900) 6.2 % against 0.2 %.
+
+*Measures*:
+1. **E1 rerun** (D-246's script, unchanged, with the new heads): PP beyond the floor per trunk, the baselines and D-246's verdict.
+2. **The paired change** per recording against D-246 (PP seed means, harmonics below 2.5 kHz), by vowel, median with 95 % bootstrap over speakers.
+3. **Synthetic guards**: on D-203's evaluation clips (the box prior, arm C), R² of q1, q2 and the pharynx and the predicted shape's closed poles (median |cents|), against D-222's heads; D-241's tract leg (exact glottal area, predicted tract) on D-223's moving-f0 clips.
+4. Reported: the predicted tract's F1-F3 against Praat's by vowel and sex (D-246's diagnostic), the emulator's bar, the new set's coverage.
+
+*Rule* (both trunks):
+1. **The close vowels are fixed** if the paired median change is at most −1 dB on /i/ and on /u/, with intervals below zero, and /a/ doesn't get worse by more than 0.3 dB.
+2. **E1 passes** if, in addition, D-246's own rule passes with the new heads (PP beyond the floor ≤ 3.87 dB, estimates beating both baselines).
+3. **Guards** (reported as costs, not blocking): R² of q1, q2 or the pharynx falling by more than 0.05 on D-203's clips; D-241's moving-f0 tract leg above the pulse's bar (2.74 dB).
+
+*Then*: E1 passes: the new prior goes into the tract head's recipe for T2's trunk, and T2's design is drafted for sign-off. Close vowels fixed but E1 still failing: the remaining breakdowns say where (tilt, the glottis's level, the pulse's real-voice gap). Not fixed: the head isn't reading close vowels even with them in its prior, and the trunk (B+I, never trained on such shapes) becomes the suspect.
+
+*Limits*: Saarbrücken's dev speakers motivated this entry and decide it; the prior's numbers come from PB, but the choice to look at close vowels came from the dev result, so a semi-private confirmation is still needed before relying on it. The trunk is still B+I, frozen, which never heard close-vowel tube shapes in training. Three formants under-determine the shape, so a head can fit F1-F3 with the wrong shape.
+
+*Leaves out*: retraining the trunk; nasal and lip-protrusion modelling beyond the existing pm draw; a refit of the PB centres with the lower area floor.
+
+*Cost*: CPU render about 20 minutes, the emulator's draws about 45 minutes alongside GPU features (about 35 minutes, two trunks), emulator and heads about 15 minutes, synthetic checks about 10, E1 about 25: about 2 hours.
+
+*Feasibility*: the synth suite passes (162 quick tests and the goldens, unchanged); the whole chain ran end to end on 30 speaker draws, 6,000 emulator draws and 12 recordings (exit codes read; the label recovery reproduced the stored labels exactly, so the minimum area reaches the steady targets; numbers from 60 training clips aren't informative).
+
+Script `scripts/analysis/d249_close_prior.py`; chain `scripts/analysis/chains/d249.sh`; report `reports/analysis/d249/`. Two path-through edits, defaults unchanged: D-203's renderer takes the prior from `D203_PRIOR` and passes the minimum area into its steady target; D-220's label recovery does the same.

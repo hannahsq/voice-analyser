@@ -45,6 +45,8 @@ F0_BANDS = ((0, 180), (180, 350), (350, 10000))
 def _cfgs():
     import d196_factorial as fac
     fix = dict(duration_s=(1.5, 1.5), p_nasal=0.0)  # amendment 1: no nose (the steady tube clips have none)
+    if os.environ.get("D203_PRIOR") == "close":  # D-249: the close-vowel tract prior (unset: every earlier render)
+        fix.update(vowel_dist="close", vowel_jitter=0.10, tube_min_area_cm2=0.02)
     return {a: replace(fac.cfg_for(cell)[1], **fix) for a, cell in
             (("C", "tube_c.chi.turb.story"), ("U", "tube_u.chi.turb.story"), ("K", "cascade.lf.asp.story"))}
 
@@ -62,7 +64,7 @@ def _steady(k: int, t: int):
     def steady(rng, spk, n_poles, f_max_hz, p_constrict=0.15, **kw):
         if "v" not in held:  # larynx and lip changes drawn (not imposed); no glottis, so every arm draws alike
             held["v"] = orig(np.random.default_rng([SEED, k, 203, t]), spk, n_poles, f_max_hz, p_constrict,
-                             q_draw=kw.get("q_draw"))
+                             q_draw=kw.get("q_draw"), min_area_cm2=kw.get("min_area_cm2", 0.1))
             held["spk"] = spk
         return held["v"]
 

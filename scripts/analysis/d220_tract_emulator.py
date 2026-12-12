@@ -113,7 +113,8 @@ def _lab_one(args):
     got = {}
 
     def grab(rng, spk, n_poles, f_max_hz, p_constrict=0.15, **kw):
-        got.update(spk=spk, n_poles=n_poles, f_max_hz=f_max_hz, p_constrict=p_constrict, q_draw=kw.get("q_draw"))
+        got.update(spk=spk, n_poles=n_poles, f_max_hz=f_max_hz, p_constrict=p_constrict, q_draw=kw.get("q_draw"),
+                   min_area=kw.get("min_area_cm2", 0.1))  # D-249: the prior's minimum area (0.1 before)
         raise _Stop
 
     tube.sample_target = grab
@@ -130,7 +131,7 @@ def _lab_one(args):
     rows = []
     for t in (0, 1):
         _, _, info = orig(np.random.default_rng([seed, k, 203, t]), spk, got["n_poles"], got["f_max_hz"],
-                          got["p_constrict"], q_draw=got["q_draw"])
+                          got["p_constrict"], q_draw=got["q_draw"], min_area_cm2=got["min_area"])
         shape = sampler._target_shape(spk, info)
         con = info.get("constrict")
         rows.append({
