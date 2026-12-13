@@ -13,6 +13,7 @@ A register of every hypothesis tested for the upward F1 bias that synthetically 
 | An independent reference (inverse filtering) | D-044 | R (constrained closed-phase fit) robust to leaky closure on renders; on PTDB-TUG women teacher v3 − R +1.9 [−2.3, +6.4] (vs reference +6.2), men +5.2; R is noisy (odd/even SD 49 Hz) and carries teacher v3's F2–F4. J (joint LF fit) fails on renders (+30 Hz) | Bias smaller against R, not resolved |
 | QCP-FB as a third reference | D-046 | Unbiased on renders (+2 to +4 Hz) and better in leaky cells, but missed its gate narrowly (precision, F3); not adopted | Context only |
 | The references' drift explains the D_a correlations | D-045 addendum | closed-phase − R tracks neither H1–H2 nor HNR | No |
+| Does a tract fitted to the recording's audio (no reference seen) agree with the whole-cycle reference on close vowels? Saarbrücken dev, normal pitch, D-249's tract heads on B+I | D-253 (exploratory) | Men's /i/ F1: head +304 / +195 c → fitted −10 / −52 (268 Hz against 269); men's /u/ +243 / +261 → +109 / +87. Women's /i/ +327 / +274 → +144 / +127; women's /a/ ends above the reference (+60 / +67) | For men, the reference is right and the head overreads; for women the audio constrains a low F1 weakly at high f0, so neither the fit nor the reference settles it |
 
 ## Causes in the training data
 
