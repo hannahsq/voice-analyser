@@ -23,6 +23,7 @@ sys.path.insert(0, str(ROOT / "scripts/analysis"))
 CACHE = Path(os.environ.get("D251_CACHE", ROOT / "cache/d251"))
 REP = Path(os.environ.get("D251_REP", ROOT / "reports/analysis/d251"))
 SMOKE = int(os.environ.get("D251_SMOKE_N", 0))
+os.environ.setdefault("D222_CACHE", str(ROOT / "cache/d249/d222"))  # D-249's tract heads (D-246's default is D-222's)
 FS_CP, ORDER, NT = 10000, 12, 30
 TRUNKS = ("bi1", "bi2")
 

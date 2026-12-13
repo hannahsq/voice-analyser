@@ -10439,3 +10439,10 @@ Medians over the 30 times per recording.
 *Feasibility*: ran end to end on 30 recordings (whole-cycle F1 found in 93 %; exit codes and coverage read, no values).
 
 Script `scripts/analysis/d251_egg_lpc_reference.py`; report `reports/analysis/d251/`.
+
+*Result* (2026-12-13; `reports/analysis/d251/d251.txt`): **reads high, /i/ and /u/, both trunks.** Whole-cycle F1 was found in 842 of 870 recordings.
+- **The contrast against /a/** (W, 95 % over speakers), bi1 / bi2: /i/ +289 [+218, +345] / +311 [+272, +371] cents; /u/ +245 [+179, +311] / +337 [+269, +413]. R agrees (+283 to +308 on /i/, +192 to +308 on /u/), and so does D-249's head (/i/ +339 / +299, /u/ +192 / +363).
+- **Praat agrees with the whole-cycle reference**: /a/ −22, /i/ −24, /u/ +10 cents; contrasts −8 [−33, +11] and +17 [+6, +41]. So Praat wasn't the problem. Men's /i/ F1: whole-cycle 285 Hz, Praat 275, closed-phase 263; the readers 339-340, D-249's head 338-357.
+- **Closed-phase** sits below whole-cycle on the close vowels (/i/ −63, /u/ −67 cents) and above on /a/ (+24), the direction of glottal coupling raising and broadening a low F1. The readers and head predict closed poles, so their true excess on close vowels is, if anything, larger than the contrast against whole-cycle shows.
+- **Correction before reading the head's numbers**: the first run's head rows used D-222's heads (D-246's default cache), not D-249's as registered; the script now points at D-249's and was rerun (W, R, the references and the rule are unchanged; the first run's measurements kept in `cache/d251/measure_d222heads.json`, not committed).
+- **Reading**: the trunk's features themselves place real close vowels' F1 about 250-340 cents (roughly 50-60 Hz for men's /i/) too high, relative to /a/, and the reference isn't the cause. Per the rule, the trunk-side tests follow: what real close vowels have that the synthetic ones don't. The first candidate is f0 movement (real sustained vowels move 26-42 cents, the synthetic clips a median 606, exploratory); the source (a stronger H1 near a low F1) and bandwidths are next.
