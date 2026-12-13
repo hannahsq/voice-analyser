@@ -10409,3 +10409,33 @@ Script `scripts/analysis/d250_close_f1_probe.py`; chain `scripts/analysis/chains
 - **Exploratory, after the result** (`scripts/analysis/d250_diag_f0.py`, `diag_f0.txt`): the synthetic /i/ set is dominated by clips whose F1 sits at or below f0. The renderer's f0 runs to singing (median 302 Hz on /i/-like clips; F1/f0 median 1.08), so F1 has at most one harmonic near it. By F1/f0 (W bi1 / H bi1, signed against the closed pole): below 1.5 (n 120) +156 / +175; 1.5-2.5 (n 34) +70 / +69; above 2.5 (n 40) +24 / +72. Predicted log F1 regresses towards the mean (slope 0.90 on true log F1 over all clips). So most of the synthetic /i/ "overread" (D-250's and D-249's unregistered check) is F1 that the harmonics barely sample, not a trunk or head limit, and the rule's comparison was dominated by it. Where F1 is sampled (above 2.5 f0) the trunk's features carry it (+24) and the head adds about 50 cents.
 - **Exploratory, real voices** (`scripts/analysis/d250_diag_real.py`, `diag_real.txt`; R and W seed means on D-238's per-recording features against Praat, every 3rd dev recording): the readers make D-249's head's error. Men's /i/ F1 337-344 Hz against Praat's 275 (+331 to +413 cents) at F1/f0 2.0, where the same readers are +70 on synthetic clips; women's /i/ +158 to +208 at F1/f0 1.36; men's /u/ +232 to +300; F2-F3 within about 50 cents, /a/ men within 50. So on real voices the head isn't the bottleneck: the trunk's features themselves place close vowels' F1 too high, well beyond what the harmonic sampling explains on synthetic clips at the same F1/f0. That's a gap between synthetic and real voices in the features (the source, tilt, bandwidths or channel of real close vowels), or a bias in Praat's low F1; this entry can't tell which.
 - **Reading**: rule 3 says T2 isn't obviously the fix. The exploratory breakdowns sharpen it: retraining the trunk on the same kind of synthetic speech with more close shapes would mainly help the low-F1/f0 clips it can't read anyway; what's missing on real /i/ and /u/ is something real voices have and the synthetic ones don't. Next is a decision for Hannah (see the roadmap's TP).
+
+## D-251: Do the trunk's features read real close vowels' F1 high, or was Praat's reference low?
+
+*Registered* 2026-12-13, after D-250 (Hannah, on the reference: "I think we picked cycle-averaged LPC on the EGG for the fact that the source-filter interaction is real and significant, that said reporting closed-phase LPC is probably also useful"). D-246's diagnosis, D-249 and D-250 all judged the real close vowels against Praat's Burg formants: plain LPC on the audio, which low F1 near a harmonic can pull (Praat's /i/ F1 sits within 0.1 of a harmonic in 22 % of recordings, against 10 % shuffled; exploratory). D-250's direct readers on the trunk's features read men's /i/ F1 about 340 Hz against Praat's 275. Before testing causes in the trunk (a static f0, the source), check the reference.
+
+*Seen beforehand*: Praat's F1-F3 and the readers' and D-249's head's values on these recordings (D-246's diagnosis, D-249's `formants.txt`, D-250's `diag_real.txt`, every third recording); f0 movement and harmonic proximity (exploratory, scratch). Not seen: any EGG-aligned LPC on these recordings (the smoke run read only exit codes and coverage).
+
+*Design*: Saarbrücken's healthy dev recordings kept by D-246 (870), at 30 times over the clip's measurement span:
+- **Whole-cycle** (the reference, as D-091 chose acoustic F1 because source-filter interaction is real): the bench's EGG-aligned covariance LPC (`closed_phase.analyse`; 10 kHz, order 12, 40 ms windows, as for ARCTIC) over whole cycles, GCI to GCI.
+- **Closed-phase**, same estimator over the EGG's closed phases (reported).
+- **Praat** Burg, as D-246's diagnosis (reported).
+- **Estimates**: D-250's direct readers W and R (seed means) and D-249's tract head (exact closed poles), on D-238's per-recording trunk features, bi1 and bi2.
+Medians over the 30 times per recording.
+
+*Measures*: per recording, F1 in cents against the whole-cycle reference. **Primary: the close-vowel contrast**, the /i/ (or /u/) offset minus the same speaker's /a/ offset at the same pitch, which cancels the reference's level and the closed-versus-acoustic convention (the readers and head predict closed poles, about 120 cents below acoustic F1 on synthetic clips, `Fa` against `F`, D-250's exploratory note). Median over pairs, 95 % interval resampling speakers.
+
+*Rule* (W, per vowel /i/ and /u/, both trunks):
+1. **Reads high**: contrast ≥ +100 cents with the interval above 0. Then the trunk's features misplace real close vowels' F1, and the static-f0 and source tests follow.
+2. **No excess**: |contrast| ≤ 50 cents with the interval within ±100. Then the gap against Praat was Praat's, and E1's /i/ misfit has to be looked for elsewhere.
+3. Otherwise **unclear**; trunks disagreeing is reported as such.
+
+*Reported*: medians in Hz by vowel and sex for every reference and estimate; offsets against whole-cycle for each vowel, Praat and closed-phase included; R and the head alongside W.
+
+*Limits*: covariance LPC is itself pulled by harmonics at high f0 (women's /i/ near 240 Hz puts F1 close to h1); the EGG's closed phase is short at high f0 (few samples per fit). Per-recording trunk features (one vector per recording), as D-246 used. Dev speakers only.
+
+*Cost*: CPU, about 10 minutes.
+
+*Feasibility*: ran end to end on 30 recordings (whole-cycle F1 found in 93 %; exit codes and coverage read, no values).
+
+Script `scripts/analysis/d251_egg_lpc_reference.py`; report `reports/analysis/d251/`.
