@@ -37,7 +37,8 @@ CACHE = Path(os.environ.get("D246_CACHE", ROOT / "cache/d246"))
 REP = Path(os.environ.get("D246_REP", ROOT / "reports/analysis/d246"))
 SMOKE_N = int(os.environ["D246_SMOKE_N"]) if os.environ.get("D246_SMOKE_N") else None
 WORKERS = int(os.environ.get("D246_WORKERS", 16))
-TRUNKS = ("bi1", "bi2")
+TRUNKS = tuple(os.environ.get("D246_TRUNKS", "bi1,bi2").split(","))  # D-253 sets v3.1's
+D238 = Path(os.environ.get("D246_D238", ROOT / "cache/d238"))  # the trunk and feature passes read
 SEEDS = (243, 244)
 NP = 256
 BAR = 3.87
@@ -52,6 +53,8 @@ D247_REP = ROOT / "reports/analysis/d247/d247.json"
 
 def _pulse_source():
     """D-247's choice if it made one, else W1L: (label, path pattern with {tk} and {seed})."""
+    if os.environ.get("D246_PULSE"):  # D-253: an explicit checkpoint pattern
+        return os.environ.get("D246_PULSE_LABEL", "D246_PULSE"), os.environ["D246_PULSE"]
     if D247_REP.exists():
         ch = json.loads(D247_REP.read_text())["readings"].get("choice")
         if ch:
@@ -62,8 +65,8 @@ def _pulse_source():
 def _rows():
     """D-238's file list, the rows kept (clip cut, trunk pass, all inputs finite)."""
     files = S8._files(S8.recordings())
-    z = np.load(ROOT / "cache/d238/trunk.npz")
-    F = np.load(ROOT / "cache/d238/feats_flip.npz")
+    z = np.load(D238 / "trunk.npz")
+    F = np.load(D238 / "feats_flip.npz")
     ok = z["keep"].copy()
     for tk in TRUNKS:
         ok &= np.all(np.isfinite(z[f"h_{tk}"]), 1)
@@ -80,7 +83,7 @@ def _X(H, F, tk):
 def _pulses(feats_path):
     """Per (tk, seed): 256-point cycles for every file row, from the chosen heads' saved weights."""
     import torch
-    z = np.load(ROOT / "cache/d238/trunk.npz")
+    z = np.load(D238 / "trunk.npz")
     F = np.load(feats_path)
     _, pat = _pulse_source()
     out = {}
@@ -102,7 +105,7 @@ def _pulses(feats_path):
 
 
 def _tracts():
-    z = np.load(ROOT / "cache/d238/trunk.npz")
+    z = np.load(D238 / "trunk.npz")
     out = {}
     for tk in TRUNKS:
         hd = Kd._load_head(tk, "LF", "cpu")
@@ -199,7 +202,7 @@ def _one(args):
             return None
     for tk in TRUNKS:
         f0s = refine_f0(y, _f0_track(f0fr[tk], n))
-        if tk == "bi1":
+        if tk == TRUNKS[0]:
             res["floor"] = floor_misfit(y, f0s)
             res["f0_trunk"] = float(np.median(f0s))
         prm, prm_n = tr[tk], tr_null[tk]
@@ -239,10 +242,10 @@ def score():
     files, rows = _rows()
     nul = _null_rows(files, rows)
     tr = _tracts()
-    pul = _pulses(ROOT / "cache/d238/feats_flip.npz")
-    pun = _pulses(ROOT / "cache/d238/feats.npz")
-    z = np.load(ROOT / "cache/d238/trunk.npz")
-    Ff = np.load(ROOT / "cache/d238/feats_flip.npz")
+    pul = _pulses(D238 / "feats_flip.npz")
+    pun = _pulses(D238 / "feats.npz")
+    z = np.load(D238 / "trunk.npz")
+    Ff = np.load(D238 / "feats_flip.npz")
     Tt = dict(np.load(ROOT / "cache/d244/truth_train.npz"))
     mean_cyc = D8._shape(Tt["area"][np.all(np.isfinite(Tt["area"]), 1)].mean(0, keepdims=True))[0]
     keys = [(tk, s) for tk in TRUNKS for s in SEEDS]
@@ -268,7 +271,7 @@ def feas():
     import d243_a3_pulse_head as H
     files, rows = _rows()
     label, pat = _pulse_source()
-    z = np.load(ROOT / "cache/d238/trunk.npz")
+    z = np.load(D238 / "trunk.npz")
     with ProcessPoolExecutor(WORKERS) as ex:
         R = [r for r in ex.map(_floor_one, [(files[j], z["f0_bi1"][j]) for j in rows], chunksize=4) if r is not None]
     for key in ("lo", "all", "b0", "b1", "b2"):
@@ -279,7 +282,7 @@ def feas():
     CACHE = ROOT / "scratchpad/d246_feas"
     (CACHE / "score").mkdir(parents=True, exist_ok=True)
     tr = _tracts()
-    pul = _pulses(ROOT / "cache/d238/feats_flip.npz")
+    pul = _pulses(D238 / "feats_flip.npz")
     Tt = dict(np.load(ROOT / "cache/d244/truth_train.npz"))
     mean_cyc = D8._shape(Tt["area"][np.all(np.isfinite(Tt["area"]), 1)].mean(0, keepdims=True))[0]
     fin = 0
@@ -380,8 +383,8 @@ def report():
     # open quotient against the EGG (reported)
     try:
         import d225_hb_pulse_head as R
-        F = np.load(ROOT / "cache/d238/feats_flip.npz")
-        pul = _pulses(ROOT / "cache/d238/feats_flip.npz")
+        F = np.load(D238 / "feats_flip.npz")
+        pul = _pulses(D238 / "feats_flip.npz")
         oq_egg = F["oq_egg"][rows]
         L.append("")
         for tk in TRUNKS:

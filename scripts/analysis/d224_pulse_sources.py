@@ -76,7 +76,7 @@ def features():
             continue
         meta = P._meta(which)
         n = P.SETS[which][1]
-        F = {k: np.full((n, 128), np.nan, np.float32) for k in ("H_bi1", "H_bi2", "Haug_bi1", "Haug_bi2")}
+        F = {k: np.full((n, 128), np.nan, np.float32) for k in [f"{a}_{tk}" for a in ("H", "Haug") for tk in H_TRUNKS]}
         F.update({k: np.full((n, 363), np.nan, np.float32) for k in ("V", "Vaug")})
         for tk in H_TRUNKS:
             m = d203.V31(P.CKPT[tk], dev)
