@@ -121,6 +121,12 @@ def _one(args):
         k = min(len(a_), len(b))
         return E1._dmis(a_[:k], b[:k], hs[:k])
 
+    def poles3(prm):
+        try:
+            return [float(x) for x in E._poles4(E._shape(prm), E._fmax())[:3]]
+        except Exception:  # noqa: BLE001 - recorded as missing
+            return [float("nan")] * 3
+
     def prm_of(x):
         q = dict(prm0)
         q.update({k: float(x_) for k, x_ in zip(keys, x)})
@@ -162,7 +168,7 @@ def _one(args):
         xf, lf, _ = nm(ferr, x0, tsteps, IT_T)
         arms["TF"] = (prm_of(xf), cyc0)
         res["TF_cents"] = lf
-        res["TF_F"] = [float(x) for x in E._poles4(E._shape(prm_of(xf)), E._fmax())[:3]]
+        res["TF_F"] = poles3(prm_of(xf))
         res["ref_F"] = [float(x) for x in tgt]
     for arm, (prm, cyc) in arms.items():
         yh = render(prm, cyc)
@@ -170,8 +176,8 @@ def _one(args):
         res[f"{arm}_fit"] = mis(yh, "fit")
     m = E1.floor_misfit(y, f0s)
     res["floor"] = m
-    res["head_F"] = [float(x) for x in E._poles4(E._shape(prm0), E._fmax())[:3]]
-    res["TA_F"] = [float(x) for x in E._poles4(E._shape(arms["TA"][0]), E._fmax())[:3]]
+    res["head_F"] = poles3(prm0)
+    res["TA_F"] = poles3(arms["TA"][0])
     res["TA_prm"] = {k: arms["TA"][0][k] for k in keys}
     res["nfev"] = [nt, np_, nb]
     res["seconds"] = time.time() - t_start

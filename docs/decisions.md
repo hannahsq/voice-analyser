@@ -10488,3 +10488,17 @@ Registered 2026-12-13, before the run. Prompted by stepping back towards R1: E1 
 **Caveats.** The oracles' sizes differ (9 or 5 tract terms against 8 pulse terms) and each is a local fit from the head's estimate, so a leg's cost is a lower bound on what a perfect estimate would gain within that parameterisation. The asymmetry matters only if the reading falls near the threshold.
 
 **What it decides.** Tract-limited: the tract head's real-voice training comes next (a consistency loss between its closed poles and the teacher's formants on real-like audio). Pulse-limited: the pulse head's (the phase-aware loss, the glottis-level convention). Both legs: both, the larger first. BA beyond the bar: the render model is examined before the heads. If D-252 moves R1 to v3.1, this entry is rerun on v3.1's heads with the same script and rule (new cache and report paths), and that rerun's reading is the one acted on.
+
+**Result (2026-12-13): both legs.** `reports/analysis/d253/d253.txt`, `.json`; 119 recordings per trunk (42-43 speakers), every arm scored on the half the fits didn't see. Excess beyond the floor, median [95 % over speakers], bi1 / bi2:
+
+| | Both estimates (PP) | Tract fitted (TA) | Pulse fitted (PA) | Both fitted (BA) | Tract on the reference's F1-F3 (TF) |
+|---|---|---|---|---|---|
+| bi1 | 4.41 [4.05, 4.98] | 2.29 [1.96, 2.51] | 2.06 [1.74, 2.48] | 0.93 [0.69, 1.22] | 3.97 |
+| bi2 | 4.99 [4.34, 5.29] | 2.28 [2.11, 2.64] | 2.02 [1.56, 2.54] | 0.88 [0.63, 1.22] | 4.05 |
+
+- **Rule 1, both legs** on both trunks: the tract leg costs +1.62 [+1.31, +2.09] / +1.82 [+1.44, +2.12] dB, the pulse leg +1.81 [+1.68, +2.11] / +1.90 [+1.56, +2.19]; their difference −0.18 [−0.44, +0.06] / −0.10 [−0.40, +0.07].
+- **Rule 2, the render model can meet the bar**: with both legs fitted the excess is 0.9 dB against a bar of 3.87, so the glottis convention and the renderer aren't what holds E1 back. Fixing either leg alone would bring E1 to about 2.0-2.3 dB, within the bar on this measure.
+- **By recorded sex and vowel**: the pulse leg costs more for women (+2.1 to +2.9 dB against +1.4 to +1.7 for men); men's /u/ is the hardest cell under every arm (BA 2.1 / 2.8, PA 4.6 / 4.9), the one place where a fitted pulse leaves more than a fitted tract.
+- **The tract's error isn't mainly where F1-F3 sit**: a tract fitted to the whole-cycle reference's F1-F3 (TF) gains only 0.33 / 0.35 dB, and makes women's /a/ worse (4.9 / 5.5 against 4.0 / 4.5). What the audio-fitted tract changes beyond the first three formant frequencies (bandwidths, F4 and up, the lips and length the formants underdetermine) is worth most of the leg's 1.6-1.8 dB. That fits D-251's teacher comparison (the trunks' F1 error is real but small next to this).
+- **Caveats as registered**: each oracle is a local fit from the head's estimate within its parameterisation, a lower bound on the leg's cost; these ran on B+I (D-249's tract heads, D-247's KT pulse heads, seed 243). The rerun on v3.1 follows if D-252 moves R1 there.
+- **Next, per the rule** (both legs, the larger first, here level): both heads' real-voice training. For the tract, a consistency loss tied to the formant frequencies alone would miss most of the cost (TF), so the target has to be the audio's spectrum, i.e. the round trip's own misfit, or the teacher's bandwidths alongside its formants. For the pulse, the phase-aware loss and the glottis-level convention, with women's voices weighted in the check.
